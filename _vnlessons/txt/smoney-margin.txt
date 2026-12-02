@@ -1,0 +1,421 @@
+Dư nợ margin toàn thị trường chứng khoán Việt Nam 2026
+ Thống kê
+ Dữ liệu vĩ mô
+ Dư nợ margin
+ Dữ liệu giao dịch
+ Sức mạnh giá (RS)
+ Biểu đồ RRG
+N
+e
+w
+ Báo cáo tài chính
+ Báo cáo phân tích
+ Tín hiệu S.Vision
+B
+e
+t
+a
+ Tín hiệu thị trường
+ Phân tích
+ Dòng tiền
+ Nhóm ngành
+ Quỹ đầu tư
+ GD Tự Doanh
+ GD Khối Ngoại
+ GD Nội bộ
+N
+e
+w
+ So sánh Cổ phiếu
+ So sánh Quỹ
+ Bộ lọc
+ Biểu đồ
+ Theo dõi
+N
+e
+w
+🌙
+Login
+Bạn đang quan tâm cổ phiếu nào? 
+🌙
+Login
+Dư nợ margin
+CTCK:
+Tất cả CTCK
+Tất cả CTCK
+AAS - Chứng Khoán Smart Invest
+ABW - Chứng khoán An Bình
+ACBS - Công ty TNHH Chứng khoán ACB
+AGR - Chứng khoán Agribank
+APG - Chứng khoán APG
+APS - Chứng khoán Châu Á – Thái Bình Dương
+ART - Chứng khoán BOS
+BMS - Chứng Khoán Bảo Minh
+BSI - Chứng khoán Ngân hàng Đầu tư và Phát triển Việt Nam
+BVS - Chứng khoán Bảo Việt
+CSI - Chứng Khoán Kiến Thiết Việt Nam
+CTS - Chứng khoán Ngân hàng Công thương Việt Nam
+DSC - Chứng khoán Đà Nẵng
+DSE - Chứng khoán DNSE
+EVS - Chứng khoán Everest
+FTS - Chứng khoán FPT
+HAC - Chứng khoán Hải Phòng
+HBS - Chứng khoán Hòa Bình
+HCM - Chứng khoán Thành phố Hồ Chí Minh
+IVS - Chứng khoán Guotai Junan (Việt Nam)
+KAI - Chứng khoán KAFI
+KIS - Chứng khoán KIS Việt Nam
+LPS - Chứng khoán LPS
+MBS - chứng khoán MB
+MIRAEASSET - Chứng khoán Mirae Asset
+ORS - Chứng khoán Tiên Phong
+PHS - Chứng khoán Phú Hưng
+PSI - Chứng khoán Dầu khí
+SBS - Chứng khoán Ngân hàng Sài Gòn Thương tín
+SHS - Chứng khoán Sài Gòn Hà Nội
+SSI - chứng khoán SSI
+TCI - Chứng khoán Thành Công
+TCX - Chứng khoán Kỹ Thương
+TVB - Chứng khoán Trí Việt
+TVS - Chứng Khoán Thiên Việt
+UPS - Chứng khoán UP
+VCI - Chứng khoán VietCap
+VCK - Chứng khoán VPS
+VDS - Chứng khoán Rồng Việt
+VFS - chứng khoán Nhất Việt
+VIG - Chứng khoán Đầu tư Việt Nam
+VIX - Chứng Khoán VIX
+VND - Chứng khoán VNDIRECT
+VPX - Chứng khoán VPBank
+VUA - Chứng khoán Stanley Brothers
+WSS - Chứng khoán phố Wall
+Bỏ chọn tất cả (
+0
+)
+Tổng dư nợ margin toàn thị trường
+(*) Dữ liệu dư nợ margin thống kê từ 46 CTCK
+Quý
+Năm
+3Y
+5Y
+All
+(**) Số liệu dư nợ cho vay margin Q3-2026 tổng hợp từ 46/46 CTCK đã công bố BCTC Q3-2026
+Kỳ BCTC
+Dư nợ margin
+(tỷ đồng)
+T.trưởng margin
+QoQ (%)
+Margin/VCSH
+(%)
+Q3-2026
+390,946.70
+0.63%
+99.70%
+Q2-2026
+388,506.23
+7.05%
+99.47%
+Q1-2026
+362,930.27
+9.09%
+103.63%
+Q4-2025
+332,689.32
+6.23%
+95.67%
+Q3-2025
+313,177.76
+24.42%
+113.45%
+Q2-2025
+251,710.01
+9.93%
+100.28%
+Q1-2025
+228,969.00
+11.88%
+93.86%
+Q4-2024
+204,662.69
+7.51%
+86.85%
+Q3-2024
+190,360.69
+2.39%
+85.00%
+Q2-2024
+185,913.31
+12.14%
+87.13%
+Q1-2024
+165,793.87
+12.54%
+80.14%
+Q4-2023
+147,319.76
+8.77%
+75.38%
+Q3-2023
+135,440.60
+12.79%
+70.79%
+Q2-2023
+120,086.99
+19.22%
+65.55%
+Tổng dư địa cho vay margin còn lại
+(*) Dữ liệu tổng dư địa cho vay margin còn lại thống kê từ 46 CTCK
+Quý
+Năm
+3Y
+5Y
+All
+(**) Số liệu tổng dư địa cho vay margin còn lại Q3-2026 tổng hợp từ 46/46 CTCK đã công bố BCTC Q3-2026
+Kỳ BCTC
+Cổ phiếu
+(tỷ đồng)
+Trái phiếu
+(tỷ đồng)
+Cho vay margin
+(tỷ đồng)
+Dư địa margin
+(tỷ đồng)
+Q3-2026
+65,344.27
+146,901.22
+390,946.70
+181,023.50
+Q2-2026
+65,312.38
+149,734.36
+388,506.23
+177,580.96
+Q1-2026
+57,986.65
+124,720.07
+362,930.27
+154,782.43
+Q4-2025
+55,380.54
+107,193.86
+332,689.32
+200,210.29
+Q3-2025
+54,058.97
+96,145.47
+313,177.76
+88,713.78
+Q2-2025
+47,447.34
+86,768.31
+251,710.01
+116,091.60
+Q1-2025
+46,119.67
+81,747.61
+228,969.00
+131,067.20
+Q4-2024
+46,445.39
+80,576.03
+204,662.69
+139,636.50
+Q3-2024
+37,885.15
+73,676.10
+190,360.69
+145,963.13
+Q2-2024
+36,833.66
+71,801.76
+185,913.31
+132,207.73
+Q1-2024
+33,147.21
+62,557.65
+165,793.87
+152,257.79
+Q4-2023
+30,551.35
+55,872.78
+147,319.76
+157,119.88
+Q3-2023
+29,919.60
+61,033.59
+135,440.60
+156,265.64
+Q2-2023
+25,528.87
+58,402.95
+120,086.99
+162,379.16
+TOP 10 CTCK có dư nợ margin cao nhất
+(*) Dữ liệu dư nợ margin thống kê từ 46 CTCK
+Quý
+Năm
+3Y
+5Y
+All
+(**) Số liệu thị phần cho vay margin Q3-2026 tổng hợp từ 46/46 CTCK đã công bố BCTC Q3-2026
+TOP
+Mã CP
+Kỳ BCTC
+Dư nợ margin
+(tỷ đồng)
+% Thị phần
+cho vay margin
+1
+TCX
+Q3-2026
+54,368.39
+13.91%
+2
+VPX
+Q3-2026
+39,691.25
+10.15%
+3
+SSI
+Q3-2026
+38,122.13
+9.75%
+4
+HCM
+Q3-2026
+29,169.88
+7.46%
+5
+VCK
+Q3-2026
+25,363.39
+6.49%
+6
+ACBS
+Q3-2026
+22,573.33
+5.77%
+7
+MIRAEASSET
+Q3-2026
+17,325.75
+4.43%
+8
+VCI
+Q3-2026
+17,155.06
+4.39%
+9
+MBS
+Q3-2026
+16,510.63
+4.22%
+10
+VIX
+Q3-2026
+12,415.46
+3.18%
+S
+mart - 
+S
+imple - 
+S
+peed
+Tính năng hay
+Sức mạnh giá
+Bộ lọc Smoney
+Chính sách
+Chính sách quyền riêng tư
+Điều khoản sử dụng
+Điều khoản Chương trình Đối tác
+Hướng dẫn
+Hướng dẫn sử dụng
+Kiến thức đầu tư
+Liên hệ
+Email: info@smoney.com.vn
+Phone: 0787 547 947
+© 2026 Smoney. All rights reserved.
+🌙
+ Thống kê
+ Báo cáo tài chính
+ Báo cáo phân tích
+ Dữ liệu giao dịch
+ Sức mạnh giá (RS)
+ Biểu đồ RRG
+N
+e
+w
+ Dư nợ margin
+ Dữ liệu vĩ mô
+ Tín hiệu S.Vision
+B
+e
+t
+a
+ Tín hiệu thị trường
+ Phân tích
+ Dòng tiền
+ Nhóm ngành
+ Quỹ đầu tư
+ GD Tự Doanh
+ GD Khối Ngoại
+ GD Nội bộ
+N
+e
+w
+ So sánh Cổ phiếu
+ So sánh Quỹ
+ Bộ lọc cổ phiếu
+ Biểu đồ kỹ thuật
+ Danh sách Theo dõi
+N
+e
+w
+Cổ phiếu
+Quỹ đầu tư
+Cổ phiếu
+FPT
+Công ty Cổ phần FPT
+HOSE
+HPG
+Công ty Cổ phần Tập đoàn Hòa Phát
+HOSE
+MBB
+Ngân hàng Thương mại Cổ phần Quân đội 
+HOSE
+TPB
+Ngân hàng Thương mại cổ phần Tiên Phong
+HOSE
+VHM
+Công ty cổ phần Vinhomes
+HOSE
+Quỹ đầu tư
+DCDS
+Quỹ Đầu Tư Chứng Khoán Năng Động DC
+Quỹ mở
+DCDE
+Quỹ Đầu Tư Cổ Phiếu Tập Trung Cổ Tức DC
+Quỹ mở
+BVFED
+Quỹ Đầu Tư Cổ Phiếu Năng Động Bảo Việt
+Quỹ mở
+BMFF
+Quỹ Đầu Tư Tăng Trưởng Bordier - MB Flagship
+Quỹ mở
+MBVF
+Quỹ Đầu Tư Giá Trị MB Capital
+Quỹ mở
+Cổ phiếu
+Quỹ đầu tư 
+Biểu đồ Phân tích Kỹ thuật
+S.Agent
+S.Agent
+Mua credit
+ Cuộc trò chuyện mới
+ Lịch sử trò chuyện
+ Xoá hình S.Agent đã vẽ
+Vị trí hiển thị
+Trái
+Giữa
+Phải
+Dữ liệu tham khảo, không phải khuyến nghị đầu tư.

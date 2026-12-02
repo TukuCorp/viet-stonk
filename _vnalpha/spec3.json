@@ -1,0 +1,12 @@
+[
+  {
+    "slug": "vn_factor_paper",
+    "url": "https://www.pbcsf.tsinghua.edu.cn/__local/7/F5/A9/E0366D36DF73499C8CBFB66C505_4D50779F_1C1EEF.pdf",
+    "patterns": ["abstract", "size effect", "turnover", "momentum", "vn-4", "liquidity", "conclusion"]
+  },
+  {
+    "slug": "ssc_derivatives_jun2026",
+    "url": "https://ssc.gov.vn/webcenter/portal/ssc/pages_r/l/chitit?dDocName=APPSSCGOVVN1620170183",
+    "patterns": ["open interest", "trading volume", "vn100", "foreign"]
+  }
+]

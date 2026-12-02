@@ -1,0 +1,2557 @@
+PLEASE SEE ANALYST CERTIFICATIONS AND IMPORTANT DISCLOSURES & DISCLAIMERS IN APPENDIX 1 AT THE END OF THE REPORT.
+Market 
+outlook
+MACRO & STRATEGY
+Weekly strategy: 
+Cautious ahead of macro tests
+Mirae Asset Securities (Vietnam) Research | November 2, 2026
+Policies driving 
+economic growth
+Fed & ECB both held 
+rates
+Nam Le
+nam.lhp@miraeasset.com.vn
+
+Mirae Asset Securities (Vietnam) Research
+2 | Vietnam macro and stock market
+[Summary]
+Global
+• The Fed and ECB both held rates, with markets expecting the next hike in December. U.S. equities fell, with pressure concentrated in tech
+after 3Q earnings: The S&P 500 fell 0.57% WoW to 7580.07 points, while Alphabet shares fell more than 12% on Oct. 29 as results missed expectations.
+The 10-year U.S. Treasury yield fell to 4.93% (Oct. 30), a 7-week low.
+• U.S. events to watch: 1) ISM manufacturing and services indices; 2) Nonfarm payrolls and the unemployment rate; 3) Midterm elections (Nov. 3).
+Vietnam
+• Credit growth: As of Oct. 26, 2026, outstanding credit across the economy reached about VND20.8 quadrillion, up 11.94% vs. end-2025.
+• Public investment: As of Oct. 29, disbursement exceeded VND720tn. If the target is met, public investment would contribute about 2.5ppt to 4Q
+growth and about 1.7ppt to full-year economic growth.
+• Trade: Exports through Oct. 29 reached US$493.6bn (+27.2% YoY), with a trade deficit of about US$14bn.
+• Inflation: From Nov. 1, the average retail electricity price was cut by 2% (to about VND2,160/kWh) and the special consumption tax on gasoline was cut
+to 0% (effective until Mar. 31, 2027), bringing gasoline prices down by about 7%. According to Deputy Prime Minister Nguyen Van Thang, the two
+measures were expected to create additional room of about 0.07ppt to keep inflation within the target set by the National Assembly.
+• Approval of the 2026–2030 state capital restructuring plan (Decision 2054/QD-TTg, Oct. 27): 15 enterprises would keep their state ownership ratios
+unchanged, and 6 enterprises would restructure before 2030.
+• Q3 net profit of HOSE-listed companies rose 54.1% YoY, but growth was concentrated: The Vingroup group accounted for about 61% of the
+increase; excluding the group, net profit of the remaining companies rose only about 22%, with the number of companies reporting higher and lower
+profits nearly balanced (159 vs. 148).
+• The VN-Index fell 1.83% WoW to 1,741.62 points, mainly due to profit-taking in large caps after the previous week’s 4% rebound. Foreign
+investors were net sellers of over VND2.5tn for the week, extending their net selling streak to 6 sessions. We believed the VN-Index could test the 1,700-
+point support zone before recovering toward the 1,780–1,800-point resistance zone.
+• Risks to monitor: U.S. midterm elections (Nov. 3) and major central banks’ rate paths in December.
+
+Mirae Asset Securities (Vietnam) Research
+3 | Vietnam macro and stock market
+Overview
+Source: Mirae Asset Securities (Vietnam) Research compiled from Bloomberg. Data as of October 30, 2026
+1
+Performance of S&P 500, PHLX Semiconductor, and VN-Index
+• The S&P 500 fell 0.57% WoW to 7580.07 points, and the semiconductor index
+fell 0.84% WoW to 10688.80 points. AI funding needs continued to expand:
+Anthropic filed for an IPO, Meta planned to issue up to US$95bn in shares, and
+SpaceX borrowed US$40bn to buy chips. However, tech stocks came under
+pressure, with Alphabet shares falling more than 12% on Oct. 29 after 3Q results
+missed expectations and free cash flow came in at negative US$9.07bn, even as
+capex guidance of US$195–205bn was maintained. The ability to turn AI
+investment into profits was therefore one of the key factors driving tech stocks.
+• The Fed held rates at 3.75–4.00% in a 10–2 vote, while markets priced in a
+25bp hike in December (73% probability, CME FedWatch, Oct. 30). The Fed
+would rely on more data to determine the appropriate policy stance to return
+inflation to its 2% target. Looking to end-2027, futures priced in about 2 more
+hikes (+55bps), bringing the effective rate to 4.43%.
+• The 10-year U.S. Treasury yield fell to 4.93% on Oct. 30, a 7-week low, down
+0.31ppt MoM but still 0.86ppt higher YoY. Yields hovered around 5% after the
+Fed’s hold and the PCE and GDP data released on Oct. 29, before falling at the
+end of the week. The selloff in tech and AI stocks after disappointing results from
+Alphabet, Amazon, and Intel partly drove investors into Treasuries.
+• U.S. events to watch: 1) ISM manufacturing and services indices; 2) Nonfarm
+payrolls and the unemployment rate; 3) Midterm elections (Nov. 3).
+Global themes: Bond yields showed signs of easing
+90%
+110%
+130%
+150%
+170%
+190%
+210%
+Jan 26 Feb 26Mar 26 Apr 26 May 26 Jun 26 Jul 26 Aug 26 Sep 26 Oct 26
+S&P 500
+Semiconductor index
+VN-Index
+
+Mirae Asset Securities (Vietnam) Research
+4 | Vietnam macro and stock market
+Overview (cont’d.)
+1
+Fed & ECB both held rates in October; markets priced in a December hike
+Source: Mirae Asset Securities (Vietnam) Research compiled; data as of October 30, 2026
+Sep. meeting
+Hiked 25bps to 3.75–4.00% (Sep. 16), unanimous
+Oct. meeting
+Held at 3.75–4.00% (Oct. 28); 2 of 12 votes favored a 25bp hike
+Key points
+Economic growth was described as “strong”, upgraded from 
+“solid” at the September meeting; inflation remained elevated. 
+The Fed would rely on more data to determine the appropriate 
+policy stance to return inflation to its 2% target. From 2027, 1 of 8 
+meetings would have no rate vote; by 2028, this would rise to 2.
+Risks
+Broadening inflation: September CPI rose 3.7%, PPI 6.3% (highest 
+since Dec. 2022), and core PCE 3.1%. According to Kevin Warsh, 
+high rates “have had an impact” on the AI investment wave, as 
+seen in wider credit spreads on some assets and more selective 
+capital allocation by investors.
+Market 
+expectations
+Markets priced in a 25bp hike in December (73% probability). 
+Looking to end-2027, futures priced in about 2 more hikes (+55bps), 
+bringing the effective rate to 4.43%.
+Hiked 25bps, deposit rate to 2.50% (Sep. 10)
+Held deposit rate at 2.50%, refinancing rate at 2.65% (Oct. 29)
+High energy prices could push headline inflation up and weigh on 
+growth if spillover effects intensify. However, core inflation was 
+broadly stable (2.5% in September) and wages had not reacted 
+significantly. The ECB gave no guidance on its rate path. Ms. 
+Lagarde announced she would step down in Feb. 2027, 9 months 
+earlier than planned.
+Headline inflation was nearly double the 2% target, driven mainly 
+by energy prices; sharp swings in French bond yields raised 
+borrowing costs in Europe and could weigh on growth.
+Markets priced in a 25bp hike in December (84% probability)
+Fed
+ECB
+
+Mirae Asset Securities (Vietnam) Research
+5 | Vietnam macro and stock market
+Overview
+Source: Mirae Asset Securities (Vietnam) Research compiled from Bloomberg. Data as of October 30, 2026
+1
+U.S. PCE and CPI
+PCE accelerated in September; price pressure showed signs of spreading beyond energy
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+Dec 22
+Feb 23
+Apr 23
+Jun 23
+Aug 23
+Oct 23
+Dec 23
+Feb 24
+Apr 24
+Jun 24
+Aug 24
+Oct 24
+Dec 24
+Feb 25
+Apr 25
+Jun 25
+Aug 25
+Oct 25
+Dec 25
+Feb 26
+Apr 26
+Jun 26
+Aug 26
+Consumer Price Index (CPI)
+Core CPI
+Personal Consumption Expenditures (PCE)
+Core PCE
+(% YoY)
+(% YoY)
+• PCE accelerated to 3.6% YoY, driven by supply-sensitive components:
+September PCE rose 0.5% MoM, the strongest since March, lifting the YoY
+rate to 3.6% from 3.4% in August. According to San Francisco Fed estimates,
+all of September’s acceleration came from the supply side, while the
+demand-driven part was nearly unchanged. The gap between headline and
+core PCE also widened to 0.5ppt (August: 0.4ppt), consistent with energy
+prices remaining the main driver.
+• Core
+PCE
+rose
+3.1%
+YoY,
+the
+highest
+since
+May,
+with
+pressure
+increasingly coming from demand: Core PCE rose 0.3% MoM. Also
+according to the San Francisco Fed model, the demand-driven part of core
+PCE rose from 0.8ppt at end-2025 to about 1.2ppt in August, exceeding the
+supply-driven part since May. Inflation risks therefore came not only from
+energy but also from demand in the economy.
+• Inflation began to weigh on household purchasing power: Nominal
+consumer spending rose 0.5% MoM in September, faster than income
+(+0.2%), but real spending was nearly flat (August: +0.5%) and real
+disposable income fell 0.3%; the saving rate stood at 3.8%. Most of the
+spending increase was absorbed by prices, suggesting real consumption
+showed signs of slowing at the end of the quarter.
+• 3Q GDP grew 3.4%, above expectations, indicating solid growth despite
+high inflation: According to the BEA’s advance estimate, 3Q GDP grew 3.4%,
+versus
+2.2%
+in
+2Q
+and
+above
+forecasts.
+Consumption
+grew
+3.8%,
+contributing about 2.5ppt, while private domestic demand grew 4.9% (2Q:
+4.6%). Solid growth and high core inflation could be factors markets weigh in
+their expectations for the Fed’s December meeting.
+
+Mirae Asset Securities (Vietnam) Research
+6 | Vietnam macro and stock market
+Interbank rates rose sharply during the week; the exchange rate was stable
+• US$/VND exchange rate: Vietcombank’s selling rate fell to 25,990 (-0.1% WoW; −1.5% YTD), while the free-market rate rose to 26,210 (+0.5% WoW; −2.3%
+YTD).
+• Open market operations (OMO): The SBV injected VND67tn via OMO (tenors of 7–91 days, at 4.5%/year), while VND38.8tn matured. For the week, the SBV
+made a net injection of VND28.2tn, lifting OMO outstanding from VND95.1tn to VND123.2tn.
+• Interbank rates: As of Oct. 29, the overnight rate fell 21bps WTD to 3.74%, the 1-week rate rose 111bps to 5.19%, the 2-week rate rose 43bps to 5.49%, the
+3-month rate rose 66bps to 7.56%, and the 6-month rate stayed around 8%. Over the 4 sessions of Oct. 26–29, average turnover across tenors reached
+about VND879tn/session (+1.2% vs. the previous week’s average), of which overnight accounted for 94% and 1W for 5%. 1W turnover rose about fivefold
+from the previous week.
+• Observation: The U.S. Dollar Index (DXY) hovered around 102 points (+0.1% WoW; +3.6% YTD). System liquidity demand rose from the previous week, with
+interbank rates trending higher alongside rising turnover. The SBV returned to net injections via OMO.
+Source: Mirae Asset Securities (Vietnam) Research compiled from Bloomberg and FiinPro; data as of October 30, 2026.
+Source: Mirae Asset Securities (Vietnam) Research compiled from FiinPro and SBV; data as of October 30, 2026
+US$/VND exchange rate
+Interbank market analysis
+Overview (cont’d.)
+1
+ 96
+ 97
+ 98
+ 99
+ 100
+ 101
+ 102
+ 103
+ 25,500
+ 26,500
+ 27,500
+ 28,500
+May 25
+Jun 25
+Jul 25
+Aug 25
+Sep 25
+Oct 25
+Nov 25
+Dec 25
+Jan 26
+Feb 26
+Mar 26
+Apr 26
+May 26
+Jun 26
+Jul 26
+Aug 26
+Sep 26
+Oct 26
+Official ask
+Unofficial ask
+US$ Index (R)
+0%
+3%
+6%
+9%
+12%
+15%
+18%
+0
+100,000
+200,000
+300,000
+400,000
+500,000
+May 25
+Jun 25
+Jul 25
+Aug 25
+Sep 25
+Oct 25
+Nov 25
+Dec 25
+Jan 26
+Feb 26
+Mar 26
+Apr 26
+May 26
+Jun 26
+Jul 26
+Aug 26
+Sep 26
+Oct 26
+ Cum. liquidity injected
+[injection (+)/absorption (-)]
+O/N rate (R)
+(VNDbn)
+
+Mirae Asset Securities (Vietnam) Research
+7 | Vietnam macro and stock market
+The stock market fell despite several positive economic developments during the week
+Overview (cont’d.)
+1
+Source: Mirae Asset Securities (Vietnam) Research; data updated as of October 30, 2026
+Standing Deputy PM Pham Gia 
+Tuc asked Siemens Energy to 
+expand investment, tech 
+transfer in Vietnam
+Vietnam - Tanzania expanded 
+trade and investment 
+cooperation
+Consultation on the draft amended 
+Securities Law in HCMC
+MoF proposed SME support mechanisms
+Vietnam upgraded to Investment Grade 
+by R&I
+Deputy PM: roadmap-based pricing of 
+State-priced goods/services, assessing 
+CPI impact
+Deputy PM Pham Gia Tuc called for 
+removing real estate obstacles, 
+promoting social housing
+Vietnam - U.S. promoted economic 
+cooperation at the 2026 Business 
+Summit
+Vietnam and EFTA officially signed the 
+VEFTA
+PM urged removing 
+intermediary costs, 
+easing price 
+pressure on 
+housing, fuel, 
+healthcare
+From Oct. 20, the Big 4 banks 
+successively cut 12-month deposit rates 
+by 50bps
+Vietnam -
+Denmark 
+promoted green 
+cooperation, 
+energy 
+transition, 
+sustainable 
+development
+MoF: YTD public investment 
+disbursement through Oct. 22, 2026 
+reached VND673,970.1bn, 65.9% of plan
+Vietnam and Poland established a 
+Strategic Partnership
+Vietnam – India 
+expanded 
+technology 
+cooperation
+As of Oct. 26, 
+2026, 
+outstanding 
+credit reached 
+about 
+VND20.8 
+quadrillion, up 
+11.94% vs. 
+end-2025
+From Nov. 1, the average retail 
+electricity price was cut by 2% and the 
+special consumption tax on gasoline 
+was cut to 0% (until Mar. 31, 2027).
+Vietnam - China 
+promoted 
+investment and 
+financial 
+cooperation
+Deputy PM 
+Nguyen Van 
+Thang 
+approved the 
+2026 - 2030 
+plan to 
+restructure 
+state capital 
+in enterprises
+Public 
+investment 
+exceeded 
+VND720tn as 
+of Oct. 29
+1,650
+1,670
+1,690
+1,710
+1,730
+1,750
+1,770
+1,790
+1,810
+1,830
+02-10
+09-10
+16-10
+23-10
+30-10
+
+Mirae Asset Securities (Vietnam) Research
+8 | Vietnam macro and stock market
+Overview (cont’d.)
+1
+Approval of the 2026–2030 state capital restructuring plan: 6 enterprises to change state ownership
+•
+Under Decision 2054/QD-TTg (Oct. 27), 15 enterprises would keep their state capital ratios unchanged, while 6 enterprises would rearrange and restructure their capital,
+to be completed in 2030.
+•
+The Ministry of Finance and the SBV would proactively choose the timing and form of implementation and report progress annually before Jan. 31; any failure to meet
+the prescribed ratio or to complete the plan within 2026–2030 must be explained, with responsibility identified.
+Enterprise (ticker)
+Current state ownership
+Range under Decision 
+40/2026
+Ratio after restructuring 
+(2030)
+Change (ppt)
+Ministry of Finance
+Vietnam Airlines (HVN)
+39.29%
+65% or higher
+86.42%
++47.13
+Vietnam Maritime Corporation – VIMC (MVN)
+99.47%
+65% or higher
+65.00%
+−34.47
+Vietnam Rubber Group (GVR)
+96.77%
+65% or higher
+75.00%
+−21.77
+State Bank of Vietnam
+BIDV (BID)
+76.73%
+65% or higher
+65% or higher
+Down by up to 11.73
+Vietcombank (VCB)
+74.80%
+65% or higher
+65% or higher
+Down by up to 9.80
+VietinBank (CTG)
+64.46%
+65% or higher
+65.00%
++0.54
+The State would raise its stakes in Vietnam Airlines and VietinBank, while reducing its stakes in VIMC and GVR. At VCB and BIDV, the “65% or higher” range 
+could create room for charter capital increases or a lower state stake, thereby improving free float.
+
+Mirae Asset Securities (Vietnam) Research
+9 | Vietnam macro and stock market
+Overview (cont’d.)
+1
+Trade topped US$1,000bn in 10M; draft Strategy targeted a top-10 global exporter rank
+•
+Trade topped US$1,000bn for the first time: As of Oct. 29, total trade turnover reached about US$1,001.3bn (+32.3% YoY), exceeding US$1,000bn for the first time. 
+Exports reached US$493.6bn (+27.2% YoY) and imports US$507.7bn (+37.6% YoY). The Customs Department expected full-year 2026 exports to grow over 25%, above the 
+Government’s 15–16% target.
+•
+Export growth target raised nearly threefold: The draft Strategy for Goods Export and Import to 2030, with a vision to 2045 (under consultation by the Ministry of 
+Industry and Trade), targeted export growth of 15–16%/year in 2026–2030, versus 5–6%/year in the strategy approved in 2022. Vietnam currently ranked 18th globally in 
+exports and 20th in imports, according to the Customs Department.
+Indicator
+2026–2030 target
+2045 vision
+Scale and growth
+Average export growth
+15–16%/year
+–
+Average import growth
+12–13%/year
+–
+International standing
+–
+Among the 10 largest exporters and importers
+Quality of growth
+Trade surplus as a share of total exports
+Average of 3–6%
+7–10%
+Domestic enterprises’ share of exports
+28–30% (by 2030)
+38–40%
+Share of exports to new markets (South Asia, Middle East, Africa, Latin 
+America)
+About 10% (by 2030)
+About 15%
+The draft shifted focus from scale to quality: a sustainable surplus, a larger role for domestic enterprises, and market diversification. However, imports were 
+growing faster than exports, bringing the trade deficit through Oct. 29 to about US$14bn, while trade of the domestic sector grew only 16% versus 37% for the 
+FDI sector. The quality targets may therefore be a bigger challenge than the growth targets.
+
+Mirae Asset Securities (Vietnam) Research
+10 | Vietnam macro and stock market
+Overview (cont’d.)
+1
+Broader economic ties with Poland, India, and China, focused on high tech and supply chains
+Poland
+Oct. 26 - Strategic Partnership
+•
+9M2026 trade reached nearly US$3.5bn (+19% YoY); target of US$6bn by 2030, ~50% above 2025.
+•
+According to PM Le Minh Hung, cooperation would focus on high-tech, high value-added sectors;
+easier investment and customs procedures; and logistics links.
+•
+According to PM Donald Tusk, Poland could be a gateway to the EU for Vietnamese firms; priorities
+included pharma – healthcare and space technology with AI.
+US$6bn
+Bilateral trade target by 2030
+2025: Two-way trade of nearly US$4bn
+· FDI: 35 projects, ~US$412mn (cumulative to Sep. 2026)
+India
+Oct. 26 - Autumn Economic Forum 2026
+•
+Cooperation
+expanded
+to
+6
+tech
+groups:
+human
+resources,
+AI
+–
+digital
+infrastructure,
+semiconductors, space tech, climate – healthcare, startups.
+•
+HCMC acted as the coordinating hub, prioritizing high-tech workforce training and demand-driven
+technology transfer.
+•
+Aim: identify 3–5 priority initiatives and select 1–2 pilot projects within the next 12–24 months.
+US$25bn
+Bilateral trade target by 2030
+6 technology sector groups
+China
+Oct. 27 - Ministry of Finance met with China’s State Council
+•
+About 80.6% of China’s registered capital went to processing and manufacturing; Vietnam
+encouraged investment in semiconductors, EVs, batteries – energy storage, and logistics.
+•
+The amended Investment Law was expected to add exceptional incentives for semiconductors, AI,
+and data centers, tied to technology transfer and localization.
+•
+Vietnam proposed a coordination focal point to help resolve investors’ difficulties.
+US$4.5bn
+Total registered FDI from China in 9M2026 
+(+31.35% YoY)
+All three events steered cooperation toward high technology (semiconductors, AI, digital transformation) and supply-chain connectivity. Together with 
+incentives expected in the amended Investment Law, this could lay the foundation for attracting high-quality FDI going forward.
+
+Mirae Asset Securities (Vietnam) Research
+11 | Vietnam macro and stock market
+Overview (cont’d.)
+1
+3Q NPAT on HOSE rose 54.1% YoY, but most of the increase came from Vingroup stocks
+•
+307 companies on HOSE had reported 3Q results, with NPAT attributable to
+parent-company shareholders up 54.1% YoY, but the numbers of companies
+posting higher and lower profits were nearly balanced. 159 companies posted
+higher profits and 148 lower; 22 companies posted losses in 3Q. The overall
+increase therefore mainly reflected contributions from a few large companies
+and was not representative of most listed companies.
+•
+Vingroup stocks contributed about 61% of the NPAT increase on HOSE;
+excluding this group, NPAT of the rest rose about 22%. 3Q NPAT of the
+group’s 4 companies accounted for about 25% of total NPAT of HOSE companies
+that had reported and about 89% of real estate sector NPAT, lifting the sector’s
+NPAT by 516.5%. The rest of the real estate sector rose about 151%, but only 16 of
+42 companies posted higher profits, indicating the sector’s recovery remained
+concentrated in a few companies.
+•
+Beyond real estate, materials and consumer discretionary were the two
+standout sectors, while defensive sectors grew moderately. Materials NPAT
+rose 65.7% (26 of 48 companies up) and consumer discretionary rose 54.3% (19 of
+30 up). Consumer staples and utilities rose 27.9% and 22.8%, respectively. Energy
+rose about 500%, but the increase came mainly from one oil refiner and did not
+reflect the sector’s general trend.
+•
+Banks, the sector with the largest NPAT on HOSE, rose 20.3%, while financial
+services and capital goods fell sharply. 17 of 21 banks posted higher profits. In
+contrast, financial services NPAT fell 49.6%, with 19 of 22 companies down. Capital
+goods fell 46.9% even though 26 of 48 companies still posted higher profits,
+indicating the decline was concentrated in a few large companies. Transportation
+edged down 3.8%.
+3Q2026 NPAT by sector (HOSE-listed companies)
+Source: Mirae Asset Securities (Vietnam) Research compiled from FiinPro; data as of October 30, 2026
+GICS industry group
+No. of 
+companies 
+up
+No. of 
+companie
+s down
+NPAT 
+3Q25
+NPAT 
+3Q26
+YoY 
+growth
+HOSE
+159
+148
+125,045.4
+192,667.3
++54.1%
+Real Estate
+20
+26
+8,669.1
+53,444.7
++516.5%
+Banks
+17
+4
+64,456.4
+77,542.8
++20.3%
+Consumer Staples
+14
+14
+9,376.0
+11,989.0
++27.9%
+Financial services
+3
+19
+12,290.0
+6,188.2
+-49.6%
+Materials
+26
+22
+8,665.4
+14,356.4
++65.7%
+Utilities
+14
+11
+1,906.1
+2,340.2
++22.8%
+Consumer 
+Discretionary
+19
+11
+4,719.3
+7,281.4
++54.3%
+Transportation
+10
+13
+1,940.9
+1,868.1
+-3.8%
+Capital Goods
+26
+22
+7,886.3
+4,190.7
+-46.9%
+Energy
+5
+4
+1,597.9
+9,595.6
++500.5%
+IT
+2
+1
+2,526.6
+2,815.8
++11.4%
+Insurance
+3
+1
+1,011.4
+1,054.4
++4.3%
+
+Mirae Asset Securities (Vietnam) Research
+12 | Vietnam macro and stock market
+Vietnam’s stock market review
+VN-Index: 1,741.62 (−1.83% WoW) – Corrected after rebound; foreign net selling continued
+2
+Source: Mirae Asset Securities (Vietnam) Research. Data as of October 30, 2026.
+Market liquidity rating rule: The relative level of each sector’s trading value in 12 weeks: Positive (green) signifies the highest
+33.33%; Negative (red) the lowest; and Neutral (yellow) the middle.
+Weekly performance and liquidity by industry
+• The VN-Index fell 1.83% WoW to 1,741.62 points, mainly due to profit-
+taking in large caps after the previous week’s 4% rebound. The
+decline began on Oct. 26, as profit-taking intensified after 4 straight
+gaining sessions, concentrated in banks and securities. Selling pressure
+then broadened in the last two sessions of the week, with decliners
+dominating on HOSE. This may suggest the previous week’s rebound
+was not yet strong enough to attract new inflows. Foreign investors
+were net sellers of over VND2.5tn for the week, extending their net
+selling streak to 6 sessions.
+• We believed the VN-Index could test the 1,700-point support zone. From
+this zone, the index could recover toward resistance around 1,780–1,800
+points.
+• During the week, capital tended to flow out of large-cap sectors, while
+Real Estate was the only sector to gain market cap. Liquidity fell sharply
+in Financial services, Consumer Staples, and Banks, sectors with large
+market-cap weights. In contrast, liquidity rose in IT and Utilities.
+However, IT market cap fell 7%, the most among sectors, indicating that
+higher liquidity in this sector came with selling pressure rather than
+buying inflows.
+• Liquidity fell to a low level, below VND12tn/day (-12% WoW), possibly
+reflecting caution ahead of macro variables, such as major central
+banks’ rate expectations and the U.S. midterm elections (Nov. 3).
+GICS industry group
+Market cap
+Market liquidity
+Value 
+(VNDtn)
+Weight
+1W
+change
+Ranking
+in 12W
+1W
+change
+VN-Index
+8,470 
+100%
+-2%
+23%
+-12%
+Real Estate
+2,905 
+34%
+1%
+23%
+-9%
+Banks
+2,510 
+30%
+-3%
+31%
+-19%
+Consumer Staples
+584 
+7%
+-3%
+15%
+-20%
+Financial services
+445 
+5%
+-5%
+15%
+-28%
+Materials
+429 
+5%
+-1%
+38%
+-2%
+Utilities
+325 
+4%
+-1%
+38%
+23%
+Consumer Discretionary
+285 
+3%
+-2%
+46%
+-4%
+Transportation
+273 
+3%
+-2%
+69%
+-8%
+Capital Goods
+242 
+3%
+-5%
+62%
+-13%
+Energy
+215 
+3%
+-5%
+38%
+1%
+IT
+106 
+1%
+-7%
+85%
+41%
+Insurance
+63 
+1%
+0%
+54%
+-18%
+
+Mirae Asset Securities (Vietnam) Research
+13 | Vietnam macro and stock market
+The E/P–deposit rate spread remained thin
+• Equities’ relative appeal had not clearly improved: The VN-Index’s E/P
+stood at 7.53%, nearly equal to the high 12-month deposit rates in the
+market (about 7.5%), indicating a very thin spread. Equities’ appeal could
+improve if: 1) deposit rates fall broadly, not only at the Big 4 banks; 2)
+inflation eases (October CPI due in early November); 3) corporate earnings
+keep growing.
+• Key factors to monitor:
+1)
+External risks: U.S. midterm elections (Nov. 3) and major central
+banks’ rate paths at their December meetings.
+2)
+Effectiveness of policies to boost growth and unlock capital flows:
+1) Public investment (focused on PPP mega-projects); 2) Flexible
+monetary easing (excluding credit quotas for mega-projects; adjusting
+the LDR…); 3) Resolving backlogged projects (Steering Committee 751)
+and real estate market recovery; 4) Reforming the business and
+investment
+environment,
+attracting
+FDI
+from
+AI
+semiconductor
+projects.
+3)
+CCP rollout in 1Q27, improving foreign capital access to the stock
+market, and solutions to achieve the target of upgrading to an
+MSCI emerging market by 2030
+Vietnam’s stock market outlook
+3
+VN-Index within its E/P valuation band over the past 10 years
+Source: Mirae Asset Securities (Vietnam) Research compiled from Bloomberg. Data as of October 30, 2026.
+Note: Bloomberg data did not yet reflect the 3Q earnings season.
+4
+5
+6
+7
+8
+9
+2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026
+(%)
+E/P
++2SD
++1SD
+Average
+-1SD
+-2SD
+
+Mirae Asset Securities (Vietnam) Research
+14 | Vietnam macro and stock market
+Industry group
+Ticker
+Market cap Free-float
+Price (VNĐ)
+Price performance (%)
+Valuation (TTM)
+Foreign ownership (%)
+(VND bn)
+(%)
+Last
+1M High
+1M Low
+1D
+1W
+1M
+3M
+P/E
+P/B
+ROE (%)
+Current
+Available
+VN-Index
+8,469,994
+45.6
+1,741.62
+1,786.20
+1,727.00
+-0.8
+-1.8
+-1.5
+-0.2
+13.3
+1.9
+16.1
+13.0
+30.7
+VN30 Index
+6,468,487
+43.8
+1,855.04
+1,927.51
+1,844.99
+-1.2
+-2.7
+-2.7
+-1.7
+11.0
+1.9
+18.1
+15.9
+23.0
+VN100 Index
+7,757,288
+46.3
+1,761.77
+1,823.27
+1,752.13
+-1.2
+-2.9
+-2.5
+-2.2
+10.8
+1.6
+15.6
+14.1
+29.1
+Real Estate
+VIC
+1,870,687
+30
+241,000
+241,000
+227,500
+0.0
+1.9
+5.7
+9.5
+43.1
+10.7
+12.6
+3.1
+45.0
+VHM
+517,534
+30
+63,000
+70,500
+60,100
+1.4
+-2.0
+-8.0
+-14.8
+5.4
+2.0
+33.1
+6.3
+43.7
+VPL
+161,576
+15
+90,100
+91,000
+78,500
+0.0
+4.8
+13.8
+13.3
+56.0
+3.7
+7.5
+6.5
+42.5
+VRE
+54,649
+40
+24,050
+24,500
+23,700
+-0.4
+-3.8
+-1.2
+-1.0
+7.4
+1.1
+15.3
+11.1
+37.9
+BCM
+39,744
+4
+38,400
+40,500
+38,400
+-2.9
+-7.8
+-3.3
+5.8
+19.4
+1.8
+9.6
+0.4
+33.6
+NVL
+33,309
+55
+10,400
+10,600
+9,600
+0.5
+-1.9
+2.0
+-19.4
+5.6
+0.5
+9.6
+3.5
+45.5
+KBC
+24,486
+65
+26,000
+26,500
+25,150
+-1.9
+-3.7
+2.4
+-7.3
+14.0
+0.9
+7.0
+6.2
+42.8
+VPI
+20,243
+50
+57,500
+61,500
+57,400
+-0.7
+0.2
+-3.0
+-2.5
+50.3
+3.7
+7.7
+10.1
+38.9
+KDH
+17,159
+65
+13,900
+14,150
+13,850
+-0.7
+-7.9
+-0.4
+-12.6
+11.0
+0.9
+9.0
+23.1
+26.9
+SJS
+16,183
+80
+54,400
+54,700
+51,600
+0.0
+0.2
+4.2
+15.0
+10.0
+3.3
+39.9
+0.6
+49.5
+DXG
+12,808
+80
+10,100
+10,300
+9,980
+2.2
+-3.3
+-0.5
+-4.7
+111.6
+0.9
+1.4
+14.7
+35.3
+TCH
+11,889
+60
+11,850
+12,500
+11,250
+-2.9
+-1.3
+2.6
+12.9
+14.9
+1.0
+2.9
+2.2
+46.8
+SIP
+11,706
+45
+48,350
+49,900
+48,350
+-1.3
+-3.1
+-1.5
+0.3
+8.6
+2.4
+26.9
+9.9
+39.1
+PDR
+11,275
+60
+11,300
+11,450
+11,050
+-0.9
+-7.0
+0.4
+-4.6
+21.0
+0.9
+4.8
+9.5
+41.5
+NLG
+10,674
+80
+22,000
+23,000
+21,500
+-4.3
+-5.6
+1.1
+2.1
+17.8
+0.9
+5.3
+7.0
+43.0
+TAL
+10,634
+30
+21,100
+22,800
+20,700
+-1.6
+-4.7
+-7.5
+1.4
+11.7
+1.9
+19.4
+35.3
+14.7
+DIG
+8,062
+95
+9,550
+9,890
+9,550
+-2.5
+-5.9
+-0.2
+-0.8
+13.1
+0.8
+8.4
+2.5
+46.5
+HDG
+6,104
+60
+15,000
+15,600
+15,000
+-2.0
+-3.5
+-2.3
+-9.1
+6.5
+0.9
+14.2
+15.7
+34.3
+KOS
+879
+40
+4,060
+16,950
+3,540
+6.8
+-19.6
+-76.0
+-88.6
+32.0
+0.4
+1.2
+0.1
+48.9
+4
+VN100: Key valuation data
+Source: Mirae Asset Securities (Vietnam) Research, Bloomberg and FiinPro data; data updated as of October 30, 2026; note: Highlighted tickers are members of VN30 
+
+Mirae Asset Securities (Vietnam) Research
+15 | Vietnam macro and stock market
+Industry group
+Ticker
+Market cap
+Free-float
+Price (VNĐ)
+Price performance (%)
+Valuation (TTM)
+Foreign ownership (%)
+(VND bn)
+(%)
+Last
+1M High
+1M Low
+1D
+1W
+1M
+3M
+P/E
+P/B
+ROE (%)
+Current
+Available
+Banks
+VCB
+470,425
+11
+56,300
+58,500
+56,300
+-1.6
+-0.9
+-2.9
+-0.4
+11.3
+1.9
+18.0
+19.9
+10.2
+BID
+259,794
+6
+33,400
+36,450
+33,400
+-1.3
+-2.5
+-7.1
+-4.2
+7.8
+1.3
+16.5
+17.4
+12.6
+CTG
+235,338
+15
+30,300
+30,650
+29,900
+-1.3
+-2.1
+1.0
+-0.5
+5.9
+1.2
+22.2
+20.8
+1.7
+TCB
+229,594
+55
+21,600
+22,250
+21,533
+-3.4
+-5.3
+-0.5
+10.6
+8.0
+1.2
+16.3
+24.4
+5.6
+VPB
+229,500
+55
+22,950
+23,400
+22,650
+-1.1
+-4.8
+-1.9
+15.7
+7.4
+1.2
+18.3
+22.3
+7.7
+MBB
+194,327
+50
+19,300
+19,800
+19,300
+-2.0
+-2.5
+-1.8
+3.6
+6.2
+1.3
+22.1
+22.3
+1.0
+HDB
+145,754
+80
+22,400
+22,750
+21,077
+-1.3
+-0.7
+5.9
+13.3
+7.3
+1.7
+25.8
+10.3
+19.7
+STB
+124,990
+95
+66,300
+76,300
+65,900
+-0.9
+-3.2
+-10.4
+-7.4
+27.4
+1.9
+2.4
+19.2
+7.8
+ACB
+121,893
+85
+21,000
+21,500
+20,800
+-1.4
+-1.4
+-0.5
+-6.0
+7.6
+1.2
+16.7
+1.5
+3.6
+LPB
+107,841
+90
+36,100
+44,500
+36,100
+-3.2
+-10.6
+-18.0
+-31.4
+8.9
+2.3
+26.9
+22.2
+7.8
+MSB
+59,155
+70
+15,800
+16,100
+13,950
+-1.6
+1.9
+11.3
+20.4
+10.0
+1.3
+13.9
+0.9
+29.2
+SHB
+56,910
+75
+10,650
+11,450
+10,550
+-0.5
+-2.3
+-7.0
+-9.4
+3.8
+0.7
+17.5
+4.4
+25.6
+SSB
+51,603
+55
+15,050
+19,500
+15,000
+-3.5
+-9.6
+-17.5
+-3.2
+16.3
+1.2
+7.1
+6.3
+23.8
+VIB
+51,438
+55
+13,800
+14,000
+13,250
+-1.4
+-2.8
+3.4
+2.4
+6.7
+1.0
+16.2
+3.9
+1.1
+TPB
+40,355
+55
+12,650
+12,900
+12,522
+-1.9
+-2.7
+0.7
+1.0
+4.8
+0.9
+18.0
+21.7
+8.3
+OCB
+32,463
+30
+10,600
+10,900
+10,100
+-1.4
+-1.9
+5.0
+2.4
+7.2
+0.9
+13.0
+19.0
+3.1
+EIB
+29,990
+80
+16,100
+17,100
+16,100
+-4.2
+-9.8
+-5.6
+-10.1
+156.9
+1.1
+1.9
+1.0
+29.0
+NAB
+26,044
+80
+12,650
+12,750
+12,200
+0.0
+0.4
+2.8
+2.8
+5.6
+1.0
+19.9
+1.0
+29.0
+Financial services
+TCX
+91,557
+15
+27,500
+29,700
+27,000
+-1.1
+-6.5
+-5.7
+-18.7
+14.7
+1.9
+13.8
+8.2
+91.8
+VCK
+65,743
+25
+27,000
+28,400
+26,800
+-0.9
+-3.4
+-3.4
+-13.3
+10.2
+2.1
+20.4
+3.5
+96.5
+SSI
+57,694
+70
+19,300
+20,550
+19,300
+-1.5
+-3.3
+-4.0
+-3.5
+11.4
+1.4
+13.9
+29.9
+70.1
+VPX
+43,125
+20
+23,000
+25,800
+23,000
+-1.1
+-4.0
+-10.9
+-9.4
+7.7
+1.2
+18.6
+3.9
+96.1
+HCM
+31,319
+55
+23,200
+24,650
+22,500
+0.7
+-3.3
+-2.5
+-9.7
+24.3
+2.0
+9.4
+34.3
+14.7
+VIX
+30,873
+100
+12,000
+12,650
+12,000
+-3.2
+-5.5
+-2.4
+-3.4
+14.2
+0.9
+6.3
+4.9
+95.1
+VCI
+21,316
+75
+18,500
+19,750
+18,500
+-2.6
+-5.6
+-4.4
+-14.0
+14.4
+1.3
+9.5
+14.6
+85.4
+VND
+20,399
+75
+13,400
+14,200
+13,400
+-1.5
+-2.5
+-3.2
+-21.4
+9.7
+0.9
+9.9
+6.9
+93.1
+EVF
+8,975
+95
+11,800
+11,800
+11,400
+0.9
+-1.3
+1.7
+-4.8
+9.2
+0.8
+9.5
+9.3
+90.7
+DSE
+8,479
+35
+19,800
+21,900
+19,650
+-0.3
+-0.8
+-9.2
+-10.4
+53.7
+1.5
+3.0
+0.3
+49.8
+BSI
+7,179
+14
+26,600
+27,550
+25,700
+-2.6
+-0.9
+3.3
+-5.0
+13.7
+1.3
+9.6
+24.6
+75.4
+FTS
+6,823
+40
+17,900
+19,550
+17,900
+-5.0
+-6.5
+-6.5
+-18.1
+17.0
+1.5
+9.2
+35.3
+64.7
+CTS
+5,717
+25
+21,000
+21,850
+20,400
+-2.6
+-4.3
+2.9
+-2.8
+15.2
+2.0
+14.0
+0.4
+48.6
+4
+VN100: Key valuation data (cont’d.)
+Source: Mirae Asset Securities (Vietnam) Research, Bloomberg and FiinPro data; data updated as of October 30, 2026; note: Highlighted tickers are members of VN30 
+
+Mirae Asset Securities (Vietnam) Research
+16 | Vietnam macro and stock market
+Industry group
+Ticker
+Market cap Free-float
+Price (VNĐ)
+Price performance (%)
+Valuation (TTM)
+Foreign ownership (%)
+(VND bn)
+(%)
+Last
+1M High
+1M Low
+1D
+1W
+1M
+3M
+P/E
+P/B
+ROE (%)
+Current
+Available
+Insurance
+BVH
+51,220
+10
+69,000
+76,200
+66,400
+0.0
+0.0
+-7.4
+12.9
+15.4
+2.0
+13.4
+27.2
+21.8
+Capital Goods
+GEE
+42,465
+14
+66,300
+76,600
+66,000
+-1.0
+-8.6
+-12.4
+-0.9
+16.4
+5.3
+48.0
+0.7
+49.3
+GEX
+29,048
+70
+22,200
+24,650
+22,200
+-3.5
+-7.9
+-7.9
+0.5
+29.1
+1.4
+5.5
+6.0
+44.1
+REE
+28,280
+35
+45,400
+48,450
+45,350
+-0.2
+-1.1
+-5.2
+0.2
+10.3
+1.3
+12.9
+49.0
+0.0
+VGC
+18,920
+12
+42,200
+45,500
+42,100
+-0.2
+-5.2
+-6.2
+11.8
+10.5
+2.1
+20.0
+0.9
+48.1
+BMP
+11,256
+45
+137,500
+144,200
+136,900
+0.7
+-0.8
+-3.9
+-7.2
+9.0
+3.5
+39.6
+82.0
+18.0
+VCG
+10,333
+55
+14,800
+15,550
+13,650
+-3.3
+-4.2
+8.4
+-5.4
+12.1
+0.9
+39.3
+2.0
+47.0
+CII
+8,870
+95
+13,200
+13,750
+12,150
+-1.9
+-5.4
+8.6
+-1.5
+93.8
+0.9
+1.0
+5.4
+43.6
+CTR
+8,635
+35
+67,400
+72,000
+67,000
+-0.9
+-2.2
+-5.9
+-5.1
+13.2
+3.9
+30.9
+8.4
+41.6
+PC1
+7,609
+60
+18,500
+20,750
+18,500
+-1.9
+-5.1
+-10.8
+-14.5
+7.5
+1.1
+16.4
+4.4
+35.6
+CTD
+7,157
+55
+64,000
+65,800
+58,600
+-1.1
+-4.5
+9.2
+8.3
+9.1
+0.7
+8.5
+46.6
+3.4
+HHV
+5,089
+85
+9,300
+9,480
+9,030
+-1.7
+-3.7
+2.6
+-7.5
+8.0
+0.5
+5.8
+10.0
+39.0
+Materials
+HPG
+177,303
+60
+21,000
+21,500
+20,150
+-0.9
+0.2
+4.2
+-3.7
+6.6
+1.3
+17.4
+21.7
+27.3
+GVR
+125,000
+4
+31,250
+34,900
+31,250
+-2.2
+-1.6
+-6.2
+13.4
+17.7
+2.1
+12.1
+0.6
+-0.6
+DCM
+17,629
+25
+33,300
+34,700
+33,300
+-2.6
+-6.2
+-0.6
+6.6
+7.6
+1.5
+21.3
+7.1
+41.9
+DPM
+13,870
+40
+20,400
+23,050
+20,400
+-2.4
+-5.8
+-8.9
+-13.0
+9.2
+1.2
+13.8
+3.2
+46.8
+HSG
+8,759
+70
+10,850
+11,100
+9,990
+-2.7
+-1.8
+8.5
+-0.5
+13.3
+0.7
+5.7
+3.2
+45.8
+PHR
+7,561
+35
+31,000
+34,500
+31,000
+-3.7
+-4.8
+-7.6
+-2.4
+8.1
+1.6
+22.1
+10.4
+-10.4
+NKG
+5,859
+75
+11,900
+12,000
+9,460
+-1.7
+-0.8
+25.4
+7.2
+24.1
+0.8
+3.2
+4.7
+45.3
+HT1
+4,923
+25
+12,900
+13,350
+11,800
+-3.0
+-4.8
+8.9
+4.9
+12.7
+1.0
+7.7
+2.3
+-2.3
+Transportation
+VJC
+101,213
+35
+131,600
+134,500
+130,700
+0.0
+1.5
+-0.3
+6.0
+45.9
+3.8
+8.7
+5.2
+24.8
+GMD
+34,220
+95
+52,700
+53,300
+51,733
+1.2
+-7.7
+1.2
+3.5
+14.0
+2.5
+18.6
+38.2
+10.8
+VTP
+9,295
+40
+45,800
+53,600
+45,800
+-1.1
+-3.7
+-12.6
+-2.6
+29.1
+4.0
+15.5
+3.9
+45.1
+VSC
+4,942
+95
+13,200
+13,850
+13,150
+-4.3
+-12.6
+0.4
+-3.3
+14.4
+0.9
+6.7
+2.3
+46.7
+4
+VN100: Key valuation data (cont’d.)
+Source: Mirae Asset Securities (Vietnam) Research, Bloomberg and FiinPro data; data updated as of October 30, 2026; note: Highlighted tickers are members of VN30 
+
+Mirae Asset Securities (Vietnam) Research
+17 | Vietnam macro and stock market
+Industry group
+Ticker
+Market cap Free-float
+Price (VNĐ)
+Price performance (%)
+Valuation (TTM)
+Foreign ownership (%)
+(VND bn)
+(%)
+Last
+1M High
+1M Low
+1D
+1W
+1M
+3M
+P/E
+P/B
+ROE (%)
+Current
+Available
+Consumer Discretionary
+MWG
+109,201
+75
+74,000
+75,700
+71,700
+-2.4
+-2.0
+2.2
+6.0
+11.0
+3.0
+30.2
+49.0
+0.0
+FRT
+26,590
+55
+148,700
+150,500
+140,300
+0.7
+-0.9
+1.2
+27.9
+23.4
+5.5
+29.7
+33.8
+15.2
+DGW
+9,147
+55
+40,950
+47,500
+40,950
+-3.6
+-11.4
+-9.4
+12.2
+9.6
+2.7
+28.6
+26.0
+23.0
+PNJ
+7,932
+90
+15,500
+26,600
+15,400
+-3.4
+-11.2
+-41.7
+-52.3
+4.8
+0.6
+17.8
+28.6
+20.4
+Consumer Staples
+MCH
+176,500
+20
+135,000
+143,000
+133,000
+-1.7
+-4.9
+-2.9
+-5.5
+24.1
+9.7
+42.6
+11.2
+88.9
+VNM
+118,918
+40
+56,900
+60,800
+56,700
+-1.4
+-1.2
+-4.2
+-7.0
+12.0
+3.7
+31.1
+49.7
+50.4
+MSN
+102,226
+60
+70,000
+71,700
+69,000
+-2.9
+-5.7
+1.4
+3.1
+11.2
+2.5
+24.6
+24.8
+75.2
+SAB
+54,381
+11
+42,400
+43,300
+42,400
+0.2
+-1.9
+-1.2
+-2.3
+12.1
+2.6
+21.4
+58.8
+41.2
+SBT
+19,347
+60
+20,700
+23,050
+20,500
+-0.2
+-1.2
+-9.0
+-2.8
+26.3
+1.6
+6.6
+23.4
+76.6
+HAG
+17,934
+50
+14,150
+14,450
+13,900
+-2.1
+-3.7
+0.4
+-0.4
+5.3
+1.1
+26.0
+1.7
+47.3
+KDC
+13,873
+45
+50,200
+50,900
+50,000
+0.0
+-1.2
+-1.4
+0.4
+25.8
+2.4
+9.1
+11.6
+38.4
+BAF
+12,404
+70
+30,600
+30,600
+29,243
+0.7
+2.5
+2.5
+8.9
+118.4
+2.7
+3.2
+3.1
+46.9
+VHC
+10,535
+40
+50,300
+51,200
+48,000
+-2.3
+-3.5
+3.7
+-7.0
+8.9
+1.1
+15.5
+17.5
+82.5
+DBC
+6,638
+70
+15,400
+15,800
+15,300
+-2.5
+-6.4
+0.7
+-6.4
+6.6
+0.8
+12.2
+1.2
+47.8
+PAN
+4,261
+45
+17,000
+18,850
+17,000
+-2.9
+-6.1
+-8.1
+-20.2
+3.5
+0.8
+23.2
+19.3
+29.8
+ANV
+4,260
+30
+16,000
+16,800
+15,500
+-5.3
+-16.0
+2.9
+-9.1
+4.9
+1.1
+24.3
+1.6
+47.4
+Energy
+BSR
+138,201
+8
+27,600
+32,250
+27,300
+-0.2
+-5.0
+-12.1
+7.4
+6.9
+1.9
+30.4
+1.6
+47.5
+PLX
+43,992
+10
+34,000
+36,300
+33,850
+0.0
+-4.1
+-4.5
+0.4
+14.1
+1.7
+9.1
+14.3
+5.8
+PVD
+16,653
+50
+17,950
+18,850
+17,650
+-2.2
+-4.0
+-1.9
+-5.0
+22.1
+1.0
+5.3
+8.2
+41.9
+PVT
+10,985
+50
+21,250
+24,900
+20,950
+-0.2
+-10.3
+-10.7
+17.1
+7.1
+1.1
+16.9
+16.6
+32.4
+Utilities
+GAS
+188,210
+5
+78,000
+84,900
+74,000
+2.6
+-0.4
+-4.9
+13.5
+14.8
+2.7
+18.4
+2.1
+46.9
+POW
+37,428
+20
+12,200
+13,300
+12,200
+-1.6
+-2.8
+-6.2
+-10.9
+6.2
+0.9
+16.1
+4.1
+45.9
+BWE
+10,758
+25
+42,800
+42,800
+40,450
+-0.1
+1.8
+4.9
+-0.5
+9.4
+1.4
+15.7
+2.0
+47.0
+NT2
+6,477
+30
+22,500
+22,650
+21,250
+-1.7
+-6.6
+1.8
+6.9
+4.5
+1.2
+28.9
+10.4
+38.6
+IT
+FPT
+99,378
+85
+52,700
+64,000
+52,400
+0.0
+-7.5
+-16.3
+-13.5
+9.6
+2.3
+26.2
+26.9
+22.2
+CMG
+4,309
+40
+18,500
+22,950
+18,500
+-2.1
+-6.3
+-12.7
+-23.2
+10.9
+1.3
+12.4
+35.7
+14.3
+4
+VN100: Key valuation data (cont’d.)
+Source: Mirae Asset Securities (Vietnam) Research, Bloomberg and FiinPro data; data updated as of October 30, 2026; note: Highlighted tickers are members of VN30 
+
+Mirae Asset Securities (Vietnam) Research
+18 | Vietnam macro and stock market
+APPENDIX 1
+Analyst Certification
+The research analysts who prepared this report (the “Analysts”) are subject to Vietnamese securities regulations. They are neither registered as research analysts in any other jurisdiction nor subject to the
+laws and regulations thereof. Opinions expressed in this publication about the subject securities and companies accurately reflect the personal views of the Analysts primarily responsible for this report.
+Mirae Asset Securities (Vietnam) JSC (MAS) policy prohibits its Analysts and members of their households from owning securities of any company in the Analyst’s area of coverage, and the Analysts do not
+serve as an officer, director or advisory board member of the subject companies. Except as otherwise specified herein, the Analysts have not received any compensation or any other benefits from the subject
+companies in the past 12 months and have not been promised the same in connection with this report. No part of the compensation of the Analysts was, is, or will be directly or indirectly related to the
+specific recommendations or views contained in this report but, like all employees of MAS, the Analysts receive compensation that is determined by overall firm profitability, which includes revenues from,
+among other business units, the institutional equities, investment banking, proprietary trading and private client division. At the time of publication of this report, the Analysts do not know or have reason to
+know of any actual, material conflict of interest of the Analyst or MAS except as otherwise stated herein.
+Disclaimers
+This report is published by Mirae Asset Securities (Vietnam) JSC (MAS), a broker-dealer registered in the Socialist Republic of Vietnam and a member of the Vietnam Stock Exchanges. Information and opinions
+contained herein have been compiled in good faith and from sources believed to be reliable, but such information has not been independently verified and MAS makes no guarantee, representation or
+warranty, express or implied, as to the fairness, accuracy, completeness or correctness of the information and opinions contained herein or of any translation into English from the Vietnamese language. In
+case of an English translation of a report prepared in the Vietnamese language, the original Vietnamese language report may have been made available to investors in advance of this report.
+The intended recipients of this report are sophisticated institutional investors who have substantial knowledge of the local business environment, its common practices, laws and accounting principles and no
+person whose receipt or use of this report would violate any laws and regulations or subject MAS and its affiliates to registration or licensing requirements in any jurisdiction shall receive or make any use
+hereof.
+This report is for general information purposes only and it is not and shall not be construed as an offer or a solicitation of an offer to effect transactions in any securities or other financial instruments. The
+report does not constitute investment advice to any person and such person shall not be treated as a client of MAS by virtue of receiving this report. This report does not take into account the particular
+investment objectives, financial situations, or needs of individual clients. The report is not to be relied upon in substitution for the exercise of independent judgment. Information and opinions contained
+herein are as of the date hereof and are subject to change without notice. The price and value of the investments referred to in this report and the income from them may depreciate or appreciate, and
+investors may incur losses on investments. Past performance is not a guide to future performance. Future returns are not guaranteed, and a loss of original capital may occur. MAS, its affiliates and their
+directors, officers, employees and agents do not accept any liability for any loss arising out of the use hereof.
+MAS may have issued other reports that are inconsistent with, and reach different conclusions from, the opinions presented in this report. The reports may reflect different assumptions, views and analytical
+methods of the analysts who prepared them. MAS may make investment decisions that are inconsistent with the opinions and views expressed in this research report. MAS, its affiliates and their directors,
+officers, employees and agents may have long or short positions in any of the subject securities at any time and may make a purchase or sale, or offer to make a purchase or sale, of any such securities or
+other financial instruments from time to time in the open market or otherwise, in each case either as principals or agents. MAS and its affiliates may have had, or may be expecting to enter into, business
+relationships with the subject companies to provide investment banking, market-making or other Financial Services as are permitted under applicable laws and regulations.
+No part of this document may be copied or reproduced in any manner or form or redistributed or published, in whole or in part, without the prior written consent of MAS.

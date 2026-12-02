@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />			<script>
+		(function() {
+			const config = {"ajax_url":"https:\/\/www.pyn.fi\/wp-admin\/admin-ajax.php?action=onepress_change_js_font_url","nonce":"2d46dca145"};
+			const headTagJs = document.getElementsByTagName('head')[0];
+			// Save the original method
+			const doInsertBefore = headTagJs.insertBefore;
+			// Replace it!
+			headTagJs.insertBefore = function(newElement, referenceElement) {
+
+				if (!newElement.href) {
+					doInsertBefore.call(headTagJs, newElement, referenceElement);
+					return;
+				}
+				
+				const url = new URL(newElement.href);
+				if (!url.hostname.includes('fonts.googleapis.com') && !url.hostname.includes('fonts.gstatic.com')) {
+					doInsertBefore.call(headTagJs, newElement, referenceElement);
+					return;
+				}
+
+				if (window.fetch) {
+					const form = new FormData();
+					form.set('url', newElement.href)
+					form.set('nonce', config.nonce)
+					fetch(config.ajax_url, {
+							method: 'POST',
+							body: form
+						})
+						.then((response) => response.text())
+						.then((body) => {
+							const data = JSON.parse(body);
+							if (data.success && data?.new_url) {
+								newElement.href = data.new_url;
+								doInsertBefore.call(headTagJs, newElement, referenceElement);
+							}
+						})
+						.catch((error) => console.error('change_google_font_error', error));
+					return;
+				}
+			};
+		})();
+	</script>
+<meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+<script id="cookieyes" type="text/javascript" nitro-exclude src="https://cdn-cookieyes.com/client_data/4ed80809c1b10c75365662b8/script.js"></script><link rel="alternate" href="https://www.pyn.fi/pyn-elite/dokumentit/" hreflang="fi" />
+<link rel="alternate" href="https://www.pyn.fi/en/pyn-elite-fund/documents/" hreflang="en" />
+
+	<!-- This site is optimized with the Yoast SEO plugin v28.9 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<title>Documents - PYN</title>
+	<link rel="canonical" href="https://www.pyn.fi/en/pyn-elite-fund/documents/" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:locale:alternate" content="fi_FI" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="Documents - PYN" />
+	<meta property="og:description" content="PYN Elite Prospectus Download (pdf) PYN Elite rules Download (pdf) Key Information Document Download (pdf) Subscription notice (Foreign Private Investor) Download (pdf) Subscription notice (Non-Finnish Legal Entity) Download (pdf) Redemption ..." />
+	<meta property="og:url" content="https://www.pyn.fi/en/pyn-elite-fund/documents/" />
+	<meta property="og:site_name" content="PYN" />
+	<meta property="article:modified_time" content="2026-11-24T08:35:50+00:00" />
+	<meta property="og:image" content="https://www.pyn.fi/wp-content/uploads/2019/01/hero8-2.jpg" />
+	<meta property="og:image:width" content="1800" />
+	<meta property="og:image:height" content="760" />
+	<meta property="og:image:type" content="image/jpeg" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:label1" content="Est. reading time" />
+	<meta name="twitter:data1" content="1 minute" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"WebPage","@id":"https:\/\/www.pyn.fi\/en\/pyn-elite-fund\/documents\/","url":"https:\/\/www.pyn.fi\/en\/pyn-elite-fund\/documents\/","name":"Documents - PYN","isPartOf":{"@id":"https:\/\/www.pyn.fi\/en\/#website"},"primaryImageOfPage":{"@id":"https:\/\/www.pyn.fi\/en\/pyn-elite-fund\/documents\/#primaryimage"},"image":{"@id":"https:\/\/www.pyn.fi\/en\/pyn-elite-fund\/documents\/#primaryimage"},"thumbnailUrl":"https:\/\/www.pyn.fi\/wp-content\/uploads\/2019\/01\/hero8-2.jpg","datePublished":"2019-02-11T15:39:10+00:00","dateModified":"2026-11-24T08:35:50+00:00","breadcrumb":{"@id":"https:\/\/www.pyn.fi\/en\/pyn-elite-fund\/documents\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/www.pyn.fi\/en\/pyn-elite-fund\/documents\/"]}]},{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/www.pyn.fi\/en\/pyn-elite-fund\/documents\/#primaryimage","url":"https:\/\/www.pyn.fi\/wp-content\/uploads\/2019\/01\/hero8-2.jpg","contentUrl":"https:\/\/www.pyn.fi\/wp-content\/uploads\/2019\/01\/hero8-2.jpg","width":1800,"height":760,"caption":"PYN Elite News"},{"@type":"BreadcrumbList","@id":"https:\/\/www.pyn.fi\/en\/pyn-elite-fund\/documents\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/www.pyn.fi\/en\/"},{"@type":"ListItem","position":2,"name":"PYN Elite Fund","item":"https:\/\/www.pyn.fi\/en\/pyn-elite-fund\/"},{"@type":"ListItem","position":3,"name":"Documents"}]},{"@type":"WebSite","@id":"https:\/\/www.pyn.fi\/en\/#website","url":"https:\/\/www.pyn.fi\/en\/","name":"PYN","description":"Fund Management","publisher":{"@id":"https:\/\/www.pyn.fi\/en\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/www.pyn.fi\/en\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https:\/\/www.pyn.fi\/en\/#organization","name":"PYN","url":"https:\/\/www.pyn.fi\/en\/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/www.pyn.fi\/en\/#\/schema\/logo\/image\/","url":"https:\/\/www.pyn.fi\/wp-content\/uploads\/2023\/06\/PYN_logo.webp","contentUrl":"https:\/\/www.pyn.fi\/wp-content\/uploads\/2023\/06\/PYN_logo.webp","width":600,"height":138,"caption":"PYN"},"image":{"@id":"https:\/\/www.pyn.fi\/en\/#\/schema\/logo\/image\/"}}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel='dns-prefetch' href='//www.googletagmanager.com' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link rel="alternate" type="application/rss+xml" title="PYN &raquo; Feed" href="https://www.pyn.fi/en/feed/" />
+<link rel="alternate" type="application/rss+xml" title="PYN &raquo; Comments Feed" href="https://www.pyn.fi/en/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://www.pyn.fi/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.pyn.fi%2Fen%2Fpyn-elite-fund%2Fdocuments%2F&#038;lang=en" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://www.pyn.fi/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.pyn.fi%2Fen%2Fpyn-elite-fund%2Fdocuments%2F&#038;format=xml&#038;lang=en" />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<link rel='stylesheet' id='pll-language-switcher-css' href='https://www.pyn.fi/wp-content/plugins/polylang/css/build/language-switcher.min.css?ver=3.9.2' media='all' />
+<link rel='stylesheet' id='pll-navigation-language-switcher-css' href='https://www.pyn.fi/wp-content/plugins/polylang/css/build/navigation-language-switcher.min.css?ver=3.9.2' media='all' />
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--primary: #09234e;--wp--preset--color--secondary: #ffffff;--wp--preset--color--heading: #333333;--wp--preset--color--body-text: #777777;--wp--preset--color--border: #e9e9e9;--wp--preset--color--light: #f8f9f9;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: clamp(11px, 0.688rem + ((1vw - 3.2px) * 0.11), 12px);--wp--preset--font-size--medium: clamp(16px, 1rem + ((1vw - 3.2px) * 0.44), 20px);--wp--preset--font-size--large: clamp(20px, 1.25rem + ((1vw - 3.2px) * 0.879), 28px);--wp--preset--font-size--x-large: clamp(28px, 1.75rem + ((1vw - 3.2px) * 1.319), 40px);--wp--preset--font-size--normal: clamp(14px, 0.875rem + ((1vw - 3.2px) * 0.22), 16px);--wp--preset--font-size--xx-large: clamp(32px, 2rem + ((1vw - 3.2px) * 1.758), 48px);--wp--preset--font-family--open-sans: "Open Sans", Helvetica, Arial, sans-serif;--wp--preset--font-family--raleway: Raleway, Helvetica, Arial, sans-serif;--wp--preset--font-family--system: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;--wp--preset--font-family--monospace: Monaco, Consolas, "Andale Mono", "DejaVu Sans Mono", monospace;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);--wp--custom--sidebar-content-size: 790px;}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:root { --wp--style--global--content-size: 1110px;--wp--style--global--wide-size: 1230px; }:where(body) { margin: 0; }.wp-site-blocks { padding-top: var(--wp--style--root--padding-top); padding-bottom: var(--wp--style--root--padding-bottom); }.has-global-padding { padding-right: var(--wp--style--root--padding-right); padding-left: var(--wp--style--root--padding-left); }.has-global-padding > .alignfull { margin-right: calc(var(--wp--style--root--padding-right) * -1); margin-left: calc(var(--wp--style--root--padding-left) * -1); }.has-global-padding :where(:not(.alignfull.is-layout-flow) > .has-global-padding:not(.wp-block-block, .alignfull)) { padding-right: 0; padding-left: 0; }.has-global-padding :where(:not(.alignfull.is-layout-flow) > .has-global-padding:not(.wp-block-block, .alignfull)) > .alignfull { margin-left: 0; margin-right: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.wp-site-blocks) > * { margin-block-start: 24px; margin-block-end: 0; }:where(.wp-site-blocks) > :first-child { margin-block-start: 0; }:where(.wp-site-blocks) > :last-child { margin-block-end: 0; }:root { --wp--style--block-gap: 24px; }:root :where(.is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.is-layout-flow) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.is-layout-constrained) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-flex){gap: 24px;}:root :where(.is-layout-grid){gap: 24px;}.is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{background-color: var(--wp--preset--color--white);color: var(--wp--preset--color--body-text);font-family: var(--wp--preset--font-family--body);font-size: var(--wp--preset--font-size--normal);line-height: 1.7;--wp--style--root--padding-top: 0px;--wp--style--root--padding-right: 0px;--wp--style--root--padding-bottom: 0px;--wp--style--root--padding-left: 0px;}a:where(:not(.wp-element-button)){color: var(--wp--preset--color--primary);}:root :where(a:where(:not(.wp-element-button)):hover){color: var(--wp--preset--color--body-text);text-decoration: underline;}h1, h2, h3, h4, h5, h6{color: var(--wp--preset--color--heading);font-family: var(--wp--preset--font-family--heading);font-weight: 600;}h1{font-size: var(--wp--preset--font-size--x-large);line-height: 1.2;}h2{font-size: var(--wp--preset--font-size--large);line-height: 1.3;}h3{font-size: clamp(14px, 0.875rem + ((1vw - 3.2px) * 0.659), 20px);line-height: 1.3;}h4{font-size: clamp(14px, 0.875rem + ((1vw - 3.2px) * 0.33), 17px);}h5{font-size: clamp(14px, 0.875rem + ((1vw - 3.2px) * 0.11), 15px);text-transform: uppercase;}h6{font-size: 12px;text-transform: uppercase;}:root :where(.wp-element-button, .wp-block-button__link){background-color: var(--wp--preset--color--primary);border-width: 0;color: var(--wp--preset--color--white);font-family: var(--wp--preset--font-family--heading);font-size: inherit;font-style: inherit;font-weight: 600;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: uppercase;}:root :where(.wp-element-button:hover, .wp-block-button__link:hover){background-color: var(--wp--preset--color--secondary);color: var(--wp--preset--color--white);}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-primary-color{color: var(--wp--preset--color--primary) !important;}.has-secondary-color{color: var(--wp--preset--color--secondary) !important;}.has-heading-color{color: var(--wp--preset--color--heading) !important;}.has-body-text-color{color: var(--wp--preset--color--body-text) !important;}.has-border-color{color: var(--wp--preset--color--border) !important;}.has-light-color{color: var(--wp--preset--color--light) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-primary-background-color{background-color: var(--wp--preset--color--primary) !important;}.has-secondary-background-color{background-color: var(--wp--preset--color--secondary) !important;}.has-heading-background-color{background-color: var(--wp--preset--color--heading) !important;}.has-body-text-background-color{background-color: var(--wp--preset--color--body-text) !important;}.has-border-background-color{background-color: var(--wp--preset--color--border) !important;}.has-light-background-color{background-color: var(--wp--preset--color--light) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-primary-border-color{border-color: var(--wp--preset--color--primary) !important;}.has-secondary-border-color{border-color: var(--wp--preset--color--secondary) !important;}.has-heading-border-color{border-color: var(--wp--preset--color--heading) !important;}.has-body-text-border-color{border-color: var(--wp--preset--color--body-text) !important;}.has-border-border-color{border-color: var(--wp--preset--color--border) !important;}.has-light-border-color{border-color: var(--wp--preset--color--light) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-normal-font-size{font-size: var(--wp--preset--font-size--normal) !important;}.has-xx-large-font-size{font-size: var(--wp--preset--font-size--xx-large) !important;}.has-open-sans-font-family{font-family: var(--wp--preset--font-family--open-sans) !important;}.has-raleway-font-family{font-family: var(--wp--preset--font-family--raleway) !important;}.has-system-font-family{font-family: var(--wp--preset--font-family--system) !important;}.has-monospace-font-family{font-family: var(--wp--preset--font-family--monospace) !important;}
+:root :where(.wp-block-icon svg){width: 24px;}
+:root :where(.wp-block-pullquote){font-size: clamp(0.984em, 0.984rem + ((1vw - 0.2em) * 0.907), 1.5em);line-height: 1.6;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<link rel='stylesheet' id='onepress-fonts-css' href='https://www.pyn.fi/wp-content/uploads/google-fonts/onepress/onepress-381d690bfdd345abba53368f190e177e.css' media='all' />
+<link rel='stylesheet' id='onepress-lightgallery-css' href='https://www.pyn.fi/wp-content/themes/onepress/assets/frontend/lightgallery.css?ver=2d80fbb9c9931a848a9a' media='all' />
+<link rel='stylesheet' id='onepress-style-css' href='https://www.pyn.fi/wp-content/themes/onepress/assets/frontend/theme.css?ver=e7d4e8d10524e6253d22' media='all' />
+<style id="onepress-style-inline-css">
+.site-logo-div img{height:39px;width:auto}#main .video-section section.hero-slideshow-wrapper{background:transparent}.hero-slideshow-wrapper:after{position:absolute;top:0px;left:0px;width:100%;height:100%;background-color:rgba(0,0,0,0.3);display:block;content:""}#parallax-hero .jarallax-container .parallax-bg:before{background-color:rgba(0,0,0,0.3)}.body-desktop .parallax-hero .hero-slideshow-wrapper:after{display:none!important}#parallax-hero>.parallax-bg::before{background-color:rgba(0,0,0,0.3);opacity:1}.body-desktop .parallax-hero .hero-slideshow-wrapper:after{display:none!important}a,.screen-reader-text:hover,.screen-reader-text:active,.screen-reader-text:focus,.header-social a,.onepress-menu a:hover,.onepress-menu ul li a:hover,.onepress-menu li.onepress-current-item>a,.onepress-menu ul li.current-menu-item>a,.onepress-menu>li a.menu-actived,.onepress-menu.onepress-menu-mobile li.onepress-current-item>a,.site-footer a,.site-footer .footer-social a:hover,.site-footer .btt a:hover,.highlight,#comments .comment .comment-wrapper .comment-meta .comment-time:hover,#comments .comment .comment-wrapper .comment-meta .comment-reply-link:hover,#comments .comment .comment-wrapper .comment-meta .comment-edit-link:hover,.btn-theme-primary-outline,.sidebar .widget a:hover,.section-services .service-item .service-image i,.counter_item .counter__number,.team-member .member-thumb .member-profile a:hover,.icon-background-default{color:var(--wp--preset--color--primary,#03c4eb)}input[type="reset"],input[type="submit"],input[type="submit"],input[type="reset"]:hover,input[type="submit"]:hover,input[type="submit"]:hover .nav-links a:hover,.btn-theme-primary,.btn-theme-primary-outline:hover,.section-testimonials .card-theme-primary,.woocommerce #respond input#submit,.woocommerce a.button,.woocommerce button.button,.woocommerce input.button,.woocommerce button.button.alt,.pirate-forms-submit-button,.pirate-forms-submit-button:hover,input[type="reset"],input[type="submit"],input[type="submit"],.pirate-forms-submit-button,.contact-form div.wpforms-container-full .wpforms-form .wpforms-submit,.contact-form div.wpforms-container-full .wpforms-form .wpforms-submit:hover,.nav-links a:hover,.nav-links a.current,.nav-links .page-numbers:hover,.nav-links .page-numbers.current{background:var(--wp--preset--color--primary,#03c4eb)}.btn-theme-primary-outline,.btn-theme-primary-outline:hover,.pricing__item:hover,.section-testimonials .card-theme-primary,.entry-content blockquote{border-color:var(--wp--preset--color--primary,#03c4eb)}.feature-item{--icon-bg-color:var(--wp--preset--color--primary,#03c4eb)}.feature-item:hover .icon-background-default{color:var(--wp--preset--color--secondary,#333333)}.feature-item{--icon-hover-bg-color:var(--wp--preset--color--secondary,#333333)}.page-header:not(.page--cover){text-align:center}.page-header.page--cover{padding-top:8%}.page-header{padding-top:8%}.page-header.page--cover{padding-bottom:8%}.page-header{padding-bottom:8%}.site-footer .site-info,.site-footer .btt a{background-color:#09234e}.site-footer .site-info{color:#ffffff}.site-footer .btt a,.site-footer .site-info a{color:#ffffff}.site-footer .btt a,.site-footer .site-info a{color:#ffffff}.site-footer .btt a:hover,.site-footer .site-info a:hover{color:#ffffff}#footer-widgets{}#footer-widgets .widget-title{color:#09234e}.gallery-carousel .g-item{padding:0px 10px}.gallery-carousel-wrap{margin-left:-10px;margin-right:-10px}.gallery-grid .g-item,.gallery-masonry .g-item .inner{padding:10px}.gallery-grid-wrap,.gallery-masonry-wrap{margin-left:-10px;margin-right:-10px}.gallery-justified-wrap{margin-left:-20px;margin-right:-20px}
+/*# sourceURL=onepress-style-inline-css */
+</style>
+<link rel='stylesheet' id='elementor-frontend-css' href='https://www.pyn.fi/wp-content/plugins/elementor/assets/css/frontend.min.css?ver=4.4.2' media='all' />
+<style id="elementor-frontend-inline-css">
+.elementor-5540 .elementor-element.elementor-element-4e4548aa:not(.elementor-motion-effects-element-type-background), .elementor-5540 .elementor-element.elementor-element-4e4548aa > .elementor-motion-effects-container > .elementor-motion-effects-layer{background-image:url("https://www.pyn.fi/wp-content/uploads/2019/01/hero8-2.jpg");}
+/*# sourceURL=elementor-frontend-inline-css */
+</style>
+<link rel='stylesheet' id='widget-image-css' href='https://www.pyn.fi/wp-content/plugins/elementor/assets/css/widget-image.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-nav-menu-css' href='https://www.pyn.fi/wp-content/plugins/elementor-pro/assets/css/widget-nav-menu.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='e-sticky-css' href='https://www.pyn.fi/wp-content/plugins/elementor-pro/assets/css/modules/sticky.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-heading-css' href='https://www.pyn.fi/wp-content/plugins/elementor/assets/css/widget-heading.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-icon-list-css' href='https://www.pyn.fi/wp-content/plugins/elementor/assets/css/widget-icon-list.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='elementor-icons-css' href='https://www.pyn.fi/wp-content/plugins/elementor/assets/lib/eicons/css/elementor-icons.min.css?ver=5.57.0' media='all' />
+<link rel='stylesheet' id='elementor-post-14-css' href='https://www.pyn.fi/wp-content/uploads/elementor/css/post-14.css?ver=1795927593' media='all' />
+<link rel='stylesheet' id='cpel-language-switcher-css' href='https://www.pyn.fi/wp-content/plugins/connect-polylang-elementor/assets/css/language-switcher.min.css?ver=2.6.0' media='all' />
+<link rel='stylesheet' id='wpdt-elementor-widget-font-css' href='https://www.pyn.fi/wp-content/plugins/wpdatatables/backend/tiers/starter/page-builders/elementor/css/style.css?ver=9.0' media='all' />
+<link rel='stylesheet' id='widget-divider-css' href='https://www.pyn.fi/wp-content/plugins/elementor/assets/css/widget-divider.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='widget-spacer-css' href='https://www.pyn.fi/wp-content/plugins/elementor/assets/css/widget-spacer.min.css?ver=4.4.2' media='all' />
+<link rel='stylesheet' id='elementor-post-811-css' href='https://www.pyn.fi/wp-content/uploads/elementor/css/post-811.css?ver=1795932415' media='all' />
+<link rel='stylesheet' id='elementor-post-5540-css' href='https://www.pyn.fi/wp-content/uploads/elementor/css/post-5540.css?ver=1795929188' media='all' />
+<link rel='stylesheet' id='elementor-post-5392-css' href='https://www.pyn.fi/wp-content/uploads/elementor/css/post-5392.css?ver=1795927611' media='all' />
+<style id="elementor-pro-custom-fonts-inline-css">
+@font-face {
+	font-family: 'Suisse';
+	font-style: normal;
+	font-weight: normal;
+	font-display: auto;
+	src: url('https://www.pyn.fi/wp-content/uploads/2023/09/SuisseIntl-Regular-WebM.woff2') format('woff2'),
+		url('https://www.pyn.fi/wp-content/uploads/2023/09/SuisseIntl-Regular-WebM.woff') format('woff');
+}
+@font-face {
+	font-family: 'Suisse';
+	font-style: normal;
+	font-weight: bold;
+	font-display: auto;
+	src: url('https://www.pyn.fi/wp-content/uploads/2023/09/SuisseIntl-SemiBold-WebM.woff2') format('woff2'),
+		url('https://www.pyn.fi/wp-content/uploads/2023/09/SuisseIntl-SemiBold-WebM.woff') format('woff');
+}
+@font-face {
+	font-family: 'Suisse';
+	font-style: normal;
+	font-weight: 500;
+	font-display: auto;
+	src: url('https://www.pyn.fi/wp-content/uploads/2023/09/SuisseIntl-Medium-WebM.woff2') format('woff2'),
+		url('https://www.pyn.fi/wp-content/uploads/2023/09/SuisseIntl-Medium-WebM.woff') format('woff');
+}
+
+/*# sourceURL=elementor-pro-custom-fonts-inline-css */
+</style>
+<link rel='stylesheet' id='onepress-plus-style-css' href='https://www.pyn.fi/wp-content/plugins/onepress-plus/build/css/onepress-plus.css?ver=2.3.18' media='all' />
+<link rel='stylesheet' id='elementor-gf-local-montserrat-css' href='https://www.pyn.fi/wp-content/uploads/elementor/google-fonts/css/montserrat.css?ver=1742230013' media='all' />
+<link rel='stylesheet' id='elementor-gf-local-notosans-css' href='https://www.pyn.fi/wp-content/uploads/elementor/google-fonts/css/notosans.css?ver=1742230005' media='all' />
+<link rel='stylesheet' id='elementor-icons-shared-0-css' href='https://www.pyn.fi/wp-content/plugins/elementor/assets/lib/font-awesome/css/fontawesome.min.css?ver=5.15.3' media='all' />
+<link rel='stylesheet' id='elementor-icons-fa-solid-css' href='https://www.pyn.fi/wp-content/plugins/elementor/assets/lib/font-awesome/css/solid.min.css?ver=5.15.3' media='all' />
+<script id="jquery-core-js" src="https://www.pyn.fi/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://www.pyn.fi/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<script id="salesforce_nfpluginsettings-js-extra">
+var salesforce_nfpluginsettings = {"clearLogRestUrl":"https://www.pyn.fi/wp-json/salesforce-crm/debug-log/delete-all","clearLogButtonId":"nfsalesforcecrm_clear_debug_logger","downloadLogRestUrl":"https://www.pyn.fi/wp-json/salesforce-crm/debug-log/get-all","downloadLogButtonId":"nfsalesforcecrm_download_debug_logger","restNonce":"7f3aee666a","authCodeFieldId":"ninja_forms[nfsalesforcecrm_authorization_code]"};
+//# sourceURL=salesforce_nfpluginsettings-js-extra
+</script>
+<script id="salesforce_nfpluginsettings-js" src="https://www.pyn.fi/wp-content/plugins/ninja-forms-salesforce-crm/assets/js/nfpluginsettings.js?ver=3.3.9"></script>
+<script id="file_uploads_nfpluginsettings-js-extra">
+var params = {"clearLogRestUrl":"https://www.pyn.fi/wp-json/nf-file-uploads/debug-log/delete-all","clearLogButtonId":"file_uploads_clear_debug_logger","downloadLogRestUrl":"https://www.pyn.fi/wp-json/nf-file-uploads/debug-log/get-all","downloadLogButtonId":"file_uploads_download_debug_logger"};
+//# sourceURL=file_uploads_nfpluginsettings-js-extra
+</script>
+<script id="file_uploads_nfpluginsettings-js" src="https://www.pyn.fi/wp-content/plugins/ninja-forms-uploads/assets/js/nfpluginsettings.js?ver=3.3.37"></script>
+
+<!-- Google tag (gtag.js) snippet added by Site Kit -->
+<!-- Google Analytics snippet added by Site Kit -->
+<script id="google_gtagjs-js" src="https://www.googletagmanager.com/gtag/js?id=G-3RFR72HQEH" async></script>
+<script id="google_gtagjs-js-after">
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}
+gtag("set","linker",{"domains":["www.pyn.fi"]});
+gtag("js", new Date());
+gtag("set", "developer_id.dZTNiMT", true);
+gtag("config", "G-3RFR72HQEH");
+//# sourceURL=google_gtagjs-js-after
+</script>
+<link rel="https://api.w.org/" href="https://www.pyn.fi/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://www.pyn.fi/wp-json/wp/v2/pages/811" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://www.pyn.fi/xmlrpc.php?rsd" />
+<link rel='shortlink' href='https://www.pyn.fi/?p=811' />
+<meta name="generator" content="Site Kit by Google 1.192.0" /><meta name="generator" content="Elementor 4.4.2; features: additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-swap">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TKK3G7Z');</script>
+<!-- End Google Tag Manager -->
+<script>
+document.addEventListener("wheel", function(event){
+    if(document.activeElement.type === "number"){
+        document.activeElement.blur();
+    }
+});
+</script>
+<style type="text/css">
+@media (min-width: 1025px) {
+    .elementor-nav-menu .lang-item {
+        display:none!important;
+    }
+}
+</style>
+			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+			<link rel="icon" href="https://www.pyn.fi/wp-content/uploads/2023/06/favicon.webp" sizes="32x32" />
+<link rel="icon" href="https://www.pyn.fi/wp-content/uploads/2023/06/favicon.webp" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://www.pyn.fi/wp-content/uploads/2023/06/favicon.webp" />
+<meta name="msapplication-TileImage" content="https://www.pyn.fi/wp-content/uploads/2023/06/favicon.webp" />
+<style>.elementor-document-handle{display: none !important;}#wp-admin-bar-elementor_edit_page>.ab-sub-wrapper{display: none !important;}</style><style class="wp-typography-print-styles" type="text/css">
+
+:root:root { 
+	--wp--preset--font-family--body: "Arial";
+	--wp--preset--font-family--heading: "Arial";
+ } 
+ body, body p { 
+	font-family: var(--wp--preset--font-family--body);
+	color: #5e5e5e;
+	font-style: normal;
+	font-size: 14px;
+	line-height: 21px;
+	font-size: 0.875rem;
+ } 
+  
+ #page .site-branding .site-description { 
+	font-style: normal;
+ } 
+ .onepress-menu a { 
+	font-family: "Arial";
+	font-style: normal;
+	text-transform: none;
+ } 
+ .hero__content .hero-large-text, .hero__content .hcl2-content h1, .hero__content .hcl2-content h2, .hero__content .hcl2-content h3 { 
+	font-family: "Arial";
+	font-style: normal;
+ } 
+ body h1, body h2, body h3, body h4, body h5, body h6,
+	.entry-header .entry-title,
+	body .section-title-area .section-title, body .section-title-area .section-subtitle, body .hero-content-style1 h2 { 
+	font-family: var(--wp--preset--font-family--heading);
+	font-style: normal;
+	letter-spacing: 1px;
+ }
+</style></head>
+<body class="wp-singular page-template page-template-elementor_header_footer page page-id-811 page-child parent-pageid-5596 wp-custom-logo wp-embed-responsive wp-theme-onepress group-blog site-header-sticky site-header-transparent elementor-default elementor-template-full-width elementor-kit-14 elementor-page elementor-page-811">
+		<header data-elementor-type="header" data-elementor-id="5540" class="elementor elementor-5540 elementor-location-header" data-elementor-post-type="elementor_library">
+					<section class="elementor-section elementor-top-section elementor-element elementor-element-30fdc7c1 elementor-section-full_width elementor-section-content-middle custom-top-bar elementor-section-height-default elementor-section-height-default" data-id="30fdc7c1" data-element_type="section" data-e-type="section">
+							<div class="elementor-background-overlay"></div>
+							<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-40226df8 elementor-hidden-mobile" data-id="40226df8" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-33e8f6cf cpel-switcher--layout-horizontal elementor-widget elementor-widget-polylang-language-switcher" data-id="33e8f6cf" data-element_type="widget" data-e-type="widget" data-widget_type="polylang-language-switcher.default">
+				<div class="elementor-widget-container">
+					<nav class="cpel-switcher__nav" aria-label="Language switcher"><ul class="cpel-switcher__list"><li class="cpel-switcher__lang"><a lang="fi" hreflang="fi" href="https://www.pyn.fi/pyn-elite/dokumentit/"><span class="cpel-switcher__name">Suomeksi</span></a></li><li class="cpel-switcher__lang cpel-switcher__lang--active"><a lang="en-US" hreflang="en-US" href="https://www.pyn.fi/en/pyn-elite-fund/documents/"><span class="cpel-switcher__name">in English</span></a></li></ul></nav>				</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-7a967a97" data-id="7a967a97" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-93f8159 elementor-widget elementor-widget-shortcode" data-id="93f8159" data-element_type="widget" data-e-type="widget" data-widget_type="shortcode.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-shortcode"><div class="pyn-nav pyn-nav-header" data-pyn="header"></div></div>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-473f5c94 elementor-section-full_width elementor-section-content-middle elementor-section-height-default elementor-section-height-default" data-id="473f5c94" data-element_type="section" data-e-type="section" data-settings="{&quot;sticky&quot;:&quot;top&quot;,&quot;sticky_on&quot;:[&quot;desktop&quot;,&quot;tablet&quot;,&quot;mobile&quot;],&quot;sticky_offset&quot;:0,&quot;sticky_effects_offset&quot;:0,&quot;sticky_anchor_link_offset&quot;:0}">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-33 elementor-top-column elementor-element elementor-element-5882af42" data-id="5882af42" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-609b042 pyn-logo elementor-widget elementor-widget-theme-site-logo elementor-widget-image" data-id="609b042" data-element_type="widget" data-e-type="widget" data-widget_type="theme-site-logo.default">
+				<div class="elementor-widget-container">
+											<a href="https://www.pyn.fi/en/">
+			<img width="600" height="138" src="https://www.pyn.fi/wp-content/uploads/2023/06/PYN_logo.webp" class="attachment-full size-full wp-image-5775" alt="" srcset="https://www.pyn.fi/wp-content/uploads/2023/06/PYN_logo.webp 600w, https://www.pyn.fi/wp-content/uploads/2023/06/PYN_logo-300x69.webp 300w, https://www.pyn.fi/wp-content/uploads/2023/06/elementor/thumbs/PYN_logo-qfcqncjyaumrv4ry2tdaxt3hx3zrfdv3fcu85k0b2o.webp 170w" sizes="(max-width: 600px) 100vw, 600px" />				</a>
+											</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-66 elementor-top-column elementor-element elementor-element-ac19e9d" data-id="ac19e9d" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-337a6728 elementor-nav-menu__align-end elementor-nav-menu--stretch elementor-nav-menu__text-align-center elementor-nav-menu--dropdown-tablet elementor-nav-menu--toggle elementor-nav-menu--burger elementor-widget elementor-widget-nav-menu" data-id="337a6728" data-element_type="widget" data-e-type="widget" data-settings="{&quot;full_width&quot;:&quot;stretch&quot;,&quot;layout&quot;:&quot;horizontal&quot;,&quot;submenu_icon&quot;:{&quot;value&quot;:&quot;&lt;i class=\&quot;fas fa-caret-down\&quot; aria-hidden=\&quot;true\&quot;&gt;&lt;\/i&gt;&quot;,&quot;library&quot;:&quot;fa-solid&quot;},&quot;toggle&quot;:&quot;burger&quot;}" data-widget_type="nav-menu.default">
+				<div class="elementor-widget-container">
+								<nav aria-label="Menu" class="elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-underline e--animation-none">
+				<ul id="menu-1-337a6728" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-5590"><a href="https://www.pyn.fi/en/" class="elementor-item">Home</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor current-menu-parent menu-item-has-children menu-item-5457"><a href="#" class="elementor-item elementor-item-anchor">PYN Elite<span class="sub-arrow"><i class="fas fa-caret-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page current-page-ancestor current-page-parent menu-item-5600"><a href="https://www.pyn.fi/en/pyn-elite-fund/" class="elementor-sub-item">PYN Elite Fund</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5343"><a href="https://www.pyn.fi/en/pyn-elite-fund/performance/" class="elementor-sub-item">Performance</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5604"><a href="https://www.pyn.fi/en/pyn-elite-fund/portfolio/" class="elementor-sub-item">Portfolio</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5601"><a href="https://www.pyn.fi/en/pyn-elite-fund/responsible-investing/" class="elementor-sub-item">Responsible Investing</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5345"><a href="https://www.pyn.fi/en/pyn-elite-fund/subscription/" class="elementor-sub-item">Subscription</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5346"><a href="https://www.pyn.fi/en/pyn-elite-fund/redemption/" class="elementor-sub-item">Redemption</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-811 current_page_item menu-item-5347"><a href="https://www.pyn.fi/en/pyn-elite-fund/documents/" aria-current="page" class="elementor-sub-item elementor-item-active">Documents</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5348"><a href="https://www.pyn.fi/en/news/" class="elementor-item">News</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5349"><a href="https://www.pyn.fi/en/about/" class="elementor-item">About us</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5350"><a href="https://www.pyn.fi/en/contact/" class="elementor-item">Contact</a></li>
+<li class="polylang-item lang-item lang-item-282 lang-item-fi pll-aspect-ratio-32 menu-item menu-item-type-custom menu-item-object-custom menu-item-6177-fi"><a href="https://www.pyn.fi/pyn-elite/dokumentit/" lang="fi" hreflang="fi" class="elementor-item"><span class="pll-switcher-label">Suomeksi</span></a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5351"><a href="https://www.pyn.fi/en/pyn-elite-fund/subscription/" class="elementor-item">Subscription</a></li>
+</ul>			</nav>
+					<div class="elementor-menu-toggle" role="button" tabindex="0" aria-label="Menu Toggle" aria-expanded="false">
+			<i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--open eicon-menu-bar"></i><i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--close eicon-close"></i>		</div>
+					<nav class="elementor-nav-menu--dropdown elementor-nav-menu__container" aria-hidden="true">
+				<ul id="menu-2-337a6728" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-5590"><a href="https://www.pyn.fi/en/" class="elementor-item" tabindex="-1">Home</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom current-menu-ancestor current-menu-parent menu-item-has-children menu-item-5457"><a href="#" class="elementor-item elementor-item-anchor" tabindex="-1">PYN Elite<span class="sub-arrow"><i class="fas fa-caret-down" aria-hidden="true"></i></span></a>
+<ul class="sub-menu elementor-nav-menu--dropdown">
+	<li class="menu-item menu-item-type-post_type menu-item-object-page current-page-ancestor current-page-parent menu-item-5600"><a href="https://www.pyn.fi/en/pyn-elite-fund/" class="elementor-sub-item" tabindex="-1">PYN Elite Fund</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5343"><a href="https://www.pyn.fi/en/pyn-elite-fund/performance/" class="elementor-sub-item" tabindex="-1">Performance</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5604"><a href="https://www.pyn.fi/en/pyn-elite-fund/portfolio/" class="elementor-sub-item" tabindex="-1">Portfolio</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5601"><a href="https://www.pyn.fi/en/pyn-elite-fund/responsible-investing/" class="elementor-sub-item" tabindex="-1">Responsible Investing</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5345"><a href="https://www.pyn.fi/en/pyn-elite-fund/subscription/" class="elementor-sub-item" tabindex="-1">Subscription</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5346"><a href="https://www.pyn.fi/en/pyn-elite-fund/redemption/" class="elementor-sub-item" tabindex="-1">Redemption</a></li>
+	<li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-811 current_page_item menu-item-5347"><a href="https://www.pyn.fi/en/pyn-elite-fund/documents/" aria-current="page" class="elementor-sub-item elementor-item-active" tabindex="-1">Documents</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5348"><a href="https://www.pyn.fi/en/news/" class="elementor-item" tabindex="-1">News</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5349"><a href="https://www.pyn.fi/en/about/" class="elementor-item" tabindex="-1">About us</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5350"><a href="https://www.pyn.fi/en/contact/" class="elementor-item" tabindex="-1">Contact</a></li>
+<li class="polylang-item lang-item lang-item-282 lang-item-fi pll-aspect-ratio-32 menu-item menu-item-type-custom menu-item-object-custom menu-item-6177-fi"><a href="https://www.pyn.fi/pyn-elite/dokumentit/" lang="fi" hreflang="fi" class="elementor-item" tabindex="-1"><span class="pll-switcher-label">Suomeksi</span></a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5351"><a href="https://www.pyn.fi/en/pyn-elite-fund/subscription/" class="elementor-item" tabindex="-1">Subscription</a></li>
+</ul>			</nav>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-4e4548aa elementor-section-height-min-height elementor-section-boxed elementor-section-height-default elementor-section-items-middle" data-id="4e4548aa" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+							<div class="elementor-background-overlay"></div>
+							<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-c7992fc post-title-and-excerpt" data-id="c7992fc" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-5af083f elementor-widget elementor-widget-theme-page-title elementor-page-title elementor-widget-heading" data-id="5af083f" data-element_type="widget" data-e-type="widget" data-widget_type="theme-page-title.default">
+				<div class="elementor-widget-container">
+					<h1 class="elementor-heading-title elementor-size-default">Documents</h1>				</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-20bdd7c9 elementor-section-full_width elementor-section-height-default elementor-section-height-default" data-id="20bdd7c9" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-4477aaa9" data-id="4477aaa9" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-6926915d elementor-nav-menu__align-justify elementor-hidden-mobile elementor-widget__width-inherit elementor-nav-menu--dropdown-tablet elementor-nav-menu__text-align-aside elementor-widget elementor-widget-nav-menu" data-id="6926915d" data-element_type="widget" data-e-type="widget" data-settings="{&quot;submenu_icon&quot;:{&quot;value&quot;:&quot;&quot;,&quot;library&quot;:&quot;&quot;},&quot;layout&quot;:&quot;horizontal&quot;}" data-widget_type="nav-menu.default">
+				<div class="elementor-widget-container">
+								<nav aria-label="Menu" class="elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-underline e--animation-fade">
+				<ul id="menu-1-6926915d" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5536"><a href="https://www.pyn.fi/en/pyn-elite-fund/performance/" class="elementor-item">Performance</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5655"><a href="https://www.pyn.fi/en/pyn-elite-fund/portfolio/" class="elementor-item">Portfolio</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5654"><a href="https://www.pyn.fi/en/pyn-elite-fund/responsible-investing/" class="elementor-item">Responsible Investing</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5539"><a href="https://www.pyn.fi/en/pyn-elite-fund/subscription/" class="elementor-item">Subscription</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5538"><a href="https://www.pyn.fi/en/pyn-elite-fund/redemption/" class="elementor-item">Redemption</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-811 current_page_item menu-item-5535"><a href="https://www.pyn.fi/en/pyn-elite-fund/documents/" aria-current="page" class="elementor-item elementor-item-active">Documents</a></li>
+</ul>			</nav>
+						<nav class="elementor-nav-menu--dropdown elementor-nav-menu__container" aria-hidden="true">
+				<ul id="menu-2-6926915d" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5536"><a href="https://www.pyn.fi/en/pyn-elite-fund/performance/" class="elementor-item" tabindex="-1">Performance</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5655"><a href="https://www.pyn.fi/en/pyn-elite-fund/portfolio/" class="elementor-item" tabindex="-1">Portfolio</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5654"><a href="https://www.pyn.fi/en/pyn-elite-fund/responsible-investing/" class="elementor-item" tabindex="-1">Responsible Investing</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5539"><a href="https://www.pyn.fi/en/pyn-elite-fund/subscription/" class="elementor-item" tabindex="-1">Subscription</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5538"><a href="https://www.pyn.fi/en/pyn-elite-fund/redemption/" class="elementor-item" tabindex="-1">Redemption</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-811 current_page_item menu-item-5535"><a href="https://www.pyn.fi/en/pyn-elite-fund/documents/" aria-current="page" class="elementor-item elementor-item-active" tabindex="-1">Documents</a></li>
+</ul>			</nav>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				</header>
+				<div data-elementor-type="wp-page" data-elementor-id="811" class="elementor elementor-811" data-elementor-post-type="page">
+						<section class="elementor-section elementor-top-section elementor-element elementor-element-8c90235 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="8c90235" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-5c8d2c8" data-id="5c8d2c8" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-765c109 elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="765c109" data-element_type="widget" data-e-type="widget" data-widget_type="divider.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-divider">
+			<span class="elementor-divider-separator">
+						</span>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-016dae5 elementor-widget elementor-widget-heading" data-id="016dae5" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h3 class="elementor-heading-title elementor-size-default">PYN Elite Prospectus</h3>				</div>
+				</div>
+				<div class="elementor-element elementor-element-8298d83 elementor-widget elementor-widget-spacer" data-id="8298d83" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-spacer">
+			<div class="elementor-spacer-inner"></div>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-e2cdb74 elementor-widget elementor-widget-button" data-id="e2cdb74" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-xs" href="https://www.pyn.fi/wp-content/uploads/2026/11/PYN-Elite-Prospectus-28.10.2026-1.pdf" target="_blank">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Download (pdf)</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-cdcd0c1" data-id="cdcd0c1" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-2db1d8c elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="2db1d8c" data-element_type="widget" data-e-type="widget" data-widget_type="divider.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-divider">
+			<span class="elementor-divider-separator">
+						</span>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-c4e4b8c elementor-widget elementor-widget-heading" data-id="c4e4b8c" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h3 class="elementor-heading-title elementor-size-default">PYN Elite rules</h3>				</div>
+				</div>
+				<div class="elementor-element elementor-element-c24328b elementor-widget elementor-widget-spacer" data-id="c24328b" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-spacer">
+			<div class="elementor-spacer-inner"></div>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-19a1bdd elementor-widget elementor-widget-button" data-id="19a1bdd" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-xs" href="https://www.pyn.fi/wp-content/uploads/2026/03/PYN-Elite-rules-3-2026-1.pdf" target="_blank">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Download (pdf)</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-3277c31 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="3277c31" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-045cf93" data-id="045cf93" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-12aad28 elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="12aad28" data-element_type="widget" data-e-type="widget" data-widget_type="divider.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-divider">
+			<span class="elementor-divider-separator">
+						</span>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-8b716cf elementor-widget elementor-widget-heading" data-id="8b716cf" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h3 class="elementor-heading-title elementor-size-default">Key Information Document</h3>				</div>
+				</div>
+				<div class="elementor-element elementor-element-bcdc032 elementor-widget elementor-widget-spacer" data-id="bcdc032" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-spacer">
+			<div class="elementor-spacer-inner"></div>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-0b820f3 elementor-widget elementor-widget-button" data-id="0b820f3" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-xs" href="https://www.pyn.fi/wp-content/uploads/2026/11/PYN-A-PRIIPS-KID-ENG-20.11.2026-final.pdf" target="_blank">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Download (pdf)</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-6bdfdac" data-id="6bdfdac" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-a1ceca2 elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="a1ceca2" data-element_type="widget" data-e-type="widget" data-widget_type="divider.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-divider">
+			<span class="elementor-divider-separator">
+						</span>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-5568db4 elementor-widget elementor-widget-heading" data-id="5568db4" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h3 class="elementor-heading-title elementor-size-default">Subscription notice (Foreign Private Investor)</h3>				</div>
+				</div>
+				<div class="elementor-element elementor-element-b2ad77f elementor-widget elementor-widget-spacer" data-id="b2ad77f" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-spacer">
+			<div class="elementor-spacer-inner"></div>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-b21adea elementor-widget elementor-widget-button" data-id="b21adea" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-xs" href="https://www.pyn.fi/wp-content/uploads/2026/09/Subscription-Form-Foreign-Private-Investor_2026.pdf" target="_blank">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Download (pdf)</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-de23981 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="de23981" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-0391ac0" data-id="0391ac0" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-db40470 elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="db40470" data-element_type="widget" data-e-type="widget" data-widget_type="divider.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-divider">
+			<span class="elementor-divider-separator">
+						</span>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-6eec8f3 elementor-widget elementor-widget-heading" data-id="6eec8f3" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h3 class="elementor-heading-title elementor-size-default">Subscription notice (Non-Finnish Legal Entity)</h3>				</div>
+				</div>
+				<div class="elementor-element elementor-element-9f0f5e1 elementor-widget elementor-widget-spacer" data-id="9f0f5e1" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-spacer">
+			<div class="elementor-spacer-inner"></div>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-a88fe6e elementor-widget elementor-widget-button" data-id="a88fe6e" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-xs" href="https://www.pyn.fi/wp-content/uploads/2026/09/Subscription-Form-Non-Finnish-Legal-Entity_2026.pdf" target="_blank">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Download (pdf)</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-786e849" data-id="786e849" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-0fe8497 elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="0fe8497" data-element_type="widget" data-e-type="widget" data-widget_type="divider.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-divider">
+			<span class="elementor-divider-separator">
+						</span>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-2e5244b elementor-widget elementor-widget-heading" data-id="2e5244b" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h3 class="elementor-heading-title elementor-size-default">Redemption notice</h3>				</div>
+				</div>
+				<div class="elementor-element elementor-element-bb239b1 elementor-widget elementor-widget-spacer" data-id="bb239b1" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-spacer">
+			<div class="elementor-spacer-inner"></div>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-75dfaaa elementor-widget elementor-widget-button" data-id="75dfaaa" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-xs" href="https://www.pyn.fi/wp-content/uploads/2026/09/Redemption-Form_2026.pdf" target="_blank">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Download (pdf)</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-b060cdb elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="b060cdb" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-a4df0c6" data-id="a4df0c6" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-0aeeece elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="0aeeece" data-element_type="widget" data-e-type="widget" data-widget_type="divider.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-divider">
+			<span class="elementor-divider-separator">
+						</span>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-999de06 elementor-widget elementor-widget-heading" data-id="999de06" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h3 class="elementor-heading-title elementor-size-default">Customer information form – private customer</h3>				</div>
+				</div>
+				<div class="elementor-element elementor-element-43c124f elementor-widget elementor-widget-spacer" data-id="43c124f" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-spacer">
+			<div class="elementor-spacer-inner"></div>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-93771c0 elementor-widget elementor-widget-button" data-id="93771c0" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-xs" href="https://www.pyn.fi/wp-content/uploads/2026/09/Customer-Information-Form-Foreign-Private-Investor_1.pdf" target="_blank">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Download (pdf)</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-dd9d967" data-id="dd9d967" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-1edaf23 elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="1edaf23" data-element_type="widget" data-e-type="widget" data-widget_type="divider.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-divider">
+			<span class="elementor-divider-separator">
+						</span>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-4843771 elementor-widget elementor-widget-heading" data-id="4843771" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h3 class="elementor-heading-title elementor-size-default">Customer information form – legal entity</h3>				</div>
+				</div>
+				<div class="elementor-element elementor-element-2f7bccd elementor-widget elementor-widget-spacer" data-id="2f7bccd" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-spacer">
+			<div class="elementor-spacer-inner"></div>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-dc2f6b1 elementor-widget elementor-widget-button" data-id="dc2f6b1" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-xs" href="https://www.pyn.fi/wp-content/uploads/2026/09/Customer-Information-Form-Non-Finnish-Legal-Entity_1.pdf" target="_blank">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Download (pdf)</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-3bac364 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="3bac364" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-84a81fa" data-id="84a81fa" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-3ef1973 elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="3ef1973" data-element_type="widget" data-e-type="widget" data-widget_type="divider.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-divider">
+			<span class="elementor-divider-separator">
+						</span>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-99aaaa4 elementor-widget elementor-widget-heading" data-id="99aaaa4" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h3 class="elementor-heading-title elementor-size-default">A small book about investing</h3>				</div>
+				</div>
+				<div class="elementor-element elementor-element-0d51647 elementor-widget elementor-widget-spacer" data-id="0d51647" data-element_type="widget" data-e-type="widget" data-widget_type="spacer.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-spacer">
+			<div class="elementor-spacer-inner"></div>
+		</div>
+						</div>
+				</div>
+				<div class="elementor-element elementor-element-03272d4 elementor-widget elementor-widget-button" data-id="03272d4" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
+				<div class="elementor-widget-container">
+									<div class="elementor-button-wrapper">
+					<a class="elementor-button elementor-button-link elementor-size-xs" href="https://www.pyn.fi/wp-content/uploads/2023/08/EN_PYN_e.pdf" target="_blank">
+						<span class="elementor-button-content-wrapper">
+									<span class="elementor-button-text">Download (pdf)</span>
+					</span>
+					</a>
+				</div>
+								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-d8aa205 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="d8aa205" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-b31f83d" data-id="b31f83d" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap">
+							</div>
+		</div>
+					</div>
+		</section>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-2479cdc elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="2479cdc" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-6a7e81e" data-id="6a7e81e" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-997d07e elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="997d07e" data-element_type="widget" data-e-type="widget" data-widget_type="divider.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-divider">
+			<span class="elementor-divider-separator">
+						</span>
+		</div>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				</div>
+				<footer data-elementor-type="footer" data-elementor-id="5392" class="elementor elementor-5392 elementor-location-footer" data-elementor-post-type="elementor_library">
+					<section class="elementor-section elementor-top-section elementor-element elementor-element-9792c25 elementor-section-content-middle elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="9792c25" data-element_type="section" data-e-type="section">
+						<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-bc2bf96" data-id="bc2bf96" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-e2ae236 elementor-widget elementor-widget-heading" data-id="e2ae236" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h2 class="elementor-heading-title elementor-size-default">Newsletter</h2>				</div>
+				</div>
+				<div class="elementor-element elementor-element-b521dd1 elementor-widget elementor-widget-shortcode" data-id="b521dd1" data-element_type="widget" data-e-type="widget" data-widget_type="shortcode.default">
+				<div class="elementor-widget-container">
+							<div class="elementor-shortcode"><script>(function() {
+	window.mc4wp = window.mc4wp || {
+		listeners: [],
+		forms: {
+			on: function(evt, cb) {
+				window.mc4wp.listeners.push(
+					{
+						event   : evt,
+						callback: cb
+					}
+				);
+			}
+		}
+	}
+})();
+</script><!-- Mailchimp for WordPress v4.15.0 - https://wordpress.org/plugins/mailchimp-for-wp/ --><form id="mc4wp-form-1" class="mc4wp-form mc4wp-form-789" method="post" data-id="789" data-name="Newsletter" ><div class="mc4wp-form-fields"><div class="input-group mb-3">
+<input type="email" class="form-control" name="EMAIL" placeholder="Email" required />
+ <div class="input-group-append">	
+<input type="submit" class="btn btn-primary" value="Submit" />
+</div>
+</div>
+<div>By subscribing to our newsletter, you will receive a monthly overview of the fund and up-to-date fund reports from Vietnam.</div></div><label style="display: none !important;">Leave this field empty if you&#039;re human: <input type="text" name="_mc4wp_honeypot" value="" tabindex="-1" autocomplete="off" /></label><input type="hidden" name="_mc4wp_timestamp" value="1795953738" /><input type="hidden" name="_mc4wp_form_id" value="789" /><input type="hidden" name="_mc4wp_form_element_id" value="mc4wp-form-1" /><div class="mc4wp-response"></div></form><!-- / Mailchimp for WordPress Plugin --></div>
+						</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				<footer class="elementor-section elementor-top-section elementor-element elementor-element-3dd8a1a5 cpel-lv--yes elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="3dd8a1a5" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+							<div class="elementor-background-overlay"></div>
+							<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-20 elementor-top-column elementor-element elementor-element-289f4e21" data-id="289f4e21" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-13b2db8f elementor-widget elementor-widget-heading" data-id="13b2db8f" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h4 class="elementor-heading-title elementor-size-default">Company</h4>				</div>
+				</div>
+				<div class="elementor-element elementor-element-340606be elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="340606be" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="https://www.pyn.fi/en/">
+
+											<span class="elementor-icon-list-text">Frontpage</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="/en/about/">
+
+											<span class="elementor-icon-list-text">About us</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="/en/news/">
+
+											<span class="elementor-icon-list-text">News</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="/en/contact/">
+
+											<span class="elementor-icon-list-text">Contact</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-20 elementor-top-column elementor-element elementor-element-5c9fac54" data-id="5c9fac54" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-527782ac elementor-widget elementor-widget-heading" data-id="527782ac" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h4 class="elementor-heading-title elementor-size-default">Fund</h4>				</div>
+				</div>
+				<div class="elementor-element elementor-element-6cc417b1 elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="6cc417b1" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="/en/pyn-elite-fund/">
+
+											<span class="elementor-icon-list-text">PYN Elite</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="/en/pyn-elite-fund/performance/">
+
+											<span class="elementor-icon-list-text">Performance</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="/en/pyn-elite-fund/portfolio/">
+
+											<span class="elementor-icon-list-text">Portfolio</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-20 elementor-top-column elementor-element elementor-element-53d9bc6a" data-id="53d9bc6a" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-5558fc90 elementor-widget elementor-widget-heading" data-id="5558fc90" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h4 class="elementor-heading-title elementor-size-default">For Investors</h4>				</div>
+				</div>
+				<div class="elementor-element elementor-element-2bede44e elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="2bede44e" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="/en/pyn-elite-fund/subscription/">
+
+											<span class="elementor-icon-list-text">Subscription</span>
+											</a>
+									</li>
+								<li class="elementor-icon-list-item">
+											<a href="/en/pyn-elite-fund/redemption/">
+
+											<span class="elementor-icon-list-text">Redemption</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-20 elementor-top-column elementor-element elementor-element-6e34cb71" data-id="6e34cb71" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-1c2818e9 elementor-widget elementor-widget-heading" data-id="1c2818e9" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+				<div class="elementor-widget-container">
+					<h4 class="elementor-heading-title elementor-size-default">Documents</h4>				</div>
+				</div>
+				<div class="elementor-element elementor-element-1c029805 elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="1c029805" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
+				<div class="elementor-widget-container">
+							<ul class="elementor-icon-list-items">
+							<li class="elementor-icon-list-item">
+											<a href="/en/pyn-elite-fund/documents/">
+
+											<span class="elementor-icon-list-text">View all</span>
+											</a>
+									</li>
+						</ul>
+						</div>
+				</div>
+					</div>
+		</div>
+				<div class="elementor-column elementor-col-20 elementor-top-column elementor-element elementor-element-3428d126" data-id="3428d126" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-687e1d37 elementor-widget elementor-widget-image" data-id="687e1d37" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+				<div class="elementor-widget-container">
+															<img width="600" height="138" src="https://www.pyn.fi/wp-content/uploads/2023/06/PYN_logo.webp" class="attachment-full size-full wp-image-5775" alt="" srcset="https://www.pyn.fi/wp-content/uploads/2023/06/PYN_logo.webp 600w, https://www.pyn.fi/wp-content/uploads/2023/06/PYN_logo-300x69.webp 300w, https://www.pyn.fi/wp-content/uploads/2023/06/elementor/thumbs/PYN_logo-qfcqncjyaumrv4ry2tdaxt3hx3zrfdv3fcu85k0b2o.webp 170w" sizes="(max-width: 600px) 100vw, 600px" />															</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</footer>
+				<section class="elementor-section elementor-top-section elementor-element elementor-element-2bcc5519 cpel-lv--yes elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="2bcc5519" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+							<div class="elementor-background-overlay"></div>
+							<div class="elementor-container elementor-column-gap-default">
+					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-27d08fe3" data-id="27d08fe3" data-element_type="column" data-e-type="column">
+			<div class="elementor-widget-wrap elementor-element-populated">
+						<div class="elementor-element elementor-element-105ef36a elementor-widget elementor-widget-text-editor" data-id="105ef36a" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<p>PYN Fund Management Ltd | Annankatu 31-33 C 45, 00100 Helsinki FINLAND | Tel +358-9-270 70400 | Fax +358-9-270 70409 | Business ID: 0665275-5</p>								</div>
+				</div>
+				<div class="elementor-element elementor-element-24543aaf elementor-widget elementor-widget-text-editor" data-id="24543aaf" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									PYN Elite Erikoissijoitusrahasto, PYN Elite, Erikoissijoitusrahasto Elite and Elite Fund are registered trademarks of PYN Fund Management Ltd.								</div>
+				</div>
+				<div class="elementor-element elementor-element-43178e18 elementor-widget elementor-widget-text-editor" data-id="43178e18" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									All rights reserved © 2026 PYN Fund Management Ltd.								</div>
+				</div>
+				<div class="elementor-element elementor-element-2b483f5e elementor-widget elementor-widget-text-editor" data-id="2b483f5e" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+				<div class="elementor-widget-container">
+									<a class="cky-banner-element" href="#">Cookie settings</a> |
+<a href="/en/terms-and-conditions/">Terms and conditions</a> |
+<a href="/en/data-protection/">Data Protection</a>								</div>
+				</div>
+					</div>
+		</div>
+					</div>
+		</section>
+				</footer>
+		
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/onepress/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script>(function() {function maybePrefixUrlField () {
+  const value = this.value.trim()
+  if (value !== '' && value.indexOf('http') !== 0) {
+    this.value = 'http://' + value
+  }
+}
+
+const urlFields = document.querySelectorAll('.mc4wp-form input[type="url"]')
+for (let j = 0; j < urlFields.length; j++) {
+  urlFields[j].addEventListener('blur', maybePrefixUrlField)
+}
+})();</script>			<script>
+				( () => {
+					const lazyloadRunObserver = () => {
+						const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+						const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+							entries.forEach( ( entry ) => {
+								if ( entry.isIntersecting ) {
+									let lazyloadBackground = entry.target;
+									if( lazyloadBackground ) {
+										lazyloadBackground.classList.add( 'e-lazyloaded' );
+									}
+									lazyloadBackgroundObserver.unobserve( entry.target );
+								}
+							});
+						}, { rootMargin: '200px 0px 200px 0px' } );
+						lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+							lazyloadBackgroundObserver.observe( lazyloadBackground );
+						} );
+					};
+					const events = [
+						'DOMContentLoaded',
+						'elementor/lazyload/observe',
+					];
+					events.forEach( ( event ) => {
+						document.addEventListener( event, lazyloadRunObserver );
+					} );
+				} )();
+			</script>
+			<link rel='stylesheet' id='pyn-nav-css' href='https://www.pyn.fi/wp-content/plugins/pyn-nav-chart/css/nav-chart.css?ver=0.1.0' media='all' />
+<script id="pll_cookie_script-js-after">
+(function() {
+				var expirationDate = new Date();
+				expirationDate.setTime( expirationDate.getTime() + 31536000 * 1000 );
+				document.cookie = "pll_language=en; expires=" + expirationDate.toUTCString() + "; path=/; secure; SameSite=Lax";
+			}());
+
+//# sourceURL=pll_cookie_script-js-after
+</script>
+<script id="onepress-lightgallery-js" src="https://www.pyn.fi/wp-content/themes/onepress/assets/frontend/lightgallery.minified.js?ver=2d80fbb9c9931a848a9a"></script>
+<script id="onepress-gallery-carousel-js" src="https://www.pyn.fi/wp-content/themes/onepress/assets/frontend/gallery-carousel.minified.js?ver=6194ad820732fc734e04"></script>
+<script id="onepress-theme-js-extra">
+var onepress_js_settings = {"onepress_disable_animation":"","onepress_disable_sticky_header":"0","onepress_vertical_align_menu":"1","hero_animation":"flipInX","hero_speed":"5000","hero_fade":"750","submenu_width":"0","hero_duration":"5000","hero_disable_preload":"","disabled_google_font":"","is_home":"","gallery_enable":"1","is_rtl":"","parallax_speed":"0.5"};
+//# sourceURL=onepress-theme-js-extra
+</script>
+<script id="onepress-theme-js" src="https://www.pyn.fi/wp-content/themes/onepress/assets/frontend/theme.minified.js?ver=e7d4e8d10524e6253d22"></script>
+<script id="elementor-webpack-runtime-js" src="https://www.pyn.fi/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=4.4.2"></script>
+<script id="elementor-frontend-modules-js" src="https://www.pyn.fi/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=4.4.2"></script>
+<script id="jquery-ui-core-js-before">
+jQuery.uiBackCompat = true;
+//# sourceURL=jquery-ui-core-js-before
+</script>
+<script id="jquery-ui-core-js" src="https://www.pyn.fi/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2"></script>
+<script id="elementor-frontend-js-before">
+var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Share on Facebook","shareOnX":"Share on X","pinIt":"Pin it","download":"Download","downloadImage":"Download image","fullscreen":"Fullscreen","zoom":"Zoom","share":"Share","playVideo":"Play Video","previous":"Previous","next":"Next","close":"Close","a11yCarouselPrevSlideMessage":"Previous slide","a11yCarouselNextSlideMessage":"Next slide","a11yCarouselFirstSlideMessage":"This is the first slide","a11yCarouselLastSlideMessage":"This is the last slide","a11yCarouselPaginationBulletMessage":"Go to slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},"hasCustomBreakpoints":false},"version":"4.4.2","is_static":false,"experimentalFeatures":{"additional_custom_breakpoints":true,"theme_builder_v2":true,"e_mcp_revision_snapshots":true,"import-export-customization":true,"e_pro_atomic_form":true,"e_pro_collection_loop":true},"urls":{"assets":"https:\/\/www.pyn.fi\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"https:\/\/www.pyn.fi\/wp-admin\/admin-ajax.php","uploadUrl":"https:\/\/www.pyn.fi\/wp-content\/uploads"},"nonces":{"floatingButtonsClickTracking":"0c3074c2e7","atomicFormsSendForm":"52d0e4a9b9"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"body_background_background":"classic","active_breakpoints":["viewport_mobile","viewport_tablet"],"lightbox_title_src":"title","lightbox_description_src":"description"},"post":{"id":811,"title":"Documents%20-%20PYN","excerpt":"","featuredImage":"https:\/\/www.pyn.fi\/wp-content\/uploads\/2019\/01\/hero8-2-1024x432.jpg"}};
+//# sourceURL=elementor-frontend-js-before
+</script>
+<script id="elementor-frontend-js" src="https://www.pyn.fi/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=4.4.2"></script>
+<script id="smartmenus-js" src="https://www.pyn.fi/wp-content/plugins/elementor-pro/assets/lib/smartmenus/jquery.smartmenus.min.js?ver=1.2.1"></script>
+<script id="e-sticky-js" src="https://www.pyn.fi/wp-content/plugins/elementor-pro/assets/lib/sticky/jquery.sticky.min.js?ver=4.4.2"></script>
+<script id="onepress-plus-slider-js" src="https://www.pyn.fi/wp-content/plugins/onepress-plus/build/js/slider.js?ver=083d4178d263ba843f61"></script>
+<script id="onepress-plus-js-extra">
+var OnePress_Plus = {"ajax_url":"https://www.pyn.fi/wp-admin/admin-ajax.php","browser_warning":" Your browser does not support the video tag. I suggest you upgrade your browser."};
+//# sourceURL=onepress-plus-js-extra
+</script>
+<script id="onepress-plus-js" src="https://www.pyn.fi/wp-content/plugins/onepress-plus/build/js/main.js?ver=4f807eee3290d9ee6e96"></script>
+<script id="pyn-echarts-js" src="https://www.pyn.fi/wp-content/plugins/pyn-nav-chart/js/echarts-pyn.min.js?ver=5.6.0"></script>
+<script id="pyn-nav-js-extra">
+var PYN_NAV = {"rest":"https://www.pyn.fi/wp-json/pyn/v1","locale":"fi-FI"};
+//# sourceURL=pyn-nav-js-extra
+</script>
+<script id="pyn-nav-js" src="https://www.pyn.fi/wp-content/plugins/pyn-nav-chart/js/nav-chart.js?ver=0.1.0"></script>
+<script id="mc4wp-forms-api-js" defer src="https://www.pyn.fi/wp-content/plugins/mailchimp-for-wp/assets/js/forms.js?ver=4.15.0"></script>
+<script id="wp-hooks-js" src="https://www.pyn.fi/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://www.pyn.fi/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="elementor-pro-frontend-js-before">
+var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/www.pyn.fi\/wp-admin\/admin-ajax.php","nonce":"138cf4487a","urls":{"assets":"https:\/\/www.pyn.fi\/wp-content\/plugins\/elementor-pro\/assets\/","rest":"https:\/\/www.pyn.fi\/wp-json\/"},"settings":{"lazy_load_background_images":true},"popup":{"hasPopUps":true},"shareButtonsNetworks":{"facebook":{"title":"Facebook","has_counter":true},"twitter":{"title":"Twitter"},"linkedin":{"title":"LinkedIn","has_counter":true},"pinterest":{"title":"Pinterest","has_counter":true},"reddit":{"title":"Reddit","has_counter":true},"vk":{"title":"VK","has_counter":true},"odnoklassniki":{"title":"OK","has_counter":true},"tumblr":{"title":"Tumblr"},"digg":{"title":"Digg"},"skype":{"title":"Skype"},"stumbleupon":{"title":"StumbleUpon","has_counter":true},"mix":{"title":"Mix"},"telegram":{"title":"Telegram"},"pocket":{"title":"Pocket","has_counter":true},"xing":{"title":"XING","has_counter":true},"whatsapp":{"title":"WhatsApp"},"email":{"title":"Email"},"print":{"title":"Print"},"x-twitter":{"title":"X"},"threads":{"title":"Threads"}},"facebook_sdk":{"lang":"en_US","app_id":""},"lottie":{"defaultAnimationUrl":"https:\/\/www.pyn.fi\/wp-content\/plugins\/elementor-pro\/modules\/lottie\/assets\/animations\/default.json"}};
+//# sourceURL=elementor-pro-frontend-js-before
+</script>
+<script id="elementor-pro-frontend-js" src="https://www.pyn.fi/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=4.4.2"></script>
+<script id="pro-elements-handlers-js" src="https://www.pyn.fi/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min.js?ver=4.4.2"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://www.pyn.fi/wp-includes/js/wp-emoji-release.min.js?ver=7.1.5"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://www.pyn.fi/wp-includes/js/wp-emoji-loader.min.js
+</script>
+
+</body>
+</html>

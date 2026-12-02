@@ -1,0 +1,514 @@
+The official text of this Circular is the Vietnamese version. This English translation is for 
+reference only and has no legal effect for compliance or enforcement purposes. 
+ 
+MINISTRY OF FINANCE 
+ 
+ 
+SOCIALIST REPUBLIC OF VIETNAM 
+Independence - Freedom - Happiness 
+ 
+No: 68/2024/TT-BTC 
+Hanoi, September 18, 2024 
+  
+CIRCULAR 
+Amending and supplementing several Articles of the Circulars regulating 
+securities transactions via the securities trading system; clearing and 
+settlement of securities transactions; activities of securities companies; and 
+information disclosure on the securities market 
+ 
+Pursuant to the Law on Securities dated November 26, 2019; 
+Pursuant to the Government's Decree No.155/2020/ND-CP dated 
+December 31, 2020 guiding several articles of the Law on Securities; 
+Pursuant to the Government’s Decree No. 14/2023/ND-CP dated April 
+20, 2023 defining functions, tasks, jurisdiction, and organizational structure 
+of the Ministry of Finance of Vietnam; 
+ At the request of the Chairperson of the State Securities Commission of 
+Vietnam; 
+The Minister of Finance hereby promulgates the Circular amending 
+and supplementing several articles of the Circulars regulating securities 
+transactions via the securities trading system; clearing and settlement of 
+securities transactions; activities of securities companies; and information 
+disclosure on the securities market. 
+ 
+Article 1. Amending and supplementing several articles of the 
+Circular No. 120/2020/TT-BTC dated December 31, 2020 of the Minister 
+of Finance regulating the trading of listed and registered-for-trading 
+shares, fund certificates, corporate bonds, and covered warrants listed on 
+the securities trading system (hereinafter referred to as Circular No. 
+120/2020/TT-BTC) 
+1. Amend and supplement point a, clause 1, Article 7 as follows:  
+“a) Investors shall have sufficient funds available when placing an 
+order to purchase securities, except for the following cases: 
+-  Investors trading on margin as stipulated in Article 9 of this Circular; 
+- Organizations, established under foreign laws and trading on the 
+Vietnamese securities market (hereinafter referred to as foreign institutional 
+investors), that purchase shares under the manner as stipulated in Article 9a of 
+this Circular.” 
+2. Supplement Article 9a after Article 9 as follows: 
+
+2 
+ 
+"Article 9a. Share purchase of foreign institutional investors 
+exempted from sufficient funds requirements 
+1. Securities company shall assess the settlement risk of foreign 
+institutional investor to determine the required funds for placing share 
+purchase orders (if applicable) based on agreement between the securities 
+company and the foreign institutional investor or the authorized representative 
+of the foreign institutional investor. 
+2. In cases where a foreign institutional investor fails to make full 
+payment for the share purchase, the settlement obligation for the failed 
+transaction shall be transferred to the securities company where the foreign 
+institutional investor placed the order via the securities company’s proprietary 
+trading account, except as stipulated in clause 5 of this Article. 
+3. Securities companies may transfer the ownership of the shares 
+credited to their proprietary trading accounts outside the securities trading 
+system as stipulated in point q1 clause 2 Article 6 of the Minister of Finance’s 
+Circular No. 119/2020/TT-BTC dated December 31, 2020 regulating the 
+registration, depository, clearing, and settlement of securities, or sell the shares 
+by put-through method via the securities trading system to foreign institutional 
+investors who failed to make full payment for the shares purchase as stipulated 
+in clause 2 of this Article, no later than the trading day following the date that 
+the shares are credited into the proprietary trading account of the securities 
+company, provided that the transfer of shares complies with the maximum 
+foreign ownership ratio limit in accordance with laws and regulations. 
+Financial gains, losses and other expenses arising from transactions as 
+stipulated in clauses 2 and 3 of this Article shall be allocated based on 
+agreement between the securities company and the foreign institutional 
+investor or the authorized representative of the foreign institutional investor. 
+4. In the event that transactions stipulated in clause 3 of this Article is 
+not carried out, the securities company shall sell the number of shares credited 
+to their proprietary trading accounts via the securities trading system. 
+Financial gains, losses and other expenses arising from transactions as 
+stipulated in clauses 2 and 4 of this Article shall be allocated based on 
+agreement between the securities company and the foreign institutional 
+investor or the authorized representative of the foreign institutional investor. 
+5. The custodian bank where the foreign institutional investor holds a 
+securities depository account shall be responsible for the payment of failed 
+transactions and incurred costs (if any) in the event that the custodian bank 
+provides inaccurate verification of the foreign institutional investor's deposit 
+balance, resulting in settlement failure of share purchase transactions.” 
+Article 2. Amending and supplementing several articles of the 
+Circular No. 119/2020/TT-BTC dated December 31, 2020 of the Minister 
+of Finance regulating the registration, depository, clearing, and 
+
+3 
+ 
+settlement of securities (hereinafter referred to as Circular No. 
+119/2020/TT-BTC) 
+1. Supplement point q1 after point q clause 2 Article 6 as follows:  
+“q1) Transfer ownership of the shares credited to the proprietary 
+trading account of the securities company as stipulated in clause 2 Article 35a 
+of this Circular to the account of the foreign institutional investor in the event 
+that put-through transaction via the securities trading system as stipulated in 
+clause 3 Article 9a of Circular No. 120/2020/TT-BTC is unprocessable on the 
+date of ownership transfer due to the daily share price limits or minimum 
+share volume of the stock exchanges.” 
+2. Supplement Article 35a after Article 35 as follows:  
+“Article 35a. Settlement for share purchase transactions by foreign 
+institutional investors stipulated in Article 9a of Circular No. 
+120/2020/TT-BTC 
+1. Foreign institutional investors shall have sufficient funds deposited 
+in their account no later than the time that custodian members are required to 
+settle securities transactions. The clearing and settlement of share purchase 
+transactions shall comply with the laws, regulations, and the regulations of the 
+Vietnam Securities Depository and Clearing Corporation. 
+2. In the event that a foreign institutional investor fails to settle the 
+transaction as stipulated in clause 2 of Article 9a of Circular No. 
+120/2020/TT-BTC, the Vietnam Securities Depository and Clearing 
+Corporation shall transfer the settlement obligation to the securities company, 
+where the investor placed the share purchase order (via the proprietary trading 
+account of the securities company) on the payment date, based on the 
+following notifications:  
+a) In cases where the foreign institutional investor holds a depository 
+account with the securities company, the securities company shall notify the 
+Vietnam Securities Depository and Clearing Corporation of the investor's 
+settlement failure for share purchase and request the transfer of settlement 
+obligation to the securities company.  
+b) In cases where the foreign institutional investor holds a depository 
+account with the custodian bank, the custodian bank shall notify the Vietnam 
+Securities Depository and Clearing Corporation of the investor's settlement 
+failure for share purchase and the custodian bank’s rejection of the 
+settlement." 
+3. The securities company shall maintain sufficient funds to settle 
+transactions stipulated in clause 2 of this Article. The securities company shall 
+be subject to penalties according to laws, regulations, and the regulations of 
+the Vietnam Securities Depository and Clearing Corporation in case of failure 
+to fulfill settlement obligations as specified under clause 2 of this Article.” 
+
+4 
+ 
+Article 3. Amending and supplementing several Articles of the 
+Circular No. 121/2020/TT-BTC dated December 31, 2020 of the Minister 
+of Finance regulating the operation of securities companies (hereinafter 
+referred to as Circular No. 121/2020/TT-BTC) 
+1. Amend clause 8 Article 16 as follows: 
+“8. In cases where the client holds a depository account with a 
+custodian member who is not a trading member, trading member and 
+custodian member shall sign an agreement specifying their respective 
+obligations, ensuring the trading member is responsible for executing trading 
+orders, while the custodian member is responsible for verifying cash and 
+securities balances of the client, and the trading member, the custodian 
+member are responsible for settling the transaction according to the law. 
+In cases where a trading member accepts share purchase orders as 
+stipulated in Article 9a of Circular No. 120/2020/TT-BTC, by the end of the 
+trading day, the trading member shall notify the custodian member where the 
+foreign institutional investor holds a depository account, with detailed 
+information about the share purchase orders, to facilitate the coordination of 
+securities transaction settlement in accordance with securities law and 
+regulations, and the regulations of the Vietnam Securities Depository and 
+Clearing Corporation.” 
+2. Supplement clauses 9 and 10 after clause 8 Article 16 as follows: 
+“9. Securities companies, when accepting share purchase orders as 
+stipulated in Article 9a of Circular No. 120/2020/TT-BTC, shall comply with 
+the following:  
+a) Limits on accepting share purchase orders as stipulated in clause 10 
+of this Article;  
+b) Not accepting purchase orders for shares issued by the securities 
+company itself;  
+c) Not accepting purchase orders for shares issued by the parent 
+company of the securities company. In cases where the subsidiaries of the 
+parent company of the securities company own shares issued by the securities 
+company, the securities company shall not accept purchase orders for the 
+shares issued by those subsidiaries. 
+10. Securities companies shall determine the limit for accepting share 
+purchase orders that are exempt from sufficient funds requirements at the 
+beginning of the trading day and retain records and information on the 
+calculation of such limit. The limit for accepting share purchase orders is 
+determined as follows: 
+- The limit for accepting share purchase orders is the sum of cash 
+equivalents, but shall not exceed the difference between twice the 
+shareholders’ equity of the securities company and the outstanding margin 
+loan balance; 
+
+5 
+ 
+- Cash equivalents include cash in funds; bank deposits, government 
+debt instruments, and certificates of deposit, which are not used as collaterals 
+for financial obligations; available overdraft limits; payment guarantee limits 
+(if any) issued by domestic and foreign credit institutions; pending proceeds 
+from proprietary trading; receivables from the advances for listed or registered-
+for-trading securities sale; and funds deposited by foreign institutional investors 
+as stipulated in clause 1 Article 9a of Circular No. 120/2020/TT-BTC for the 
+share purchase transactions by the securities company; 
+- Shareholders’ equity of the securities company shall be determined 
+based on the quarterly financial statements for the nearest period preceding 
+the calculation date. In cases where the securities company is a parent 
+company, the shareholders’ equity shall be determined based on the 
+consolidated quarterly financial statements, excluding the interests of non-
+controlling shareholders.” 
+3. Supplement clause 7 after clause 6 Article 28 as follows: 
+“7. In case of non-compliance with the investment limit stipulated in 
+clause 4 of this Article due to the securities company executing transaction as 
+stipulated in clause 2 Article 9a of Circular No. 120/2020/TT-BTC, the 
+securities company shall not accept further share purchase orders that are 
+exempt from sufficient funds requirements until compliance with the 
+investment limit is re-attained and shall take necessary measures to comply 
+with the investment limit within a maximum period of one year." 
+Article 4. Amending and supplementing several articles of the 
+Circular No. 96/2020/TT-BTC dated November 16, 2020 of the Minister 
+of Finance guiding information disclosure on the securities market 
+(hereinafter referred to as Circular No. 96/2020/TT-BTC) 
+1. Amend and supplement Article 5 as follows: 
+"Article 5. Language of information disclosure on the securities 
+market 
+1. The language of information disclosure on the securities market is 
+Vietnamese. Listed companies, public companies, Stock Exchanges, and the 
+Vietnam Securities Depository and Clearing Corporation shall simultaneously 
+disclose information in Vietnamese and English as stipulated in clauses 2 and 
+3 of this Article. The content of English disclosures shall be consistent with 
+the content of the Vietnamese disclosures. In cases of discrepancies, the 
+Vietnamese version of the information shall prevail. 
+2. Listed companies and public companies shall disclose information 
+simultaneously in English according to the following timeline:  
+a) Listed companies and large-scale public companies shall disclose 
+periodic information simultaneously in English from January 1, 2025.  
+
+6 
+ 
+b) Listed companies and large-scale public companies shall disclose ad 
+hoc information, information upon request, and disclosures on other activities 
+of public companies, simultaneously in English from January 1, 2026. 
+c) Public companies, which are not falling under the categories 
+specified in point a and point b of this clause, shall disclose periodic 
+information simultaneously in English from January 1, 2027.  
+d) Public companies, which are not falling under the categories 
+specified in point a and point b of this clause, shall disclose ad hoc 
+information, information upon request, and disclosures on other activities of 
+public companies, simultaneously in English from January 1, 2028. 
+3. The Stock Exchanges, the Vietnam Securities Depository and Clearing 
+Corporation shall disclose information in both Vietnamese and English.” 
+2. Supplement clause 8 after clause 7 Article 25 as follows: 
+"8. In cases where the foreign institutional investor fails to re-purchase 
+shares as stipulated in clause 3 Article 9a of Circular No. 120/2020/TT-BTC, 
+the securities company, where the foreign institutional investor places the 
+trading order, shall disclose information on the information disclosure 
+platforms of the State Securities Commission, the Stock Exchange, and the 
+Vietnam Securities Depository and Clearing Corporation, and simultaneously 
+disclose information on the securities company’s website regarding the 
+transaction of the foreign institutional investor, using the form prescribed in 
+Appendix XVII issued with this Circular, within 24 hours from the time the 
+foreign institutional investor failed to repurchase shares in accordance with 
+the regulations." 
+3. Amend and supplement point a clause 1 Article 33 as follows: 
+"a) No later than 03 working days prior to the scheduled trading date, 
+insiders and related parties shall disclose information regarding the intended 
+transaction using the form prescribed in Appendix XIII or Appendix XIV of 
+this Circular, except for cases where the securities company itself, as the 
+related party of the listed company’s insiders or of the registered-for-trading 
+company’s insiders, executes transaction as stipulated in clause 2, Article 35a 
+of Circular No. 119/2020/TT-BTC. 
+In cases where transactions are conducted as stipulated in clause 4 Article 
+9a of Circular No. 120/2020/TT-BTC, transactions settled within 04 working 
+days from the day shares are credited to the propriety account of security 
+companies shall be exempted from information disclosure." 
+4. Supplement clause 8 after clause 7 Article 33 as follows: 
+"8. In the event that the securities company itself is a related party of 
+insiders of the listed or registered-for-trading company, the securities 
+company shall disclose such information, report to the State Securities 
+Commission and the Stock Exchange and notify the listed or registered-for-
+trading company when the transaction value at par in one day is equal to or 
+
+7 
+ 
+exceeds 50 million Vietnamese Dong, or when the transaction value at par in 
+one month is equal to or exceeds 200 million Vietnamese Dong, including 
+cases of transferring ownership rights outside the securities trading system, 
+using the form prescribed in Appendix XVII of this Circular, within 24 hours 
+from the following events: 
+a) Settlement of transaction as stipulated in clause 2, Article 35a of 
+Circular No. 119/2020/TT-BTC. 
+b) Sale of shares as stipulated in clause 3 and clause 4, Article 9a of 
+Circular No. 120/2020/TT-BTC." 
+5. Supplement Appendixes XVII and XVIII after Appendix XVI. 
+Article 5. Implementation  
+1. This Circular takes effect from the date of November 02, 2024.  
+2. The Vietnam Securities Depository and Clearing Corporation shall 
+facilitate the clearing and settlement of securities transactions, manage and 
+utilize the settlement fund as stipulated in Article 35a and clause 3 Article 45 
+of Circular No. 119/2020/TT-BTC until the Central Counterparty mechanism 
+is officially implemented. 
+3. The State Securities Commission, the Vietnam Stock Exchange, the 
+Hanoi Stock Exchange, the Ho Chi Minh City Stock Exchange, the Vietnam 
+Securities Depository and Clearing Corporation, securities companies, 
+depository members, and other relevant organizations and individuals shall be 
+obliged to implement this Circular./. 
+ Recipients: 
+- Central Secretariat Committee of the Party; 
+- Prime Minister and Deputy Ministers; 
+- Office of the Party Central Committee and Party 
+Committees; 
+- Office of the General Secretary; 
+- Office of the Government; 
+- Office of the National Assembly; 
+- Office of the President; 
+- Central Committee of Viet Nam Fatherland Front; 
+- Ethnic Council and National Assembly Committees; 
+- Ministries, Ministerial agencies, Governmental agencies; 
+- Supreme People's Court; 
+- Supreme People's Procuracy; 
+- State Audit; 
+- Central agencies of unions 
+- People’s Council, People's Committees of provinces and 
+centrally run cities; 
+- The Department of Legal normative document (Ministry 
+of Justice); 
+- Vietnam Chamber of Commerce and Industry; 
+- Gazette; Portal of the Office of the Government;  
+- Portal of the Ministry of Finance;  
+- Portal of the State Securities Commission; 
+- Archive: Clerical section, SSC (     copies). 
+             FOR THE MINISTER 
+DEPUTY MINISTER 
+(Signed) 
+ 
+ 
+ 
+ 
+Nguyen Duc Chi 
+
+The official text of this Circular is the Vietnamese version. This English translation is for 
+reference only and has no legal effect for compliance or enforcement purposes. 
+ 
+Appendix XVII 
+REPORT ON THE PAYMENT FOR STOCK PURCHASE TRANSACTIONS 
+WITHOUT SUFFICIENT FUNDS AT THE TIME OF ORDER PLACEMENT 
+BY FOREIGN INSTITUTIONAL INVESTORS  
+   (Attached to the Minister of Finance’s Circular No. 68/2024/TT-BTC dated 
+September 18, 2024) 
+ 
+SECURITIES COMPANY NAME 
+SOCIALIST REPUBLIC OF VIETNAM 
+Independence - Freedom - Happiness 
+No.: .../BC- 
+......., [month][date], [year] 
+ 
+REPORT 
+Regarding the payment for share purchase transactions without sufficient 
+funds at the time of order placement by foreign institutional investors 
+ 
+To: 
+ 
+ 
+- The State Securities Commission; 
+- [Name] Stock Exchange; 
+- Vietnam Securities Depository and Clearing Corporation. 
+ 
+[Securities Company name] report on the failure of foreign institutional 
+investor to repurchase shares as stipulated in clause 3 Article 9a of Circular No. 
+120/2020/TT-BTC as follows: 
+1. Information about the foreign institutional investor 
+- Name of the company: 
+- Country: 
+- Number of the Business Registration Certificate or equivalent legal 
+documents, date of issue, place of issue: 
+- Address of head office: 
+- Authorized representative: 
+- Securities trading account: 
+- Securities depository account: 
+2. Date of placing the transaction order: 
+3. Detailed information 
+ 
+
+2 
+ 
+No. Stock 
+Symbol 
+Detailed Information 
+1 
+ 
+Total number of matched shares: 
+.....(Shares) 
+Total value of matched shares: 
+.....(million Vietnamese Dong) 
+Portion 
+paid by 
+the 
+investor 
+Portion paid 
+by the 
+securities 
+company  
+Portion 
+not paid 
+Portion 
+paid by 
+the 
+investor 
+Portion paid 
+by the 
+securities 
+company  
+Portion 
+not paid  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Data as of the trading day following the payment date, as stipulated by the Vietnam Securities 
+Depository and Clearing Corporation, for the transaction placed on the date mentioned in 
+section 2. 
+ 
+PREPARER 
+(Signature, full name) 
+ 
+HEAD OF INTERNAL 
+CONTROL  
+(Signature, full name) 
+ 
+(GENERAL) DIRECTOR  
+(Signature, full name, seal) 
+ 
+
+The official text of this Circular is the Vietnamese version. This English translation is for 
+reference only and has no legal effect for compliance or enforcement purposes. 
+ 
+Appendix XVIII 
+RESULTS OF SHARE TRANSACTIONS BY THE SECURITIES COMPANY, 
+AS THE RELATED PARTY OF THE LISTED COMPANY’S INSIDERS 
+OR OF THE REGISTERED-FOR-TRADING COMPANY’S INSIDERS, 
+UNDER THE MANNER AS STIPULATED IN ARTICLE 9A OF 
+CIRCULAR NO. 120/2020/TT-BTC 
+ (Attached to the Minister of Finance’s Circular No 68/2024/TT-BTC   dated 
+September 18, 2024) 
+ 
+SECURITIES COMPANY NAME 
+SOCIALIST REPUBLIC OF VIETNAM 
+Independence - Freedom - Happiness 
+No.: .../BC- 
+......., [month][date], [year] 
+ 
+REPORT  
+Results of share transactions by the securities company, as the related party 
+of the listed company’s insiders or of the registered-for-trading company’s 
+insiders, under the manner as stipulated in Article 9a of  
+Circular No. 120/2020/TT-BTC 
+ 
+To:  
+- The State Securities Commission; 
+- [Name] Stock Exchange. 
+ 
+- Name of securities company: 
+- Address of head office: 
+- Telephone number:               Fax number:                       Email: 
+- Charter capital: 
+- Stock symbol: 
+1. Information about the foreign institutional investor that failed to settle 
+the transaction: 
+- Name of the company: 
+- Country: 
+- Number of Business Registration Certificate, Operation License, or 
+equivalent legal documents, date of issue, place of issue: 
+- Address of head office: 
+- Telephone number:            Fax number:               Email: Website: 
+2. Stock name/trading stock symbol: 
+3. Number of shares traded: 
+4. Value of executed transactions (calculated based on par value): 
+
+2 
+ 
+5. Information about the insider of the listed company or registered-for-
+trading company 
+a) Insiders who are Vietnamese citizens, individuals of Vietnamese origin 
+residing in Vietnam without determined nationality 
+- Full birth name, including given name, middle name, and family name: 
+- Date of birth: 
+- Personal identification number: 
+- Contact phone number:  
+ Fax number:  
+ 
+Email:  
+- Current position at the listed company, registered-for-trading company: 
+- Relationship between the securities company and the insider: 
+- Quantity and percentage of shares held by the insider (if any): 
+b) Insiders not falling under point a of this section: 
+- Full name (as per Passport): 
+- Passport Number: 
+- Nationality: 
+- Permanent address: 
+- Contact phone number:  
+ Fax number: 
+ 
+ Email: 
+- Current position at the listed company, registered-for-trading company: 
+- Relationship between the securities company and the insider: 
+6. Quantity and percentage of shares held by the securities company 
+before the transaction is executed: 
+7. Quantity and percentage of shares held by the securities company after 
+the transaction is executed: 
+8. Transaction period: from the date of ... to the date of …. 
+ 
+Recipients: 
+- As above, 
+- Listed company, registered-for-
+trading company; 
+- Archive: Clerical section, ..... 
+LEGAL REPRESENTATIVE OF THE 
+COMPANY 
+(Signature, full name, seal) 
+ 

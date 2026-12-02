@@ -1,0 +1,31 @@
+import sys, io
+sys.stdout.reconfigure(encoding="utf-8")
+
+MD = []
+A = MD.append
+
+A("# Domestic HOSE-listed Vietnam Equity ETFs — fees, returns, tracking, liquidity, holdings")
+A("")
+A("**Scope:** 12 ETFs listed on HOSE that track a Vietnam equity index. **As-of:** 31 October 2026 for AMC NAV data; 27–28 November 2026 for live HOSE/VCI trading data. **Prepared:** 30 November 2026 (UTC+7). Off-shore ETFs (VNM, XFVT, Fubon 00885, ACE VN30), active open-end funds and broker APIs are out of scope and belong to the companion briefs.")
+A("")
+A("## 1. Method and evidence limits")
+A("")
+A("Every number below comes from a machine-extracted AMC document, an official HOSE filing, or a dated market-data page. Facts are labelled as follows.")
+A("")
+A("| Label | Meaning in this file |")
+A("| --- | --- |")
+A("| VERIFIED | Read directly in an AMC monthly report, factsheet or HOSE/official document, with URL and date |")
+A("| PARTIAL | Read in a document that is dated or complete only for some fields |")
+A("| CLAIMED | Issuer marketing or aggregator page without a dated primary document behind the cell |")
+A("| NOT FOUND | Searched and not published in an accessible text source |")
+A("")
+A("Extraction: PDFs were downloaded and their tables rebuilt from text coordinates (PyMuPDF). Where an AMC filed an image-only scan, the pages were rendered at 300 dpi and OCR'd with the Windows OCR engine; OCR digits were cross-checked against a second source before use. Trading data (price, session volume, bid-ask, spread) comes from etf.com.vn, which republishes HOSE/VCI session data; ADTV is the **median of the last 10 sessions to 27/11/2026**, computed here as session volume x price, not an issuer figure.")
+A("")
+A("Two limits matter for reading the table. First, TER is only printed by Dragon Capital; for the other issuers the management fee is published and the total expense ratio is genuinely NOT FOUND, so the fee column keeps them separate instead of substituting one for the other. Second, five issuers file their October 2026 monthly report as an image-only scan that contains no NAV-return table at all, so their YTD/1Y/3Y/5Y cells are NOT FOUND rather than estimated.")
+A("")
+A("FX: VND 25,800 / USD for conversions where the issuer did not print its own USD figure.")
+A("")
+A("## 2. Domestic Vietnam ETF master table")
+A("")
+A("| Ticker | Full name | AMC | Benchmark | Inception | AUM (VND bn / USD m, as-of) | Mgmt fee | TER | YTD 2026 | 1Y | 3Y | 5Y | Returns as-of | TE / TD | ADTV median 10d (bn VND) | Bid-ask | Top-3 holdings (weight) | Concentration note | Label |")
+A("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")

@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "bsc_ftse",
+    "url": "https://www.bsc.com.vn/en/Report/ReportFile/15528",
+    "patterns": ["vietnam", "21 september", "10%", "20%", "35%", "tranche"]
+  },
+  {
+    "slug": "vneconomy_migration",
+    "url": "https://vneconomy.vn/chot-ngay-toan-bo-co-phieu-dung-giao-dich-tren-hnx-chuyen-sang-niem-yet-tren-hose-ngay-28122026.htm",
+    "patterns": ["28/12/2026", "23/12/2026", "hose", "hnx"]
+  },
+  {
+    "slug": "sbsc_guide",
+    "url": "https://sbsc.com.vn/wp-content/uploads/2025/09/Vietnam-Investment-Guide-Final-2026.pdf",
+    "patterns": ["0.1%", "price band", "foreign ownership", "t+2", "lot", "commission"]
+  }
+]

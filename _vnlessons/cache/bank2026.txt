@@ -1,0 +1,775 @@
+Vietnam’s Sectors Spotlight
+Banking Sector: FY2025 recap and 2026 outlook
+From Surge to Selectivity:
+Capital Strength and Liquidity will
+Shape Vietnam Banking Outlook
+Hanoi | April 13, 2026
+This report does not constitute a rating action
+1
+Table of Contents
+Research & Analytical Team
+Part Title Page
+Nguyen Quang Thuan, FCCA
+1 Key Highlights 3 - 4
+Chief Executive Officer
+Email: thuan.nguyen@fiingroup.vn
+2 Key Driving Factors 5 – 15 Nguyen Anh Quan, Msc
+Director, Financial Sector Ratings
+Email: quan.nguyen@fiingroup.vn
+3 Credit Metrics Updates 16 - 18
+Tran Thi Bang Tam, Msc
+Assistant Manager, Financial Sector Ratings
+Email: tam.tranbang@fiingroup.vn
+4 Credit Ratings and Bond Pricing 19 - 21
+Vo Quoc Khanh
+Senior Analyst, Financial Sector Ratings
+Email: khanh.vo@fiingroup.vn
+Table of Contents
+01
+Key Highlights
+02
+Key Driving Factors
+03
+Credit Metrics Updates
+04
+Credit Ratings and Bond Pricing
+01
+Key Highlights
+Moderation of Credit Growth Following 2025 Surge: After a period of rapid expansion and peaking at approximately 19% in 2025, credit growth is
+projected to decelerate in 2026 as the sector shifts toward more selective expansion. This cooling period is driven by a high system-wide credit-to-
+GDP ratio exceeding 140% and new SBV regulatory measures, including stricter quarterly lending quotas and limits on real estate exposure.
+Further Tightening of Profit Margins: The sector's Net Interest Margin (NIM) fell to 2.9% in FY2025 from 3.5% in 2024. Sector NIM may remain
+under 3.0% in 2026, driven by higher cost of funds and compromising lending yields. While profitability is under pressure, it is being supported by
+an increase in non-interest income, specifically from bad debt recoveries and other one-off incomes.
+Asset Quality pressure to rise in 2026 as credit growth moderates and write-off activity normalizes: The non-performing loan (NPL) ratio
+remained stable at ~1.9% in 2025. However, this stability was largely achieved through aggressive write-offs and rapid loan growth rather than
+organic improvement, leading to provisioning levels reaching their lowest point since 2021.
+Resurging Liquidity Pressure in late-2025 and likely to prolong in 2026: A significant gap has emerged as credit growth (19%) far outpaced
+deposit growth (11.4%) in 2025. This has forced banks to rely more heavily on interbank funding and bond issuance, a trend expected to prolong
+liquidity pressure and increase funding costs throughout 2026
+FY2025 saw broadly stable-to-improving credit profiles (median anchored at [A-], 7 upgrades, no downgrades), but the sector outlook turns
+unfavorable for 2026 amid rising asset quality and liquidity pressures, with resilience concentrated in banks with strong profitability, capital
+discipline, and diversified funding.
+4
+Table of Contents
+01
+Key Highlights
+02
+Key Driving Factors
+03
+Credit Metrics Updates
+04
+Credit Ratings and Bond Pricing
+Selective credit expansion ahead, with growth increasingly differentiated
+02
+by capital strength
+Exhibit 01: Vietnam's GDP growth and credit growth during the period 2011-2025
+18.25% 18.24% 19.01% 20.00% GDP growth continues to be outpaced by
+17.26%
+credit growth. System credit grew ~19% in 2025,
+15.09%
+14.16% 14.17%
+13.65% 13.61% 13.79% 15.00% surpassing the “usual” State Bank Vietnam’s
+12.52%
+12.17%
+10.90% 10.74% (“SBV”) target of 15% in previous years. This
+8.91% 10.00% growth was supported by infrastructure
+expansion, FDI-driven industrial activity, real
+8.02% 8.02%
+6.68% 6.81% 7.08% 7.02% 7.09% 5.00% estate, and recovering retail lending.
+6.24% 5.98% 6.21%
+5.25% 5.42% 5.05%
+2.91% We expect credit growth in 2026 to be lower
+2.58%
+0.00%
+than in 2025, given the existing high credit to
+2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+the economy (GDP) ratio of over 140%. New
+GDP growth Credit growth
+measures by the SBV in 2026 (e.g. requiring that
+Source: FiinRatings
+each bank’s lending in Q1/2026 not exceed 25%
+Exhibit 02: Commercial banks loan balance (VND billion, LHS) and its growth rate (RHS) as of YE2025
+of total 2026 credit target and each bank’s 2026
+real estate lending growth cannot exceed its
+2,500,000 Gross Customer Loans Gross Customer Loans growth YTD 45.0%
+39.6%
+37.0% 2025’s total lending growth ...) are expected to
+36.2% 40.0%
+2,000,000 slow down real estate lendings.
+35.0%
+30.0%
+Basel-III capital requirement and the credit-
+1,500,000 23.5%
+21.5% 22.2% 25.0%
+18.3% 18.3% 18.1%17.9% 17.8% quota soft “phaseout” are expected to
+15.4% 15.7%15.5% 16.1% 16.3% 16.3% 15.4%15.3% 16.5% 20.0%
+1,000,000 13.2% 14.0% increasingly differentiate credit growth among
+12.4% 12.4%
+11.5% 11.0% 15.0%
+7.6% banks: scale and capital will let leading banks
+10.0%
+500,000
+compound share, while smaller JSCBs pace
+5.0%
+0.6%
+expansion to balance capital, earnings, and
+- 0.0%
+asset quality.
+Source: FiinRatings
+6
+Selective credit expansion ahead, with growth increasingly differentiated
+02
+by capital strength (cont.)
+Exhibit 03: Reaccelerating loan growth across individual and corporate segments in YE2025
+18,000,000 25.0% Corporate loans and Credit structure is relatively stable in
+22.1%
+21.6%
+others
+16,000,000 2025: ~54% corporate / 46% retail
+18.7%
+20.0%
+14,000,000 21.5%
+19.2% Individual loans (2024: 53% to 47%). Growth in 2025
+12,000,000
+was led by real-estate–related lending,
+17.4% 15.0%
+16.4%
+10,000,000 12.0%
+14.8% Individual loans FDIs, and retail credit, consistent with
+10.5%
+8,000,000
+growth (yoy)
+10.0% SBV’s flexible credit guidance for 2025.
+6,000,000 10.7%
+9.9%
+Corporate loans and
+4,000,000 By bank group:
+5.0%
+others growth (yoy)
+1.4%
+2,000,000
+Top-4 JSCBs led the upturn, with
+Gross Customer Loans
+0 0.0%
+growth (yoy) retail rebounding to high-20%
+2020 2021 2022 2023 2024 FY2025
+yearly growth; corporate to low-
+Source: FiinRatings
+30% yearly growth.
+Exhibit 04: Vietnam’s bank loans structure is driven by real estate and retail within 2024-2025
+Other JSCBs continued to catch up
+100.0%
+2.1% 2.2%
+5.8% from the 2022 trough, with
+90.0% Agriculture and forestry
+13.4% 18.3% 18.0%
+corporate reaching mid-20% yearly
+80.0%
+16.4% 13.3% 15.7% Real estate and construction growth, although slower in retail
+70.0%
+60.0% yearly growth (<10%).
+18.8% 22.0% 19.5% Manufacturing
+50.0%
+SOCBs’ corporate lending showed
+40.0%
+Community services and individual
+30.0% 25.9% 21.8% 20.1% notable growth (~15%) in 2025
+20.0% Trading compared to previous year, closely
+10.0% 19.6% 22.5% 24.6%
+similar growth to retail lending.
+Others
+0.0%
+2024 1H2025 2025E
+Source: FiinRatings
+7
+Non-interest income expected to contribute more to Banks’ TOI;
+02
+Fee income could show notable growth in 2026
+Exhibit 05 : TOI breakdown by quarter (2022-2025) - Sector non-interest
+income grew, driven by rise in other incomes (recoveries, divestments, equity
+Sector non-interest income edged up to ~23.8% of TOI in
+investments, other one-off incomes) (VND billion)
+YE2025 (vs ~23.2 in 1H2025 and ~22.0% in 2024), driven by
+Q4 other incomes. FX & Gold dealings slowed down in 2H2025 after
+impressive growth in the first half.
+Q3
+5
+2
+0
+Q2
+2 2025 is the fourth consecutive year that the sector’s net
+Q1
+Fee & Commission income remained at ~68-69 trillion VND
+Q4 (supported mainly by Settlement, Insurance, and Other Fee
+4 Q3 Services). In 2026, in the context that Vietnam stock market is
+2
+0
+Q2 likely to be upgraded and corporate bond issuance is expected
+2
+Q1 to increase due to lower bank’s credit growth target, we view
+that this will have positive impact on the sector’s Brokerage &
+Q4
+Agency Fee Services. Additionally, the economy’s focus on
+Q3
+3
+2
+0 infrastructure growth in the next few years will increase demand
+Q2
+2
+for L/C and other Guarantee services, which will benefit banks
+Q1
+who are doing well in these segments.
+Q4
+Q3 Other incomes (recoveries/divestments/ equity investments
+2
+2
+0 Q2 /one-offs) were higher in 1H2025, especially at SOCBs/Other
+2
+JSCBs (recoveries, divestments, one-offs), consistent with
+Q1
+more active workouts heading into the new NPL framework.
+- 50,000 100,000 150,000 200,000 250,000 300,000
+Resolution No. 42 codified in the amended Law of Credit
+Net Interest Income Net Fees and Commission Income
+Institutions has shown considerable impact on collateral
+Forex and Gold dealings Securities Trading and Investment
+enforcement / recoveries in the 2H2025 and is expected to
+Others continue in 2026.
+Source: FiinRatings
+8
+Capital constraint remains a critical challenge for the sector;
+02
+Tier-1 capital is the key factor to watch
+Exhibit 06: Vietnam banks’ CAR (by sector and by group) (2022 – 1H2025) Tier-1 capital still remains dominant, but reliance
+on Tier-2 capital has increased since 2024
+13.9%13.4%13.6%
+12.3% 11.4% 11.9% 11.8% 12.7% 12.4% 11.7%11.9%11.8% through tier-2 bond issuance, particularly at
+10.7%
+10.4%
+SOCBs and mid-tier JSCBs.
+9.6%
+9.2%
+Sector CAR remains stable, but diverging by
+group: 1H2025 CAR actually declined for majority
+of banks, especially for smaller banks:
+➢ SOCBs improved CAR from ~9.2% (2023) to
+Industry median SOCBs - Median Top 4 JSCBs - Median Other JSCBs - Median
+~10.7% (1H2025), mainly through Tier-2
+issuance.
+2022 2023 2024 1H2025
+➢ Top 4 JSCBs saw CAR dip to ~12.7% (1H2025)
+Source: FiinRatings from 13.9% (2022) as rapid RWA growth
+outpaced capital build.
+Exhibit 07: Owners’ capital structure of banks in Vietnam (1H2025)
+➢ Other JSCBs remains around ~12.0% (11.8% in
+100%
+1H2025), indicating similar growth pressure
+80%
+despite bond issuance.
+60%
+In order to balance between credit growth and
+capital constraints, we maintain our view that
+40%
+SOCBs will focus on building stronger CET1
+20%
+through profit retention with moderate growth; Top
+JSCBs will balance profit retention with
+0%
+opportunistic Tier-2 capital raise for aggressive
+growth; smaller JSCBs will face a choice to either
+Source: FiinRatings infuse new equity or decelerate growth.
+%Tier 1 Capital %Tier 2 capital
+Notes: (*) 2024-end figures
+9
+Profitability showed resiliency in 2025 as margins tightened; Banks turn to
+02
+non-interest income for earnings support
+Exhibit 08: Vietnam banks’ NIM (by sector and by group) (2021 – 2025) Exhibit 09: Vietnam banks’ ROA (by sector and by group) (2021 – 2025)
+Industry median ROA State-owned banks ROA
+SOCB Top 4 JSCB Other JSCB
+Top-tier JSCBs ROA Other JSCBs ROA
+5.7%
+6% 5.6%
+3.0%
+5% 4.6% 2.8%
+4.4%
+2.5%
+4.0% 4.0% 2.5% 2.4%
+2.2%
+4% 2.1% 2.2%
+3.3% 3.3% 2.0%
+3.0% 3.2% 3.1% 3.0% 1.6% 1.48% 1.51% 1.50% 1.42%
+1.3%
+3% 1.5%
+3.3% 1.3%
+3.0% 2.8% 2.8% 1.0% 1.0% 1.1% 1.1% 1.1% 1.3%
+2% 2.5% 0.9% 1.1% 1.2%
+1.0% 1.0%
+2.1%
+0.5%
+0.8%
+1%
+0.0%
+2021 2022 2023 2024 1H2025 2025
+2021 2022 2023 2024 1H2025 2025
+Source: FiinRatings Source: FiinRatings
+Sector NIM fell to 2.9% in FY2025 (~3.3% in 1H2025, 3.5% in 2024; peak 3.8% in
+Exhibit 10: Vietnam banks’ CIR (by sector and by group) (2021 – 2025)
+2022), while ROA slightly decrease to ~1.4% despite support from non-interest
+income and improving CIR. Sector NIM may remain under 3.0% in 2026, driven by SOCB Top 4 JSCB Other JSCB Industry median
+higher cost of funds and compromising lending yields. In contrast, longer term 50.0%
+lending and consumer lending focus could help maintain NIM at the 2025 level.
+45.0%
+Earnings outlook (2026) – by bank group:
+39.9%
+40.0%
+➢ Top 4 JSCBs: NIM likely stabilizes (supported by higher CASA), ROA stays above
+sector but below the 2022 peak; increasingly reliant on non-interest income
+35.0% 34.9%
+➢ SOCBs: NIM to slightly decline due to continuing interest rate subsidy for
+30.0%
+customers. FX & Gold dealings & Recoveries become key income drivers;
+➢ Other JSCBs: NIM will diverge amongst banks who (1) can and cannot acquire /
+25.0%
+utilize retail customers and (2) have strong position in certain non-interest 2021 2022 2023 2024 1H2025 2025
+income business segments.
+Source: FiinRatings
+10
+Asset Quality pressure to rise as credit growth moderates and write-off
+02
+activity normalizes
+Exhibit 11: Problematic loans* ratio (LHS) and reserve coverage ratio (RHS) of commercial banks in Vietnam
+SML/ Total Loan NPL/ Total Loan VAMC/ Total Loan Reserve coverage for adjusted NPL Reserve coverage for adjusted (SML + NPL)
+9% 110.7% 120%
+8%
+91.7% 94.5% 100%
+89.5%
+7% 85.1%
+81.8%
+6% 2.5% 80%
+63.3%
+5% 2.2% 58.6% 59.7% 56.4% 49.9%
+1.7% 50.9% 52.7% 51.0% 60%
+1.6%
+4% 43.1% 0.2%
+45.1% 0.4%
+0.2%
+42.1% 39.2%
+1.1% 1.0% 0.1%
+3% 31.5% 1.9% 0.1% 40%
+1.7%
+1.9%
+24.0%
+1.5% 1.9%
+2% 1.6% 1.5% 1.5% 1.9%
+3.1% 20%
+1% 1.9% 1.9%
+1.6% 1.5% 1.2% 1.3% 1.6% 1.3% 1.2%
+0% 0%
+2017 2018 2019 2020 2021 2022 2023 2024 1H2025 2025
+Source: FiinRatings
+Note: (*) Problematic loans comprise of special-mentioned loans (SML), non-performing loans (NPL), and the divestment of non-performing loans to Vietnam Asset Management Company (VAMC);
+Total loans = Loan book + VAMC bonds
+Exhibit 12: Interest and fees receivable days of commercial banks in 2025
+Problem loan continued to shrink in 2025 from the 2023 peak: Sector NPL is ~1.9%
+State-owned banks Top-tier JSCBs Other JSCBs
+in 2025, maintained from previous two years; Sector SML dropped to ~1.2% in YE2025
+20
+(from ~1.9% in 2024), showing fewer early-warning loans. The noted improvement in s
+k
+n
+asset quality was primarily driven by rapid loan growth and significant write-offs of a 15
+b
+12
+NPLs. Net write-off / average gross loans increased to 1.3%, slightly higher than the f
+o
+10
+r
+steady 1.2% level in 2023-2024. In 2026, we don’t foresee banks write-off as e
+b
+m
+aggressive as previous years; instead, debt selling / trading and certain asset quality
+5 4
+u
+N 1
+management tools are likely to be utilized / optimized.
+3 3 3
+2
+0 1 0
+Provisioning levels in YE2025 are at the lowest since 2021, reflecting that banks are <30 days 30-60 days 60-90 days 90-180 days 180-360 days >360 days
+relying more on write-offs and recoveries instead of only piling up provisions.
+Source: FiinRatings
+11
+02
+Liquidity pressure resurged in late 2025 and likely to prolong in 2026
+Exhibit 13: Sector loan growth outpaced deposit growth in recent years, prompting continuing high reliance on bond issuance and wholesale funding
+25,000,000 60.0%
+47.8%
+50.0%
+20,000,000 Valuable papers funding
+40.0%
+Interbank funding
+30.0%
+. 15,000,000
+l
+i Customer deposits
+b
+D 20.2% 20.0%
+N Customer deposits growth
+V 10,000,000
+10.0%
+11.4%
+Interbank funding growth
+0.0%
+5,000,000 Valuable papers funding growth
+-10.0%
+- -20.0%
+2017 2018 2019 2020 2021 2022 2023 2024 2025
+Source: FiinRatings
+Exhibit 14: Broad liquid assets / Short-term wholesale funding (2017 – 1H25)
+Credit growth (19.0%) continued to outpace deposit growth (11.4%) in 2025, so banks
+SOCB Top 4 JSCB Other JSCB Industry median
+continued to rely on interbank funding and bond issuance. The ongoing decline in Broad
+230.0%
+liquid assets/ Short-term wholesale funding ratio (BLA/STWF) (from YE2023 figure of
+210.0%
+133% to 1H2025 figure of 114%) and Stable funding ratio (SFR) (from YE2023 figure of
+190.0%
+100% to ~91% in YE2025) reflects loan growth outrunning stable funding and draw-down 162.4%
+170.0%
+of liquid assets to support that growth. After two years of rapid growth, we project the 141.3% 140.6%
+150.0% 133.1%
+129.1%
+122.7%
+117.9%
+sector and many banks will face considerable liquidity pressure throughout 2026. 130.0% 113.8%
+110.4%
+110.0%
+Funding cost rose in late 2025 and is likely to increase in 2026. In the context that
+90.0%
+many banks are relying significantly on wholesale funding, and majority of customer
+70.0%
+deposits is short-term (<1Y), banks will likely increase deposit rate significantly this year
+50.0%
+to attract deposits with possible longer terms. CDs/bond rate will also increase this year 2017 2018 2019 2020 2021 2022 2023 2024 1H2025
+to help banks secure longer term fundings.
+Source: FiinRatings
+12
+Recent regulatory changes that driving more efficiency in the operating
+02
+environment for banks
+Exhibit 15: Notable regulatory changes in 1H2025 (1/3)
+Implicative Impacts on
+# Issued/ Effective Regulation / Policies Highlights on What changed
+Banking System
+Foreign ownership in credit institutions – Restructure foreign-ownership limits and approvals in
+Facilitates strategic capital; may
+1 Issued 19 May 2025 Decree 69/2025/ND-CP (amends banks/foreign bank branches—relevant for capital raising, M&A
+accelerate consolidation.
+Decree 01/2014) and strategic investors
+Codification of Resolution
+Permanently codifies Resolution 42 practices; streamlines Accelerates bad-debt cleanup;
+Passed 27 Jun 2025; 42/2017/QH14 on bad debt handling
+2 secured-asset seizure/disposal; clarifies procedures across improves recoveries; lowers
+Effective 2025-10-15 (into Law No. 96/2025/QH15, Amending
+civil/criminal cases; strengthens creditor rights. structural LGD.
+Law on Credit Institutions (LOCI) 2024)
+Bank code/admin standards refresh - Operational consistency; fewer
+Updates technical/administrative standards for bank
+3 Issued 26 Jun 2025 SBV Circular 11/2025/TT-NHNN processing errors; short-term IT
+identification/codes and ops processes.
+(amends Circular No. 17/2015/TT-NHNN) change load.
+Fine-tunes special-control procedures and remedial measures
+Special control of credit institutions - under LOCI 2024—practical playbook for early Improves orderly handling of weak
+4 Issued June 06 2025 SBV Circular 07/2025/TT-NHNN intervention/restructuring. Issued 6 Jun 2025. Operational banks; reduces systemic
+(amends Circular No. 39/2024/TT-NHNN)impact for risk, finance, and legal teams handling troubled-bank uncertainty.
+scenarios or counterparties
+This sets CET1, Tier 1, Total CAR minima and introduces capital
+Strengthens loss-absorbing
+Capital Adequacy (Basel III-aligned) - buffers (conservation, countercyclical; and higher buffers for
+5 Issued 30 Jun 2025 capacity; may slow high-growth
+SBV Circular 14/2025/TT-NHNN systemically important banks). Banks must recalibrate ICAAP,
+lenders without capital headroom.
+RWA optimization and dividend/capital plans
+13
+Recent regulatory changes that driving more efficiency in the operating
+02
+environment for banks (cont.)
+Exhibit 15: Notable regulatory changes in 1H2025 (2/3)
+# Issued/ Effective Regulation / Policies Highlights on What changed Implicative Impacts on Banking System
+Enabling retail and agricultural credit
+Decree No. 156/2025/ND-CP Increase the maximum unsecured loan amount for individuals,
+Issued 16 June 2025; growth, but alongside increased credit risk
+6 (Amendments and additions to households, cooperatives, business households, cooperative
+Effective 01 July 2025 and loss given defaults of the agricultural
+Decree No. 55/2015/ND-CP) unions, and farm owners from 300 million to 5 billion VND.
+segment.
+Introduces mandatory beneficial-owner disclosure and reporting,
+Law No. 76/2025/QH15 Better borrower transparency; lower credit
+tighter corporate registration requirements, clearer liability of legal
+(Enterprise Law 2025, opacity; harmonizes with AML rules;
+7 Issued 01 Jul 2025 representatives, refined capital-reduction rules, and stricter
+amendments to No. impacts borrower KYC/Ultimate Beneficial
+governance/eligibility standards, thereby enhancing transparency
+59/2020/QH14) Ownership (UBO) clarity.
+and alignment with AML and corporate-governance practices
+Extension of debt restructuring Extends the maximum restructuring horizon for VNA exposures to
+for Vietnam Airlines (VNA) - 31/12/2027, sets conditions for maintaining Limits cliff risk; contains sectoral NPL
+8 Issued 11 Jul 2025
+SBV Circular 16/2025/TT- classification/provisioning, and details SBV refinancing spikes; targeted scope.
+NHNN (amends 04/2021) mechanics for banks that lent to VNA
+From 1 Oct 2025, SBV grants a 50% reduction in required-reserve
+ratios for select banks to support liquidity/credit transmission.
+Issued 12 Aug Required-reserve relief
+Therein , required-reserve relief for “transferee” banks VCB, MB,
+2025; (targeted) - SBV Circular No. Eases funding costs; supports credit
+9 VPB, HDB that are eligible for receiving a 50% RRR cut (to 1.5%
+Effective 01 Oct 23/2025/TT-NHNN (Amends growth; heterogenous impact.
+<12m; 0.5% ≥12m), freeing low-yield reserves and easing funding
+2025 Circular 30/2019/TT-NHNN)
+costs/liquidity at these banks; the policy is targeted, not sector-
+wide.
+Gold market reform (licenses
+Ends the state monopoly on gold bar production/import; Allows
+Issued 26 Aug for gold bar
+qualified enterprises and commercial banks to produce gold bars Deeper, more transparent gold market;
+10 2025; Effective production/import/export) -
+and import/export gold materials; aims to increase supply and new risks to manage.
+10 Oct 2025 Decree 232/2025/ND-CP
+transparency.
+(amends 24/2012)
+14
+Recent regulatory changes that driving more efficiency in the operating
+02
+environment for banks (cont.)
+Exhibit 15: Notable regulatory changes in 1H2025 (3/3)
+Issued/
+# Regulation / Policies Highlights on What changed Implicative Impacts on Banking System
+Effective
+Regulations on subsidiaries Tightens conditions for buying bad debt and strictly limits assets Forced liquidations of long-overdue real estates
+and affiliated companies of management companies' holding of secured assets, especially marginally improves liquidity. Restricting bad
+Issued 30 Sep credit institutions in debt real estate. New regulations require a bad debt ratio of less than debt purchases to banks with strong credit
+11
+2025 management and asset 3% and setting a clear time limit for secured assets which are real quality allocates bad debts more evenly across
+recovery - Circular estates, forcing them to be sold or transferred within a maximum the industry, thereby improving overall sector
+31/2025/TT-NHNN period of 5 years. risk profile.
+Clearly defined supervision hierarchy helps
+Designate the different responsibilities of units under the SBV in
+focus resources, improve the quality of risk
+supervision and treatment for micro and macro-level banking
+Circular 43/2025/TT-NHNN analysis and assessment, and reduce overlap in
+risks; Supplement regulations on risk supervision for banks of
+Issued 14 Nov (Amendments and additions the implementation process. New regulations
+12 systemic importance, based on recommendations from project
+2025 to Circular No. 08/2022/TT- on banks supervision contributes to
+consultants; and Provides additional regulations on compliance
+NHNN) strengthening the ability to prevent and control
+monitoring and early intervention mechanisms in line with the new
+risks for key institutions, as well as enhances the
+provisions of the Law on Credit Institutions 2024.
+SBV’s early intervention capabilities.
+Prescribing penalties for Improves operational and borrower
+Tightens KYC/AML (anti-money laundering) and increases bank
+Issued 25 Dec administrative violations in the transparency while increasing operating costs
+13 responsibility in account management, with fines of VND 200–250
+2025 monetary and banking sector - and reducing banks’ willingness to penetrate the
+million for opening anonymous or impersonated accounts.
+Decree 340/2025/ND-CP unbanked segment.
+Improves operational flexibility for discounting,
+Regulations on discounting
+Amending the list of credit institutions and valuable papers eligible thereby reducing liquidity risks. Concentration
+Issued 31 Dec activities of credit institutions
+for discounting; Removing exposure limit for discounting for a risk increases across the board from the
+14 2025; Effective and branches of foreign banks
+single customer; and Defining the responsibilities of both parties exposure limit removal. Credit risk increases
+02 Mar 2026 for customers - Circular
+corresponding to each discounting method. due to discounting being treated similar to
+81/2025/TT-NHNN
+lending.
+15
+Table of Contents
+01
+Key Highlights
+02
+Key Driving Factors
+03
+Credit Metrics Updates
+04
+Credit Ratings and Bond Pricing
+16
+03
+Key metrics by SACP category within 2024-2025
+Exhibit 16: Medians of key ratios of commercial banks by indicative stand-alone credit profile (SACP) within 2024-2025
+SACP Category [aa] [a] [bbb] [bb] and below
+As of FYE / In FY 2025 2024 2025 2024 2025 2024 2025 2024
+Business Position
+Gross Customer Loans 925,818  704,191 386,859  442,485 109,563  169,291 58,448  68,063
+Net Income TTM 26,669  22,356 7,333  9,721 1,579  3,467 122  337
+Capital and Earnings
+Common Equity Tier-1 Capital to Total Assets 8.7%  9.6% 7.9%  7.8% 7.9%  10.9% 7.4%  7.1%
+NIM TTM 3.4%  4.0% 3.1%  3.6% 2.7%  3.6% 2.2%  2.3%
+CIR TTM 30.6%  32.6% 33.2%  34.3% 38.0%  38.8% 58.7%  51.7%
+ROA TTM 1.9%  2.2% 1.5%  1.6% 1.2%  1.6% 0.4%  0.4%
+Interest and fees receivable days TTM 37.17  33.96 49.22  43.36 54.93  53.45 59.96  81.87
+Risk Position
+Adjusted NPL 1.1%  1.3% 2.1%  1.9% 2.4%  2.6% 5.1%  4.6%
+Adjusted (NPL + SML) 1.8%  1.9% 3.2%  3.1% 3.5%  3.8% 9.3%  4.3%
+Reserve Coverage Ratio 121.2%  103.1% 61.2%  81.3% 67.8%  50.0% 39.5%  36.3%
+LLR/(NPL+SML) 85.2%  64.5% 42.7%  51.2% 44.7%  31.3% 29.1%  38.9%
+Funding and Liquidity
+LDR 80.6%  82.1% 74.1%  78.6% 70.7%  75.2% 63.3%  64.6%
+Customer Deposits/ Total Liabilities 62.7%  69.7% 60.6%  68.3% 68.6%  63.7% 69.2%  69.2%
+Average Financing Cost TTM 3.4%  3.3% 4.7%  4.3% 5.0%  4.1% 4.8%  4.8%
+Source: FiinRatings
+Across all categories, capital & earnings indicators are mostly downward. In [a] category banks, significant decline in reserve coverage and LLR ratios despite aggressive writeoffs, suggest
+even thinner buffers against ongoing asset quality pressure and higher reliance on collaterials & debt recoveries.
+Asset quality figures showed inconsistent divergence when banks in ([aa] and [bbb]) improved while banks in ([a] and [bb and below]) deterioriated, while Earnings figures showed the
+opposite trend, reflecting banks’ different strategy in a high growth period.
+17
+03
+Key metrics by Bank Group within 2024-2025
+Exhibit 17: Medians of key ratios of commercial banks by bank groups within 2024-2025
+Bank Category SOCBs Top 4 JSCBs Other JSCBs
+As of FYE / In FY 2025 2024 2025 2024 2025 2024
+Business Position
+Gross Customer Loans 1,992,273  1,722,668 855,759  662,300 184,216  165,155
+Net Income TTM 34,857  25,298 25,155  19,275 2,827  3,174
+Capital and Earnings
+Common Equity Tier-1 Capital to Total Assets 6.4%  5.8% 11.1%  11.9% 7.8%  7.4%
+NIM TTM 2.6%  2.9% 3.9%  4.2% 2.7%  3.3%
+CIR TTM 33.4%  33.9% 29.9%  31.6% 37.2%  40.2%
+ROA TTM 1.3%  1.1% 2.2%  2.2% 1.3%  1.3%
+Interest and fees receivable days TTM 36.5  34.8 36.4  35.5 51.5  59.9
+Risk Position
+Adjusted NPL 1.1%  1.3% 1.2%  1.6% 2.7%  2.6%
+Adjusted (NPL + SML) 2.0%  2.8% 1.9%  2.6% 4.0%  3.8%
+Reserve Coverage Ratio 157.3%  152.2% 104.0%  85.1% 51.6%  52.8%
+LLR/(NPL+SML) 88.2%  74.3% 68.7%  52.9% 36.2%  38.9%
+Funding and Liquidity
+LDR 78.3%  81.0% 82.8%  84.9% 71.1%  74.5%
+Customer Deposits/ Total Liabilities 70.4%  77.5% 61.8%  66.5% 65.5%  68.3%
+Average Financing Cost TTM 3.2%  3.3% 3.6%  3.4% 4.8%  4.6%
+Source: FiinRatings. Note: Top 4 JSCBsinclude: Asia Commercial Joint Stock Bank (ACB), Military Commercial Joint Stock Bank (MBBank), Vietnam Technological And Commercial Joint Stock Bank (Techcombank), and
+Vietnam Prosperity Joint Stock Commercial Bank (VPBank)
+Common Equity Tier-1 Capital to Total Assets of SOCBs (6.4%) show moderate improvement, yet is still lower than that of Top 4 JSCBs (11.1%) and JSCBs (7.8%), highlighting SOCBs’
+structural capital weakness despite their systemic role. Reserve coverage improves for SOCBs (157%) and top JSCBs (104%) but thin for Other JSCBs (52%), pointing to weaker buffers
+against credit shocks in medium and smaller private banks
+Though Top 4 JSCBs report a lower deposit-to-liability ratio (62%) than smaller JSCBs (66%), they fund themselves with a more diversified liability structure and enjoy lower cost of funds
+than other JSCBs, (partly thanks to their valuable papers and their positions in the interbank market).
+18
+Table of Contents
+01
+Key Highlights
+02
+Key Driving Factors
+03
+Credit Metrics Updates
+04
+Credit Ratings and Bond Pricing
+19
+04
+Ratings and Credit Estimates
+Exhibit 18: Distribution of indicative issuer credit ratings of commercial banks in 2024-2025
+In FY2025, the median credit score remains
+8
+clustered around the [A-] category, reaffirming the
+anchor rating for the banking sector.
+7
+Out of 30 commercial banks, 7 improved their credit
+6 profiles in FY2025 compared to 1H2025, whose
+rating categories widely range from [A] to [BB], while
+5 no banks saw further deterioration in their credit
+profile during the same time horizon.
+4
+The improvement is the result of a combination of:
+(1) change in our assessment of business position to
+3
+reflect our updated view on smaller banks that
+belong and play a considerable role in solid
+2
+corporate ecosystems and (2) improvement in risk
+management & asset quality.
+1
+For 2026, in the context of rising pressure in Asset
+quality & Liquidity, while NIM compression and
+0
+capital constraint remain challenging, we project an
+AAA AA+ AA AA- A+ A A- BBB+ BBB BBB- BB+ BB BB- B+
+unfavorable outlook for the overall banking sector (in
+2025 2024
+contrast to stable outlook in the previous 2 years).
+Source: FiinRatings
+Regardless, we will see improvement in few banks’
+Note:
+creditworthiness. Their characteristics include:
+(i) this is a preliminary credit distribution based on public information and updated periodically
+(ii) Besides Techcombank, HDBank, VIB, BAB, ACB, MSB, NAB, we have not performed and published rating for any of these banks as of this NIM/ROA perseveration, selective credit expansion,
+report date. Additionally, we have performed and published a rating for a debt instrument issued by Vietcombank(not displayed in chart)
+funding diversification, and high liquidity buffer…
+(iii) 2025 and 2024 Figures do not include Saigon Commercial Bank (SCB) due to data unavailability
+20
+04 A widening gap between bank bond yield and deposit rates may draw institutional
+investors, though upcoming regulatory capital buffers could limit issuance flexibility
+The yield gap has widened between bank bonds and deposit rates, especially for longer tenors. This reflects higher perceived credit and duration risk by investors, but also suggests
+regulatory-driven issuance, particularly of Tier 2 debt instruments, which typically have longer maturities and subordination features. This occurs in a context where the government
+continues efforts to maintain low interest rates and stimulate economic growth.
+We expect that banks will likely continue to redeem some Tier 2 bonds early, especially those nearing full amortization or carrying high costs but will now be more cautious.
+With the new buffer rules, redeeming Tier 2 capital reduces total capital, which could put pressure on capital ratios if not offset by retained earnings or new issuance.
+Secondary market trading in 3–5-year bank bonds is still expected to grow, but investors will become more selective given tighter capital rules and a greater focus on credit quality.
+As of the date of this report, bank bond yields range from 6.7% to 7.3%, depending on maturity and credit rating. Compared to previous report, yields showed more convergence across
+credit rating groups—particularly between [AAA–AA], [A–BBB], and [BB and below].
+Exhibit 19: Average Yield Curves - Bank Bonds, as of 26 March 2026 Exhibit 20: Bank Bond Yields by Credit Ratings, as of 26 March 2026
+YTM - Bank bonds 12M deposit rate (SOCBs average) Government bond yields YTM Range (Highest - Lowest) Average YTM
+7.80%
+7.60%
+14% 7.31%
+7.40%
+7.14%
+12% 7.20%
+7.02%
+y
+t 6.91%
+i r u 10% 7.00%
+t 6.69%
+a m 8% 7.31% 6.96% 7.18% 6.88% 7.18% 6.80%
+- 6.60%
+o
+t 6% 4.68% 4.78% 4.77% 4.77%
+- 6.40%
+d
+l
+e 4% 2.49% 6.20%
+i
+Y 4.26%
+2% 3.50% 3.60% 3.69% 3.87% 6.00%
+5.80%
+0%
+AAA AA A BBB BB and lower
+<1 year 1-2 years 2-3 years 3-5 years >5 years
+Tenor
+Source: FiinRatings, HNX. Source: FiinRatings.
+Note: Note:
+(i) Data on bank bond yield curves are compiled from 6890 bond tranches issued by 11 banks as secondary issuers (i) The yield to maturity (YTM) of bank bonds is compiled and analyzed based on individual and public corporate
+on HNX during the period from January 1, 2024, to March 26, 2026 (including matured bonds). bond transaction data. Data is updated as of 26 March 2026;
+(ii) The 12-month deposit interest rate is the average interest rate for a 12-month term, updated from 4 state-owned (ii) This is a preliminary credit distribution based on public information and updated periodically; Besides
+banks as of June 30, 2025. Techcombank, HDBank, VIB, BAB, ACB , MSB, NAB, and VCB, we have not performed and published rating for any
+21
+(iii) Government bond yields are updated as of March 26, 2026. of these banks as of this report date
+A Member Company of
+Contact us
+Head Office Ho Chi Minh City Branch
+10th Floor, Peakview Tower, 11th Floor, 12–12Bis Tran Quang Khai St.,
+36 Hoang Cau St., O Cho Dua Ward, Tan Dinh Ward,
+Hanoi City, Vietnam Ho Chi Minh City, Vietnam
+Phone: (84) 24 3562 6962 Phone: (84) 329 813 686
+Email: support.fiinratings@fiingroup.vn Email: support.fiinratings@fiingroup.vn
+This document has been prepared by FiinRatings Joint Stock Company for reference purposes
+only. It is not a credit rating report and does not constitute a recommendation to buy, sell, or hold
+any securities or to engage in any specific transaction. The information contained in this report—
+including data, figures, tables, analyses, and FiinRatings’ comments—is provided solely for your
+consideration. FiinRatings accepts no responsibility for any loss or damage that may arise from the
+use of this information. FiinRatings retains all copyright in this report and its contents. This report is
+protected under Vietnamese copyright law and the international conventions and treaties on
+copyright to which Vietnam is a party.
+22

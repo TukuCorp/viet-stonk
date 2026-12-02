@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "vnallshare_oct2026",
+    "url": "https://static2.vietstock.vn/vietstock/2026/10/16/form_factsheet_mcindices_vn_t10_2026.pdf",
+    "patterns": ["tài chính", "bất động sản", "vốn hóa", "top 10", "tỷ trọng", "số lượng"]
+  },
+  {
+    "slug": "hose_factsheet_apr2026",
+    "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2452173/Form_Factsheet_MCIndices_Eng_T04.2026.pdf",
+    "patterns": ["weighted capitalization of top-10", "full market-capitalization", "number of", "vn-index"]
+  },
+  {
+    "slug": "circular120",
+    "url": "https://english.luatvietnam.vn/circular-no-120-2020-tt-btc-dated-december-31-2020-of-the-ministry-of-finance-on-transaction-of-listed-shares-registration-of-transactions-and-fund-196778-doc1.html",
+    "patterns": ["initial margin", "50%", "trading unit", "price fluctuation", "lot"]
+  },
+  {
+    "slug": "ftse_faq2",
+    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/policy-documents/ftse-faq-document-vietnam-reclassification.pdf",
+    "patterns": ["tranche", "proportion of investability", "september 2026", "effective", "foreign ownership"]
+  },
+  {
+    "slug": "ssc_ccp2",
+    "url": "https://ssc.gov.vn/webcenter/portal/ssc/pages_r/l/chitit?dDocName=APPSSCGOVVN1620167337",
+    "patterns": ["central counterparty", "q1 2027", "ccp"]
+  },
+  {
+    "slug": "deutsche_asean",
+    "url": "https://corporates.db.com/files/documents/publications/2025/Deutsche-Bank-Corporate-Bank-Navigating-ASEAN-6-Capital-Markets-2025.pdf",
+    "patterns": ["short-selling", "foreign ownership", "transaction tax", "margin lending", "lot size"]
+  }
+]

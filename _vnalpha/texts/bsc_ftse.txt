@@ -1,0 +1,1830 @@
+VIETNAM'S STOCK MARKET UPGRADE (PART 5)
+Quick Update on MSCI’s Assessment
+BSC Research – T06/2026
+
+2
+Contents
+I
+MSCI Market Classification Assessment
+03
+III
+Appendix
+16
+MSCI upgrade/downgrade history by country, 2008–2025 
+04
+Other notable research reports
+17
+Selected countries upgraded and subsequently downgraded by MSCI and FTSE
+05
+Update on the June 2025 market classification review for Vietnam’s stock market
+18
+MSCI’s assessment of Vietnam vs ASEAN peers (June 2026) 
+06
+Market classification by MSCI, FTSE Russell, and S&P Global
+19
+Update on the June 2026 market classification review for Vietnam
+07
+Continued reforms toward FTSE Russell upgrade and 2030 vision
+20
+Review of Asian markets classified by MSCI and FTSE
+08
+MSCI market classification in June 2026 and latest comments on Vietnam’s stock market
+21
+Case study: Saudi Arabia’s progress in meeting MSCI criteria
+09
+Classification of MSCI Global Equity Indexes
+22
+Vietnam and Saudi Arabia on the path toward stock market upgrade
+10
+FTSE’s March 2026 review of Vietnam
+23
+II
+Other Key Considerations
+11
+Expected market classification transitions by FTSE in 2026
+24
+FTSE’s announced roadmap and implementation ratio
+12
+March 2026 market classification review and key considerations
+25
+Estimated fund flows for 23 stocks across four transition phases
+13
+Notable stock changes between FTSE FAQ versions 1.1 and 1.2
+26
+Key observations on Fubon ETF flows (tracking the FTSE Vietnam 30 Index)
+14
+Mr. Vu Viet Anh
+Analyst
+12 yrs+
+Macro - Market
+anhvv@bsc.com.vn
+Content owner
+
+|3
+MSCI’s Market Classification Assessment
+
+|4
+|4
+MSCI has upgraded markets 16 times across 15 countries/entities over the past 18 years
+MSCI has also downgraded markets 12 times involving 11 countries
+Source: MSCI, compiled by BIDV Securities Joint Stock Company (BSC)
+▪
+MSCI has mostly announced market upgrade approvals in June — the regular timeline for its 
+annual market classification review — accounting for 10 out of 16 upgrade announcements 
+across 15 countries over the past 17 years.
+▪
+However, MSCI has also made announcements at other times, including in May and 
+November, during its quarterly index reviews. This demonstrates MSCI’s flexibility and 
+proactiveness, in contrast to FTSE Russell, which tends to concentrate its announcements 
+around March and September — typically reserved for special cases.
+▪
+Notably, the West African Economic and Monetary Union (WAEMU) was included in the 
+MSCI Frontier Markets Index (11/2016), despite not being mentioned during the June 2016 
+review.
+▪
+From 2023 to 2025, with the exception of Latvia, MSCI has not upgraded any other country.
+▪
+Unlike FTSE Russell, MSCI’s decisions to downgrade a market are based on developments 
+within the country, following consultations with large institutional investors. MSCI does not 
+follow a fixed timeline for downgrade announcements.
+▪
+The timing of MSCI’s 12 downgrade announcements is spread across various months: 
+February and August (2 times each), June (4 times), and once each in March, May, September, 
+and October.
+▪
+The opinions of institutional investors and market participants play a crucial role. MSCI 
+considers their feedback before making a downgrade decision or may grant an extension 
+period prior to the official announcement — as seen most recently in the case of Nigeria.
+2008
+2016
+Developed
+Emerging
+Frontier
+June 
+May
+November 
+2009
+2010
+2017
+2016
+2018
+2019
+2020
+2023
+2009
+2013
+Frontier
+Standalone
+Emerging
+2008
+2009
+2015 
+2022
+2021
+2023
+Jun-2008
+May-2009
+Jun-2013
+Jun-2013
+Feb-2011
+Aug-2015
+Aug-2016
+Feb-2021
+Sep-2021
+Jun-2021
+Mar-2022
+Oct- 2023
+2011
+2013
+2016
+MSCI's History of Country Upgrades and Downgrades from 2008 to 2024
+
+|5
+|5
+▪In the past, several countries that were previously upgraded were subsequently downgraded 
+shortly afterward — notable examples include Argentina, Greece, and Pakistan.
+▪The primary reasons for these downgrades largely stemmed from major economic disruptions: 
+Argentina – financial crisis, public debt, and political instability; Russia – geopolitical conflict; Greece 
+– sovereign debt crisis; Pakistan – political instability and the impact of natural disasters.
+▪
+Russia was officially downgraded by both FTSE Russell and MSCI in March 2022, from 
+Emerging Market to Unclassified, following the outbreak of the geopolitical conflict with 
+Ukraine.
+Countries Upgraded and then downgraded by MSCI and FTSE
+Source: MSCI, FTSE Russell, compiled by BIDV Securities Joint Stock Company (BSC)
+2001
+2012
+2016
+2019
+2023
+2001
+2007
+2012
+2018
+2020
+Upgraded to Developed Market
+Upgraded to Emerging 
+Market
+Downgraded to Frontier 
+market  
+Downgraded to Emerging 
+market
+Downgraded to Unclassified 
+(FTSE), Standalone ( MSCI)
+Upgraded to Frontier 
+Market
+Downgrade due to 
+geopolitical conflict
+
+|6
+Market classification
+Emerging market
+Frontier market
+Openness to foreign investors
+Level of investor qualification
+++
+++
+++
+++
+++
+Foreign ownership limit
+-
++
+++
+-
+-
+Room available for foreign investors
+-
+++
+++
+-
+-
+Equal rights for foreign investors
+-
++
++
++
+-
+Ease of capital inflows/outflows
+Capital flow restriction
+++
+++
+++
+++
+++
+Level of foreign exchange market openness
++
++
+-
+-
+-
+Market accessibility
+Account opening and registration process
+++
+++
+++
+++
++
+Market regulation framework
+Market regulation & legal framework
+++
+++
+++
+++
++
+Market information sources
+++
+++
+-
+++
+-
+Market infrastructure
+Custody system
++
+++
++
++
+-
+Supervision and custody activities
+++
+++
+++
+++
+++
+Depository and registry
+++
+++
+++
+++
+++
+Trading activities
+++
+++
+++
+++
+++
+Transferability
+++
++
++
+++
++
+Securities lending
++
+++
++
+-
+-
+Short selling
++
++
++
+-
+-
+Availability of investment instruments
+++
+++
+++
+++
+++
+Stability of institutional framework
++
++
++
++
++
+++: No issues; +: Minor issues / can be improved; -: Needs improvement
+MSCI assessment of Vietnam’s stock market and comparison with ASEAN countries (June 2026)
+Source: Compiled by BIDV Securities (BSC) from MSCI, FTSE 
+▪Indonesia was the only market to see a score change in 2026, with its Information Flow rating downgraded from “+” to “–” due to concerns over transparency in 
+ownership structures and indications of suspicious trading activity. In addition, detailed market information is not always disclosed in English. 
+
+|7
+STT
+Criteria
+Comment about 2026 
+change to 2025
+2026 compared to 
+2025
+Different between 2026 and 2025
+1
+Foreign Ownership Limit Level
+ Yes
+Further updates required
+Maintained at “–”. Further updates are required regarding the new regulation prohibiting companies
+from “capping” foreign ownership limits below the statutory level and the requirement that all public
+companies announce their foreign ownership cap before September 2026. The 2025 report only
+noted that limits ranged from 0–75% in certain sectors.
+2
+Foreign Room Level
+ No
+Not improved
+Maintained at “–”. The reports both noted that the market was significantly affected by foreign 
+ownership limits (FOL), impacting more than 1% of the MSCI Vietnam IMI
+3
+Equal Rights to Foreign Investors
+ No
+Not improved
+Maintained at “–”. No difference. Rights of foreign investors remain constrained by strict regulations 
+on ownership ratios and limited English-language disclosure.
+4
+Foreign Exchange Market Liberalization
+ No
+Not improved
+Maintained at “–”. The report clearly states that Vietnam does not yet have an offshore foreign 
+exchange market, and domestic foreign exchange transactions must be linked to securities 
+transactions.
+5
+Investor Registration & Account Set Up
+ Yes
+Information noted
+Maintained at “+”. The 2026 report highlights a new development: the introduction of a securities 
+trading model via a Global Broker model on the Vietnam Exchange, allowing foreign investors to 
+participate in the market without opening a local account. However, the traditional registration 
+process remains mandatory and still requires VSDC approval, similar to 2025.
+6
+Market Regulation
+ No
+Not improved
+Maintained at “+”. No change. Not all regulations are available in English.
+7
+Information Flow
+ Yes
+Change noted / further 
+monitoring required
+Maintained at “–”. In addition to continued monitoring of the English disclosure roadmap, first noted 
+in the 2025 report, the 2026 report adds more detailed warnings: Vietnam still has a number of 
+companies with a low free float, some companies have been placed on a warning list due to 
+concerns over investability, transparency, and price formation.
+8
+Clearing and Settlement
+ Yes
+Change noted
+Maintained at “–”. The 2025 report noted that Vietnam had implemented a non-prefunding solution 
+and that it took effect from November 2024. The 2026 report provides a longer-term update: 
+Vietnam has officially established a Central Counterparty Clearing House (CCP), and the full non-
+prefunding framework is expected to become operational in early 2027.
+9
+Transferability
+ No
+Further updates required
+Maintained at “+”. No change. Many off-exchange and transfer transactions currently do not require 
+prior approval, but VSDC still takes several days to review the documentation.
+Update on June 2026 Market Classification Review for Vietnam's stock market
+▪In MSCI’s 2026 market classification review, all 18 criteria for Vietnam remained unchanged versus 2024–2025. As such, over the past three years, MSCI has upgraded only one 
+criterion for Vietnam: Transferability, from “–” to “+” in June 2024.
+▪Although the scores remained unchanged, MSCI acknowledged several directional developments: (1) the Global Broker model; (2) the establishment of a CCP, expected to become 
+operational in early 2027; (3) the roadmap for English-language disclosure; and (4) the new regulation on foreign ownership limits, requiring disclosure before September 2026. At the 
+same time, MSCI introduced a new note regarding low free float. 
+Source: Source: BIDV Securities Joint Stock Company (BSC), compiled from MSCI. 
+Reference to MSCI’s June 2025 assessment of Vietnam’s stock market
+
+|8
+UAE
+Qatar
+China A
+Pakistan
+Reference indicators
+FTSE Abu Dhabi
+Exchange General
+Qatar Exchange
+Shanghai Stock
+Exchange Composite
+Pakistan Karachi
+All Share
+Market Cap. (USD billion)/Number of companies
+717/72
+146/20
+7,123/2,232
+41/536
+Added to Watch List 
+09/2008
+09/2013
+< 09/2006
+09/2023
+Upgrade/downgrade approval (T0) 
+09/2010
+09/2015
+09/2018
+07/2024
+Transition completion period (T1) 
+09/2010
+09/2016-03/2017
+(06 months)
+06/2019-06/2020
+(12 months)
+09/2024
+Number of transition phases 
+2 phases 
+4 phases 
+Added to Watch List 
+06/2009
+06/2009
+06/2013
+06/2021
+Upgrade/downgrade approval (T0) 
+06/2013
+06/2013
+06/2017
+09/2021
+Transition completion period (T1) 
+05/2014 - 08/2014
+(03 months)
+05/2014 - 08/2014
+(03 months)
+05/2018 - 08/2018
+(03 months)
+11/2021
+Number of transition phases 
+2 phases 
+2 phases 
+2 phases 
+Review of Asian Market had classified by MSCI and FTSE
+Source: MSCI, FTSE, compiled by BIDV Securities Joint Stock Company (BSC). 
+Countries downgraded in 
+market classification 
+
+|9
+Case-study: Saudi Arabia's progress in meeting MSCI 's classification criteria
+Key observations in the upgrade process:
+▪
+Saudi Arabia’s stock market was placed on MSCI’s Watch
+List for one year before its official upgrade. This was
+also the shortest period for a country on MSCI’s Watch
+List to be upgraded to Emerging Market status.
+▪
+Saudi Arabia’s stock market required two transition phases 
+to complete the upgrade process under MSCI’s roadmap 
+from May 2019 to September 2019.
+▪
+Notably,
+for
+the
+Foreign
+Ownership
+Limit
+criterion,
+although MSCI did not change its assessment rating,
+keeping it at “–/?”, it still decided to upgrade Saudi
+Arabia after recognizing major changes by the CMA in
+introducing
+the
+QFI
+rules,
+as
+well
+as
+subsequent
+amendments
+to
+facilitate
+greater
+foreign
+investor
+participation in the stock market. This could serve as a
+relevant precedent for Vietnam’s stock market in future
+MSCI reviews.
+▪
+Strong and urgent policy execution, supported by high
+political commitment, enabled Saudi Arabia to secure
+upgrade approvals from major index providers, including
+FTSE, MSCI, and S&P, within a relatively short timeframe.
+International institutions highly regarded Saudi Arabia’s
+success for its regulatory reforms, particularly the close
+coordination between the CMA and SAMA — a key
+factor
+supporting
+capital
+market
+development
+and
+market upgrade.
+
+|10
+|10
+Viet Nam and Saudi Arabia: On the Path to Market Upgrade
+1
+2
+3
+4
+5
+6
+6
+6
+7
+7
+2
+3
+4
+1
+7
+7
+5
+7
+Similar reforms
+T+2 applied
+May/16
+2021
+2023
+2024
+2022
+2025
+2026-2027
+VSDC 
+implements OTA
+Reforming & major changes
+Watch list
+The upgrade approved
+T+2 applied
+Aug/22
+Amendment of the Securities Law 2024 – 
+creating a mechanism for establishing a 
+company responsible for CCP
+Nov/24
+Issuance of Circular 68 → 
+removes pre-funding 
+requirements and enables 
+bilingual information disclosure
+Sep/24
+Deployed X-Stream 
+INET Trading 
+Platform 
+Sep/15
+IFRS applied
+Jan/17
+Issued QFI
+June/15
+Sep/15
+Foreign ownership 29% -> 
+49%; foreign investors are 
+allowed to participate in IPO
+Sep/16
+2015
+2016
+2017
+2018
+2019
+2020
+Removing “pre-funding” + introducing the DvP 
+settlement model and new products: short-selling, 
+securities lending…
+Apr/17
+Jun/17
+Muqassa established 
+Feb/18
+CMA & SAMA established a 
+legal framework for CCP
+May/18
+Mar/18
+Jun/18
+Loosening regulations on 
+account opening for 
+foreign investors
+Nov/18
+Loosening the strategic foreign 
+ownership ratio to 49%
+Jul/19
+Muqassa
+go-live CCP
+Aug/20
+2018
+2019
+Sep/18
+3 years
+Reforms implemented
+Recent reforms
+Reforms expected to change
+7 years - ?
+Q2/23: Initiated reform efforts 
+to achieve market upgrade
+Projects to 
+apply IFRS
+Mar/20
+2020
+VSDC implements the 
+STP system
+Apr/25
+The KRX system go live 
+May/25
+The SBV issued Circular 03 
+amending regulations on opening FII 
+accounts
+Apr/25
+Sep/25
+2026
+Implementation 
+of CCP
+Aug/25
+6
+
+Other key considerations 
+
+|12
+FTSE’s announced roadmap and implementation ratio 
+Phase
+Review period 
+Effective date 
+Additional allocation (%) Overall completion 
+progress 
+Stock A example — 
+additional purchase
+ (target weight: 49%) 
+Stock A example — total 
+index weight 
+Phase 1
+September 2026 
+Monday, 21 September 
+2026
+10%
+10%
+4.90%
+4.90%
+Phase 2
+March 2027 
+Monday, 22 March 2027
+20%
+30%
+9.80%
+14.70%
+Phase 3
+June 2027 
+Monday, 21 June 2027 
+35%
+65%
+17.15%
+31.85%
+Phase 4
+September 2027 
+Monday, 20 September 
+2027 
+35%
+100%
+17.15%
+49.00%
+21/09/2026
+08/04/2026
+FTSE announces the results of 
+its interim review and is 
+expected to release an FAQ 
+detailing the upgrade 
+transition roadmap and 
+potential constituent stocks.
+08/10/2025
+21/06/2027
+FTSE announces its decision to 
+upgrade Vietnam’s stock 
+market. 
+The transition process 
+begins with an 
+implementation ratio of
+10%
+Third transition phase with 
+an implementation ratio of
+35%
+20/09/2027
+Completion of the transition 
+process with the remaining 
+implementation ratio
+35%
+22/03/2027
+Second transition phase with an 
+implementation ratio of
+20%
+Source: FTSE, compiled by BIDV Securities Joint Stock Company (BSC). 
+
+13
+Source: Bloomberg, BSC Research estimates based on representative large-scale ETFs.
+No
+Stock
+Exchange
+Market cap 
+(bil.USD)
+Free-float Market 
+Cap (mil.USD)
+Market 
+Size
+Est. Trading Value 
+- Phase 1 
+(09/2026 - 10%)
+Est. Trading 
+Value - Phase 2 
+(03/2027 - 20%) 
+Est. Trading 
+Value - Phase 3 
+(06/2027 - 35%)
+Est. Trading Value 
+- Phase 4 (09/2027 
+- 35%)
+Total Trading 
+Value (mil.USD)
+Report link
+1
+VIC
+HSX
+62,651 
+21,928 
+Large
+62.65 
+125.29 
+219.26 
+219.26 
+626.47 
+Link
+2
+VHM
+HSX
+22,783 
+6,835 
+Large
+19.53 
+39.05 
+68.34 
+68.34 
+195.27 
+Link
+3
+MSN
+HSX
+4,219 
+2,531 
+Small
+7.23 
+14.46 
+25.31 
+25.31 
+72.32 
+Link
+4
+HPG
+HSX
+8,092 
+2,127 
+Mid
+6.08 
+12.16 
+21.27 
+21.27 
+60.78 
+Link
+5
+VNM
+HSX
+4,835 
+1,934 
+Small
+5.53 
+11.05 
+19.34 
+19.34 
+55.26 
+Link
+6
+VCB
+HSX
+18,983 
+1,881 
+Large
+5.37 
+10.75 
+18.81 
+18.81 
+53.75 
+Link
+7
+SSI
+HSX
+2,617 
+1,779 
+Small
+5.08 
+10.17 
+17.79 
+17.79 
+50.83 
+Link
+8
+VIX
+HSX
+1,555 
+1,430 
+Small
+4.09 
+8.17 
+14.30 
+14.30 
+40.87 
+Link
+9
+VRE
+HSX
+2,788 
+1,024 
+Small
+2.92 
+5.85 
+10.24 
+10.24 
+29.24 
+Link
+10
+VJC
+HSX
+4,046 
+954 
+Small
+2.73 
+5.45 
+9.54 
+9.54 
+27.25 
+Link
+11
+FPT
+HSX
+4,886 
+876 
+Mid
+2.50 
+5.00 
+8.76 
+8.76 
+25.02 
+Link
+12
+STB
+HSX
+4,834 
+850 
+Small
+2.43 
+4.86 
+8.50 
+8.50 
+24.28 
+Link
+13
+VCI
+HSX
+1,142 
+800 
+Small
+2.28 
+4.57 
+8.00 
+8.00 
+22.84 
+Link
+14
+SHB
+HSX
+2,904 
+781 
+Small
+2.23 
+4.46 
+7.81 
+7.81 
+22.32 
+Link
+15
+NVL
+HSX
+1,740 
+753 
+Small
+2.15 
+4.30 
+7.53 
+7.53 
+21.52 
+Link
+16
+VND
+HSX
+931 
+698 
+Small
+2.00 
+3.99 
+6.98 
+6.98 
+19.95 
+Link
+17
+BID
+HSX
+11,091 
+665 
+Large
+1.90 
+3.80 
+6.65 
+6.65 
+19.01 
+Link
+18
+GEX
+HSX
+1,340 
+576 
+Small
+1.64 
+3.29 
+5.76 
+5.76 
+16.45 
+Link
+19
+KBC
+HSX
+1,213 
+481 
+Small
+1.37 
+2.75 
+4.81 
+4.81 
+13.75 
+Link
+20
+BSR
+HSX
+4,489 
+359 
+Small
+1.03 
+2.05 
+3.59 
+3.59 
+10.26 
+Link
+21
+DGC
+HSX
+773 
+330 
+Small
+0.94 
+1.89 
+3.30 
+3.30 
+9.44 
+Link
+22
+GEE
+HSX
+2,432 
+316 
+Small
+0.90 
+1.81 
+3.16 
+3.16 
+9.03 
+Link
+23
+KDH
+HSX
+1,083 
+239 
+Small
+0.68 
+1.37 
+2.39 
+2.39 
+6.84 
+Link
+Total
+143.27 
+286.55 
+501.46 
+501.46 
+1,432.74 
+Projected capital allocation across 23 stocks based on 04 transition phases
+
+14
+Key observations about Fubon ETF flows (Tracking the FTSE 30 Index)
+-
+As discussed, the Fubon ETF tracks the FTSE Vietnam 30 Index, which is part of the FTSE Frontier Index universe. To date, FTSE has not released any guidance on the transition of the 
+FTSE Vietnam 30 Index, nor rules applicable to ETFs tracking indices within the FTSE Frontier Index universe as Vietnam prepares to enter the market-upgrade transition process. In 
+addition, to changes in foreign investors’ risk appetite and profit-taking after a prolonged investment period, Fubon ETF’s persistent net outflows warrant close attention. The fund has 
+maintained a net redemption trend since March 2024. In 2026, as of 18 June 2026, the ETF had recorded ~100 million USD in net outflows, with no sign of reversal.
+BSC Research does not rule out the scenario in which Fubon ETF may continue to see net selling until FTSE’s first upgrade transition phase on 21 September 2026. This could 
+create selling pressure on the 30 stocks currently held in the fund’s portfolio.
+-
+Notably, the number of outstanding fund certificates has fallen to a record low of around 638 million units, while total assets stood at USD 377 million. The fund remains overweight in 
+several top holdings beyond the 10% cap, a level significantly lower than in July 2023 and also low relative to other ETFs investing in Vietnam. It is also worth noting that portfolio 
+rebalancing may take place in Q2 2026, while active portfolio adjustments, which frequently occur at Fubon ETF, could create additional selling pressure on other stocks. 
+168
+172
+115
+(88)
+357
+947
+377
+655
+740
+2,250
+638
+(150)
+(100)
+(50)
+0
+50
+100
+150
+200
+0
+500
+1,000
+1,500
+2,000
+2,500
+Fund flow (lhs - mil.USD)
+Fund Asset (rhs - mil.USD)
+Shares (lhs - mil.)
+ VN-Index (rhs - points)
+Continued net outflows despite the 
+return of foreign net buying 
+following tariff-related news in July 
+2025. 
+Longest streak of net 
+subscriptions on record 
+Longest net redemption 
+streak on record
+Source: Bloomberg, compiled by BSC Research; data as of 18 June 2026. 
+
+15
+This report by BIDV Securities Joint Stock Company (BSC) is intended solely to provide general information and analysis on macroeconomic conditions and stock market developments. It has
+not been prepared to meet the specific requirements of any individual or organization, nor should it be construed as a recommendation to buy, sell, or hold any securities. Investors should
+use the information, analysis, and commentary contained in this report for reference purposes only before making their own investment decisions. All information, assessments, forecasts,
+and opinions in this report are based on sources believed to be reliable. However, BSC does not guarantee the absolute accuracy of such information and shall not be liable for the accuracy
+of any information contained herein, nor for any losses arising from the use of all or part of this report.All views and opinions expressed in this report are based on careful, fair, and
+reasonable consideration as of the date of publication. However, such views and opinions are subject to change without prior notice. This report is copyrighted and is the property of BSC.
+Any unauthorized copying, modification, or printing without BSC’s consent is unlawful. No part of this document may be (i) copied or reproduced in any form or by any means, or (ii)
+distributed without BSC’s prior approval.
+© 2026 BIDV Securities Company, All rights reserved. Unauthorized access is prohibited.
+8F and 9F, LPB Tower,
+No. 210 Tran Quang Khai Street, Hoan Kiem Ward, Hanoi City
+Tel: (008424) 3935 2722
+Fax: (008424) 2220 0669
+Contact Information – Research Center 
+Bui Nguyen Khoa
+Deputy Director, Research Center
+Macro & Market Research 
+Khoabn@bsc.com.vn
+Phan Quoc Buu
+Deputy Director, Research Center
+Sector & Company Research 
+Buupq@bsc.com.vn
+Vu Viet Anh
+Analyst
+Anhvv@bsc.com.vn
+Macro & Market team
+Tran Thanh Tung
+Analyst
+Tungtt1@bsc.com.vn
+Pham Thanh Thao
+Analyst
+Thaopt1@bsc.com.vn
+Nguyen Giang Anh
+Analyst
+Anhng@bsc.com.vn
+Luu Diem Ngoc
+Analyst
+Ngocld@bsc.com.vn
+Website: bsc.com.vn
+Research center
+hn.ptnc@bsc.com.vn
+For institutional clients 
+hn.tvdt.khtc@bsc.com.vn 
+For individual clients 
+i-center@bsc.com.vn
+Southern Region: (024) 39264 660
+Northern Region: (028) 38218 889
+BSC Head Office 
+Ho Chi Minh City Branch 
+4F and 9F, President Place Building,
+No. 93 Nguyen Du Street, Saigon Ward, Ho Chi Minh City 
+Tel: (008424) 3821 8885
+Fax: (008424) 3821 8879
+Bloomberg: RESP BSC ResearchV <GO>
+Disclaimer
+
+APPENDIX
+
+|17
+Other notable research reports by BSC Research
+A. BSC Research reports related to Vietnam’s stock market upgrade
+1.
+Vietnam stock market upgrade report (Mar 2024): Link
+2.
+Day-trading adoption in selected Asian markets (Jun 2024): Link
+3.
+Special report: “Technology infrastructure upgrade for Vietnam’s stock market” (Mar 2025): Link
+4.
+Special report: “Vietnam – Road to Emerging Market”: Part 1 (Mar 2025); Part 2 (Jun 2025); Part 3 (Oct 2025); Part 4 (Apr 2026)
+1.
+Oil price volatility during crises (Mar 2022): Link
+2.
+China reopening report (Dec 2022): Link
+3.
+Public investment Part 1 (Dec 2020); Part 2 (Sep 2021); Part 3 (Feb 2022); Part 4 (Feb 2023); Part 5 (2024)
+4.
+SBV’s net T-bill issuance and Vietnam’s stock market – Link; Part 2 (Mar 2024) – Link
+5.
+Impact of exchange rates on corporate earnings in 1H2024: Link
+6.
+Anti-dumping duties on steel imports from China (Jul 2024): Link
+7.
+Impact of U.S. reciprocal tariffs on Vietnam (Apr 2025): Link
+8.
+“Market Waves” – IPO wave and notable deals in Vietnam’s stock market: Part 1 (Dec 2025), Part 2 (Jan 2026)
+9.
+Special report: Escalating U.S.–Israel–Iran tensions: Link
+10. “Market Waves” – Shareholder meetings and capital raising by listed real estate companies: Part 3 (May 2026)
+B. BSC Research special reports on other key topics
+C. Other macro and sector reports
+1.
+2026 macro report: The long journey has just begun: Link; update amid Middle East tensions:: Link
+2.
+2026 strategy report: New growth era – Dragon wave: Dec 2025; updated Mar 2026
+
+|18
+No.
+Criteria
+2025 vs 2024 review
+2025 vs 2024
+Key differences in 2025 vs 2024
+1
+Foreign Ownership Limit Level
+ Yes
+Change noted
+Ownership caps were raised from 51% to 75% in non-sensitive sectors. 
+However, barriers remain as more than 10% of the market is still subject to 
+ownership limits.
+2
+Foreign Room Level
+ No
+Not improved
+Unchanged; the market remains heavily affected by low foreign room.
+3
+Equal Rights to Foreign Investors
+ No
+Not improved
+No material change; restrictions remain on foreign investor information access 
+and rights.
+4
+Foreign Exchange Market Liberalization
+ No
+Not improved
+Vietnam still does not have a free offshore FX market; FX transactions 
+remain closely linked to securities transactions.
+5
+Investor Registration & Account Set Up
+No
+Information noted
+Registration remains mandatory, and account opening still requires VSDC 
+approval.
+6
+Market Regulations
+ No
+Not improved
+Not all regulations are available in English.
+7
+Information Flow
+ Yes
+Change noted
+A roadmap was introduced in September 2024 requiring companies to 
+disclose information in English from 1 January 2025 to 1 January 2028. MSCI 
+will closely monitor implementation.
+8
+Clearing and Settlement
+ Yes
+Change noted
+The non-prefunding solution was implemented in December 2024, improving 
+trading efficiency. MSCI will need more time to assess its effectiveness.
+9
+Transferability
+ Yes
+Change noted from 2024, but 
+further monitoring required
+MSCI noted improvements in 2024, but VSDC still takes several days to 
+review mandatory documents before such transactions can be executed.
+Update on the June 2025 Market Classification Review for Vietnam's Stock Market
+Source: BIDV Securities Joint Stock Company (BSC), compiled from MSCI. 
+
+|19
+Market classification By MSCI, FTSE Russell and S&P Global
+➢Level of economic 
+development 
+➢Political stability 
+➢Market size and liquidity 
+➢Market operational efficiency 
+➢Market accessibility for 
+foreign investors 
+➢Capital flow mobility 
+Source: FTSE, MSCI, S&P Global, complied by BSC
+Vietnam’s target market 
+classification status .
+Frontier Market: 30
+C
+Developed Market: 25
+A
+Emerging Market: 23
+B
+Advanced Emerging: 10
+Secondary Emerging: 13
+Developed Market: 23
+Large market capitalization, high market openness, effective regulatory oversight, high per-capita income, a 
+sophisticated range of market products, and strong capital mobility.
+Emerging Market: 24
+Accessible to foreign investors, with large market size and strong liquidity, supported by a robust regulatory 
+framework.
+A
+B
+Frontier Market: 23
+Market group with initial access to foreign capital.
+D
+Advanced Frontier Market: 05
+Frontier Markets exhibiting market accessibility characteristics closely aligned with those of Developed Markets 
+(effective from June 2025).
+C
+Vietnam’s current market 
+classification status.
+These classifications do not include standalone market classification. 
+78 Countries
+75 Countries
+80 Countries
+Developed BMI: 25
+A
+Emerging BMI: 23  
+B
+Frontier BMI: 32
+C
+Market upgrade transition 
+September 2026 
+– upgrade 
+transition 
+process begins 
+
+|20
+2024
+2025
+11/03
+19/06
+Promoting international cooperation to (1) 
+standardize products, (2) improve liquidity, 
+and (3) boost market integration. Some key 
+initiatives:
+Submit 
+to 
+the 
+SSC 
+the 
+sandbox mechanism proposal 
+for implementing the trading 
+link model between Futures 
+Contracts (HNX) and FTSE 
+Vietnam 
+30 
+Futures 
+Contracts (SGX)
+Cooperation with FTSE Russell
+on index development: product
+expansion
+and
+support
+for
+market upgrade
+05/05
+16/06
+Circular 03/2025 
+regarding the opening 
+of FII accounts takes 
+effect
+Go-live KRX, 
+VSDC implements STP operation
+Initial release of a clearly 
+defined action roadmap with 
+specific deadlines toward 
+fulfilling upgrade requirements
+18/09
+Issuance of 
+Circular 68 on 
+Non-Pre-Funding 
+Solutions
+29/11
+Approval of the amendments 
+to the Securities Law
+Source: BIDV Securities (BSC) compilation
+1
+2
+26/04
+Issuance of Circular 18 
+amending Circulars 119, 
+96, and 68
+17/07
+Announcement of the 
+roadmap for CCP 
+implementation in 
+2027 31/08
+Circular 25/2025 
+amending Circular 
+17/2024 stipulating the 
+opening and use of 
+payment accounts
+12-14/09
+Issuance of two important legal 
+instruments for the development of the 
+stock market:
+(1) Decree 245/2025/ND-CP dated 
+11/09/2025, detailing the 
+implementation of a number of articles 
+of the Securities Law
+(2) Decision 2014/QD-TTg dated 
+12,/09/2025, approving the Scheme for 
+Upgrading Vietnam's Stock Market
+Government
+15/09
+Sign MOU to 
+cooperate on index 
+development
+2030
+2025
+Targeting FTSE Advanced 
+Emerging and MSCI 
+Emerging market 
+classification
+Key Tasks
+CCP implementation in 
+2027
+1
+2
+Stabilization and 
+development of FX market
+3
+Resolving the foreign 
+ownership ratio problem
+Launching new 
+products
+4
+a. Green Securities/Bonds
+b. New Derivative Products
+c. Allowing securities lending and 
+borrowing (SLB), controlled short 
+selling, margin trading for 
+securities pending settlement 
+(T+0), and intraday trading.
+(2026-2028)
+5
+Upgrading the capacity 
+of the trading and 
+settlement systems
+BSC Research Assessment:
+On February 3, 2026, the Ministry of Finance officially issued Circular 08/2026/TT-BTC 
+with two key objectives:
+1)
+Facilitating the participation of foreign investors in the Vietnamese stock market, 
+ensuring that Vietnamese stocks are included in the FTSE Russell Emerging 
+Markets Index by September 2026 as scheduled, while increasing the weight of 
+Vietnamese stocks in the FTSE index basket.
+2)
+Enhancing the efficiency of state management over securities and the stock market, 
+ensuring safe, stable, and seamless trading and settlement activities, and mitigating 
+risks.
+On June 2, 2026, the State Securities Commission (SSC) also sought public 
+comments on amendments and supplements to several articles of the Law on 
+Securities. This further reaffirms the regulatory authority's commitment to upgrading 
+the Vietnamese stock market and achieving the 2030 targets.
+Announcement of 
+Vietnam’s Stock Market 
+Upgrade
+April 07, 2026: 
+Interim Review 
+Announcement
+September 21, 2026:
+Expected Effective 
+Date
+1
+2
+Issuance of Circular 
+No. 08/2026
+07/10
+Continued Reforms Toward FTSE Russell Upgrade and Vision to 2030
+
+|21
+MSCI Market Classification in June 2026 and Latest Comments on Vietnam's stock market
+Source: MSCI, compiled by BSC
+- In June 2025, MSCI officially introduced a new market classification category — Advanced Frontier Market
+— comprising five countries: Estonia, Latvia, Lithuania, Romania, and Slovenia. Notably, compared with the
+initial proposal in October 2024, MSCI removed one country, Iceland, after its assessment deteriorated across
+two criteria: Foreign Ownership Limit (FOL) and Foreign Room Levels.
+
+|22
+Classification of MSCI Global Equity Indexes
+Source: MSCI, compiled by BIDV Securities Joint Stock Company (BSC)
+
+|23
+FTSE's March 2026 Review of Vietnam
+Source: FTSE, compiled by BIDV Securities Joint Stock Company (BSC)
+
+|24
+Expected market classification transitions of selected countries in 2026
+Developed Market
+Emerging Market
+Frontier Market
+Unclassified
+Advanced
+Secondary
+Source: FTSE, BSC Research
+25
+23
+10
+13
+30
+Number of countries by 
+market classification 
+0.74
+Current weight (%) in 
+FTSE index portfolios
+0.07
+29.9
+10.8
+Expected market 
+classification change 
+Confirmed market 
+classification change 
+Notable observations on countries with potential market classification 
+changes in 2026: 
+▪
+Vietnam, Greece, and Nigeria have officially been upgraded, with the transition process 
+set to begin in September 2026.
+▪
+Nigeria: The country was previously downgraded to Unclassified status in September 
+2023 due to issues related to capital mobility for foreign institutional investors and the 
+enforceability of foreign exchange transactions. FTSE Russell has officially announced 
+Nigeria’s upgrade to Frontier Market status, effective from market open on Monday, 21 
+September 2026.
+▪
+Indonesia: Indonesia’s Secondary Emerging market status remains unchanged. FTSE 
+Russell has not yet considered adding Indonesia to the Watch List and will continue 
+consulting with stakeholders ahead of the June 2026 review.
+1.06
+▪
+Egypt: Egypt is at risk of being downgraded from Secondary Emerging to Frontier 
+Market status, as it does not meet FTSE’s minimum securities requirement for inclusion 
+in global equity index series. Although end-2025 data remained below the required 
+threshold, recent economic reforms and efforts by the Egyptian Exchange have helped 
+improve market liquidity. FTSE will continue its assessment based on data as of 30 June 
+2026 and will keep Egypt on the Watch List for a potential downgrade.
+▪
+Oman: Oman has met all nine quality-of-market criteria required for Secondary
+Emerging market status. However, the market has yet to satisfy FTSE’s minimum
+investable market capitalization and securities requirements, which require at least
+three large-/mid-cap stocks and a total of five stocks across the large-, mid-, and small-
+cap segments. FTSE Russell will continue to monitor the market and provide an update
+in its annual review in September 2026.
+
+|25
+|25
+The March 2026 Market Classification Review and Key Highlights
+The FTSE Russell Index Governance Board expressed satisfaction with the progress of the global broker model, which is essential for index tracking. Consequently, 
+Vietnam remains on track for reclassification from Frontier to Secondary Emerging Market status, effective Monday, September 21, 2026.
+Addressing the
+“Global Broker” model 
+▪
+Circular 08 officially establishes the model and introduces 
+enhancements 
+to 
+support 
+the 
+Non-Prefunding 
+(NPF) 
+framework. 
+▪
+Remaining efforts are currently focused on finalizing bilateral 
+agreements between international and local brokerage firms.
+Updating FAQ Document v1.1
+Transition phase
+01
+02
+03
+04
+Key FTSE commentary
+on Vietnam’s stock
+market
+▪
+To support an orderly transition and accommodate local 
+market capacity considerations, Vietnam’s inclusion in FTSE 
+Russell’s global equity indices will be implemented in 
+multiple tranches.
+▪
+This roadmap will commence in September 2026 and 
+conclude in 2027.
+▪
+Vietnam’s removal from the Frontier index will be executed in one 
+tranche.
+▪
+The inclusion of Vietnam in the FTSE Global Equity Index Series (GEIS) 
+and related indices will commence in conjunction with the FTSE GEIS 
+September 2026 semi-annual review, effective as of the market open 
+on Monday, September 21, 2026.
+Objectives of the "Interim Review"
+▪
+Confirming Vietnam’s fulfillment of requirements for reclassification 
+from Frontier to Secondary Emerging Market status, effective September 
+2026.
+▪
+Detailed announcement of the four-tranche transition schedule:
+o Phase 1: 10% effective September 21, 2026
+o Phase 2: 20% effective March 22, 2027
+o Phase 3: 35% effective June 21, 2027
+o Phase 4: 35% effective September 20, 2027
+Source: FTSE, BSC Research compiled
+
+26
+Changes to the notable stocks list between FAQ v1.1 & v1.2
+32 stocks under FAQ v1.1
+(The screened list is based on stocks that are constituents of the watch-list indices)
+FTSE also announced the provisional weights for Vietnamese stocks across four major 
+index suites, specifically: (1) FTSE Global All Cap (0.037%);
+(2) FTSE Emerging All Cap (0.35%); (3) FTSE All-World (0.024%) và
+(4) FTSE Emerging (0.227%). FTSE used data as of March 27, 2026 for the estimation.
+No
+Company
+Stock Exchange
+Market size
+1
+Hoa Phat Group JSC
+HPG
+HSX
+Large
+2
+Joint Stock Commercial Bank for Foreign Trade of Vietnam
+VCB
+HSX
+Large
+3
+Bank for Investment and Development of Vietnam
+BID
+HSX
+Large
+4
+Vinhomes
+VHM
+HSX
+Large
+5
+Vingroup JSC
+VIC
+HSX
+Large
+6
+Masan Group Corp.
+MSN
+HSX
+Mid
+7
+Saigon Beer Alcohol Beverage
+SAB
+HSX
+Mid
+8
+FPT
+FPT
+HSX
+Mid
+9
+Vietnam Dairy Products JSC
+VNM
+HSX
+Mid
+10 SSI Securities
+SSI
+HSX
+Small
+11 Petrovietnam Fertilizer & Chemical JSC
+DPM
+HSX
+Small
+12 Kinhbac City Development Share Holding Corp
+KBC
+HSX
+Small
+13 Tasco
+HUT
+HNX
+Small
+14 Saigon-Hanoi Commercial Bank
+SHB
+HSX
+Small
+15 Development Investment Construction JSC
+DIG
+HSX
+Small
+16 Vietnam Export Import Commercial JSB
+EIB
+HSX
+Small
+17 Dat Xanh Group
+DXG
+HSX
+Small
+18 Khang Dien House Trading & Investment
+KDH
+HSX
+Small
+19 VIX Securities
+VIX
+HSX
+Small
+20 VNDirect Securities JSC
+VND
+HSX
+Small
+21 Phat Dat Real Estate Development
+PDR
+HSX
+Small
+22 Ducgiang Chemicals & Detergent Powder
+DGC
+HSX
+Small
+23 No Va Land Investment Group
+NVL
+HSX
+Small
+24 VietJet Aviation
+VJC
+HSX
+Small
+25 Viet Capital Securities
+VCI
+HSX
+Small
+26 Vincom Retail
+VRE
+HSX
+Small
+27 Vietnam Electrical Equipment
+GEX
+HSX
+Small
+28 FPT Digital Retail
+FRT
+HSX
+Small
+29 GELEX Electric
+GEE
+HSX
+Small
+30 Binh Son Refining and Petrochemical
+BSR
+HSX
+Small
+31 Kinh Do JSC
+KDC
+HSX
+Small
+32 SaiGon Thuong Tin Commercial JSB
+STB
+HSX
+Small
+FTSE also revised the estimated weights of Vietnamese stocks in four key 
+indices, specifically:
+1.
+FTSE Global All Cap (0.034%) –> slightly revised down by (0.003%);
+2.
+FTSE Emerging All Cap (0.329%) -> revised down by 0.021%;
+3.
+FTSE All-World (0.020%) -> slightly revised down by (0.004%);
+4.
+FTSE Emerging (0.192%) -> revised down by 0.035%;
+Notably, FTSE used data as of March 31, 2026 to estimate these weights
+No
+Company
+Stock
+Exchange
+Market size
+1
+BANK FOR INVESTMENT AND DEVELOPMENT OF V
+BID
+HSX
+Large
+2
+JOINT STOCK COMMERCIAL BANK FOR FOREIGN
+VCB
+HSX
+Large
+3
+VINGROUP JSC
+VIC
+HSX
+Large
+4
+VINHOMES
+VHM
+HSX
+Large
+5
+FPT
+FPT
+HSX
+Mid
+6
+HOA PHAT GROUP JSC
+HPG
+HSX
+Mid
+7
+BINH SON REFINING AND PETROCHEMICAL
+BSR
+HSX
+Small
+8
+DUCGIANG CHEMICALS & DETERGENT POWDER
+DGC
+HSX
+Small
+9
+GELEX ELECTRIC
+GEE
+HSX
+Small
+10
+KHANG DIEN HOUSE TRADING & INVESTMENT
+KDH
+HSX
+Small
+11
+KINHBAC CITY DEVELOPMENT SHARE HOLDING C
+KBC
+HSX
+Small
+12
+MASAN GROUP CORP.
+MSN
+HSX
+Small
+13
+NO VA LAND INVESTMENT GROUP
+NVL
+HSX
+Small
+14
+SAIGON THUONG TIN COMMERCIAL JSB
+STB
+HSX
+Small
+15
+SAIGON-HANOI COMMERCIAL BANK
+SHB
+HSX
+Small
+16
+SSI Securities
+SSI
+HSX
+Small
+17
+VIET CAPITAL SECURITIES
+VCI
+HSX
+Small
+18
+VIETJET AVIATION
+VJC
+HSX
+Small
+19
+VIETNAM DAIRY PRODUCTS JSC
+VNM
+HSX
+Small
+20
+VIETNAM ELECTRICAL EQUIPMENT
+GEX
+HSX
+Small
+21
+VINCOM RETAIL
+VRE
+HSX
+Small
+22
+VIX Securities
+VIX
+HSX
+Small
+23
+VNDIRECT SECURITIES JSC
+VND
+HSX
+Small
+23 stocks under FAQ v1.2
+(The stock list was reassessed on the basis that these stocks are 
+NOT constituents of the watch-list indices)
+Note: FTSE collected data as of December 31, 2025, to estimate the stock lists across both versions
+Source: BSC Research compile from FTSE

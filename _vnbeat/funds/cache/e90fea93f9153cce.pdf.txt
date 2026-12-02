@@ -1,0 +1,793 @@
+
+=== PAGE 1 ===
+Marketing material Lumen Vietnam Fund -USD-R-
+State 31. October 2026
+ISIN LI0148578169
+Lumen Vietnam Fund -USD-R-
+Page 1 of 3
+© IFM Independent Fund Management AG
+Current NAV
+Current NAV
+Fund volume
+Fund volume
+Fund volume of unit
+Fund volume of unit
+class
+class
+Current data 
+(at 30.10.2026)
+USD 373.11
+USD 426’391’221.14
+USD 94’725’965.53
+Investment category
+Investment category
+Investment universe
+Investment universe
+Focus
+Focus
+SFDR Classification
+SFDR Classification
+UCITS target fund
+UCITS target fund
+Category
+Shares
+Vietnam
+ESG
+Article 8
+yes
+Asset manager
+AQUIS Capital AG
+AQUIS Capital AG
+CH-8002 Zürich
+ir@aquis-capital.com
+www.aquis-capital.com
++41 44 521 69 02
+ir@aquis-capital.com
+Management company
+IFM Independent Fund Management AG
+IFM Independent Fund Management AG
+FL-9494 Schaan
+www.ifm.li
+Depositary
+Neue Bank AG
+Neue Bank AG
+FL-9490 Vaduz
+www.neuebank.li
+Auditors
+Ernst & Young AG
+Ernst & Young AG
+CH-3008 Bern
+www.ey.com
+Supervisory authority
+FMA Finanzmarktaufsicht Liechtenstein
+FMA Finanzmarktaufsicht Liechtenstein
+FL-9490 Vaduz
+www.fma-li.li
+see webpage (https://www.ifm.li/Glossary)
+see legal advisory page 3
+Performance in % 
+(at 30.10.2026 in USD)
+Inception: 02.03.2012
+Historic performance in % 
+(at 30.10.2026)
+By the end of
+Fund
+2026
+MTD
+-1.98%
+YTD
+-2.53%
+2025
+16.92%
+2024
+10.10%
+2023
+19.79%
+2022
+-29.04%
+2021
+49.61%
+2020
+25.95%
+2019
+5.42%
+2018
+-13.99%
+Since inception
+273.11%
+Since inception (annualized)
+9.39%
+Historic performance, rolling in % 
+(at 30.10.2026)
+YTD
+1 Year
+cumulative
+3 years p.a.
+5 years p.a.
+10 years
+p.a.
+Since
+inception p.a.
+Fund
+Fund
+-2.53%
+-2.53%
+-2.02%
+-2.02%
+11.74%
+11.74%
+1.00%
+1.00%
+8.27%
+8.27%
+9.39%
+9.39%
+ 
+ 
+5 Years
+5 Years
+Inc.
+Inc.
+Annualised Volatility
+20.77%
+18.58%
+NAV
+354.93
+100.00
+Highest NAV
+431.18
+431.18
+Lowest NAV
+193.11
+89.19
+Median
+324.67
+189.08
+Mean
+327.54
+221.30
+ 
+ 
+5 Years
+5 Years
+Inc.
+Inc.
+% Positive
+55.20%
+59.38%
+Worst Period
+-7.32%
+-7.93%
+Best Period
+8.09%
+8.09%
+Maximum Drawdown
+-48.03%
+-48.69%
+Number of observations
+1’183
+2’326
+Sharpe Ratio
+-0.13
+0.41
+Statistical key figures
+=== PAGE 2 ===
+Marketing material Lumen Vietnam Fund -USD-R-
+State 31. October 2026
+Page 2 of 3
+© IFM Independent Fund Management AG
+Fund name
+Fund name
+Unit class
+Unit class
+Accounting currency
+Accounting currency
+of the (sub-) fund
+of the (sub-) fund
+Reference currency
+Reference currency
+of the unit class
+of the unit class
+Legal form
+Legal form
+Fund type
+Fund type
+Close of accounting
+Close of accounting
+year
+year
+Launch date
+Launch date
+Initial issue price
+Initial issue price
+Use of proceeds
+Use of proceeds
+Fundportrait
+Lumen Vietnam Fund -
+USD-R-
+-USD-R-
+USD
+USD
+unit trust
+UCITS
+31.12
+02.03.2012
+USD 100.00
+reinvested
+Issue premium
+Issue premium
+Redemption charge
+Redemption charge
+Redemption charge
+Redemption charge
+credited to the fund’s
+credited to the fund’s
+assets
+assets
+Management fee
+Management fee
+Performance fee
+Performance fee
+OGC/ TER 1
+OGC/ TER 1
+OGC/TER at
+OGC/TER at
+SRI according to KID
+SRI according to KID
+16.09.2026
+16.09.2026
+Fund charges
+max. 3%
+0%
+0%
+max. 2%
+none
+2.50%
+30.06.2026
+ISIN
+ISIN
+Security number
+Security number
+Bloomberg
+Bloomberg
+WKN
+WKN
+Key figures
+LI0148578169
+14857816
+LUMENVN LE
+A1J057
+Publication / Internet
+www.ifm.li
+www.lafv.li
+www.fundinfo.com
+Investment policy
+The investment objective of Lumen Vietnam Fund is primarily to achieve long-term above-
+average capital gains by promoting certain ESG (i.e. environmental, social and corporate
+governance) characteristics and integrating sustainability risks into the investment process. This
+UCITS is a product pursuant to Art. 8 SFDR. The Lumen Vietnam Fund permanently invests at
+least 51% of its assets directly in equities and securities (stocks, etc.) issued by companies that
+are domiciled or carry out the major part of business activities in Vietnam, or holding companies
+that predominantly own participating interests in companies domiciled in Vietnam, which are
+each classiLed as sustainable on the basis of ecological, social and ethical criteria and thus take
+account of the principle of "sustainability and that are traded on a stock exchange. Companies
+that contribute to sustainable economic growth are characterized by good corporate
+governance, a sustainable product portfolio, and efLcient handling of resources.
+Top-10 positions 
+(at 30.10.2026)
+Company
+Company
+Sector
+Sector
+Weightings
+Weightings
+Masan Group
+Consumer 
+(non-cyclical)
+6.17
+6.17
+%
+%
+Hoa Phat Group Joint Stock Co.
+Commodities / Semi-fin.
+goods
+5.40
+5.40
+%
+%
+Mobile World
+Consumer (cyclical)
+5.14
+5.14
+%
+%
+Baoviet Holdings
+Financial services
+4.61
+4.61
+%
+%
+FPT Corp
+Communications
+4.34
+4.34
+%
+%
+Joint Stock Commercial Bank
+Financial services
+4.15
+4.15
+%
+%
+VietNam JSC Bank for Ind & Trd
+Financial services
+4.00
+4.00
+%
+%
+Vietnam Dairy Product Corp.
+Consumer 
+(non-cyclical)
+3.76
+3.76
+%
+%
+Vietnam Prosperity Joint Stock Commercial Bank
+Financial services
+3.74
+3.74
+%
+%
+GEMADEPT Corporation
+Industrial
+3.38
+3.38
+%
+%
+Total
+Total
+44.69
+44.69
+%
+%
+Sectors 
+(at 30.10.2026)
+Investment categories 
+(at 30.10.2026)
+Investment category
+Investment category
+Weightings
+Weightings
+Equity
+92.56
+%
+Cash balances
+7.44
+%
+Total
+Total
+100.00
+100.00
+%
+%
+=== PAGE 3 ===
+Marketing material Lumen Vietnam Fund -USD-R-
+State 31. October 2026
+Page 3 of 3
+© IFM Independent Fund Management AG
+Valuation
+Valuation
+interval
+interval
+Valuation day
+Valuation day
+Acceptance
+Acceptance
+deadline for
+deadline for
+subscriptions
+subscriptions
+Acceptance
+Acceptance
+deadline for
+deadline for
+redemptions
+redemptions
+Minimum
+Minimum
+investment
+investment
+Value date
+Value date
+Procedural information
+daily
+Daily, Monday to Friday
+Day prior to valuation day by
+no later than 4.00pm (CET)
+Day prior to valuation day by
+no later than 4.00pm (CET)
+none
+T + 3
+Switzerland representative
+LLB Swiss Investment AG
+LLB Swiss Investment AG
+Bahnhofstrasse 74
+CH-8001 Zürich
+T +41 58 523 96 70
+www.llbswiss.ch
+Switzerland paying agent
+Helvetische Bank AG
+Helvetische Bank AG
+Seefeldstrasse 215
+CH-8008 Zürich
+T +41 44 204 56 00
+info@nhb.ch
+www.helvetischebank.ch
+Facility agent Germany
+IFM Independent Fund Management AG
+IFM Independent Fund Management AG
+Landstrasse 30
+FL-9494 Schaan
+T +423 235 04 50
+info@ifm.li
+www.ifm.li
+Contact and information agent
+Austria
+Erste Bank der österreichischen
+Erste Bank der österreichischen
+Sparkassen AG
+Sparkassen AG
+Am Belvedere 1
+AT-1100 Wien
+T 
++43 5 01 00 20 11 1
+foreignfunds0540@erstebank.at
+www.sparkasse.at
+Distribution to
+Distribution to
+private investors
+private investors
+Distribution to
+Distribution to
+professional
+professional
+investors
+investors
+Sales restrictions
+Sales restrictions
+Distribution
+LI, DE, AT, CH, BE, NL
+LI, DE, AT, CH, UK, SG,
+BE, NL, JP
+USA
+Inception: 02.03.2012
+Historic performance, per calendar year in % 
+(at 30.10.2026)
+Year
+Year
+Jan
+Jan
+Feb
+Feb
+Mar
+Mar
+Apr
+Apr
+May
+May
+Jun
+Jun
+Jul
+Jul
+Aug
+Aug
+Sep
+Sep
+Oct
+Oct
+Nov
+Nov
+Dec
+Dec
+YTD
+YTD
+2026
+2026
+11.19
+0.98
+-6.52
+0.62
+-0.74
+-1.14
+-7.59
+6.41
+-2.44
+-1.98
+-2.53
+-2.53
+2025
+2025
+1.14
+0.65
+-1.86
+-7.94
+6.23
+4.21
+5.86
+10.22
+-3.09
+0.37
+-0.94
+2.14
+16.92
+16.92
+2024
+2024
+1.84
+4.94
+2.29
+-6.57
+5.28
+-0.49
+1.55
+4.03
+1.58
+-3.97
+-0.82
+0.68
+10.10
+10.10
+2023
+2023
+11.41
+-8.43
+5.66
+-0.08
+2.34
+3.84
+7.66
+0.60
+-4.10
+-11.09
+9.11
+3.86
+19.79
+19.79
+2022
+2022
+-0.25
+1.70
+2.91
+-10.00
+-4.22
+-7.86
+2.65
+4.92
+-14.19
+-15.26
+5.70
+3.38
+-29.04
+-29.04
+2021
+2021
+2.82
+9.53
+0.42
+2.03
+7.45
+6.86
+-1.00
+4.70
+2.26
+8.09
+-0.54
+-0.90
+49.61
+49.61
+2020
+2020
+-5.49
+-2.40
+-30.54
+24.68
+10.71
+-0.74
+-4.50
+16.00
+5.30
+1.65
+10.54
+9.47
+25.95
+25.95
+2019
+2019
+0.20
+3.07
+0.73
+0.87
+-1.74
+1.34
+2.10
+3.11
+2.18
+-0.86
+-4.50
+-0.95
+5.42
+5.42
+2018
+2018
+7.64
+-0.87
+3.32
+-7.75
+-8.07
+-1.04
+-1.16
+3.45
+4.89
+-10.16
+-2.26
+-1.28
+-13.99
+-13.99
+2017
+2017
+0.94
+0.49
+4.17
+-0.18
+4.48
+8.27
+-3.69
+-2.98
+2.25
+-1.37
+7.62
+5.31
+27.46
+27.46
+2016
+2016
+-2.91
+4.26
+2.98
+1.87
+1.41
+7.89
+1.48
+4.47
+3.46
+-4.77
+-3.60
+-1.03
+15.78
+15.78
+2015
+2015
+-0.53
+0.60
+-3.39
+1.98
+-1.23
+0.99
+4.95
+-8.68
+1.57
+5.52
+-0.73
+-0.04
+0.22
+0.22
+2014
+2014
+8.50
+8.64
+0.41
+-2.96
+-2.51
+1.17
+4.53
+5.91
+1.57
+0.16
+-3.85
+-1.56
+20.75
+20.75
+2013
+2013
+7.91
+8.27
+-4.34
+-0.71
+4.57
+-2.52
+0.21
+-3.10
+4.47
+1.27
+2.02
+1.00
+19.74
+19.74
+2012
+2012
+-1.77
+5.87
+-4.97
+-1.36
+-2.22
+-5.42
+0.79
+0.35
+-2.19
+7.34
+-4.26
+-4.26
+Other share classes
+Lumen Vietnam Fund -USD-I2-
+reinvested
+LUMENUI
+LI0408681109
+Lumen Vietnam Fund -CHF-R-
+reinvested
+LUMENCH
+LI0334507477
+Lumen Vietnam Fund -EUR-R-
+reinvested
+LUMENEU
+LI0334507485
+Lumen Vietnam Fund -EUR-I2-
+reinvested
+LUMENEI
+LI0500707901
+Lumen Vietnam Fund -EUR-I-
+reinvested
+LUMEURI
+LI0500707893
+Lumen Vietnam Fund -CHF-I-
+reinvested
+LUMCHFI
+LI0408681117
+Lumen Vietnam Fund -CHF-I2-
+reinvested
+LUMENCI
+LI0408681125
+Lumen Vietnam Fund -USD-I-
+reinvested
+LUMENUS
+LI0408681091
+Legal disclaimer:
+Legal disclaimer:
+This marketing material was compiled by IFM Independent Fund Management AG with utmost care, to the best of its ability, and according
+to the principles of good faith. The product mentioned in this marketing material is domiciled in Liechtenstein and this marketing material
+is issued by IFM Independent Fund Management AG, Landstrasse 30, 9494 Schaan, Liechtenstein.
+None of the published data constitutes investment counsel or a recommendation of any kind. It is merely a summary of key
+characteristics of the fund and therefore should not be construed as being an invitation or an offer to purchase units.
+This marketing material should be read in conjunction with the constitutive documents, and the basic customer information document
+(PRIIP-KID). The purchase of units of the fund is governed by the constitutive documents, and the KID as well as the latest annual report
+and, if already published, the subsequent semi-annual report.
+Only the information contained in the above-mentioned documents is valid. The above-mentioned documents are available free of
+charge on a durable data medium from the management company, the depositary, the paying agents and at all representatives
+and distributors at home and abroad as well as on the website of the LAFV Liechtenstein Investment Fund Association at www.lafv.li. If so
+requested by the investor, the above documents can also be provided on paper free of charge. Further information about the fund is
+available online at www.ifm.li and from IFM Independent Fund Management AG, Landstrasse 30, FL-9494 Schaan, during business hours.
+The historic performance of a unit is no guarantee of similar current and future performance. The value of a unit may rise or fall at any
+time. No guarantee can be given that the envisaged investment objective of the fund can be attained.
+The value trend shown in this marketing material does not take into account the commissions and fees that are payable at issue and
+redemption. Individual costs such as charges, commissions, and other remuneration are not taken into consideration and would have a
+negative effect on the value trend if considered. No liability can be assumed for errors and omissions contained in this fact sheet.
+Potential investors should inform themselves about possible Lscal consequences, legal prerequisites and possible foreign exchange
+restrictions or control mechanisms that apply in their country of citizenship, residence, or current domicile and that might be relevant as
+regards buying, holding, exchanging, redeeming, or selling units. Further Lscal implications are described in the constitutive documents.
+The fund units may be offered for sale or sold only in jurisdictions where such offers or sales are permissible. In particular, in the United
+States of America (USA), the units were not registered pursuant to the United States Securities Act of 1933 and can therefore be neither
+offered nor sold in the USA and neither offered nor sold to US citizens.
+This document and the information it contains may not be distributed in the USA. The distribution and publication of this document as well
+as the offer or a sale of units may be subject to restrictions in other jurisdictions as well.
+This marketing material is provided only for information purposes and for the exclusive use of the recipient. Without the written consent
+of IFM Independent Fund Management AG, this marketing material may not be fully or partially copied, nor duplicated, nor distributed.
+The published information constitutes neither an invitation nor an offer nor a recommendation to purchase units of the fund.

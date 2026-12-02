@@ -1,0 +1,201 @@
+[[page 1]]
+Monthly Macroeconomic Summary
+May 08, 2025
+Michael Kokalari, CFA
+Chief Economist
+Vietnam Macroeconomic Commentary: April 2025
+President Donald Trump's April 2nd announcement of unexpectedly severe 46% “reciprocal tariffs” on Vietnamese
+exports to the US, followed by a 90-day “pause” initiated a week later, triggered a significant surge in exports from
+Vietnam. This export rush, which we anticipated in our recent webinar, markedly influenced Vietnam’s economy
+during April.
+Prior to these announcements, the consensus expectation of approximately 10% tariffs on Vietnamese goods
+meant there was no significant pre-emptive rush to import “Made in Vietnam” products into the US. This contrasted
+with other Asian economies, where US customers front-loaded purchases to avoid tariffs, causing export surges.
+Vietnam’s export growth to the US remained steady, ranging between 15-20% year-on-year (YoY) for six months,
+before accelerating to 32% YoY in March as news of the impending tariffs began to circulate.
+This export momentum continued into April, with a 33% YoY increase, as US firms expedited purchases ahead of
+the 90-day pause expiry. Consequently, factory production accelerated from 9.5% YoY in the first three months of
+2025 (3M25) to 10.1% YoY for the year-to-April (4M25). New export orders plunged, however, reflecting tariff
+uncertainty. The new export sub-index of Vietnam’s Purchasing Manager’s Index (PMI), which began its decline in
+mid-2024—a trend we have previously noted as initially driven by US retailers' inventory cycles—continued its
+downward trajectory.
+The sustained fall in the new export orders sub-index (from 45.9 in March to 44.4 in April), alongside the persistently
+low “backlog of work” sub-index (43.5 in April), act as strong negative leading indicators for manufacturing
+performance later this year. These trends are now beginning to impact factory employment, which is a lagging
+indicator, because companies typically delay workforce reductions for as long as possible.
+The PMI's employment sub-index fell sharply from 48.4 in March to 44.3 in April, falling to a level essentially unseen
+post-COVID recovery. Cumulatively, these factors led to a plunge in the headline PMI from 50.5 in March to 45.6 in
+April. The anticipated slowdown in manufacturing later in 2025, combined with the indirect effects of weaker
+consumption due to a softening labour market outlook, underpins our forecast: we expect these tariff impacts to
+reduce Vietnam’s GDP growth by approximately one percentage point this year, resulting in estimated GDP growth
+of 6-6.5%.
+Despite these headwinds, several mitigating factors are at play. Negotiations between Vietnamese and US trade
+officials are underway as of the publication of this report, positioning Vietnam among the first countries to engage
+in such discussions with the US. Furthermore, the Vietnamese Government is taking increasingly decisive steps to
+bolster the economy, including structural reforms (which we discussed in this recent report) and the recently
+announced “Resolution 68” measures regarding the private sector, which we will analyse in our next Insights report.
+Importantly, the tariff-related uncertainties have not yet derailed the ongoing improvement in consumer sentiment
+and consumption that began in mid-2024. Real retail sales growth edged up from 7.5% YoY in 3M25 to 7.7% YoY in
+4M25.
+Finally, concerns over a potential US/global economic slowdown, largely driven by trade uncertainty, have
+contributed to a 20% decline in global oil prices since mid-January. This, in turn, has helped contain inflationary
+pressures in Vietnam. CPI inflation was well-managed at 3.1% YoY in April, with domestic retail petrol prices down
+over 20% YoY.
+1
+Classifie d: Public
+[[page 2]]
+Monthly Macroeconomic Summary
+May 08, 2025
+Macroeconomic Charts
+Quarterly GDP growth (%) Registered & disbursed FDI, cumulative YTD (USDbn)
+40
+13.0
+30
+8.0
+20
+3.0
+10
+-2.0 DecMarJunSepDecMarJunSepDecMarJunSepDecMarJunSepDecMar
+2021 2022 2023 2024 2025 0
+2021 2022 2023 2024 2025
+FDI Disbursement (USD bn) FDI Registered (exl. Purchased stocks) (USD bn)
+-7.0
+6,000 Monthly trade balance (USDmn) YoY CPI Year-on-year and month-on-month inflation (%) MoM CPI
+5,000 2
+4,000 6
+3,000 1
+2,000 4
+1,000 0
+2
+0
+-1,000 0 -1
+-2,000 1111122222233333344444455
+2222222222222222222222222
+-3,000 -2
+-ra
+M
+-y
+a M
+-lu
+J
+-p
+e S
+-v
+o N
+-n
+a J
+-ra
+M
+-y
+a M
+-lu
+J
+-p
+e S
+-v
+o N
+-n
+a J
+-ra
+M
+-y
+a M
+-lu
+J
+-p
+e S
+-v
+o N
+-n
+a J
+-ra
+M
+-y
+a M
+-lu
+J
+-p
+e S
+-v
+o N
+-n
+a J
+-ra
+M -2
+1111122222233333344444455
+2222222222222222222222222
+-ra
+M
+-y
+a M
+-lu
+J
+-p
+e S
+-v
+o N
+-n
+a J
+-ra
+M
+-y
+a M
+-lu
+J
+-p
+e S
+-v
+o N
+-n
+a J
+-ra
+M
+-y
+a M
+-lu
+J
+-p
+e S
+-v
+o N
+-n
+a J
+-ra
+M
+-y
+a M
+-lu
+J
+-p
+e S
+-v
+o N
+-n
+a J
+-ra
+M YoY CPI (LHS) MoM CPI (RHS)
+Macroeconomic Indicators
+Sources: GSO, Vietnam Customs, MPI, Bloomberg
+Note:
+1. FDI and trade data is YTD y-o-y; GDP growth data is latest
+quarter y-o-y
+2. Monthly y-o-y change; year-to-date is monthly average change
+in CPI per GSO
+3. BBG-USD/VND Spot Exchange rate
+Disclaimer
+© 2025 VinaCapital Fund Management JSC (VCFM). All rights reserved. This report has been prepared and is being issued by VCFM or one of its affiliates for
+distribution in Vietnam and overseas. The information herein is based on sources believed to be reliable. With the exception of information about VCFM,
+VCFM makes no representation about the accuracy of such information. Opinions, estimates, and projections express in this report represent the current
+views of the author at the date of publication only. They do not necessarily reflect the opinions of VCFM and are subject to change without notice. VCFM has
+no obligation to update, amend or in any way modify this report or otherwise notify a reader in the event that any of the subject matter or opinion, projections
+or estimates contained within it change or become inaccurate.
+Neither the information nor any opinion expressed in this report is an offer, or an invitation to make an offer, to buy or to sell any securities or any option,
+futures, or other derivative instruments in any securities. Nor should it be construed as an advertisement for any financial instruments. This research report
+is prepared for general circulation and for general information only. It does not have regard to the specific investment objectives, financial situation or
+particular needs of any person who may receive or read this report. Investors should note that the prices of securities fluctuate and may rise and fall. Past
+performance, if any, is no guide to the future.
+Financial instruments discussed in this report, if any, may not be suitable for all investors. Investors must make their own financial decisions based on their
+particular financial situation and investment objectives. This report may not be copied, reproduced, published, or redistributed by any person for any purpose
+without the express permission of VCFM in writing. Please cite sources when quoting.
+2
+Classifie d: Public

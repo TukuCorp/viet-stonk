@@ -1,0 +1,1606 @@
+ 
+ 
+                                                                                                                                                                                Hochiminh Stock xchange 
+ 
+                                                                                                                                16 Vo Van Kiet Street, Ben Thanh Ward, Ho Chi Minh City 
+ 
+Phone: (84.8) 3821.7713 - Fax: (84.8) 3821.7452 
+ 
+Website: www.hsx.vn 
+ 
+HOSE-Index Series 
+Data as at: 31 Mar 2026 
+HOSE-Index is a market-capitalization weighted investable index series comprised of companies listed on the Hochiminh Stock Exchange (HOSE). The constituents are 
+screened for eligibility, free-float and liquidity. HOSE-Index Series covers over 90% total traded value and 80% HOSE’s market capitalization. 
+HOSE-Index Structure 
+ 
+Features 
+VNAllshare is a market-capitalization weighted index comprises all HOSE-listed companies that passed screening for eligibility, free-
+float and liquidity. 
+VN30 is a market-capitalization weighted index which measures the performance of 30 large market-capitalization and high liquidity 
+stocks from VNAllshare. 
+VNMidcap is a market-capitalization weighted index which measures the performance of 70 medium market-capitalization companies 
+from VNAllshare. 
+VN100 is a market-capitalization weighted index combining constituents from both VN30 and VNMidcap. 
+VNSmallcap is a market-capitalization weighted index and designed to measure the performance of small market-capitalization 
+companies from VNAllshare. 
+VNAllshare Sector Indices is a series of sector index comprised of constituents from VNAllshare classified according to the Global 
+Industry Classification Standard (GICS®). 
+Objective 
+The indices are designed for use in the 
+creation 
+of 
+index 
+track 
+funds, 
+derivatives and as a performance 
+benchmark. 
+Investability 
+Stocks are selected and calculated by 
+free-float 
+to 
+ensure 
+index 
+is 
+investable. 
+Liquidity 
+Stocks are screened to ensure index is 
+tradable. 
+Transparency 
+The indices use a transparent, rules-
+based construction process. Index 
+Rules are freely available on the 
+HOSE website. 
+Availability 
+The indices are calculated in real-time 
+or end of day. 
+Review Dates 
+Semi-annually in January and July. 
+Capping Limit 
+10%(Not applied for VNAllshare 
+Sector) 
+Index Methodology  
+Free-floatadjusted 
+market-
+capitalization weighted index. 
+Industry Classification Benchmark 
+Index constituents are classified in 
+accordance with the Global Industry 
+Classification Standard (GICS®). 
+Indices Performance 
+ 
+ 
+Performance (%) 
+Annualized Performance (%) 
+  
+2023 
+2024 
+2025 
+1 month 
+3 months 
+6 months 
+1 year 
+3 years 
+5 years 
+3 years 
+5 years 
+VNAllShare 
+14.75% 
+15.89% 
+41.78% 
+-9.24% 
+-7.66% 
+-3.12% 
+29.47% 
+71.94% 
+50.85% 
+19.80% 
+8.57% 
+VN30 
+8.04% 
+18.83% 
+51.18% 
+-11.26% 
+-9.90% 
+-1.80% 
+34.15% 
+70.40% 
+52.95% 
+19.44% 
+8.87% 
+VNMidcap 
+28.82% 
+10.39% 
+16.69% 
+-4.55% 
+-0.99% 
+-10.89% 
+13.67% 
+68.06% 
+50.07% 
+18.89% 
+8.46% 
+VN100 
+13.95% 
+16.62% 
+44.37% 
+-9.32% 
+-7.87% 
+-2.79% 
+31.42% 
+74.71% 
+53.42% 
+20.44% 
+8.94% 
+VNSmallcap 
+25.06% 
+5.92% 
+1.38% 
+-6.24% 
+-3.61% 
+-10.24% 
+-1.99% 
+26.68% 
+9.45% 
+8.20% 
+1.82% 
+VN-Index 
+8.24% 
+11.93% 
+40.54% 
+-10.95% 
+-6.16% 
+0.77% 
+28.13% 
+57.28% 
+40.54% 
+16.29% 
+7.04% 
+ 
+Indices Volatility 
+Correlation of Indices with VN Index 
+ 
+3 months 
+6 months 
+1 year 
+3 years 
+5 years 
+VNAllShare 
+12.17% 
+17.20% 
+24.90% 
+33.26% 
+46.99% 
+VN30 
+12.40% 
+17.33% 
+24.96% 
+32.71% 
+46.53% 
+VNMidcap 
+13.62% 
+18.97% 
+27.79% 
+38.73% 
+59.20% 
+VN100 
+12.34% 
+17.52% 
+25.25% 
+33.62% 
+48.87% 
+VNSmallcap 
+9.75% 
+12.41% 
+20.80% 
+31.09% 
+48.98% 
+VN Index 
+12.15% 
+16.73% 
+23.92% 
+31.13% 
+43.66% 
+ 
+ 
+3 months 
+6 months 
+1 year 
+3 years 
+5 years 
+VNAllShare 
+96.32% 
+97.53% 
+98.32% 
+98.34% 
+98.57% 
+VN30 
+95.38% 
+96.72% 
+97.26% 
+97.12% 
+96.98% 
+VNMidcap 
+80.75% 
+83.37% 
+87.79% 
+89.59% 
+82.24% 
+VN100 
+96.31% 
+97.53% 
+98.28% 
+98.29% 
+94.98% 
+VNSmallcap 
+81.51% 
+80.52% 
+84.75% 
+84.66% 
+83.38% 
+Indices Characteristics 
+ 
+ 
+VNAllshare 
+VN30 
+VNMidcap 
+VN100 
+VNSmallcap 
+Number of Constituents 
+302 
+30 
+70 
+100 
+202 
+Full Market-Capitalization (Billion VND) 
+7,090,794 
+5,349,907 
+1,435,397 
+6,785,304 
+305,491 
+Free-float adjusted Market-Capitalization (Billion VND) 
+2,946,269 
+2,123,776 
+678,197 
+2,801,973 
+144,296 
+Average 
+9,756 
+70,793 
+9,689 
+28,020 
+714 
+Max 
+364,110 
+364,110 
+40,797 
+364,110 
+7,384 
+Min 
+9 
+5,072 
+1,249 
+1,249 
+9 
+Median 
+948 
+51,989 
+7,093 
+9,880 
+405 
+Weighted capitalization of largest company 
+12.36% 
+17.14% 
+6.02% 
+12.99% 
+5.12% 
+Weighted capitalization of top-10 companies 
+47.49% 
+65.88% 
+39.67% 
+49.93% 
+26.48% 
+ 
+ 
+Disclaimer: "VN30", "VNMidcap", "VNSmallCap", “VN100”, “VNAllshare” and "VNAllshare Sector" (collectively called "HOSE-Index") are the registered trademarks and/or service 
+mark solely owned by, and proprietary to the Hochiminh Stock Exchange (HOSE). HOSE-Index can be used to create a range of index-linked products including but not limited to tracker 
+funds, derivatives, etc. Such product creation is subject to approval by HOSE. For more information, please contact via e-mail: index@hsx.vn 
+All information is provided for information purposes only. Every effort is made to ensure that all information given in this publication is accurate, but no responsibility or liability can be 
+accepted by HOSE nor its directors, officers, employees, partners or licensors for any errors or for any loss from use of this publication or any of the information or data contained herein. 
+80
+100
+120
+140
+160
+180
+200
+220
+31/03/2023
+31/03/2024
+31/03/2025
+31/03/2026
+Indices performance from 31/03/2023 to 31/03/2026
+VN30
+VNMidcap
+VN100
+VNSmallcap
+VNAllshare
+VN Index
+* Indices values are simulatedly rebased to 100 at 31/03/2023
+
+ 
+ 
+                                                                                                                                                                                Hochiminh Stock xchange 
+ 
+                                                                                                                                16 Vo Van Kiet Street, Ben Thanh Ward, Ho Chi Minh City 
+ 
+Phone: (84.8) 3821.7713 - Fax: (84.8) 3821.7452 
+ 
+Website: www.hsx.vn 
+ 
+VNAllshare Index 
+Data as at: 31 Mar 2026 
+VNAllshare is a market-capitalization weighted index comprises all HOSE-listed companies that passed screening for eligibility, free-float and liquidity. 
+Index Characteristics 
+ 
+Information 
+ 
+Number of Constituents 
+302 
+Full Market-Capitalization (Billion VND) 
+7,090,794 
+Free-float adjusted Market-Capitalization (Billion VND) 
+2,946,269 
+Average 
+9,756 
+Max 
+364,110 
+Min 
+9 
+Median 
+948 
+Weighted capitalization of largest company 
+12.36% 
+Weighted capitalization of top-10 companies 
+47.49% 
+Base Date: 24/01/2014 
+Base Value: 560.19 
+Availability: Price and Total Return 
+Frequency:  
+- VNAllshare: every 5 seconds. 
+- VNAllshareTRI: End of day. 
+Capping limit: 10% 
+Calculation Method: Free-float adjusted market-capitalization weighted index. 
+Currency: VND 
+ 
+Index Volatility 
+ 
+3 months 
+6 months 
+1 year 
+3 years 
+5 years 
+VNAllshare 
+12.17% 
+17.20% 
+24.90% 
+33.26% 
+46.99% 
+ 
+Correlation with VN Index 
+ 
+3 months 
+6 months 
+1 year 
+3 years 
+5 years 
+VNAllshare 
+96.32% 
+97.53% 
+98.32% 
+98.34% 
+98.57% 
+ 
+Index Performance 
+ 
+ 
+Performance (%) 
+Annualized Performance (%) 
+ 
+2023 
+2024 
+2025 
+1 month 
+3 months 
+6 months 
+1 year 
+3 years 
+5 years 
+3 years 
+5 years 
+VNAllshare 
+14.75% 
+15.89% 
+41.78% 
+-9.24% 
+-7.66% 
+-3.12% 
+29.47% 
+71.94% 
+50.85% 
+19.80% 
+8.57% 
+ 
+Sector Breakdown 
+Top-10 Constituents of Market Capitalization 
+ 
+ 
+Disclaimer: "VN30", "VNMidcap", "VNSmallCap", “VN100”, “VNAllshare” and 
+"VNAllshare Sector" (collectively called "HOSE-Index") are the registered 
+trademarks and/or service mark solely owned by, and proprietary to the Hochiminh 
+Stock Exchange (HOSE). HOSE-Index can be used to create a range of index-linked 
+products including but not limited to tracker funds, derivatives, etc. Such product 
+creation is subject to approval by HOSE. For more information, please contact via e-
+mail: index@hsx.vn 
+All information is provided for information purposes only. Every effort is made to 
+ensure that all information given in this publication is accurate, but no responsibility 
+or liability can be accepted by HOSE nor its directors, officers, employees, partners 
+or licensors for any errors or for any loss from use of this publication or any of the 
+information or data contained herein. 
+ 
+ 
+ 
+ 
+Stock 
+Sector 
+Free-float adjusted 
+market-cap (Billion 
+VND) 
+Weight 
+(%) 
+1 
+VIC 
+ Real Estate  
+364,110 
+12.36% 
+2 
+VPB 
+ Financials  
+127,101 
+4.31% 
+3 
+VHM 
+ Real Estate  
+126,919 
+4.31% 
+4 
+TCB 
+ Financials  
+119,651 
+4.06% 
+5 
+LPB 
+ Financials  
+118,909 
+4.04% 
+6 
+HPG 
+ Materials  
+113,559 
+3.85% 
+7 
+STB 
+ Financials  
+111,397 
+3.78% 
+8 
+FPT 
+ Information 
+Technology  
+108,164 
+3.67% 
+9 
+MBB 
+ Financials  
+106,527 
+3.62% 
+10 
+ACB 
+ Financials  
+102,823 
+3.49% 
+ 
+ 
+Total 
+1,399,161 
+47.49% 
+Top-5 Sectors of Market Capitalization 
+ 
+ 
+Sector 
+Number of 
+Companies 
+Free-float adjusted 
+market-cap (Billion VND) 
+Weight 
+(%) 
+Financials 
+42 
+1,308,250 
+44.40% 
+Real Estate 
+43 
+657,355 
+22.31% 
+Industrials 
+79 
+250,136 
+8.49% 
+Materials 
+45 
+180,649 
+6.13% 
+Consumer Staples 
+25 
+178,107 
+6.05% 
+80
+130
+180
+230
+31/03/2023
+31/03/2024
+31/03/2025
+31/03/2026
+Indices performance from 31/03/2023 to 31/03/2026
+VNAllshare
+VN Index
+* Indices values are simulatedly rebased to 100 at 31/03/2023
+Financials, 
+44.40%
+Real Estate, 
+22.31%
+Industrials, 
+8.49%
+Materials, 
+6.13%
+Consumer 
+Staples, 6.05%
+Others, 12.62%
+
+ 
+ 
+                                                                                                                                                                                Hochiminh Stock xchange 
+ 
+                                                                                                                                16 Vo Van Kiet Street, Ben Thanh Ward, Ho Chi Minh City 
+ 
+Phone: (84.8) 3821.7713 - Fax: (84.8) 3821.7452 
+ 
+Website: www.hsx.vn 
+ 
+VN30 Index 
+Data as at: 31 Mar 2026 
+VN30 is a market-capitalization weighted index which measures the performance of 30 large cap and high liquidity stocks from VNAllshare. 
+Index Characteristics 
+ 
+Information 
+ 
+Number of Constituents 
+30 
+Full Market-Capitalization (Billion VND) 
+5,349,907 
+Free-float adjusted Market-Capitalization (Billion VND) 
+2,123,776 
+Average 
+70,793 
+Max 
+364,110 
+Min 
+5,072 
+Median 
+51,989 
+Weighted capitalization of largest company 
+17.14% 
+Weighted capitalization of top-10 companies 
+65.88% 
+Base Date: 02/01/2009 
+Base Value: 313.34 
+Availability: Price and Total Return 
+Frequency:  
+- VN30: every 5 seconds. 
+- VN30TRI: End of day. 
+Capping limit: 10% 
+Calculation Method: Free-float adjusted market-capitalization weighted index. 
+Currency: VND 
+ 
+Index Volatility 
+ 
+3 months 
+6 months 
+1 year 
+3 years 
+5 years 
+VN30 
+12.40% 
+17.33% 
+24.96% 
+32.71% 
+46.53% 
+ 
+Correlation with VN Index 
+ 
+3 months 
+6 months 
+1 year 
+3 years 
+5 years 
+VN30 
+95.38% 
+96.72% 
+97.26% 
+97.12% 
+96.98% 
+ 
+Index Performance 
+ 
+ 
+Performance (%) 
+Annualized Performance (%) 
+ 
+2023 
+2024 
+2025 
+1 month 
+3 months 
+6 months 
+1 year 
+3 years 
+5 years 
+3 years 
+5 years 
+VN30 
+8.04% 
+18.83% 
+51.18% 
+-11.26% 
+-9.90% 
+-1.80% 
+34.15% 
+70.40% 
+52.95% 
+19.44% 
+8.87% 
+ 
+Sector Breakdown 
+Top-10 Constituents of Market Capitalization 
+ 
+ 
+Disclaimer: "VN30", "VNMidcap", "VNSmallCap", “VN100”, “VNAllshare” and 
+"VNAllshare Sector" (collectively called "HOSE-Index") are the registered 
+trademarks and/or service mark solely owned by, and proprietary to the Hochiminh 
+Stock Exchange (HOSE). HOSE-Index can be used to create a range of index-linked 
+products including but not limited to tracker funds, derivatives, etc. Such product 
+creation is subject to approval by HOSE. For more information, please contact via e-
+mail: index@hsx.vn 
+All information is provided for information purposes only. Every effort is made to 
+ensure that all information given in this publication is accurate, but no responsibility 
+or liability can be accepted by HOSE nor its directors, officers, employees, partners 
+or licensors for any errors or for any loss from use of this publication or any of the 
+information or data contained herein. 
+ 
+ 
+Stock 
+Sector 
+Free-float adjusted 
+market-cap (Billion 
+VND) 
+Weight 
+(%) 
+1 
+VIC 
+ Bất động sản  
+364,110 
+17.14% 
+2 
+VPB 
+ Tài chính  
+127,101 
+5.98% 
+3 
+VHM 
+ Bất động sản  
+126,919 
+5.98% 
+4 
+TCB 
+ Tài chính  
+119,651 
+5.63% 
+5 
+LPB 
+ Tài chính  
+118,909 
+5.60% 
+6 
+HPG 
+ Nguyên vật liệu  
+113,559 
+5.35% 
+7 
+STB 
+ Tài chính  
+111,397 
+5.25% 
+8 
+FPT 
+ Công nghệ thông tin  
+108,164 
+5.09% 
+9 
+MBB 
+ Tài chính  
+106,527 
+5.02% 
+10 
+ACB 
+ Tài chính  
+102,823 
+4.84% 
+ 
+ 
+Total 
+1,399,161 
+65.88% 
+Top-5 Sectors of Market Capitalization 
+ 
+ 
+Sector 
+Number of 
+Companies 
+Free-float adjusted 
+market-cap (Billion VND) 
+Weight 
+(%) 
+Financials 
+15 
+1,080,147 
+50.86% 
+Real Estate 
+3 
+514,434 
+24.22% 
+Materials 
+3 
+130,069 
+6.12% 
+Consumer Staples 
+3 
+122,327 
+5.76% 
+Consumer 
+Discretionary 
+2 
+112,524 
+5.30% 
+80
+100
+120
+140
+160
+180
+200
+31/03/2023
+31/03/2024
+31/03/2025
+31/03/2026
+Indices performance from 31/03/2023 to 31/03/2026
+VN30
+VNAllshare
+VN Index
+* Indices values are simulatedly rebased to 100 at 31/03/2023
+Financials, 
+50.86%
+Real Estate, 
+24.22%
+Materials, 
+6.12%
+Consumer 
+Staples, 5.76%
+Consumer 
+Discretionary, 
+5.30%
+Others, 
+7.74%
+
+ 
+ 
+                                                                                                                                                                                Hochiminh Stock xchange 
+ 
+                                                                                                                                16 Vo Van Kiet Street, Ben Thanh Ward, Ho Chi Minh City 
+ 
+Phone: (84.8) 3821.7713 - Fax: (84.8) 3821.7452 
+ 
+Website: www.hsx.vn 
+ 
+VNMidcap Index 
+Data as at: 31 Mar 2026 
+VNMidcap is a market-capitalization weighted index which measures the performance of 70 medium market-capitalization companies from VNAllshare. 
+Index Characteristics 
+ 
+Information 
+ 
+Number of Constituents 
+70 
+Full Market-Capitalization (Billion VND) 
+1,435,397 
+Free-float adjusted Market-Capitalization (Billion VND) 
+678,197 
+Average 
+9,689 
+Max 
+40,797 
+Min 
+1,249 
+Median 
+7,093 
+Weighted capitalization of largest company 
+6.02% 
+Weighted capitalization of top-10 companies 
+39.67% 
+Base Date: 24/01/2014 
+Base Value: 560.19 
+Availability: Price and Total Return 
+Frequency:  
+- VNMidcap: every 5 seconds. 
+- VNMidcapTRI: End of day. 
+Capping limit: 10% 
+Calculation Method: Free-float adjusted market-capitalization weighted index. 
+Currency: VND 
+ 
+Index Volatility 
+ 
+3 months 
+6 months 
+1 year 
+3 years 
+5 years 
+VNMidcap 
+13.62% 
+18.97% 
+27.79% 
+38.73% 
+59.20% 
+ 
+Correlation with VN Index 
+ 
+3 months 
+6 months 
+1 year 
+3 years 
+5 years 
+VNMidcap 
+80.75% 
+83.37% 
+87.79% 
+89.59% 
+82.24% 
+ 
+Index Performance 
+ 
+ 
+Performance (%) 
+Annualized Performance (%) 
+ 
+2023 
+2024 
+2025 
+1 month 
+3 months 
+6 months 
+1 year 
+3 years 
+5 years 
+3 years 
+5 years 
+VNMidcap 
+28.82% 
+10.39% 
+16.69% 
+-4.55% 
+-0.99% 
+-10.89% 
+13.67% 
+68.06% 
+50.07% 
+18.89% 
+8.46% 
+ 
+Sector Breakdown 
+Top-10 Constituents of Market Capitalization 
+ 
+Disclaimer: "VN30", "VNMidcap", "VNSmallCap", “VN100”, “VNAllshare” and 
+"VNAllshare Sector" (collectively called "HOSE-Index") are the registered 
+trademarks and/or service mark solely owned by, and proprietary to the Hochiminh 
+Stock Exchange (HOSE). HOSE-Index can be used to create a range of index-linked 
+products including but not limited to tracker funds, derivatives, etc. Such product 
+creation is subject to approval by HOSE. For more information, please contact via e-
+mail: index@hsx.vn 
+All information is provided for information purposes only. Every effort is made to 
+ensure that all information given in this publication is accurate, but no responsibility 
+or liability can be accepted by HOSE nor its directors, officers, employees, partners 
+or licensors for any errors or for any loss from use of this publication or any of the 
+information or data contained herein. 
+ 
+ 
+ 
+Stock 
+Sector 
+Free-float adjusted 
+market-cap (Billion 
+VND) 
+Weight 
+(%) 
+1 
+VIX 
+ Financials  
+40,797 
+6.02% 
+2 
+EIB 
+ Financials  
+35,168 
+5.19% 
+3 
+PNJ 
+ Consumer 
+Discretionary  
+33,160 
+4.89% 
+4 
+GMD 
+ Industrials  
+30,516 
+4.50% 
+5 
+MSB 
+ Financials  
+27,027 
+3.99% 
+6 
+GEX 
+ Industrials  
+23,372 
+3.45% 
+7 
+VCI 
+ Financials  
+21,449 
+3.16% 
+8 
+NVL 
+ Real Estate  
+20,529 
+3.03% 
+9 
+KDH 
+ Real Estate  
+18,965 
+2.80% 
+10 
+VND 
+ Financials  
+18,039 
+2.66% 
+ 
+ 
+Total 
+269,023 
+39.67% 
+Top-5 Sectors of Market Capitalization 
+ 
+Sector 
+Number of 
+Companies 
+Free-float adjusted 
+market-cap (Billion VND) 
+Weight 
+(%) 
+Financials 
+14 
+209,830 
+30.94% 
+Industrials 
+19 
+168,943 
+24.91% 
+Real Estate 
+13 
+124,090 
+18.30% 
+Consumer 
+Discretionary 
+2 
+47,865 
+7.06% 
+Consumer Staples 
+7 
+44,413 
+6.55% 
+80
+100
+120
+140
+160
+180
+200
+31/03/2023
+31/03/2024
+31/03/2025
+31/03/2026
+Indices performance from 31/03/2023 to 31/03/2026
+VN100
+VNAllshare
+VN Index
+* Indices values are simulatedly rebased to 100 at 31/03/2023
+Financials, 
+30.94%
+Industrials, 
+24.91%
+Real Estate, 
+18.30%
+Consumer 
+Discretionary, 
+7.06%
+Consumer 
+Staples, 6.55%
+Others, 12.25%
+
+ 
+ 
+                                                                                                                                                                                Hochiminh Stock xchange 
+ 
+                                                                                                                                16 Vo Van Kiet Street, Ben Thanh Ward, Ho Chi Minh City 
+ 
+Phone: (84.8) 3821.7713 - Fax: (84.8) 3821.7452 
+ 
+Website: www.hsx.vn 
+ 
+VN100 Index 
+Data as at: 31 Mar 2026 
+VN100 is a market-capitalization weighted index combining constituents from both VN30 and VNMidcap. 
+Index Characteristics 
+ 
+Information 
+Number of Constituents 
+100 
+Full Market-Capitalization (Billion VND) 
+6,785,304 
+Free-float adjusted Market-Capitalization (Billion VND) 
+2,801,973 
+Average 
+28,020 
+Max 
+364,110 
+Min 
+1,249 
+Median 
+9,880 
+Weighted capitalization of largest company 
+12.99% 
+Weighted capitalization of top-10 companies 
+49.93% 
+ 
+Base Date: 24/01/2014 
+Base Value: 560.19 
+Availability: Price and Total Return 
+Frequency:  
+- VN100:  every 5 seconds. 
+- VN100TRI: End of day. 
+Capping limit: 10% 
+Calculation Method: Free-float adjusted market-capitalization weighted index. 
+Currency: VND 
+ 
+Index Volatility 
+ 
+3 months 
+6 months 
+1 year 
+3 years 
+5 years 
+VN100 
+12.34% 
+17.52% 
+25.25% 
+33.62% 
+48.87% 
+ 
+Correlation with VN Index 
+ 
+3 months 
+6 months 
+1 year 
+3 years 
+5 years 
+VN100 
+96.31% 
+97.53% 
+98.28% 
+98.29% 
+94.98% 
+ 
+Index Performance 
+ 
+ 
+Performance (%) 
+Annualized Performance (%) 
+ 
+2023 
+2024 
+2025 
+1 month 
+3 months 
+6 months 
+1 year 
+3 years 
+5 years 
+3 years 
+5 years 
+VN100 
+13.95% 
+16.62% 
+44.37% 
+-9.32% 
+-7.87% 
+-2.79% 
+31.42% 
+74.71% 
+53.42% 
+20.44% 
+8.94% 
+ 
+Sector Breakdown 
+Top-10 Constituents of Market Capitalization 
+ 
+ 
+Stock 
+Sector 
+Free-float adjusted 
+market-cap (Billion 
+VND) 
+Weight 
+(%) 
+1 
+VIC 
+ Bất động sản  
+364,110 
+12.99% 
+2 
+VPB 
+ Tài chính  
+127,101 
+4.54% 
+3 
+VHM 
+ Bất động sản  
+126,919 
+4.53% 
+4 
+TCB 
+ Tài chính  
+119,651 
+4.27% 
+5 
+LPB 
+ Tài chính  
+118,909 
+4.24% 
+6 
+HPG 
+ Nguyên vật liệu  
+113,559 
+4.05% 
+7 
+STB 
+ Tài chính  
+111,397 
+3.98% 
+8 
+FPT 
+ Công nghệ thông tin  
+108,164 
+3.86% 
+9 
+MBB 
+ Tài chính  
+106,527 
+3.80% 
+10 
+ACB 
+ Tài chính  
+102,823 
+3.67% 
+ 
+ 
+Total 
+1,399,161 
+49.93% 
+ 
+Disclaimer: "VN30", "VNMidcap", "VNSmallCap", “VN100”, “VNAllshare” and 
+"VNAllshare Sector" (collectively called "HOSE-Index") are the registered 
+trademarks and/or service mark solely owned by, and proprietary to the Hochiminh 
+Stock Exchange (HOSE). HOSE-Index can be used to create a range of index-linked 
+products including but not limited to tracker funds, derivatives, etc. Such product 
+creation is subject to approval by HOSE. For more information, please contact via e-
+mail: index@hsx.vn 
+All information is provided for information purposes only. Every effort is made to 
+ensure that all information given in this publication is accurate, but no responsibility 
+or liability can be accepted by HOSE nor its directors, officers, employees, partners 
+or licensors for any errors or for any loss from use of this publication or any of the 
+information or data contained herein. 
+ 
+Top-5 Sectors of Market Capitalization 
+Sector 
+Number of 
+Companies 
+Free-float adjusted 
+market-cap (Billion VND) 
+Weight 
+(%) 
+Financials 
+29 
+1,289,977 
+46.04% 
+Real Estate 
+16 
+638,523 
+22.79% 
+Industrials 
+20 
+210,474 
+7.51% 
+Consumer Staples 
+10 
+166,740 
+5.95% 
+Consumer 
+Discretionary 
+4 
+160,389 
+5.72% 
+80
+100
+120
+140
+160
+180
+200
+31/03/2023
+31/03/2024
+31/03/2025
+31/03/2026
+Indices performance from 31/03/2023 to 31/03/2026
+VN100
+VNAllshare
+VN Index
+* Indices values are simulatedly rebased to 100 at 31/03/2023
+Financials, 
+44.70%
+Real Estate, 
+24.17%
+Industrials, 
+7.07%
+Consumer 
+Staples, 5.78%
+Materials, 
+5.65%
+Others, 12.63%
+Financials, 
+46.04%
+Real Estate, 
+22.79%
+Industrials, 
+7.51%
+Consumer 
+Staples, 5.95%
+Consumer 
+Discretionary, 
+5.72%
+Others, 
+11.99%
+
+ 
+ 
+                                                                                                                                                                                Hochiminh Stock xchange 
+ 
+                                                                                                                                16 Vo Van Kiet Street, Ben Thanh Ward, Ho Chi Minh City 
+ 
+Phone: (84.8) 3821.7713 - Fax: (84.8) 3821.7452 
+ 
+Website: www.hsx.vn 
+ 
+VNSmallcap Index 
+Data as at: 31 Mar 2026 
+VNSmallcap is a market-capitalization weighted index and designed to measure the performance of small market-capitalization companies from VNAllshare. 
+Index Characteristics 
+ 
+Information 
+Number of Constituents 
+202 
+Full Market-Capitalization (Billion VND) 
+305,491 
+Free-float adjusted Market-Capitalization (Billion VND) 
+144,296 
+Average 
+714 
+Max 
+7,384 
+Min 
+9 
+Median 
+405 
+Weighted capitalization of largest company 
+5.12% 
+Weighted capitalization of top-10 companies 
+26.48% 
+ 
+Base Date: 24/01/2014 
+Base Value: 560.19 
+Availability: Price and Total Return 
+Frequency:  
+- VNSmallcap:  every 5 seconds. 
+- VNSmallcapTRI: End of day. 
+Capping limit: 10% 
+Calculation Method: Free-float adjusted market-capitalization weighted index. 
+Currency: VND 
+ 
+Index Volatility 
+ 
+3 months 
+6 months 
+1 year 
+3 years 
+5 years 
+VNSmallcap 
+9.75% 
+12.41% 
+20.80% 
+31.09% 
+48.98% 
+ 
+Correlation with VN Index 
+ 
+3 months 
+6 months 
+1 year 
+3 years 
+5 years 
+VNSmallcap 
+81.51% 
+80.52% 
+84.75% 
+84.66% 
+83.38% 
+ 
+Index Performance 
+ 
+ 
+Performance (%) 
+Annualized Performance (%) 
+ 
+2023 
+2024 
+2025 
+1 month 
+3 months 
+6 months 
+1 year 
+3 years 
+5 years 
+3 years 
+5 years 
+VNSmallcap 
+25.06% 
+5.92% 
+1.38% 
+-6.24% 
+-3.61% 
+-10.24% 
+-1.99% 
+26.68% 
+9.45% 
+8.20% 
+1.82% 
+ 
+Sector Breakdown 
+Top-10 Constituents of Market Capitalization 
+ 
+Stock 
+Sector 
+Free-float adjusted 
+market-cap (Billion 
+VND) 
+Weight 
+(%) 
+1 
+ORS 
+ Financials  
+7,384 
+5.12% 
+2 
+HAH 
+ Industrials  
+5,745 
+3.98% 
+3 
+BAF 
+ Consumer Staples  
+4,761 
+3.30% 
+4 
+DBD 
+ Health Care  
+3,908 
+2.71% 
+5 
+PET 
+ Industrials  
+3,517 
+2.44% 
+6 
+IJC 
+ Industrials  
+3,211 
+2.23% 
+7 
+HHS 
+ Consumer 
+Discretionary  
+2,702 
+1.87% 
+8 
+DHC 
+ Materials  
+2,543 
+1.76% 
+9 
+SAM 
+ Industrials  
+2,251 
+1.56% 
+10 
+PTB 
+ Consumer 
+Discretionary  
+2,194 
+1.52% 
+ 
+ 
+Total 
+38,215 
+26.48% 
+ 
+Disclaimer: "VN30", "VNMidcap", "VNSmallCap", “VN100”, “VNAllshare” and 
+"VNAllshare Sector" (collectively called "HOSE-Index") are the registered 
+trademarks and/or service mark solely owned by, and proprietary to the Hochiminh 
+Stock Exchange (HOSE). HOSE-Index can be used to create a range of index-linked 
+products including but not limited to tracker funds, derivatives, etc. Such product 
+creation is subject to approval by HOSE. For more information, please contact via e-
+mail: index@hsx.vn 
+All information is provided for information purposes only. Every effort is made to 
+ensure that all information given in this publication is accurate, but no responsibility 
+or liability can be accepted by HOSE nor its directors, officers, employees, partners 
+or licensors for any errors or for any loss from use of this publication or any of the 
+information or data contained herein. 
+ 
+Top-5 Sectors of Market Capitalization 
+Sector 
+Number of 
+Companies 
+Free-float adjusted 
+market-cap (Billion VND) 
+Weight 
+(%) 
+Industrials 
+59 
+39,663 
+27.49% 
+Materials 
+36 
+20,574 
+14.26% 
+Real Estate 
+27 
+18,831 
+13.05% 
+Financials 
+13 
+18,273 
+12.66% 
+Consumer 
+Discretionary 
+27 
+17,176 
+11.90% 
+ 
+80
+100
+120
+140
+160
+180
+200
+31/03/2023
+31/03/2024
+31/03/2025
+31/03/2026
+Indices performance from 31/03/2023 to 31/03/2026
+VNSmallcap
+VNAllshare
+VN Index
+* Indices values are simulatedly rebased to 100 at 31/03/2023
+Industrials, 
+27.49%
+Materials, 
+14.26%
+Real Estate, 
+13.05%
+Financials, 
+12.66%
+Consumer 
+Discretionary, 
+11.90%
+Others, 20.64%
+
+ 
+ 
+                                                                                                                                                                                Hochiminh Stock xchange 
+ 
+                                                                                                                                16 Vo Van Kiet Street, Ben Thanh Ward, Ho Chi Minh City 
+ 
+Phone: (84.8) 3821.7713 - Fax: (84.8) 3821.7452 
+ 
+Website: www.hsx.vn 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+SUMMARY OF HOSE-INDEX’S METHODOLOGY 
+Selection Criteria: 
+1. Eligibility: 
+• 
+Must be listed and traded on HOSE for at least 6 (six) months prior Review Date.  
+• 
+Must not violate disclosure requirement or subjected to controlled, special control or suspended at 
+least 3 months prior Review Date. 
+2. Free-float: Companies must have free-float ratio minimum of 10%. 
+3. Liquidity: Turnover ratio must be at least 0.05%. 
+Constituents Selection: 
+1. VNAllshare: Comprises the universe of all constituents that passed Selection Criteria. 
+2. VN30: 
+• 
+Eligibility constituents for VN30: Must belong to top-listed accumulated 90% of traded value of 
+VNAllshare. 
+• 
+20 largest companies by market-capitalization are chosen. The remaining 10 companies are 
+selected from 21st to 40th ranked in market-capitalization with priority given to current 
+constituent(s) of VN30. 
+3. VNMidcap: 
+• 
+Excluding the VN30 constituents, 40 largest companies by market-capitalization from the 
+remaining pool will be chosen. 
+• 
+30 Stocks from the 41st to 80th of market-capitalization are select with priority given to current 
+constituent(s) of VNMidcap index. 
+4. VN100: Comprises all constituents of VN30 and VNMidcap. 
+5. VNSmallcap: Comprises all constituents of VNAllshare excluding VN100. 
+GLOBAL INDUSTRY CLASSIFICATION STANDARD (GICS®) 
+GICS (Global Industry Classification Standard) is the industry classification standard for securities market 
+which developed and managed by MSCI and S&P. Information regarding to GICS classification shall be 
+managed and disclosed by MSCI and S&P. 
+Securities listing on HOSE shall be classified by MSCI based on GICS standard. Information on listed 
+companies is published on HOSE’s website: www.hsx.vn. 
+Industrial classification update of constituent stocks shall be made semi-annually on the same date as Review 
+Date. 

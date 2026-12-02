@@ -1,0 +1,12 @@
+ts	phase	actor	decision	why	evidence	result
+2026-11-28T04:40	frame	claude	peer name coop-agy-vn	coop-agy taken by private-search run (t46)	hc ls	-
+2026-11-28T04:55	brainstorm	claude	chose agy A1 + claude A	both 3-act + rule cards + dot plot	01-ideas-*.md	-
+2026-11-28T04:56	research	claude	launched necro lanes houses/brokers/credit	source base	vnlessons-brief-*.md	running
+2026-11-28T05:05	critique r1	agy	APPROVE	3 should 2 nit	03-critique-r1.md	-
+2026-11-28T05:06	critique r1	claude	fixed C1-C5	all accepted	02-plan.md#Critique r1 changes	plan updated
+2026-11-28T05:26:42Z	execute	claude	S1 data.json 78/87 sources pass; S2 copy-draft; S4 build ok, shot.py OK x3; S3 handed to agy	-
+2026-11-28T05:28:41Z	S3	agy	copy.md rewritten; fact_guard no drift; build ok	-
+2026-11-28T05:28:41Z	review+verify r1	claude	combined into one handoff due to Claude quota (24%)	-
+2026-11-28T05:34:35Z	fix r1	claude	R1 fixed (comma between adjacent .fn); R2 fixed (src list only cited ids, 55); R3 fixed (added HSC 2025 1,468 from src 49 -> mean -18.51); R4 fixed (axis label shows range+date); R5-R7 declined (curly quotes valid; rail copy fine; fragment is wrapped by artifact publish)	-
+2026-11-28T05:36:56Z	verify r2	agy	PASS 9/10	-
+2026-11-28T05:36:56Z	sign-off	claude	published https://claude.ai/artifact/UYwUeQb9LZz9ndRGCcRr5h; claude score 8/10	-

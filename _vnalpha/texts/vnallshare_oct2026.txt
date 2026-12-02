@@ -1,0 +1,1582 @@
+ 
+ 
+Sở Giao Dịch Chứng Khoán Thành phố Hồ Chí Minh 
+ 
+Số 16 Võ Văn Kiệt, Phường Bến Thành, TP. Hồ Chí Minh 
+ 
+Điện thoại: (84.8) 3821.7713 - Fax: (84.8) 3821.7452 
+ 
+Website: www.hsx.vn 
+ 
+ Bộ chỉ số HOSE-Index 
+Ngày cập nhật: 30/09/2026 
+HOSE-Index là bộ chỉ số vốn hóa có thể đầu tư được bao gồm các cổ phiếu niêm yết trên Sở GDCK TP.HCM (HOSE) đáp ứng các yêu cầu sàng lọc về tư cách, tỷ lệ tự 
+do chuyển nhượng và thanh khoản. HOSE-Index chiếm hơn 90% giá trị giao dịch và hơn 80% giá trị vốn hóa của toàn thị trường chứng khoán niêm yết tại HOSE. 
+Cấu trúc Bộ chỉ số HOSE-Index 
+ 
+Đặc điểm chung 
+VNAllshare là chỉ số vốn hóa bao gồm các cổ phiếu niêm yết trên HOSE đáp ứng các yêu cầu sàng lọc về tư cách, tỷ lệ tự do chuyển 
+nhượng và thanh khoản. 
+VN30 là chỉ số vốn hóa được thiết kế để đo lường mức tăng trưởng của 30 công ty hàng đầu về vốn hóa thị trường và thanh khoản trong 
+VNAllshare. 
+VNMidcap là chỉ số vốn hóa đo lường mức tăng trưởng của 70 công ty có quy mô vừa trong VNAllshare. 
+VN100 là chỉ số vốn hóa kết hợp các cổ phiếu thành phần của VN30 và VNMidcap. 
+VNSmallcap là chỉ số vốn hóa được thiết kế để đo lường mức tăng trưởng của các công ty có quy mô nhỏ trong VNAllshare. 
+VNAllshare Sector Indices bao gồm các chỉ số ngành với các cổ phiếu thành phần của chỉ số VNAllShare được phân ngành theo 
+chuẩn phân ngành Global Industry Classification Standard (GICS®). 
+Mục tiêu 
+Bộ chỉ số được thiết kế với mục đích 
+tham chiếu cho thị trường và làm cơ 
+sở xây dựng các sản phẩm dựa trên chỉ 
+số như quỹ đầu tư theo chỉ số, sản 
+phẩm phái sinh, … 
+Khả năng đầu tư 
+Bộ chỉ số được sàng lọc và tính toán 
+dựa trên tỷ lệ tự do chuyển nhượng để 
+đảm bảo khả năng đầu tư được. 
+Thanh khoản 
+Các cổ phiếu thành phần được sàng 
+lọc về thanh khoản để đảm bảo chỉ số 
+có thể giao dịch được. 
+Minh bạch 
+Bộ chỉ số sử dụng các quy tắc xây 
+dựng và quản lý minh bạch. Quy tắc 
+xây dựng và quản lý Bộ chỉ số HOSE-
+Index được công bố trên trang chủ của 
+HOSE. 
+Tần suất tính toán 
+Bộ chỉ số được tính theo thời gian thực 
+hoặc tại cuối ngày giao dịch. 
+Xem xét định kỳ 
+Bán niên vào tháng 1 và tháng 7 hàng 
+năm 
+Giới hạn tỷ trọng vốn hóa 
+10% (VNAllshare Sector không áp 
+dụng) 
+Phương pháp tính chỉ số 
+Giá trị vốn hóa điều chỉnh free-float. 
+ẩ
+Tăng trưởng chỉ số 
+ 
+ 
+Tăng trưởng (%) 
+Tăng trưởng bình quân năm (%) 
+  
+2023 
+2024 
+2025 
+1 tháng 
+3 tháng 
+6 tháng 
+1 năm 
+3 năm 
+5 năm 
+3 năm 
+5 năm 
+VNAllShare 
+14.75% 
+15.89% 
+41.78% 
+-4.36% 
+-6.47% 
+1.94% 
+-1.25% 
+53.56% 
+29.23% 
+15.37% 
+5.26% 
+VN30 
+8.04% 
+18.83% 
+51.18% 
+-3.84% 
+-4.45% 
+4.22% 
+2.34% 
+63.50% 
+31.16% 
+17.81% 
+5.58% 
+VNMidcap 
+28.82% 
+10.39% 
+16.69% 
+-6.50% 
+-13.32% 
+-15.88% 
+-25.04% 
+12.33% 
+10.39% 
+3.95% 
+2.00% 
+VN100 
+13.95% 
+16.62% 
+44.37% 
+-4.47% 
+-6.45% 
+2.25% 
+-0.60% 
+57.33% 
+32.55% 
+16.31% 
+5.80% 
+VNSmallcap 
+25.06% 
+5.92% 
+1.38% 
+-2.19% 
+-8.00% 
+-13.15% 
+-22.04% 
+-9.49% 
+-24.93% 
+-3.27% 
+-5.57% 
+VN-Index 
+8.24% 
+11.93% 
+40.54% 
+-3.47% 
+-4.91% 
+5.62% 
+6.43% 
+53.24% 
+31.78% 
+15.29% 
+5.68% 
+ 
+Độ biến động chỉ số 
+Độ tương quan chỉ số với VN Index 
+ 
+3 tháng 
+6 tháng 
+1 năm 
+3 năm 
+5 năm 
+VNAllShare 
+8.44% 
+11.28% 
+20.51% 
+33.31% 
+46.11% 
+VN30 
+8.46% 
+11.59% 
+20.78% 
+33.07% 
+45.46% 
+VNMidcap 
+9.89% 
+12.61% 
+22.72% 
+38.29% 
+53.74% 
+VN100 
+8.59% 
+11.50% 
+20.90% 
+33.73% 
+46.44% 
+VNSmallcap 
+5.93% 
+7.29% 
+14.35% 
+29.59% 
+47.34% 
+VN-Index 
+8.91% 
+12.12% 
+20.61% 
+31.94% 
+43.15% 
+ 
+3 tháng 
+6 tháng 
+1 năm 
+3 năm 
+5 năm 
+VNAllShare 
+96.85% 
+95.81% 
+96.88% 
+98.00% 
+98.31% 
+VN30 
+94.99% 
+93.56% 
+95.62% 
+96.58% 
+96.79% 
+VNMidcap 
+81.93% 
+69.79% 
+78.82% 
+86.98% 
+89.31% 
+VN100 
+96.77% 
+95.69% 
+96.84% 
+97.93% 
+98.24% 
+VNSmallcap 
+78.93% 
+66.67% 
+75.98% 
+82.56% 
+82.41% 
+ 
+Đặc điểm chỉ số 
+ 
+ 
+VNAllshare 
+VN30 
+VNMidcap 
+VN100 
+VNSmallcap 
+Số lượng cổ phiếu thành phần 
+315 
+30 
+70 
+100 
+215 
+Giá trị vốn hóa (Tỷ đồng) 
+8,097,601 
+6,494,733 
+1,309,090 
+7,803,823 
+293,778 
+Giá trị vốn hóa có điều chỉnh free-float (Tỷ đồng) 
+3,087,444 
+2,328,525 
+623,080 
+2,951,606 
+135,839 
+Trung bình 
+9,801 
+77,618 
+8,901 
+29,516 
+632 
+Cao nhất 
+530,701 
+530,701 
+37,215 
+530,701 
+6,901 
+Thấp nhất 
+8 
+5,328 
+973 
+973 
+8 
+Trung vị 
+783 
+46,525 
+6,241 
+9,477 
+327 
+Tỷ trọng vốn hóa của công ty lớn nhất trong rổ 
+17.19% 
+22.79% 
+5.97% 
+17.98% 
+5.08% 
+Tỷ trọng vốn hóa của 10 công ty lớn nhất trong rổ 
+52.57% 
+69.71% 
+39.07% 
+54.99% 
+27.90% 
+ 
+ 
+ 
+Lưu ý:  
+"VN30", "VNMidcap", "VNSmallCap", "VN100", "VNAllshare" và "VNAllshare Sector" (gọi chung là "HOSE-Index") là thương hiệu đã được đăng ký, thuộc sở hữu độc quyền của Sở GDCK Thành phố Hồ Chí 
+Minh (HOSE). Chỉ khi có sự chấp thuận của HOSE thì Bộ chỉ số HOSE-Index mới có thể được sử dụng để tạo ra các sản phẩm liên quan như quỹ đầu tư theo chỉ số, sản phẩm phái sinh, … . Để biết thêm thông tin xin vui 
+lòng liên hệ qua e-mail: index@hsx.vn 
+Bản công bố này chỉ nhằm mục đích cung cấp thông tin. HOSE đã nỗ lực hết mức có thể để cung cấp thông tin chính xác, tuy nhiên sẽ không có nghĩa vụ pháp lý hoặc trách nhiệm nào cho HOSE cũng như ban giám đốc, 
+cán bộ, nhân viên, đối tác hoặc người nhượng quyền của HOSE liên quan đến sai sót hoặc tổn thất gây ra bởi việc sửdụng bất kỳthông tin hoặc dữliệu nào thuộc công bốnày.
+80
+100
+120
+140
+160
+180
+200
+29/09/2023
+29/09/2024
+29/09/2025
+29/09/2026
+Tăng trưởng chỉ số từ 29/09/2023 đến 30/09/2026
+VN30
+VNMidcap
+VN100
+VNSmallcap
+VNAllshare
+VN Index
+* Các chỉ số trên được giả lập tái cơ sở thành 100 vào thời điểm 29/09/2023
+
+ 
+ 
+Sở Giao Dịch Chứng Khoán Thành phố Hồ Chí Minh 
+ 
+Số 16 Võ Văn Kiệt, Phường Bến Thành, TP. Hồ Chí Minh 
+ 
+Điện thoại: (84.8) 3821.7713 - Fax: (84.8) 3821.7452 
+ 
+Website: www.hsx.vn 
+ 
+Chỉ số VNAllshare 
+Ngày cập nhật: 30/09/2026 
+VNAllshare là chỉ số vốn hóa bao gồm các cổ phiếu niêm yết trên HOSE đáp ứng các yêu cầu sàng lọc về tư cách, tỷ lệ tự do chuyển nhượng và thanh khoản. 
+Đặc điểm chỉ số 
+ 
+Thông tin cơ bản 
+ 
+Số lượng cổ phiếu thành phần 
+315 
+Giá trị vốn hóa (Tỷ đồng) 
+8,097,601 
+Giá trị vốn hóa có điều chỉnh free-float (Tỷ đồng) 
+3,087,444 
+Trung bình 
+9,801 
+Cao nhất 
+530,701 
+Thấp nhất 
+8 
+Trung vị 
+783 
+Tỷ trọng vốn hóa của công ty lớn nhất trong rổ 
+17.19% 
+Tỷ trọng vốn hóa của 10 công ty lớn nhất trong rổ 
+52.57% 
+Ngày cơ sở: 24/01/2014 
+Giá trị cơ sở: 560.19 
+Hình thức tính: Chỉ số giá và Chỉ số tổng thu nhập 
+Tần suất tính:  
+- VNAllshare: Theo thời gian thực (5 giây/ lần) 
+- VNAllshareTRI: Cuối ngày giao dịch (1 ngày/lần) 
+Giới hạn tỷ trọng vốn hóa: 10% 
+Phương pháp tính: Giá tri ̣ vốn hóa thi ̣ trường điều chỉnh free-float. 
+Đơn vị tiền tệ: VND 
+ 
+Độ biến động chỉ số 
+ 
+3 tháng 
+6 tháng 
+1 năm 
+3 năm 
+5 năm 
+VNAllshare 
+8.44% 
+11.28% 
+20.51% 
+33.31% 
+46.11% 
+ 
+Độ tương quan chỉ số với VN Index 
+ 
+3 tháng 
+6 tháng 
+1 năm 
+3 năm 
+5 năm 
+VNAllshare 
+96.85% 
+95.81% 
+96.88% 
+98.00% 
+98.31%
+ 
+Tăng trưởng chỉ số 
+ 
+ 
+Tăng trưởng (%) 
+Tăng trưởng bình quân năm (%) 
+ 
+2023 
+2024 
+2025 
+1 tháng 
+3 tháng 
+6 tháng 
+1 năm 
+3 năm 
+5 năm 
+3 năm 
+5 năm 
+VNAllshare 
+14.75% 
+15.89% 
+41.78% 
+-4.36% 
+-6.47% 
+1.94% 
+-1.25% 
+53.56% 
+29.23% 
+15.37% 
+5.26% 
+ 
+Tỷ trọng vốn hóa thị trường theo ngành 
+10 công ty đứng đầu theo vốn hóa thị trường 
+ 
+ 
+Lưu ý:  
+"VN30", "VNMidcap", "VNSmallCap", "VN100", "VNAllshare" và "VNAllshare 
+Sector" (gọi chung là "HOSE-Index") là thương hiệu đã được đăng ký, thuộc sở hữu 
+độc quyền của Sở GDCK Thành phố Hồ Chí Minh (HOSE). Chỉ khi có sự chấp thuận 
+của HOSE thì Bộ chỉ số HOSE-Index mới có thể được sử dụng để tạo ra các sản phẩm 
+liên quan như quỹ đầu tư theo chỉ số, sản phẩm phái sinh, … . Để biết thêm thông tin 
+xin vui lòng liên hệ qua e-mail: index@hsx.vn 
+Bản công bố này chỉ nhằm mục đích cung cấp thông tin. HOSE đã nỗ lực hết mức có 
+thể để cung cấp thông tin chính xác, tuy nhiên sẽ không có nghĩa vụ pháp lý hoặc trách 
+nhiệm nào cho HOSE cũng như ban giám đốc, cán bộ, nhân viên, đối tác hoặc người 
+nhượng quyền của HOSE liên quan đến sai sót hoặc tổn thất gây ra bởi việc sử dụng 
+bất kỳ thông tin hoặc dữ liệu nào thuộc công bố này. 
+ 
+ 
+Cổ 
+phiếu  
+Ngành 
+GTVH điều chỉnh free-
+float (Tỷ đồng) 
+Tỷ 
+trọng 
+1 
+VIC 
+ Bất động sản  
+530,701 
+17.19% 
+2 
+VHM 
+ Bất động sản  
+168,815 
+5.47% 
+3 
+STB 
+ Tài chính  
+132,531 
+4.29% 
+4 
+VPB 
+ Tài chính  
+128,700 
+4.17% 
+5 
+TCB 
+ Tài chính  
+126,861 
+4.11% 
+6 
+LPB 
+ Tài chính  
+118,296 
+3.83% 
+7 
+HDB 
+ Tài chính  
+110,116 
+3.57% 
+8 
+ACB 
+ Tài chính  
+104,102 
+3.37% 
+9 
+HPG 
+ Nguyên vật liệu  
+102,075 
+3.31% 
+10 
+FPT 
+ Công nghệ thông tin  
+100,982 
+3.27% 
+ 
+ 
+Tổng cộng 
+1,623,180 
+52.57% 
+Top 5 ngành đứng đầu theo vốn hóa thị trường 
+ 
+Ngành 
+Số lượng 
+công ty 
+GTVH điều chỉnh free-float (Tỷ 
+đồng) 
+Tỷ trọng 
+Tài chính 
+46 
+1,351,502 
+43.77% 
+Bất động sản 
+45 
+846,631 
+27.42% 
+Công nghiệp 
+82 
+212,269 
+6.88% 
+Tiêu dùng thiết yếu 
+26 
+206,054 
+6.67% 
+Nguyên vật liệu 
+46 
+150,535 
+4.88% 
+80
+100
+120
+140
+160
+180
+29/09/2023
+29/09/2024
+29/09/2025
+29/09/2026
+Tăng trưởng chỉ số từ 29/09/2023 đến 30/09/2026
+VNAllshare
+VN Index
+* Các chỉ số trên được giả lập tái cơ sở thành 100 vào thời điểm 29/09/2023
+Tài chính, 
+43.77%
+Bất động sản, 
+27.42%
+Công nghiệp, 
+6.88%
+Tiêu dùng thiết 
+yếu, 6.67%
+Nguyên vật liệu, 
+4.88%
+Ngành khác, 
+10.38%
+
+ 
+ 
+Sở Giao Dịch Chứng Khoán Thành phố Hồ Chí Minh 
+ 
+Số 16 Võ Văn Kiệt, Phường Bến Thành, TP. Hồ Chí Minh 
+ 
+Điện thoại: (84.8) 3821.7713 - Fax: (84.8) 3821.7452 
+ 
+Website: www.hsx.vn 
+ 
+Chỉ số VN30 
+Ngày cập nhật: 30/09/2026 
+VN30 là chỉ số vốn hóa được thiết kế để đo lường mức tăng trưởng của 30 công ty hàng đầu về vốn hóa thị trường và thanh khoản trong VNAllshare. 
+Đặc điểm chỉ số 
+ 
+Thông tin cơ bản 
+ 
+Số lượng cổ phiếu thành phần 
+30 
+Giá trị vốn hóa (Tỷ đồng) 
+6,494,733 
+Giá trị vốn hóa có điều chỉnh free-float (Tỷ đồng) 
+2,328,525 
+Trung bình 
+77,618 
+Cao nhất 
+530,701 
+Thấp nhất 
+5,328 
+Trung vị 
+46,525 
+Tỷ trọng vốn hóa của công ty lớn nhất trong rổ 
+22.79% 
+Tỷ trọng vốn hóa của 10 công ty lớn nhất trong rổ 
+69.71% 
+Ngày cơ sở: 02/01/2009 
+Giá trị cơ sở: 313.34 
+Hình thức tính: Chỉ số giá và Chỉ số tổng thu nhập 
+Tần suất tính: 
+- VN30: Theo thời gian thực (5 giây/ lần) 
+- VN30TRI: Cuối ngày giao dịch (1 ngày/lần) 
+Giới hạn tỷ trọng vốn hóa: 10% 
+Phương pháp tính: Giá tri ̣ vốn hóa thi ̣ trường điều chỉnh free-float. 
+Đơn vị tiền tệ: VND 
+Độ biến động chỉ số 
+ 
+3 tháng 
+6 tháng 
+1 năm 
+3 năm 
+5 năm 
+VN30 
+8.46% 
+11.59% 
+20.78% 
+33.07% 
+45.46% 
+ 
+Độ tương quan chỉ số với VN Index 
+ 
+3 tháng 
+6 tháng 
+1 năm 
+3 năm 
+5 năm 
+VN30 
+94.99% 
+93.56% 
+95.62% 
+96.58% 
+96.79% 
+ 
+Tăng trưởng chỉ số 
+ 
+ 
+Tăng trưởng (%) 
+Tăng trưởng bình quân năm (%) 
+ 
+2023 
+2024 
+2025 
+1 tháng 
+3 tháng 
+6 tháng 
+1 năm 
+3 năm 
+5 năm 
+3 năm 
+5 năm 
+VN30 
+8.04% 
+18.83% 
+51.18% 
+-3.84% 
+-4.45% 
+4.22% 
+2.34% 
+63.50% 
+31.16% 
+17.81% 
+5.58% 
+ 
+Tỷ trọng vốn hóa thị trường theo ngành 
+10 công ty đứng đầu theo vốn hóa thị trường 
+ 
+ 
+Lưu ý:  
+"VN30", "VNMidcap", "VNSmallCap", "VN100", "VNAllshare" và "VNAllshare 
+Sector" (gọi chung là "HOSE-Index") là thương hiệu đã được đăng ký, thuộc sở hữu 
+độc quyền của Sở GDCK Thành phố Hồ Chí Minh (HOSE). Chỉ khi có sự chấp thuận 
+của HOSE thì Bộ chỉ số HOSE-Index mới có thể được sử dụng để tạo ra các sản phẩm 
+liên quan như quỹ đầu tư theo chỉ số, sản phẩm phái sinh, … . Để biết thêm thông tin 
+xin vui lòng liên hệ qua e-mail: index@hsx.vn 
+Bản công bố này chỉ nhằm mục đích cung cấp thông tin. HOSE đã nỗ lực hết mức có 
+thể để cung cấp thông tin chính xác, tuy nhiên sẽ không có nghĩa vụ pháp lý hoặc trách 
+nhiệm nào cho HOSE cũng như ban giám đốc, cán bộ, nhân viên, đối tác hoặc người 
+nhượng quyền của HOSE liên quan đến sai sót hoặc tổn thất gây ra bởi việc sử dụng 
+bất kỳ thông tin hoặc dữ liệu nào thuộc công bố này. 
+ 
+ 
+ 
+Cổ 
+phiếu  
+Ngành 
+GTVH điều chỉnh free-
+float (Tỷ đồng) 
+Tỷ 
+trọng 
+1 
+VIC 
+ Bất động sản  
+530,701 
+22.79% 
+2 
+VHM 
+ Bất động sản  
+168,815 
+7.25% 
+3 
+STB 
+ Tài chính  
+132,531 
+5.69% 
+4 
+VPB 
+ Tài chính  
+128,700 
+5.53% 
+5 
+TCB 
+ Tài chính  
+126,861 
+5.45% 
+6 
+LPB 
+ Tài chính  
+118,296 
+5.08% 
+7 
+HDB 
+ Tài chính  
+110,116 
+4.73% 
+8 
+ACB 
+ Tài chính  
+104,102 
+4.47% 
+9 
+HPG 
+ Nguyên vật liệu  
+102,075 
+4.38% 
+10 
+FPT 
+ Công nghệ thông tin  
+100,982 
+4.34% 
+ 
+ 
+Tổng cộng 
+1,623,180 
+69.71% 
+Top 5 ngành đứng đầu theo vốn hóa thị trường 
+ 
+Ngành 
+Số lượng công 
+ty 
+GTVH điều chỉnh free-float 
+(Tỷ đồng) 
+Tỷ trọng 
+Tài chính 
+15 
+1,086,535 
+46.66% 
+Bất động sản 
+3 
+721,648 
+30.99% 
+Tiêu dùng thiết yếu 
+4 
+152,515 
+6.55% 
+Nguyên vật liệu 
+2 
+107,403 
+4.61% 
+Khu vực tiêu dùng  
+2 
+101,438 
+4.36% 
+80
+100
+120
+140
+160
+180
+200
+29/09/2023
+29/09/2024
+29/09/2025
+29/09/2026
+Tăng trưởng chỉ số từ 29/09/2023 đến 30/09/2026
+VN30
+VNAllshare
+VN Index
+* Các chỉ số trên được giả lập tái cơ sở thành 100 vào thời điểm 29/09/2023
+Tài chính, 
+46.66%
+Bất động sản, 
+30.99%
+Tiêu dùng thiết 
+yếu, 6.55%
+Nguyên vật 
+liệu, 4.61%
+Khu vực tiêu 
+dùng , 4.36%
+Ngành 
+khác, 
+6.83%
+
+ 
+ 
+Sở Giao Dịch Chứng Khoán Thành phố Hồ Chí Minh 
+ 
+Số 16 Võ Văn Kiệt, Phường Bến Thành, TP. Hồ Chí Minh 
+ 
+Điện thoại: (84.8) 3821.7713 - Fax: (84.8) 3821.7452 
+ 
+Website: www.hsx.vn 
+ 
+Chỉ số VNMidcap 
+Ngày cập nhật: 30/09/2026 
+VNMidcap là chỉ số vốn hóa đo lường mức tăng trưởng của 70 công ty có quy mô vừa trong VNAllshare. 
+Đặc điểm chỉ số 
+ 
+Thông tin cơ bản 
+ 
+Số lượng cổ phiếu thành phần 
+70 
+Giá trị vốn hóa (Tỷ đồng) 
+1,309,090 
+Giá trị vốn hóa có điều chỉnh free-float (Tỷ đồng) 
+623,080 
+Trung bình 
+8,901 
+Cao nhất 
+37,215 
+Thấp nhất 
+973 
+Trung vị 
+6,241 
+Tỷ trọng vốn hóa của công ty lớn nhất trong rổ 
+5.97% 
+Tỷ trọng vốn hóa của 10 công ty lớn nhất trong rổ 
+39.07% 
+Ngày cơ sở: 24/01/2014 
+Giá trị cơ sở: 560.19 
+Hình thức tính: Chỉ số giá và Chỉ số tổng thu nhập 
+Tần suất tính:  
+- VNMidcap: Theo thời gian thực (5 giây/ lần) 
+- VNMidcapTRI: Cuối ngày giao dịch (1 ngày/lần) 
+Giới hạn tỷ trọng vốn hóa: 10% 
+Phương pháp tính: Giá tri ̣ vốn hóa thi ̣ trường điều chỉnh free-float. 
+Đơn vị tiền tệ: VND 
+Độ biến động chỉ số 
+ 
+3 tháng 
+6 tháng 
+1 năm 
+3 năm 
+5 năm 
+VNMidcap 
+9.89% 
+12.61% 
+22.72% 
+38.29% 
+53.74% 
+ 
+Độ tương quan chỉ số với VN Index 
+ 
+3 tháng 
+6 tháng 
+1 năm 
+3 năm 
+5 năm 
+VNMidcap 
+81.93% 
+69.79% 
+78.82% 
+86.98% 
+89.31% 
+ 
+Tăng trưởng chỉ số 
+ 
+ 
+Tăng trưởng (%) 
+Tăng trưởng bình quân năm (%) 
+ 
+2023 
+2024 
+2025 
+1 tháng 
+3 tháng 
+6 tháng 
+1 năm 
+3 năm 
+5 năm 
+3 năm 
+5 năm 
+VNMidcap 
+28.82% 
+10.39% 
+16.69% 
+-6.50% 
+-13.32% 
+-15.88% 
+-25.04% 
+12.33% 
+10.39% 
+3.95% 
+2.00% 
+ 
+Tỷ trọng vốn hóa thị trường theo ngành 
+10 công ty đứng đầu theo vốn hóa thị trường 
+ 
+ 
+Lưu ý:  
+"VN30", "VNMidcap", "VNSmallCap", "VN100", "VNAllshare" và "VNAllshare 
+Sector" (gọi chung là "HOSE-Index") là thương hiệu đã được đăng ký, thuộc sở hữu 
+độc quyền của Sở GDCK Thành phố Hồ Chí Minh (HOSE). Chỉ khi có sự chấp thuận 
+của HOSE thì Bộ chỉ số HOSE-Index mới có thể được sử dụng để tạo ra các sản phẩm 
+liên quan như quỹ đầu tư theo chỉ số, sản phẩm phái sinh, … . Để biết thêm thông tin 
+xin vui lòng liên hệ qua e-mail: index@hsx.vn 
+Bản công bố này chỉ nhằm mục đích cung cấp thông tin. HOSE đã nỗ lực hết mức có 
+thể để cung cấp thông tin chính xác, tuy nhiên sẽ không có nghĩa vụ pháp lý hoặc trách 
+nhiệm nào cho HOSE cũng như ban giám đốc, cán bộ, nhân viên, đối tác hoặc người 
+nhượng quyền của HOSE liên quan đến sai sót hoặc tổn thất gây ra bởi việc sử dụng 
+bất kỳ thông tin hoặc dữ liệu nào thuộc công bố này. 
+ 
+ 
+Cổ 
+phiếu 
+Ngành 
+GTVH điều chỉnh free-
+float (Tỷ đồng) 
+Tỷ 
+trọng 
+1 
+MSB 
+ Tài chính  
+37,215 
+5.97% 
+2 
+GMD 
+ Công nghiệp  
+32,118 
+5.15% 
+3 
+VIX 
+ Tài chính  
+31,645 
+5.08% 
+4 
+EIB 
+ Tài chính  
+25,408 
+4.08% 
+5 
+GEX 
+ Công nghiệp  
+22,074 
+3.54% 
+6 
+TPB 
+ Tài chính  
+22,047 
+3.54% 
+7 
+NAB 
+ Tài chính  
+20,259 
+3.25% 
+8 
+NVL 
+ Bất động sản  
+17,967 
+2.88% 
+9 
+HCM 
+ Tài chính  
+17,671 
+2.84% 
+10 
+VCK 
+ Tài chính  
+17,014 
+2.73% 
+ 
+ 
+Tổng cộng 
+243,419 
+39.07% 
+Top 5 ngành đứng đầu theo vốn hóa thị trường 
+ 
+Ngành 
+Số lượng công ty 
+GTVH điều chỉnh free-float (Tỷ 
+đồng) 
+Tỷ trọng 
+Tài chính 
+17 
+245,208 
+39.35% 
+Công nghiệp 
+17 
+135,758 
+21.79% 
+Bất động sản 
+12 
+104,955 
+16.84% 
+Tiêu dùng thiết yếu 
+8 
+47,691 
+7.65% 
+Khu vực tiêu dùng  
+2 
+26,708 
+4.29% 
+80
+100
+120
+140
+160
+180
+29/09/2023
+29/09/2024
+29/09/2025
+29/09/2026
+Tăng trưởng chỉ số từ 29/09/2023 đến 30/09/2026
+VNMidcap
+VNAllshare
+VN Index
+* Các chỉ số trên được giả lập tái cơ sở thành 100 vào thời điểm 29/09/2023
+Tài chính, 
+39.35%
+Công nghiệp, 
+21.79%
+Bất động sản, 
+16.84%
+Tiêu dùng thiết 
+yếu, 7.65%
+Khu vực tiêu 
+dùng , 4.29%
+Ngành khác, 
+10.07%
+
+ 
+ 
+Sở Giao Dịch Chứng Khoán Thành phố Hồ Chí Minh 
+ 
+Số 16 Võ Văn Kiệt, Phường Bến Thành, TP. Hồ Chí Minh 
+ 
+Điện thoại: (84.8) 3821.7713 - Fax: (84.8) 3821.7452 
+ 
+Website: www.hsx.vn 
+ 
+Chỉ số VN100 
+Ngày cập nhật: 30/09/2026 
+VN100 là chỉ số vốn hóa kết hợp các cổ phiếu thành phần của VN30 và VNMidcap. 
+Đặc điểm chỉ số 
+ 
+Thông tin cơ bản 
+ 
+Số lượng cổ phiếu thành phần 
+100 
+Giá trị vốn hóa (Tỷ đồng) 
+7,803,823 
+Giá trị vốn hóa có điều chỉnh free-float (Tỷ đồng) 
+2,951,606 
+Trung bình 
+29,516 
+Cao nhất 
+530,701 
+Thấp nhất 
+973 
+Trung vị 
+9,477 
+Tỷ trọng vốn hóa của công ty lớn nhất trong rổ 
+17.98% 
+Tỷ trọng vốn hóa của 10 công ty lớn nhất trong rổ 
+54.99% 
+Ngày cơ sở: 24/01/2014 
+Giá trị cơ sở: 560.19 
+Hình thức tính: Chỉ số giá và Chỉ số tổng thu nhập 
+Tần suất tính:  
+- VN100: Theo thời gian thực (5giây/ lần) 
+- VN100TRI: Cuối ngày giao dịch (1 ngày/lần) 
+Giới hạn tỷ trọng vốn hóa: 10% 
+Phương pháp tính: Giá tri ̣ vốn hóa thi ̣ trường điều chỉnh free-float. 
+Đơn vị tiền tệ: VND 
+ 
+Độ biến động chỉ số 
+ 
+3 tháng 
+6 tháng 
+1 năm 
+3 năm 
+5 năm 
+VN100 
+8.59% 
+11.50% 
+20.90% 
+33.73% 
+46.44% 
+ 
+Độ tương quan chỉ số với VN Index 
+ 
+3 tháng 
+6 tháng 
+1 năm 
+3 năm 
+5 năm 
+VN100 
+96.77% 
+95.69% 
+96.84% 
+97.93% 
+98.24% 
+ 
+Tăng trưởng chỉ số 
+ 
+ 
+Tăng trưởng (%) 
+Tăng trưởng bình quân năm (%) 
+ 
+2023 
+2024 
+2025 
+1 tháng 
+3 tháng 
+6 tháng 
+1 năm 
+3 năm 
+5 năm 
+3 năm 
+5 năm 
+VN100 
+13.95% 
+16.62% 
+44.37% 
+-4.47% 
+-6.45% 
+2.25% 
+-0.60% 
+57.33% 
+32.55% 
+16.31% 
+5.80% 
+ 
+Tỷ trọng vốn hóa thị trường theo ngành 
+10 công ty đứng đầu theo vốn hóa thị trường 
+ 
+ 
+Lưu ý:  
+"VN30", "VNMidcap", "VNSmallCap", "VN100", "VNAllshare" và "VNAllshare 
+Sector" (gọi chung là "HOSE-Index") là thương hiệu đã được đăng ký, thuộc sở hữu 
+độc quyền của Sở GDCK Thành phố Hồ Chí Minh (HOSE). Chỉ khi có sự chấp thuận 
+của HOSE thì Bộ chỉ số HOSE-Index mới có thể được sử dụng để tạo ra các sản phẩm 
+liên quan như quỹ đầu tư theo chỉ số, sản phẩm phái sinh, … . Để biết thêm thông tin 
+xin vui lòng liên hệ qua e-mail: index@hsx.vn 
+Bản công bố này chỉ nhằm mục đích cung cấp thông tin. HOSE đã nỗ lực hết mức có 
+thể để cung cấp thông tin chính xác, tuy nhiên sẽ không có nghĩa vụ pháp lý hoặc trách 
+nhiệm nào cho HOSE cũng như ban giám đốc, cán bộ, nhân viên, đối tác hoặc người 
+nhượng quyền của HOSE liên quan đến sai sót hoặc tổn thất gây ra bởi việc sử dụng 
+bất kỳ thông tin hoặc dữ liệu nào thuộc công bố này. 
+ 
+ 
+Cổ 
+phiếu 
+Ngành 
+GTVH điều chỉnh free-
+float (Tỷ đồng) 
+Tỷ 
+trọng 
+1 
+VIC 
+ Bất động sản  
+530,701 
+17.98% 
+2 
+VHM 
+ Bất động sản  
+168,815 
+5.72% 
+3 
+STB 
+ Tài chính  
+132,531 
+4.49% 
+4 
+VPB 
+ Tài chính  
+128,700 
+4.36% 
+5 
+TCB 
+ Tài chính  
+126,861 
+4.30% 
+6 
+LPB 
+ Tài chính  
+118,296 
+4.01% 
+7 
+HDB 
+ Tài chính  
+110,116 
+3.73% 
+8 
+ACB 
+ Tài chính  
+104,102 
+3.53% 
+9 
+HPG 
+ Nguyên vật liệu  
+102,075 
+3.46% 
+10 
+FPT 
+ Công nghệ thông tin  
+100,982 
+3.42% 
+ 
+ 
+Tổng cộng 
+1,623,180 
+54.99% 
+Top 5 ngành đứng đầu theo vốn hóa thị trường 
+ 
+Ngành 
+Số lượng công ty 
+GTVH điều chỉnh free-float (Tỷ 
+đồng) 
+Tỷ trọng 
+Tài chính 
+32 
+1,331,743 
+45.12% 
+Bất động sản 
+15 
+826,602 
+28.01% 
+Tiêu dùng thiết yếu 
+12 
+200,206 
+6.78% 
+Công nghiệp 
+18 
+171,290 
+5.80% 
+Nguyên vật liệu 
+8 
+131,079 
+4.44% 
+Tài chính, 
+48.71%
+Bất 
+động 
+sản, 
+11.42%
+Công nghệ 
+thông tin, 
+8.91%
+Nguyên vật 
+liệu, 7.83%
+Tiêu dùng 
+thiết yếu, 
+7.56%
+Ngành khác, 
+15.57%
+80
+100
+120
+140
+160
+180
+29/09/2023
+29/09/2024
+29/09/2025
+29/09/2026
+Tăng trưởng chỉ số từ 29/09/2023 đến 30/09/2026
+VN100
+VNAllshare
+VN Index
+* Các chỉ số trên được giả lập tái cơ sở thành 100 vào thời điểm 29/09/2023
+Tài chính, 
+45.12%
+Bất động sản, 
+28.01%
+Tiêu dùng thiết 
+yếu, 6.78%
+Công nghiệp, 
+5.80%
+Nguyên vật liệu, 
+4.44%
+Ngành khác, 
+9.85%
+
+ 
+ 
+Sở Giao Dịch Chứng Khoán Thành phố Hồ Chí Minh 
+ 
+Số 16 Võ Văn Kiệt, Phường Bến Thành, TP. Hồ Chí Minh 
+ 
+Điện thoại: (84.8) 3821.7713 - Fax: (84.8) 3821.7452 
+ 
+Website: www.hsx.vn 
+ 
+Chỉ số VNSmallcap 
+Ngày cập nhật: 30/09/2026 
+VNSmallcap là chỉ số vốn hóa được thiết kế để đo lường mức tăng trưởng của các công ty có quy mô nhỏ trong VNAllshare. 
+Đặc điểm chỉ số 
+ 
+Thông tin cơ bản 
+ 
+Số lượng cổ phiếu thành phần 
+215 
+Giá trị vốn hóa (Tỷ đồng) 
+293,778 
+Giá trị vốn hóa có điều chỉnh free-float (Tỷ đồng) 
+135,839 
+Trung bình 
+632 
+Cao nhất 
+6,901 
+Thấp nhất 
+8 
+Trung vị 
+327 
+Tỷ trọng vốn hóa của công ty lớn nhất trong rổ 
+5.08% 
+Tỷ trọng vốn hóa của 10 công ty lớn nhất trong rổ 
+27.90% 
+Ngày cơ sở: 24/01/2014 
+Giá trị cơ sở: 560.19 
+Hình thức tính: Chỉ số giá và Chỉ số tổng thu nhập 
+Tần suất tính:  
+- VNSmallcap: Theo thời gian thực (5 giây/ lần) 
+- VNSmallcapTRI: Cuối ngày giao dịch (1 ngày/lần) 
+Giới hạn tỷ trọng vốn hóa: 10% 
+Phương pháp tính: Giá tri ̣ vốn hóa thi ̣ trường điều chỉnh free-float. 
+Đơn vị tiền tệ: VND 
+Độ biến động chỉ số 
+ 
+3 tháng 
+6 tháng 
+1 năm 
+3 năm 
+5 năm 
+VNSmallcap 
+5.93% 
+7.29% 
+14.35% 
+29.59% 
+47.34% 
+ 
+Độ tương quan chỉ số với VN Index 
+ 
+3 tháng 
+6 tháng 
+1 năm 
+3 năm 
+5 năm 
+VNSmallcap 
+78.93% 
+66.67% 
+75.98% 
+82.56% 
+82.41% 
+ 
+Tăng trưởng chỉ số 
+ 
+ 
+Tăng trưởng (%) 
+Tăng trưởng bình quân năm (%) 
+ 
+2023 
+2024 
+2025 
+1 tháng 
+3 tháng 
+6 tháng 
+1 năm 
+3 năm 
+5 năm 
+3 năm 
+5 năm 
+VNSmallcap 
+25.06% 
+5.92% 
+1.38% 
+-2.19% 
+-8.00% 
+-13.15% 
+-22.04% 
+-9.49% 
+-24.93% 
+-3.27% 
+-5.57% 
+ 
+Tỷ trọng vốn hóa thị trường theo ngành 
+10 công ty đứng đầu theo vốn hóa thị trường 
+ 
+ 
+Lưu ý:  
+"VN30", "VNMidcap", "VNSmallCap", "VN100", "VNAllshare" và "VNAllshare 
+Sector" (gọi chung là "HOSE-Index") là thương hiệu đã được đăng ký, thuộc sở hữu 
+độc quyền của Sở GDCK Thành phố Hồ Chí Minh (HOSE). Chỉ khi có sự chấp thuận 
+của HOSE thì Bộ chỉ số HOSE-Index mới có thể được sử dụng để tạo ra các sản phẩm 
+liên quan như quỹ đầu tư theo chỉ số, sản phẩm phái sinh, … . Để biết thêm thông tin 
+xin vui lòng liên hệ qua e-mail: index@hsx.vn 
+Bản công bố này chỉ nhằm mục đích cung cấp thông tin. HOSE đã nỗ lực hết mức có 
+thể để cung cấp thông tin chính xác, tuy nhiên sẽ không có nghĩa vụ pháp lý hoặc trách 
+nhiệm nào cho HOSE cũng như ban giám đốc, cán bộ, nhân viên, đối tác hoặc người 
+nhượng quyền của HOSE liên quan đến sai sót hoặc tổn thất gây ra bởi việc sử dụng 
+bất kỳ thông tin hoặc dữ liệu nào thuộc công bố này. 
+ 
+ 
+Cổ 
+phiếu  
+Ngành 
+GTVH điều chỉnh free-
+float (Tỷ đồng) 
+Tỷ 
+trọng 
+1 
+VAB 
+ Tài chính  
+6,901 
+5.08% 
+2 
+PET 
+ Công nghiệp  
+6,163 
+4.54% 
+3 
+HAH 
+ Công nghiệp  
+6,008 
+4.42% 
+4 
+ORS 
+ Tài chính  
+4,102 
+3.02% 
+5 
+DBD 
+ Chăm sóc sức khỏe  
+3,447 
+2.54% 
+6 
+DHC 
+ Nguyên vật liệu  
+2,949 
+2.17% 
+7 
+IJC 
+ Công nghiệp  
+2,112 
+1.55% 
+8 
+SAM 
+ Công nghiệp  
+2,088 
+1.54% 
+9 
+HDC 
+ Bất động sản  
+2,079 
+1.53% 
+10 
+TLG 
+ Công nghiệp  
+2,043 
+1.50% 
+ 
+ 
+Tổng cộng 
+37,894 
+27.90% 
+Top 5 ngành đứng đầu theo vốn hóa thị trường 
+ 
+Ngành 
+Số lượng công ty 
+GTVH điều chỉnh free-float (Tỷ 
+đồng) 
+Tỷ trọng 
+Công nghiệp 
+64 
+40,979 
+30.17% 
+Bất động sản 
+30 
+20,029 
+14.74% 
+Tài chính 
+14 
+19,760 
+14.55% 
+Nguyên vật liệu 
+38 
+19,456 
+14.32% 
+Khu vực tiêu dùng  
+29 
+14,525 
+10.69% 
+80
+100
+120
+140
+160
+180
+29/09/2023
+29/09/2024
+29/09/2025
+29/09/2026
+Tăng trưởng chỉ số từ 29/09/2023 đến 30/09/2026
+VNSmallcap
+VNAllshare
+VN Index
+* Các chỉ số trên được giả lập tái cơ sở thành 100 vào thời điểm 29/09/2023
+Công nghiệp, 
+30.17%
+Bất động sản, 
+14.74%
+Tài chính, 
+14.55%
+Nguyên vật liệu, 
+14.32%
+Khu vực tiêu 
+dùng , 10.69%
+Ngành khác, 
+15.53%
+
+ 
+ 
+Sở Giao Dịch Chứng Khoán Thành phố Hồ Chí Minh 
+ 
+Số 16 Võ Văn Kiệt, Phường Bến Thành, TP. Hồ Chí Minh 
+ 
+Điện thoại: (84.8) 3821.7713 - Fax: (84.8) 3821.7452 
+ 
+Website: www.hsx.vn 
+ 
+ 
+ 
+ 
+ 
+ 
+Sơ lược Quy tắc bộ chỉ số HOSE-Index 
+Tiêu chí sàng lọc: 
+1. Tư cách: 
+• 
+Cổ phiếu có thời gian niêm yết trên HOSE tối thiểu 6 tháng tính đến ngày chốt dữ liệu xem xét.  
+• 
+Cổ phiếu không thuộc diện bị cảnh báo do vi phạm công bố thông tin, kiểm soát, kiểm soát đặc 
+biệt, tạm ngừng giao di ̣ch (ngoại trừ tạm ngừng giao dịch do thực hiện việc tách/gộp cổ phiếu hoặc 
+chia tách/sáp nhập) trong vòng 03 tháng tính đến ngày chốt dữ liệu xem xét. 
+2. Tỷ lệ tự do chuyển nhượng (Free-float): Cổ phiếu phải có tỷ lệ free-float cao hơn 10%. 
+3. Thanh khoản: Cổ phiếu phải có tỷ suất quay vòng chứng khoán tối thiểu là 0.05%.  
+Phương pháp chọn cổ phiếu vào rổ chỉ số: 
+1. VNAllshare: Bao gồm tất cả các cổ phiếu đáp ứng các tiêu chí sàng lọc. 
+2. VN30: 
+• 
+Tư cách tham gia vào VN30: Thuộc tập hợp top 90% Giá trị giao dịch tích lũy của rổ VNAllshare 
+và không thuộc diện bị cảnh báo. 
+• 
+20 cổ phiếu lớn nhất theo Giá trị vốn hóa thị trường sẽ được chọn vào VN30. 10 cổ phiếu tiếp theo 
+sẽ được chọn từ các cổ phiếu xếp hạng từ 21 đến 40 theo Giá trị vốn hóa thị trường, các cổ phiếu 
+đã có trong rổ VN30 kỳ trước sẽ được ưu tiên chọn trước. 
+3. VNMidcap: 
+• 
+Từ các cổ phiếu của VNAllshare không bao gồm 30 cổ phiếu của VN30, 40 cổ phiếu lớn nhất theo 
+Giá trị vốn hóa thị trường sẽ được chọn vào rổ VNMidcap. 
+• 
+30 cổ phiếu tiếp theo sẽ được chọn từ các cổ phiếu xếp hạng từ 41 đến 80 theo Giá trị vốn hóa thị 
+trường, các cổ phiếu đã có trong rổ VNMidcap kỳ trước sẽ được ưu tiên chọn trước. 
+4. VN100: Bao gồm các cổ phiếu thành phần của chỉ số VN30 và VNMidcap. 
+5. VNSmallcap: Bao gồm các cổ phiếu còn lại của VNAllshare sau khi loại trừ các cổ phiếu thành phần 
+của chỉ số VN100. 
+ 
+Chuẩn phân ngành GICS® 
+GICS® (Global Industry Classification Standard) là chuẩn phân ngành dành cho thị trường chứng khoán 
+do S&P kết hợp với MSCI xây dựng. Thông tin về chuẩn phân ngành GICS® được MSCI và S&P chịu 
+trách nhiệm quản lý và công bố. 
+Các cổ phiếu niêm yết trên HOSE được MSCI và S&P trực tiếp phân ngành và thông tin phân ngành được 
+cập nhật tại trang chủ của HOSE : www.hsx.vn. 
+Việc xem xét và cập nhật phân ngành cho các cổ phiếu thành phần của Bộ chỉ số ngành sẽ được thực hiện 
+định kì 06 tháng/lần vào cùng ngày chốt dữ liệu xem xét định kỳ chỉ số. 

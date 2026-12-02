@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "circular68",
+    "url": "https://ssc.gov.vn/cs/idcplg?IdcService=GET_FILE&dDocName=APPSSCGOVVN1620148240&dID=153343&filename=Circular+No.68.pdf",
+    "patterns": ["effective", "non-prefund", "article 9a", "november", "this circular"]
+  },
+  {
+    "slug": "ftse_faq",
+    "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/policy-documents/ftse-faq-document-vietnam-reclassification.pdf",
+    "patterns": ["tranche", "proportion of investability", "september 2026", "effective", "foreign"]
+  },
+  {
+    "slug": "ftse_sep2026",
+    "url": "https://www.lseg.com/en/media-centre/press-releases/ftse-russell/2026/ftse-country-classification-review-september-2026",
+    "patterns": ["vietnam", "21 september 2026", "secondary emerging"]
+  },
+  {
+    "slug": "ssc_ccp",
+    "url": "https://ssc.gov.vn/webcenter/portal/ssc/pages_r/l/chitit?dDocName=APPSSCGOVVN1620167337",
+    "patterns": ["central counterparty", "q1 2027", "ccp", "market upgrade"]
+  },
+  {
+    "slug": "vietnamnews_margin",
+    "url": "https://vietnamnews.vn/economy/1802920/top-ten-securities-firms-hold-10-6-billion-in-margin-loans.html",
+    "patterns": ["274.7", "440", "september", "margin"]
+  },
+  {
+    "slug": "masvn_weekly",
+    "url": "https://www.masvn.com/api/attachment/file/1793581781278-MASVN_Strategy_Weekly_20261102.pdf",
+    "patterns": ["liquidity", "real estate", "market cap", "vn-index"]
+  },
+  {
+    "slug": "oecd_2026",
+    "url": "https://www.oecd.org/en/publications/oecd-capital-market-review-of-viet-nam-2026_7a3aeb01-en/full-report/assessment-and-recommendations_836f8353.html",
+    "patterns": ["80%", "retail", "trading value", "foreign"]
+  }
+]

@@ -1,0 +1,981 @@
+[
+ {
+  "id": 1,
+  "org": "CafeF",
+  "title": "Tròn 11 năm VN-Index lập đỉnh lịch sử 1.170 điểm",
+  "date": "11 Mar 2018",
+  "url": "https://cafef.vn/cach-day-tron-11-nam-vnindex-lap-dinh-lich-su-1170-diem-20180311220200119.chn",
+  "check": [
+   "1.170"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 2,
+  "org": "VnExpress",
+  "title": "7 điểm nhấn chứng khoán 2009",
+  "date": "Dec 2009",
+  "url": "https://vnexpress.net/7-diem-nhan-chung-khoan-2009-2702897.html",
+  "check": [
+   "235"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 3,
+  "org": "Baochinhphu",
+  "title": "Dấu mốc lịch sử khi chứng khoán lập kỷ lục mới",
+  "date": "23 Mar 2018",
+  "url": "https://baochinhphu.vn/dau-moc-lich-su-khi-chung-khoan-lap-ky-luc-moi-102236293.htm",
+  "check": [
+   "1.170"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 4,
+  "org": "Banking Academy JELB",
+  "title": "Factors affecting VN-Index in 2011",
+  "date": "2012",
+  "url": "https://jelb.hvnh.edu.vn/index.php/jelb/article/view/5226",
+  "check": [
+   "2011"
+  ],
+  "label": "PARTIAL"
+ },
+ {
+  "id": 5,
+  "org": "ASEAN Securities",
+  "title": "Bản tin ngày 09/04/2018",
+  "date": "9 Apr 2018",
+  "url": "https://www.aseansc.com.vn/ban-tin-ngay-09-04-2018-vn-index-437-diem-1-20433/",
+  "check": [
+   "1.204"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 6,
+  "org": "VietnamPlus",
+  "title": "VN-Index thiết lập đỉnh lịch sử vượt 1.200 điểm",
+  "date": "1 Apr 2021",
+  "url": "https://www.vietnamplus.vn/dong-tien-lon-ho-tro-vn-index-thiet-lap-dinh-lich-su-vuot-1200-diem-post703667.vnp",
+  "check": [
+   "1.200"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 7,
+  "org": "countryeconomy.com",
+  "title": "VN-Index historical prices, Mar 2020",
+  "date": "Mar 2020",
+  "url": "https://countryeconomy.com/stock-exchange/vietnam?dr=2020-03",
+  "check": [
+   "659"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 8,
+  "org": "Bao Moi",
+  "title": "Khối ngoại mua ròng, VN-Index tiến sát 1.000 điểm",
+  "date": "24 Nov 2020",
+  "url": "https://baomoi.com/khoi-ngoai-mua-rong-5-phien-lien-tiep-vn-index-tien-sat-1-000-diem-c37130641.epi",
+  "check": [
+   "1.000"
+  ],
+  "label": "PARTIAL"
+ },
+ {
+  "id": 9,
+  "org": "GSO (NSO)",
+  "title": "Động thái và thực trạng KT-XH 2021-2023",
+  "date": "Mar 2025",
+  "url": "https://www.nso.gov.vn/wp-content/uploads/2025/03/Sach-dong-thai-va-thuc-trang-KTXH-2021-2023-1.pdf",
+  "check": [
+   "1.528",
+   "911"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 10,
+  "org": "DNSE",
+  "title": "VN-Index vượt đỉnh lịch sử",
+  "date": "25 Jul 2025",
+  "url": "https://www.dnse.com.vn/senses/tin-tuc/tien-do-manh-vao-thi-truong-vn-index-vuot-dinh-lich-su-35100057",
+  "check": [
+   "1.528"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 11,
+  "org": "Vietcap",
+  "title": "Market recap April 2025: reciprocal tariff hits sentiment",
+  "date": "May 2025",
+  "url": "https://www.vietcap.com.vn/en/research-center/market-recap-april-2025-vni-retreats-as-reciprocal-tariff-hits-investor-sentiment",
+  "check": [
+   "tariff"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 12,
+  "org": "Tuoi Tre",
+  "title": "Chứng khoán Việt bất ngờ lập đỉnh",
+  "date": "18 May 2026",
+  "url": "https://tuoitre.vn/chung-khoan-viet-bat-ngo-lap-dinh-giua-luc-chau-a-do-lua-20260518153857642.htm",
+  "check": [
+   "1.927"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 13,
+  "org": "OpenBDS",
+  "title": "Thị trường cổ phiếu lao dốc: chuyện gì đang xảy ra",
+  "date": "27 Nov 2026",
+  "url": "https://openbds.com.vn/tai-chinh/thi-truong-co-phieu-lao-doc-chuyen-gi-dang-xay-ra-va-cach-doc-so-lieu",
+  "check": [
+   "1.629",
+   "14,2"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 14,
+  "org": "USTR",
+  "title": "Determinations in 14 Section 301 investigations",
+  "date": "25 Nov 2026",
+  "url": "https://www.ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
+  "check": [
+   "Vietnam"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 15,
+  "org": "NHSV",
+  "title": "Macro Investment Strategy 3Q2024 (SBV credit growth series)",
+  "date": "2024",
+  "url": "https://nhsv.vn/uploadfile/source/Chi%E1%BA%BFn%20l%C6%B0%E1%BB%A3c%20%C4%91%E1%BA%A7u%20t%C6%B0/Macro%20Investment%20strategy%203Q2024.pdf",
+  "check": [
+   "credit"
+  ],
+  "label": "PARTIAL"
+ },
+ {
+  "id": 16,
+  "org": "FiinRatings",
+  "title": "Banking Sector: FY2025 recap and 2026 outlook",
+  "date": "13 Apr 2026",
+  "url": "https://fiinratings.vn/Data/2026/Report/FiinRatings_Vietnam-Banking-2026-Outlook.pdf",
+  "check": [
+   "2.9%",
+   "1.9%"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 17,
+  "org": "FiinRatings",
+  "title": "Banking Sector Spotlight 1H2026",
+  "date": "9 Oct 2026",
+  "url": "https://fiinratings.vn/en/news-fg/vietnam-banking-sector-spotlight-1h2026-update-credit-growth-accelerates-as-liquidity-pressures-mount-id2940024.html",
+  "check": [
+   "7.7",
+   "80"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 18,
+  "org": "KIS Vietnam",
+  "title": "2021 Outlook (VN-Index 2000-2020 table)",
+  "date": "Dec 2020",
+  "url": "https://kisvn.vn/en/wp-content/uploads/sites/2/2020/12/2021-Oulook_Eng_Final1.pdf",
+  "check": [],
+  "label": "PARTIAL"
+ },
+ {
+  "id": 19,
+  "org": "Shinhan Securities",
+  "title": "Market Radar 31 Dec 2025",
+  "date": "31 Dec 2025",
+  "url": "https://shinhansec.com.vn/uploads/report/Market_Rader_2025_12_31_EN.pdf",
+  "check": [
+   "1,784",
+   "VIC"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 20,
+  "org": "Reuters",
+  "title": "Vietnam central bank cuts credit growth target to 15%",
+  "date": "12 Jan 2026",
+  "url": "https://www.reuters.com/world/asia-pacific/vietnam-central-bank-cuts-credit-growth-target-15-after-warnings-asset-bubbles-2026-01-12/",
+  "check": [],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 21,
+  "org": "Vietnam News",
+  "title": "Credit growth plans at 15% in 2026",
+  "date": "12 Jan 2026",
+  "url": "https://vietnamnews.vn/economy/1763602/credit-growth-plans-at-15-in-2026-focusing-on-macroeconomic-stability.html",
+  "check": [
+   "15"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 22,
+  "org": "FiinRatings",
+  "title": "2026 Outlook for Vietnam's Corporate Bond Market",
+  "date": "14 Jan 2026",
+  "url": "https://fiinratings.vn/en/news-fg/2026-outlook-for-vietnam-s-corporate-bond-market--more-positive-and-active--with-an-improving-credit-quality-trend-id2663997.html",
+  "check": [
+   "644"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 23,
+  "org": "FiinGroup",
+  "title": "Vietnam Corporate Bond Market Report 2025",
+  "date": "30 Jan 2026",
+  "url": "https://fiingroup.vn/en/news-fg/vietnam-corporate-bond-market-report-2025-id2681158.html",
+  "check": [
+   "324"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 24,
+  "org": "FiinRatings",
+  "title": "Corporate bond market: progress and challenges",
+  "date": "21 Apr 2026",
+  "url": "https://fiinratings.vn/en/news-fg/vietnam-corporate-bond-market-progress-and-challenges-id2800953.html",
+  "check": [
+   "20"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 25,
+  "org": "FiinRatings & S&P Global",
+  "title": "Vietnam C-Bond Forum 2026 deck",
+  "date": "2 Apr 2026",
+  "url": "https://fiinratings.vn/Data/pdf/FR/Event/Event-Presentations-Vietnam-C-Bond-Forum-2026.pdf",
+  "check": [
+   "13.8"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 26,
+  "org": "FiinRatings",
+  "title": "Corporate bond monthly report, April 2023",
+  "date": "Apr 2023",
+  "url": "https://fiinratings.vn/upload/docs/fiinratings-monthly-report-april-2023.pdf",
+  "check": [
+   "128"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 27,
+  "org": "VnEconomy via Bao Moi",
+  "title": "72,2 nghìn tỷ trái phiếu chậm trả trong năm 2025",
+  "date": "Jan 2026",
+  "url": "https://baomoi.com/72-2-nghin-ty-dong-trai-phieu-doanh-nghiep-cham-tra-trong-nam-2025-chu-yeu-nhom-bat-dong-san-c54343574.epi",
+  "check": [
+   "72"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 28,
+  "org": "IMF",
+  "title": "Vietnam 2025 Article IV Consultation",
+  "date": "2025",
+  "url": "https://www.elibrary.imf.org/view/journals/002/2025/283/article-A001-en.xml",
+  "check": [
+   "5.9",
+   "SCB"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 29,
+  "org": "S&I Ratings",
+  "title": "3Q2026 Corporate Bond Bulletin",
+  "date": "Oct 2026",
+  "url": "https://sniratings.com.vn/en/corporate-bonds/3q2026-corporate-bond-bulletin/",
+  "check": [
+   "93"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 30,
+  "org": "VnEconomy",
+  "title": "Corporate bond issuance reaches USD 19.3bn in 10M",
+  "date": "25 Nov 2026",
+  "url": "https://en.vneconomy.vn/corporate-bond-issuance-reaches-193b-in-10m.htm",
+  "check": [
+   "509"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 31,
+  "org": "Capital Times",
+  "title": "Moody's upgrades Vietnam to Ba1",
+  "date": "28 Nov 2026",
+  "url": "https://capitaltimes.asia/markets/bonds/moodys-upgrades-vietnam-ba1-one-notch-investment-grade/",
+  "check": [
+   "Ba1"
+  ],
+  "label": "PARTIAL"
+ },
+ {
+  "id": 32,
+  "org": "VIS Rating",
+  "title": "Residential Real Estate 2H2026 Outlook",
+  "date": "6 Oct 2026",
+  "url": "https://cms.visrating.com/research/residential-real-estate-sector-2h2026-outlook.365.html",
+  "check": [
+   "2022"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 33,
+  "org": "vnsignal",
+  "title": "VN-Index valuation",
+  "date": "27 Nov 2026",
+  "url": "https://vnsignal.vn/chi-so/vnindex/dinh-gia",
+  "check": [
+   "10.26",
+   "13.47"
+  ],
+  "label": "PARTIAL"
+ },
+ {
+  "id": 40,
+  "org": "VNDIRECT",
+  "title": "Vietnam 2H22 Investment Themes",
+  "date": "1 Jul 2022",
+  "url": "https://www.vndirect.com.vn/BCCL_Vietnam_2H22_20220701.pdf",
+  "check": [
+   "1,500"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 41,
+  "org": "Vietcap (VCSC)",
+  "title": "Chiến lược 6 tháng cuối năm 2022",
+  "date": "Jul 2022",
+  "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/PhanTichBaoCao/CL_010822_VCSC.pdf",
+  "check": [
+   "1.450"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 42,
+  "org": "PSI",
+  "title": "Chiến lược 2022: Động lực mới, Đỉnh cao mới",
+  "date": "Jan 2022 (inferred)",
+  "url": "https://www.psi.vn/uploads/bao-cao/PSI_B%C3%A1o%20c%C3%A1o%20chi%E1%BA%BFn%20l%C6%B0%E1%BB%A3c%202022_%C4%90%E1%BB%99ng%20l%E1%BB%B1c%20m%E1%BB%9Bi_%20%C4%90%E1%BB%89nh%20cao%20m%E1%BB%9Bi.pdf",
+  "check": [
+   "1.700"
+  ],
+  "label": "PARTIAL"
+ },
+ {
+  "id": 43,
+  "org": "BSC",
+  "title": "Vietnam Macro and Market Outlook 2023",
+  "date": "16 Jan 2023",
+  "url": "https://api.finbox.vn/pdf/article/1673866353068_BSC_2023-01-16.pdf",
+  "check": [
+   "1.028"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 44,
+  "org": "ACBS",
+  "title": "Báo cáo chiến lược 2023",
+  "date": "6 Feb 2023",
+  "url": "https://acbs.com.vn/Files/Domains/ACBS/WFL-1585/230206111619-1015-1015000002.pdf",
+  "check": [
+   "1.217"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 45,
+  "org": "CafeF",
+  "title": "Nhiều CTCK 'viết vội' dự báo VN-Index 2024",
+  "date": "3 Jan 2025",
+  "url": "https://cafef.vn/nhieu-cong-ty-chung-khoan-viet-vi-voi-du-bao-vn-index-trong-nam-2024-188250103231313038.chn",
+  "check": [
+   "1.460",
+   "1.350"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 46,
+  "org": "DNSE",
+  "title": "Nhìn lại dự báo của các CTCK về đỉnh VN-Index",
+  "date": "Aug 2025",
+  "url": "https://www.dnse.com.vn/senses/tin-tuc/nhin-lai-du-bao-cua-cac-cong-ty-chung-khoan-ve-dinh-cua-chi-so-vn-index-35117553",
+  "check": [
+   "1.436",
+   "1.555"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 47,
+  "org": "SSI Research",
+  "title": "Báo cáo chiến lược năm 2026",
+  "date": "9 Oct 2025",
+  "url": "https://ftp2.ssi.com.vn/Customers/GDDT/Analyst_Report/Strategy/Bao%20cao%20chien%20luoc%20nam%202026_2025.10.09_SSIResearch.pdf",
+  "check": [
+   "1.800"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 48,
+  "org": "MBS Research",
+  "title": "Vietnam Dynamics 2026",
+  "date": "Dec 2025",
+  "url": "https://www.mbs.com.vn/files/uploads/2025/12/BCCL_2026_Timkiemnhungcauchuyenthuc.pdf",
+  "check": [
+   "1.750"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 49,
+  "org": "BSC",
+  "title": "BSC Navigator 2026: điều chỉnh dự báo",
+  "date": "30 Mar 2026",
+  "url": "https://static1.vietstock.vn/edocs/19543/BSC_Navigator_2026_Cap_nhat_du_bao_Vi_mo_Thi_truong_trong_boi_canh_cang_thang_leo_thang_tai_Trung_Dong.pdf",
+  "check": [
+   "1.750",
+   "1.954"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 50,
+  "org": "TVS",
+  "title": "Chiến lược 2026: VN-Index hướng đến 1.850-1.900",
+  "date": "Feb 2026",
+  "url": "https://www.tvs.vn/api/files/BCCL_Thi_truong_2026__VN-Index_huong_%C4%91en_muc_tieu_1%2C850_-_1%2C900_vao_cuoi_nam.pdf",
+  "check": [
+   "1.850"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 51,
+  "org": "VnEconomy",
+  "title": "VN-Index có thể đạt 1.940 điểm trong năm 2027",
+  "date": "Oct 2026",
+  "url": "https://vneconomy.vn/vn-index-co-the-dat-1940-diem-trong-nam-2027-loi-nhuan-doanh-nghiep-du-bao-tang-10.htm",
+  "check": [
+   "1.940",
+   "10,7"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 52,
+  "org": "SHS Research",
+  "title": "Ngành Chứng khoán: KQKD 9T/2026 và triển vọng 2027",
+  "date": "Oct 2026",
+  "url": "https://s3-storage.shs.com.vn/shs-website/Nganh_Chung_Khoan_6d2bed5ddd.pdf",
+  "check": [
+   "448",
+   "30"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 53,
+  "org": "BSC",
+  "title": "Equity 360: Chiến lược Q4.2026",
+  "date": "Oct 2026",
+  "url": "https://www.bsc.com.vn/bao-cao/12770542/",
+  "check": [
+   "10"
+  ],
+  "label": "PARTIAL"
+ },
+ {
+  "id": 54,
+  "org": "Vietcap",
+  "title": "Vietnam Mid-year Strategy 2026",
+  "date": "20 Jun 2026",
+  "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/PhanTichBaoCao/BAOCAOCHIENLUOC_20260620122713_6fb67bae92f64e4bb8adde35.pdf",
+  "check": [
+   "2.280"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 55,
+  "org": "HSC",
+  "title": "Vietnam equities outlook: Waiting for the tide to turn",
+  "date": "5 Jun 2026",
+  "url": "https://storage.googleapis.com/cweb-p-media/hsc-cweb-2/Strategy_EN_20260611_1224_9de8cd3479/Strategy_EN_20260611_1224_9de8cd3479.pdf",
+  "check": [
+   "2,055",
+   "1,958"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 56,
+  "org": "Vietstock",
+  "title": "Market document: foreign flows 10M 2026",
+  "date": "Nov 2026",
+  "url": "https://finance.vietstock.vn/downloadedoc/23017",
+  "check": [
+   "113"
+  ],
+  "label": "PARTIAL"
+ },
+ {
+  "id": 57,
+  "org": "Nhan Dan (VSDC data)",
+  "title": "Tài khoản chứng khoán mở mới tiếp tục tăng mạnh trong tháng 10",
+  "date": "Nov 2026",
+  "url": "https://nhandan.vn/post-1002051.html",
+  "check": [
+   "252"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 58,
+  "org": "TCBS",
+  "title": "Ngành Ngân hàng: cập nhật KQKD Q3/2026",
+  "date": "16 Nov 2026",
+  "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261116_Nganh_Ngan_hang_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf",
+  "check": [
+   "12,27"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 59,
+  "org": "VietnamBiz",
+  "title": "Margin toàn thị trường tiếp tục lập kỷ lục",
+  "date": "21 Oct 2026",
+  "url": "https://vietnambiz.vn/margin-toan-thi-truong-tiep-tuc-lap-ky-luc-tien-sat-moc-nua-trieu-ty-dong-202610219104275.htm",
+  "check": [
+   "457"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 60,
+  "org": "VNDIRECT",
+  "title": "Báo cáo thường niên 2025 (2026 target)",
+  "date": "17 Apr 2026",
+  "url": "https://www.vndirect.com.vn/2026.04.17-VNDS.-Annual-report-for-2025.cbtt_.pdf",
+  "check": [
+   "2.099"
+  ],
+  "label": "PARTIAL"
+ },
+ {
+  "id": 61,
+  "org": "VPBankS",
+  "title": "Báo cáo thường niên 2025 (2026 target)",
+  "date": "Apr 2026",
+  "url": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1870716",
+  "check": [
+   "2.087"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 62,
+  "org": "VNDIRECT",
+  "title": "Kết quả kinh doanh Q3/2026 doanh nghiệp HoSE",
+  "date": "3 Nov 2026",
+  "url": "https://www.vndirect.com.vn/Bao-cao-KQKD-Q3.2026-DN-HoSE.pdf",
+  "check": [
+   "10,6"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 70,
+  "org": "LSEG / FTSE Russell",
+  "title": "Vietnam reclassification FAQ",
+  "date": "2026",
+  "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/policy-documents/ftse-faq-document-vietnam-reclassification.pdf",
+  "check": [
+   "September 2026"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 71,
+  "org": "State Securities Commission",
+  "title": "Roundtable on capital market development policies (CCP target)",
+  "date": "2 Jun 2026",
+  "url": "https://ssc.gov.vn/webcenter/portal/ssc/pages_r/l/chitit?dDocName=APPSSCGOVVN1620167337",
+  "check": [
+   "CCP"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 72,
+  "org": "Tuoi Tre",
+  "title": "Toàn bộ cổ phiếu trên HNX sẽ chuyển sang HOSE từ ngày 28-12",
+  "date": "23 Nov 2026",
+  "url": "https://tuoitre.vn/toan-bo-co-phieu-tren-hnx-se-chuyen-sang-hose-tu-ngay-28-12-so-luu-y-nha-dau-tu-100261123182145525.htm",
+  "check": [
+   "28-12"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 73,
+  "org": "BSC",
+  "title": "March 2026 market classification review",
+  "date": "2026",
+  "url": "https://www.bsc.com.vn/en/Report/ReportFile/15528",
+  "check": [
+   "FTSE"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 74,
+  "org": "countryeconomy.com",
+  "title": "VN-Index historical prices, Jan 2020",
+  "date": "Jan 2020",
+  "url": "https://countryeconomy.com/stock-exchange/vietnam?dr=2020-01",
+  "check": [
+   "991.46"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 75,
+  "org": "countryeconomy.com",
+  "title": "VN-Index historical prices, Jan 2019",
+  "date": "Jan 2019",
+  "url": "https://countryeconomy.com/stock-exchange/vietnam?dr=2019-01",
+  "check": [
+   "878.22"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 76,
+  "org": "countryeconomy.com",
+  "title": "VN-Index historical prices, Nov 2020",
+  "date": "Nov 2020",
+  "url": "https://countryeconomy.com/stock-exchange/vietnam?dr=2020-11",
+  "check": [
+   "1,0"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 77,
+  "org": "OECD",
+  "title": "Capital Market Review of Viet Nam 2026: assessment and recommendations",
+  "date": "2026",
+  "url": "https://www.oecd.org/en/publications/oecd-capital-market-review-of-viet-nam-2026_7a3aeb01-en/full-report/assessment-and-recommendations_836f8353.html",
+  "check": [
+   "central counterparty"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 78,
+  "org": "CafeF",
+  "title": "Giám đốc nghiên cứu MBS gọi tên nhóm cổ phiếu có thể đánh bại VN-Index năm 2027",
+  "date": "14 Nov 2026",
+  "url": "https://cafef.vn/giam-doc-nghien-cuu-mbs-goi-ten-nhom-co-phieu-co-the-danh-bai-vn-index-nam-2027-188261114163224877.chn",
+  "check": [
+   "CCP"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 79,
+  "org": "Thoi bao Tai chinh Viet Nam",
+  "title": "Chuyên gia VPBankS chỉ ra 5 chỉ báo xác nhận lãi suất đảo chiều",
+  "date": "27 Nov 2026",
+  "url": "https://thoibaotaichinhvietnam.vn/chuyen-gia-vpbanks-chi-ra-5-chi-bao-xac-nhan-lai-suat-dao-chieu-207587.html",
+  "check": [
+   "2027"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 80,
+  "org": "HOSE",
+  "title": "Báo cáo thường niên 2024 (index table)",
+  "date": "2025",
+  "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/1896445/B%C3%81O%20C%C3%81O%20TH%C6%AF%E1%BB%9CNG%20NI%C3%8AN%20%28ANUAL%20REPORT%29%202024.pdf",
+  "check": [
+   "1.266,78",
+   "1.129,93"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 100,
+  "org": "VinaCapital (VOF)",
+  "title": "VOF Annual Report 2008",
+  "date": "FY to 30 Jun 2008",
+  "url": "https://vinacapital.com/wp-content/uploads/2022/07/200812-VOF.2008.annual.report.pdf",
+  "check": [
+   "61.1",
+   "37.2"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 101,
+  "org": "VinaCapital (VOF)",
+  "title": "VOF Annual Report 2013",
+  "date": "6 Nov 2013",
+  "url": "https://vinacapital.com/wp-content/uploads/2022/07/201312-VOF-Annual-report-2013-06-Nov.pdf",
+  "check": [
+   "63.2 million",
+   "28.2"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 102,
+  "org": "Dragon Capital (VEIL)",
+  "title": "Circular to Shareholders",
+  "date": "11 Sep 2012",
+  "url": "https://veilrproduction.blob.core.windows.net/documents/20120914-Circular-to-Shareholders-Replacement.pdf",
+  "check": [
+   "27.6"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 103,
+  "org": "VinaCapital",
+  "title": "Note to Investors Regarding Current Market Developments",
+  "date": "10 Oct 2022",
+  "url": "https://vinacapital.com/wp-content/uploads/2022/10/Note-to-Investors-10102022.pdf",
+  "check": [
+   "not in a crisis"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 104,
+  "org": "Dragon Capital",
+  "title": "Vietnam Monthly Report, November 2022",
+  "date": "30 Nov 2022",
+  "url": "https://cdn.dragoncapital.com/media/2023/02/13115632/MR_VEF_202211.pdf",
+  "check": [
+   "peak pessimism",
+   "662"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 105,
+  "org": "Dynam Capital (VNH)",
+  "title": "VietNam Holding Annual Report 2022",
+  "date": "30 Sep 2022",
+  "url": "https://www.vietnamholding.com/media/zpkaned5/vnh-report-2022-final-for-web.pdf",
+  "check": [
+   "12.3"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 106,
+  "org": "VinaCapital (VOF)",
+  "title": "VOF Monthly Report, April 2025",
+  "date": "30 Apr 2025",
+  "url": "https://wm.vinacapital.com/wp-content/uploads/2025/05/20250430VOF-Monthly_2025-04_final.pdf",
+  "check": [
+   "22%"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 107,
+  "org": "Dragon Capital",
+  "title": "Vietnam Update, April 2025",
+  "date": "30 Apr 2025",
+  "url": "https://cdn.dragoncapital.com/media/2025/05/13114905/VEF_April_2025_Update.pdf",
+  "check": [
+   "562"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 108,
+  "org": "Dynam Capital (VNH)",
+  "title": "VNH Investor Report, April 2025",
+  "date": "30 Apr 2025",
+  "url": "https://www.vietnamholding.com/media/tcpljtyj/vnh-investor-report-april-2025.pdf",
+  "check": [
+   "riders on the storm"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 109,
+  "org": "Dragon Capital (VEIL)",
+  "title": "VEIL Annual Report 2025",
+  "date": "Apr 2026",
+  "url": "https://veilrproduction.blob.core.windows.net/documents/Annual%20Report/VEIL%20AR%202025.pdf",
+  "check": [
+   "continuation"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 110,
+  "org": "VinaCapital",
+  "title": "Priced for Crisis, Primed for Growth",
+  "date": "2 Jun 2026",
+  "url": "https://vof.vinacapital.com/insights/article/vietnam-bifurcated-stock-market-primed-for-growth/",
+  "check": [
+   "13x",
+   "10x"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 111,
+  "org": "VinaCapital",
+  "title": "Vietnam Macroeconomic Commentary: September 2026",
+  "date": "12 Oct 2026",
+  "url": "https://vof.vinacapital.com/insights/macro-report/vietnam-macroeconomic-commentary-sept-2026/",
+  "check": [
+   "2027",
+   "8%"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 112,
+  "org": "VinaCapital",
+  "title": "Monthly Macro Commentary: October 2026",
+  "date": "10 Nov 2026",
+  "url": "https://wm.vinacapital.com/wp-content/uploads/2026/11/20261110_VinaCapital_Monthly_Macro_Commentary_October_2026.pdf",
+  "check": [
+   "4.6"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 113,
+  "org": "VinaCapital (VOF)",
+  "title": "VOF Monthly Report, October 2026",
+  "date": "12 Nov 2026",
+  "url": "https://vof.vinacapital.com/wp-content/uploads/documents/VOF-Monthly_2026-10-final.pdf",
+  "check": [
+   "49.8",
+   "17.8"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 114,
+  "org": "Dragon Capital",
+  "title": "Vietnam Update, October 2026",
+  "date": "Nov 2026",
+  "url": "https://cdn.dragoncapital.com/media/2026/11/16045236/VU_MR_202610.pdf",
+  "check": [
+   "9.3",
+   "11.8",
+   "51.5"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 115,
+  "org": "Dragon Capital",
+  "title": "VEF Monthly Report, December 2025",
+  "date": "31 Dec 2025",
+  "url": "https://cdn.dragoncapital.com/media/2026/01/14102621/VEF_MR_20251231.pdf",
+  "check": [
+   "90.5",
+   "192.9"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 116,
+  "org": "Dynam Capital (VNH)",
+  "title": "VNH Investor Report, September 2026",
+  "date": "30 Sep 2026",
+  "url": "https://www.vietnamholding.com/media/siterlzr/vnh-investor-report-september-2026.pdf",
+  "check": [
+   "10.2",
+   "21.9",
+   "8.3"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 117,
+  "org": "Dynam Capital",
+  "title": "El Niño 2026-27 Impact Assessment",
+  "date": "22 Oct 2026",
+  "url": "https://www.vietnamholding.com/media/nsqbyd4k/el_nino_2026-27_vnh_impact_assessment.pdf",
+  "check": [
+   "350,000",
+   "4,256"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 118,
+  "org": "VinaCapital",
+  "title": "COVID's Economic Impact on Vietnam",
+  "date": "6 Apr 2020",
+  "url": "https://vinacapital.com/wp-content/uploads/2022/08/COVIDs-Economic-Impact-on-Vietnam-06-APRIL-2020.pdf",
+  "check": [
+   "4%"
+  ],
+  "label": "VERIFIED"
+ },
+ {
+  "id": 119,
+  "org": "Dragon Capital",
+  "title": "Vietnam Monthly Report, April 2020",
+  "date": "30 Apr 2020",
+  "url": "https://cdn.dragoncapital.com/media/2020/04/13115935/MR_VEF_202004.pdf",
+  "check": [
+   "17.1"
+  ],
+  "label": "VERIFIED"
+ }
+]
