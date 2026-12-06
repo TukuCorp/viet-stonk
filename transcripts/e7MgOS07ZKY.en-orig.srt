@@ -1,0 +1,4148 @@
+1
+00:00:08,399 --> 00:00:11,800
+Welcome back everybody for another
+
+2
+00:00:09,899 --> 00:00:13,600
+webinar organized by Princeton for
+
+3
+00:00:11,800 --> 00:00:15,899
+everybody worldwide.
+
+4
+00:00:13,600 --> 00:00:17,500
+Today we learn when agents manage your
+
+5
+00:00:15,899 --> 00:00:19,600
+portfolio.
+
+6
+00:00:17,500 --> 00:00:21,100
+It's meant AI agents.
+
+7
+00:00:19,600 --> 00:00:22,600
+We are very happy to have Andrew Ng with
+
+8
+00:00:21,100 --> 00:00:24,000
+us. Hi Andrew.
+
+9
+00:00:22,600 --> 00:00:25,799
+>> Hello.
+
+10
+00:00:24,000 --> 00:00:28,600
+Great to be on here Marcus.
+
+11
+00:00:25,799 --> 00:00:30,899
+>> Great. Andrew is with All Tech but he's
+
+12
+00:00:28,600 --> 00:00:33,200
+also very known for his factor investing
+
+13
+00:00:30,899 --> 00:00:34,799
+book and all his he's a finance formerly
+
+14
+00:00:33,200 --> 00:00:35,599
+finance finance professor and also a lot
+
+15
+00:00:34,799 --> 00:00:38,299
+of
+
+16
+00:00:35,599 --> 00:00:39,500
+academic experience and also real world
+
+17
+00:00:38,299 --> 00:00:41,500
+experience.
+
+18
+00:00:39,500 --> 00:00:44,500
+And he will tell us today
+
+19
+00:00:41,500 --> 00:00:45,900
+how AI agents manage your portfolio
+
+20
+00:00:44,500 --> 00:00:48,400
+and what the best do of it and how the
+
+21
+00:00:45,900 --> 00:00:50,799
+future of AI and finance will look like.
+
+22
+00:00:48,400 --> 00:00:52,400
+Andrew the floor is yours.
+
+23
+00:00:50,799 --> 00:00:53,900
+>> Thanks very much Marcus. It's a real
+
+24
+00:00:52,400 --> 00:00:54,799
+pleasure to be here.
+
+25
+00:00:53,900 --> 00:00:56,299
+So
+
+26
+00:00:54,799 --> 00:00:59,000
+I'm going to talk about what happens
+
+27
+00:00:56,299 --> 00:01:00,599
+when agents manage your money.
+
+28
+00:00:59,000 --> 00:01:03,700
+Now agents
+
+29
+00:01:00,599 --> 00:01:05,900
+are LLMs. They're large language models
+
+30
+00:01:03,700 --> 00:01:08,900
+but they're put into
+
+31
+00:01:05,900 --> 00:01:13,300
+a work process that allows them to act
+
+32
+00:01:08,900 --> 00:01:15,099
+autonomously, use tools and also learn.
+
+33
+00:01:13,300 --> 00:01:16,800
+They learn from your context, they learn
+
+34
+00:01:15,099 --> 00:01:18,900
+from market outcomes
+
+35
+00:01:16,800 --> 00:01:21,300
+and they learn how to manage your
+
+36
+00:01:18,900 --> 00:01:23,599
+portfolio better.
+
+37
+00:01:21,300 --> 00:01:24,800
+I want to start off with the big picture
+
+38
+00:01:23,599 --> 00:01:27,300
+which is
+
+39
+00:01:24,800 --> 00:01:30,000
+about productivity.
+
+40
+00:01:27,300 --> 00:01:33,400
+And what we've done so far with agents
+
+41
+00:01:30,000 --> 00:01:36,800
+or AI is to take an existing workflow
+
+42
+00:01:33,400 --> 00:01:38,800
+and then just take specific tasks in
+
+43
+00:01:36,800 --> 00:01:39,800
+that workflow and then delegate those to
+
+44
+00:01:38,800 --> 00:01:42,300
+agents.
+
+45
+00:01:39,800 --> 00:01:44,300
+What we haven't done is redesign the
+
+46
+00:01:42,300 --> 00:01:46,300
+workflow completely.
+
+47
+00:01:44,300 --> 00:01:49,400
+Now economic historians have looked at
+
+48
+00:01:46,300 --> 00:01:51,400
+other revolutions, electrification,
+
+49
+00:01:49,400 --> 00:01:52,800
+the advent of computers
+
+50
+00:01:51,400 --> 00:01:55,400
+and they show that the large
+
+51
+00:01:52,800 --> 00:01:58,199
+productivity gains come not when you
+
+52
+00:01:55,400 --> 00:02:02,292
+replace existing tasks but when you
+
+53
+00:01:58,199 --> 00:02:04,692
+completely redesign work the technology.
+
+54
+00:02:02,292 --> 00:02:07,792
+And here are some pictures. The first
+
+55
+00:02:04,692 --> 00:02:10,892
+uh electrification uh effects were just
+
+56
+00:02:07,792 --> 00:02:12,792
+to replace a steam turbine, but you
+
+57
+00:02:10,892 --> 00:02:14,992
+replaced the engine with an electric
+
+58
+00:02:12,792 --> 00:02:18,692
+motor, but you still had all those same
+
+59
+00:02:14,992 --> 00:02:20,492
+lines, shafts, and belts. And computers
+
+60
+00:02:18,692 --> 00:02:22,792
+used to be these really big things. They
+
+61
+00:02:20,492 --> 00:02:25,292
+lived in basements or in a room. They
+
+62
+00:02:22,792 --> 00:02:27,992
+were centralized. The real productivity
+
+63
+00:02:25,292 --> 00:02:30,392
+gains when came when we decentralized
+
+64
+00:02:27,992 --> 00:02:32,592
+power across the factory floor
+
+65
+00:02:30,392 --> 00:02:35,092
+and when we decentralized access to
+
+66
+00:02:32,592 --> 00:02:36,692
+computing so that everyone had their own
+
+67
+00:02:35,092 --> 00:02:38,592
+PC.
+
+68
+00:02:36,692 --> 00:02:39,992
+We're at this stage that we're just
+
+69
+00:02:38,592 --> 00:02:41,892
+beginning
+
+70
+00:02:39,992 --> 00:02:44,492
+and I think it's absolutely marvelous to
+
+71
+00:02:41,892 --> 00:02:47,792
+think about how we can redesign
+
+72
+00:02:44,492 --> 00:02:48,992
+investments around the agents.
+
+73
+00:02:47,792 --> 00:02:50,692
+Okay.
+
+74
+00:02:48,992 --> 00:02:54,092
+So let's talk about how we actually do
+
+75
+00:02:50,692 --> 00:02:57,792
+this. Now the agent is your chatbot.
+
+76
+00:02:54,092 --> 00:02:59,492
+It's like Claude or it's like uh
+
+77
+00:02:57,792 --> 00:03:02,592
+or ChatGPT.
+
+78
+00:02:59,492 --> 00:03:04,792
+The agent can act independently.
+
+79
+00:03:02,592 --> 00:03:05,992
+So first of all, you ask the agent to do
+
+80
+00:03:04,792 --> 00:03:08,892
+something
+
+81
+00:03:05,992 --> 00:03:12,092
+like say for example, the CIO asks, how
+
+82
+00:03:08,892 --> 00:03:13,892
+do we handle a loss if rates rise by a
+
+83
+00:03:12,092 --> 00:03:15,892
+centered percentage?
+
+84
+00:03:13,892 --> 00:03:17,892
+So the agent works out what it needs to
+
+85
+00:03:15,892 --> 00:03:19,892
+do to answer this question and directs
+
+86
+00:03:17,892 --> 00:03:22,392
+its own steps.
+
+87
+00:03:19,892 --> 00:03:26,327
+It acts on data, but it's actually much
+
+88
+00:03:22,392 --> 00:03:26,892
+more than data. It's entire um cultures
+
+89
+00:03:26,327 --> 00:03:30,092
+[clears throat]
+
+90
+00:03:26,892 --> 00:03:32,192
+of firms. It's in a portfolio context,
+
+91
+00:03:30,092 --> 00:03:35,092
+the holdings, the mandate, the way that
+
+92
+00:03:32,192 --> 00:03:36,992
+you make decisions, the slide decks, the
+
+93
+00:03:35,092 --> 00:03:39,092
+reports, and eventually, you know, the
+
+94
+00:03:36,992 --> 00:03:40,592
+presentations that you give to your
+
+95
+00:03:39,092 --> 00:03:43,592
+board.
+
+96
+00:03:40,592 --> 00:03:46,392
+On this context, the agent is going to
+
+97
+00:03:43,592 --> 00:03:48,792
+use various skills and tools. So in this
+
+98
+00:03:46,392 --> 00:03:51,492
+example, you might want a bond stress
+
+99
+00:03:48,792 --> 00:03:54,492
+testing tool or risk management tool.
+
+100
+00:03:51,492 --> 00:03:56,892
+And it can use these tools in skilled
+
+101
+00:03:54,492 --> 00:03:58,492
+ways and those are skill files.
+
+102
+00:03:56,892 --> 00:04:00,992
+And finally,
+
+103
+00:03:58,492 --> 00:04:03,694
+you have a harness. And that's where all
+
+104
+00:04:00,992 --> 00:04:06,294
+the agents conduct their work, and the
+
+105
+00:04:03,694 --> 00:04:08,694
+harness also has protocols about how
+
+106
+00:04:06,294 --> 00:04:09,594
+these agents might interact with each
+
+107
+00:04:08,694 --> 00:04:11,594
+other.
+
+108
+00:04:09,594 --> 00:04:13,994
+Now, the two most important things in
+
+109
+00:04:11,594 --> 00:04:16,394
+this workflow are your context. That's
+
+110
+00:04:13,994 --> 00:04:17,993
+your data, it's your processes, it's the
+
+111
+00:04:16,394 --> 00:04:19,894
+way that you make decisions, and you
+
+112
+00:04:17,993 --> 00:04:21,493
+should never outsource that.
+
+113
+00:04:19,894 --> 00:04:25,294
+And then the harness for how all of
+
+114
+00:04:21,493 --> 00:04:25,294
+these agents work together.
+
+115
+00:04:25,894 --> 00:04:31,694
+Let's talk about a little bit how we
+
+116
+00:04:28,394 --> 00:04:35,094
+might reorganize the process of asset
+
+117
+00:04:31,694 --> 00:04:37,494
+allocation or investment management.
+
+118
+00:04:35,094 --> 00:04:38,594
+The current process is really onerous.
+
+119
+00:04:37,494 --> 00:04:39,688
+It's got
+
+120
+00:04:38,594 --> 00:04:41,894
+um
+
+121
+00:04:39,688 --> 00:04:43,794
+[clears throat] a couple of weeks to set
+
+122
+00:04:41,894 --> 00:04:45,794
+uh capital market assumptions. These are
+
+123
+00:04:43,794 --> 00:04:48,694
+expected returns and risk of different
+
+124
+00:04:45,794 --> 00:04:49,894
+asset classes like equities, uh emerging
+
+125
+00:04:48,694 --> 00:04:52,194
+markets,
+
+126
+00:04:49,894 --> 00:04:53,894
+uh corporate bonds, treasuries, right?
+
+127
+00:04:52,194 --> 00:04:54,894
+You might spend a couple of weeks doing
+
+128
+00:04:53,894 --> 00:04:57,294
+that.
+
+129
+00:04:54,894 --> 00:05:00,094
+And then all of those inputs are put
+
+130
+00:04:57,294 --> 00:05:02,494
+into a portfolio construction uh
+
+131
+00:05:00,094 --> 00:05:03,894
+investment strategy layer.
+
+132
+00:05:02,494 --> 00:05:05,594
+And usually
+
+133
+00:05:03,894 --> 00:05:07,494
+people only look at one method. It's
+
+134
+00:05:05,594 --> 00:05:10,294
+usually a variant with
+
+135
+00:05:07,494 --> 00:05:12,994
+uh mean variance optimization with lots
+
+136
+00:05:10,294 --> 00:05:15,894
+of sometimes ad hoc constraints. It's
+
+137
+00:05:12,994 --> 00:05:17,594
+not that people are locked into this.
+
+138
+00:05:15,894 --> 00:05:20,194
+It's that people don't have the
+
+139
+00:05:17,594 --> 00:05:22,194
+resources to look at other things, other
+
+140
+00:05:20,194 --> 00:05:25,294
+methods of portfolio construction, other
+
+141
+00:05:22,194 --> 00:05:26,894
+methods of building robust portfolios.
+
+142
+00:05:25,294 --> 00:05:29,894
+And then finally, it goes to an
+
+143
+00:05:26,894 --> 00:05:32,394
+investment committee who has some uh
+
+144
+00:05:29,894 --> 00:05:35,394
+very limited time to uh review this, and
+
+145
+00:05:32,394 --> 00:05:36,594
+then it uh um the portfolio is then
+
+146
+00:05:35,394 --> 00:05:38,894
+implemented.
+
+147
+00:05:36,594 --> 00:05:42,194
+Each step is limited by the time and
+
+148
+00:05:38,894 --> 00:05:45,594
+attention of a few people. Now, agents
+
+149
+00:05:42,194 --> 00:05:48,294
+can really alleviate these constraints.
+
+150
+00:05:45,594 --> 00:05:51,094
+What's really new when you apply uh
+
+151
+00:05:48,294 --> 00:05:52,394
+agents to asset allocation are these
+
+152
+00:05:51,094 --> 00:05:53,894
+three things.
+
+153
+00:05:52,394 --> 00:05:55,594
+So yes, you can get scale and
+
+154
+00:05:53,894 --> 00:05:58,694
+efficiency, and we'll show you that we
+
+155
+00:05:55,594 --> 00:06:00,494
+can have an agent for each asset class.
+
+156
+00:05:58,694 --> 00:06:02,694
+We can have an agent for each portfolio
+
+157
+00:06:00,494 --> 00:06:05,695
+construction method. At Altridge, my
+
+158
+00:06:02,694 --> 00:06:08,195
+company, we're doing actually an agent
+
+159
+00:06:05,695 --> 00:06:10,595
+for every stock. So yes, actually
+
+160
+00:06:08,195 --> 00:06:13,095
+several thousand agents.
+
+161
+00:06:10,595 --> 00:06:15,395
+The second thing is that the agents can
+
+162
+00:06:13,095 --> 00:06:17,895
+talk to each other. So we have agents
+
+163
+00:06:15,395 --> 00:06:20,595
+review each other's work. We have agents
+
+164
+00:06:17,895 --> 00:06:22,995
+vote on each other's proposals, and that
+
+165
+00:06:20,595 --> 00:06:25,395
+gives us new information.
+
+166
+00:06:22,995 --> 00:06:29,295
+I find this very interesting because
+
+167
+00:06:25,395 --> 00:06:31,395
+agents actually document with rationales
+
+168
+00:06:29,295 --> 00:06:32,595
+every decision they make.
+
+169
+00:06:31,395 --> 00:06:34,395
+And
+
+170
+00:06:32,595 --> 00:06:36,195
+I think humans sometimes it's a little
+
+171
+00:06:34,395 --> 00:06:38,395
+bit hard for them to have differences of
+
+172
+00:06:36,195 --> 00:06:40,195
+opinion, but this is very valuable
+
+173
+00:06:38,395 --> 00:06:42,595
+information.
+
+174
+00:06:40,195 --> 00:06:43,595
+The the best investment opportunities
+
+175
+00:06:42,595 --> 00:06:45,795
+come
+
+176
+00:06:43,595 --> 00:06:48,395
+where people disagree, right? Rather
+
+177
+00:06:45,795 --> 00:06:51,095
+than opportunities where everyone shares
+
+178
+00:06:48,395 --> 00:06:53,495
+the same opinion. And then finally,
+
+179
+00:06:51,095 --> 00:06:55,295
+agents can learn. The jargon term for
+
+180
+00:06:53,495 --> 00:06:57,695
+this is called recursive
+
+181
+00:06:55,295 --> 00:06:59,695
+self-improvement. So let's go to each of
+
+182
+00:06:57,695 --> 00:07:01,495
+these three things, the scale, what I
+
+183
+00:06:59,695 --> 00:07:03,895
+call productive dissent when agents talk
+
+184
+00:07:01,495 --> 00:07:06,195
+to each other and disagree, and then how
+
+185
+00:07:03,895 --> 00:07:08,095
+they can actually learn.
+
+186
+00:07:06,195 --> 00:07:10,495
+So the first thing is that we have a
+
+187
+00:07:08,095 --> 00:07:12,595
+macro agent. We call the economic
+
+188
+00:07:10,495 --> 00:07:14,195
+regime, and you could actually have sub
+
+189
+00:07:12,595 --> 00:07:16,195
+agents here. You could have a financial
+
+190
+00:07:14,195 --> 00:07:18,195
+conditions agent. You could have a
+
+191
+00:07:16,195 --> 00:07:20,295
+liquidity agent, right? Many of the
+
+192
+00:07:18,195 --> 00:07:21,595
+things that you, Marcus, have have
+
+193
+00:07:20,295 --> 00:07:23,795
+worked on.
+
+194
+00:07:21,595 --> 00:07:26,295
+That macro information is fed to
+
+195
+00:07:23,795 --> 00:07:28,595
+different asset class agents, things
+
+196
+00:07:26,295 --> 00:07:31,095
+like US large cap equities, investment
+
+197
+00:07:28,595 --> 00:07:33,495
+grade bonds. You might have gold or
+
+198
+00:07:31,095 --> 00:07:35,895
+REITs in your portfolio.
+
+199
+00:07:33,495 --> 00:07:37,795
+Every agent has a specialization, and
+
+200
+00:07:35,895 --> 00:07:39,795
+that kind of makes sense because the
+
+201
+00:07:37,795 --> 00:07:42,495
+expected returns for gold, well, they're
+
+202
+00:07:39,795 --> 00:07:45,695
+very different compared to the expected
+
+203
+00:07:42,495 --> 00:07:48,195
+returns of US value stocks. And so there
+
+204
+00:07:45,695 --> 00:07:49,795
+are specialized skills that each agent
+
+205
+00:07:48,195 --> 00:07:52,695
+can draw on.
+
+206
+00:07:49,795 --> 00:07:55,595
+>> So why do you have this many agents, one
+
+207
+00:07:52,695 --> 00:07:56,995
+of one meta agent who does everything?
+
+208
+00:07:55,595 --> 00:07:58,295
+Why do you have this swarm of different
+
+209
+00:07:56,995 --> 00:08:00,295
+agents specializing? And how do they
+
+210
+00:07:58,295 --> 00:08:01,895
+sign this hierarchy in a sense?
+
+211
+00:08:00,295 --> 00:08:04,195
+>> Yeah, that's a really deep question,
+
+212
+00:08:01,895 --> 00:08:05,995
+Marcus, because we actually don't know
+
+213
+00:08:04,195 --> 00:08:07,595
+the best ways for agents to work
+
+214
+00:08:05,995 --> 00:08:09,997
+together. Well, there's some economic
+
+215
+00:08:07,595 --> 00:08:12,597
+theory about the best ways for us to
+
+216
+00:08:09,997 --> 00:08:14,797
+build teams or to work in organizations.
+
+217
+00:08:12,597 --> 00:08:16,797
+In fact, some of these guests you've had
+
+218
+00:08:14,797 --> 00:08:19,897
+uh on the show before.
+
+219
+00:08:16,797 --> 00:08:21,697
+So, should the agents be directed like
+
+220
+00:08:19,897 --> 00:08:23,797
+this? Or should you actually have
+
+221
+00:08:21,697 --> 00:08:25,997
+generalist agents who like
+
+222
+00:08:23,797 --> 00:08:28,797
+self-organize? And we're actually not
+
+223
+00:08:25,997 --> 00:08:31,397
+sure, but my feeling is that if there is
+
+224
+00:08:28,797 --> 00:08:32,997
+distinct specialization,
+
+225
+00:08:31,397 --> 00:08:35,097
+and I think you could argue that there
+
+226
+00:08:32,997 --> 00:08:36,697
+is distinct specialization in setting
+
+227
+00:08:35,097 --> 00:08:39,697
+the returns for treasuries versus
+
+228
+00:08:36,697 --> 00:08:41,597
+setting the returns for for gold or
+
+229
+00:08:39,697 --> 00:08:44,897
+cash, then
+
+230
+00:08:41,597 --> 00:08:47,297
+uh I think you should build those into
+
+231
+00:08:44,897 --> 00:08:50,197
+uh the agents. But you want that those
+
+232
+00:08:47,297 --> 00:08:53,397
+differences to enhance the process
+
+233
+00:08:50,197 --> 00:08:54,597
+rather than to uh detract from the
+
+234
+00:08:53,397 --> 00:08:55,797
+process.
+
+235
+00:08:54,597 --> 00:08:57,397
+>> Because for humans, we have this
+
+236
+00:08:55,797 --> 00:08:59,597
+cognitive limitations. That's why we
+
+237
+00:08:57,397 --> 00:09:00,297
+specialize, no? You can only do one of
+
+238
+00:08:59,597 --> 00:09:02,897
+it.
+
+239
+00:09:00,297 --> 00:09:04,897
+>> Uh yes, but with agents too, actually,
+
+240
+00:09:02,897 --> 00:09:06,697
+uh all of the agents are essentially
+
+241
+00:09:04,897 --> 00:09:10,097
+generalists, but then you've directed
+
+242
+00:09:06,697 --> 00:09:12,897
+them to have uh some specializations.
+
+243
+00:09:10,097 --> 00:09:12,997
+But they have limited context too.
+
+244
+00:09:12,897 --> 00:09:15,097
+>> Yes.
+
+245
+00:09:12,997 --> 00:09:16,997
+>> And so you might argue from that limited
+
+246
+00:09:15,097 --> 00:09:20,597
+context, that context window, that that
+
+247
+00:09:16,997 --> 00:09:22,497
+is a form of Well, it's the agent form
+
+248
+00:09:20,597 --> 00:09:25,097
+of what we would call,
+
+249
+00:09:22,497 --> 00:09:27,297
+you know, um rational attention models.
+
+250
+00:09:25,097 --> 00:09:29,697
+>> Yes, okay.
+
+251
+00:09:27,297 --> 00:09:31,497
+>> Right. So then all of these agents set
+
+252
+00:09:29,697 --> 00:09:33,697
+expected returns and they feed those
+
+253
+00:09:31,497 --> 00:09:35,397
+expected returns to portfolio
+
+254
+00:09:33,697 --> 00:09:36,997
+construction agents.
+
+255
+00:09:35,397 --> 00:09:38,297
+Now, these agents
+
+256
+00:09:36,997 --> 00:09:39,997
+in portfolio construction, they range
+
+257
+00:09:38,297 --> 00:09:43,197
+from fairly simple like equal weight or
+
+258
+00:09:39,997 --> 00:09:45,397
+market cap to some very complex uh
+
+259
+00:09:43,197 --> 00:09:47,297
+portfolio construction methods like uh
+
+260
+00:09:45,397 --> 00:09:48,897
+hierarchical risk parity, for example,
+
+261
+00:09:47,297 --> 00:09:50,297
+or the total portfolio approach, which
+
+262
+00:09:48,897 --> 00:09:52,197
+doesn't have
+
+263
+00:09:50,297 --> 00:09:54,597
+fixed allocations to different asset
+
+264
+00:09:52,197 --> 00:09:57,197
+classes, but rather views the portfolio
+
+265
+00:09:54,597 --> 00:09:59,297
+entirely. And we can introduce new
+
+266
+00:09:57,197 --> 00:10:02,697
+agents as well, right? And I'll talk
+
+267
+00:09:59,297 --> 00:10:04,697
+about these uh two uh uh very shortly.
+
+268
+00:10:02,697 --> 00:10:06,297
+Now, I think here, repeating your
+
+269
+00:10:04,697 --> 00:10:08,097
+question, right, there is
+
+270
+00:10:06,297 --> 00:10:11,298
+specialization, there's a view, there's
+
+271
+00:10:08,097 --> 00:10:12,798
+a philosophy, there's uh a different uh
+
+272
+00:10:11,298 --> 00:10:14,198
+periods where each of these portfolio
+
+273
+00:10:12,798 --> 00:10:16,698
+construction methods are going to do
+
+274
+00:10:14,198 --> 00:10:20,298
+well or poorly. And I And so I think it
+
+275
+00:10:16,698 --> 00:10:23,298
+deserves some specialization here too.
+
+276
+00:10:20,298 --> 00:10:25,898
+Now these agents, they interact. And so
+
+277
+00:10:23,298 --> 00:10:28,698
+these agents referee each other's
+
+278
+00:10:25,898 --> 00:10:30,698
+proposals. So it's not just a series of
+
+279
+00:10:28,698 --> 00:10:33,098
+tickers with weights. It's not just a
+
+280
+00:10:30,698 --> 00:10:35,298
+portfolio, but it's actually much more
+
+281
+00:10:33,098 --> 00:10:38,098
+than that. It's an entire
+
+282
+00:10:35,298 --> 00:10:40,398
+report. And that narrative output for
+
+283
+00:10:38,098 --> 00:10:43,498
+the agents is also extremely
+
+284
+00:10:40,398 --> 00:10:45,698
+valuable. So these agents referee each
+
+285
+00:10:43,498 --> 00:10:48,198
+other's work. The agents can revise
+
+286
+00:10:45,698 --> 00:10:49,298
+their works and then they vote on each
+
+287
+00:10:48,198 --> 00:10:52,098
+other's
+
+288
+00:10:49,298 --> 00:10:55,298
+proposals. Now what's very interesting
+
+289
+00:10:52,098 --> 00:10:58,298
+from our previous slide is that
+
+290
+00:10:55,298 --> 00:11:00,298
+I've grouped the agents into categories.
+
+291
+00:10:58,298 --> 00:11:04,398
+And agents are a little bit like people.
+
+292
+00:11:00,298 --> 00:11:06,098
+They they actually vote more highly on
+
+293
+00:11:04,398 --> 00:11:07,698
+things that they're more familiar with,
+
+294
+00:11:06,098 --> 00:11:08,698
+right? Exactly like
+
+295
+00:11:07,698 --> 00:11:11,698
+like like people.
+
+296
+00:11:08,698 --> 00:11:13,598
+>> Does every agent get the same weight?
+
+297
+00:11:11,698 --> 00:11:16,498
+>> So that's a very good question too. And
+
+298
+00:11:13,598 --> 00:11:18,798
+so when we aggregate up, in fact, there
+
+299
+00:11:16,498 --> 00:11:20,298
+is a meta agent who aggregates
+
+300
+00:11:18,798 --> 00:11:21,998
+everything up and that we'll call that a
+
+301
+00:11:20,298 --> 00:11:25,298
+CIO agent.
+
+302
+00:11:21,998 --> 00:11:30,298
+That agent sees everything, the referee
+
+303
+00:11:25,298 --> 00:11:34,598
+reports, the votes, the tallies, right?
+
+304
+00:11:30,298 --> 00:11:34,598
+All all of it to make that decision.
+
+305
+00:11:34,698 --> 00:11:39,698
+Okay. And we actually blend
+
+306
+00:11:37,498 --> 00:11:42,498
+both the voting for each of the agents
+
+307
+00:11:39,698 --> 00:11:45,298
+with some quantitative objective
+
+308
+00:11:42,498 --> 00:11:47,598
+numbers. You can call those results.
+
+309
+00:11:45,298 --> 00:11:48,698
+And I've got the agents here referring
+
+310
+00:11:47,598 --> 00:11:50,598
+one
+
+311
+00:11:48,698 --> 00:11:53,498
+portfolio construction method in their
+
+312
+00:11:50,598 --> 00:11:55,798
+own category and one outside, right?
+
+313
+00:11:53,498 --> 00:11:59,098
+They have the same sort of biases
+
+314
+00:11:55,798 --> 00:12:01,898
+that that that humans do.
+
+315
+00:11:59,098 --> 00:12:04,098
+Okay. Now all of this surfaces
+
+316
+00:12:01,898 --> 00:12:07,098
+differences of opinion, right? In fact,
+
+317
+00:12:04,098 --> 00:12:08,998
+the voting procedure is exactly designed
+
+318
+00:12:07,098 --> 00:12:10,098
+to maximize these differences of
+
+319
+00:12:08,998 --> 00:12:12,398
+opinion.
+
+320
+00:12:10,098 --> 00:12:14,199
+And here I I agents uh
+
+321
+00:12:12,398 --> 00:12:16,099
+they they give you something unique
+
+322
+00:12:14,199 --> 00:12:17,099
+because differences of opinion and I
+
+323
+00:12:16,099 --> 00:12:19,899
+think in
+
+324
+00:12:17,099 --> 00:12:21,399
+human based decision making processes
+
+325
+00:12:19,899 --> 00:12:23,899
+sometimes it's very hard. People get
+
+326
+00:12:21,399 --> 00:12:26,399
+upset with each other. You know in the
+
+327
+00:12:23,899 --> 00:12:28,599
+extreme case HR gets involved or you
+
+328
+00:12:26,399 --> 00:12:30,499
+might actually have some people leave
+
+329
+00:12:28,599 --> 00:12:31,999
+voluntarily which is a big loss for the
+
+330
+00:12:30,499 --> 00:12:34,699
+company or sometimes you know
+
+331
+00:12:31,999 --> 00:12:37,299
+involuntarily. The agents they don't
+
+332
+00:12:34,699 --> 00:12:40,099
+care and all of this can be documented
+
+333
+00:12:37,299 --> 00:12:43,099
+in a very highly structured way that's
+
+334
+00:12:40,099 --> 00:12:45,099
+useful for investment decision making.
+
+335
+00:12:43,099 --> 00:12:47,699
+>> But do you have two agents who really
+
+336
+00:12:45,099 --> 00:12:48,699
+think very differently? I mean I guess
+
+337
+00:12:47,699 --> 00:12:50,299
+you have to feed them you have to end
+
+338
+00:12:48,699 --> 00:12:50,899
+doubt them with different priors or
+
+339
+00:12:50,299 --> 00:12:53,099
+different
+
+340
+00:12:50,899 --> 00:12:55,199
+>> Different priors, different beliefs,
+
+341
+00:12:53,099 --> 00:12:57,599
+different models, yeah different data
+
+342
+00:12:55,199 --> 00:12:59,299
+sets. Uh I think each of these portfolio
+
+343
+00:12:57,599 --> 00:13:02,299
+construction methods these have
+
+344
+00:12:59,299 --> 00:13:04,399
+different tools uh and I think the areas
+
+345
+00:13:02,299 --> 00:13:05,899
+where they perform well or badly they
+
+346
+00:13:04,399 --> 00:13:07,599
+are different as well across the macro
+
+347
+00:13:05,899 --> 00:13:09,899
+cycle all right and I think those
+
+348
+00:13:07,599 --> 00:13:12,099
+differences are are are enough to
+
+349
+00:13:09,899 --> 00:13:13,999
+encourage uh agent discussion.
+
+350
+00:13:12,099 --> 00:13:15,899
+But it is true that there are some
+
+351
+00:13:13,999 --> 00:13:18,699
+problems uh with agents and we'll come
+
+352
+00:13:15,899 --> 00:13:20,599
+to that uh shortly uh especially if
+
+353
+00:13:18,699 --> 00:13:22,099
+agents you know have the same opinion
+
+354
+00:13:20,599 --> 00:13:23,999
+right then why are you doing something
+
+355
+00:13:22,099 --> 00:13:26,499
+like this uh in the first place and
+
+356
+00:13:23,999 --> 00:13:28,699
+there are ways to mitigate uh against um
+
+357
+00:13:26,499 --> 00:13:30,699
+some of these uh effects. Now I want to
+
+358
+00:13:28,699 --> 00:13:32,699
+talk about two agents to build on your
+
+359
+00:13:30,699 --> 00:13:34,899
+question mark because like these are
+
+360
+00:13:32,699 --> 00:13:36,999
+actually different. In fact we designed
+
+361
+00:13:34,899 --> 00:13:39,199
+these agents to be different
+
+362
+00:13:36,999 --> 00:13:41,999
+uh by construction. So there's a
+
+363
+00:13:39,199 --> 00:13:44,099
+researcher agent and that agent goes out
+
+364
+00:13:41,999 --> 00:13:48,299
+to find new portfolio construction
+
+365
+00:13:44,099 --> 00:13:51,299
+methods in the literature uh or um uh uh
+
+366
+00:13:48,299 --> 00:13:53,599
+used by industry uh that is not
+
+367
+00:13:51,299 --> 00:13:55,499
+currently spanned by the portfolio
+
+368
+00:13:53,599 --> 00:13:58,099
+construction methods that you do right
+
+369
+00:13:55,499 --> 00:14:01,699
+now. Right and so that's completely new.
+
+370
+00:13:58,099 --> 00:14:05,399
+This is uh something that that uh um
+
+371
+00:14:01,699 --> 00:14:06,899
+constrained teams uh have trouble uh um
+
+372
+00:14:05,399 --> 00:14:08,999
+uh uh
+
+373
+00:14:06,899 --> 00:14:10,399
+uh devoting resources to.
+
+374
+00:14:08,999 --> 00:14:14,699
+Uh there's a
+
+375
+00:14:10,399 --> 00:14:16,701
+uh illustration uh of of March in 2026
+
+376
+00:14:14,699 --> 00:14:19,201
+where this researcher agent suggests the
+
+377
+00:14:16,701 --> 00:14:21,001
+method of maximum entropy and it
+
+378
+00:14:19,201 --> 00:14:23,501
+actually performs quite well and it's
+
+379
+00:14:21,001 --> 00:14:26,201
+added actually to the stable
+
+380
+00:14:23,501 --> 00:14:27,501
+set of portfolio construction methods.
+
+381
+00:14:26,201 --> 00:14:29,701
+And we have an agent called an
+
+382
+00:14:27,501 --> 00:14:31,001
+adversarial diversifier. This agent's
+
+383
+00:14:29,701 --> 00:14:34,201
+quite interesting because it's voted
+
+384
+00:14:31,001 --> 00:14:35,901
+last by the agents, but the CIO agent
+
+385
+00:14:34,201 --> 00:14:39,101
+takes it into account and finds it
+
+386
+00:14:35,901 --> 00:14:41,301
+valuable. And it forms
+
+387
+00:14:39,101 --> 00:14:44,401
+the portfolio that's most different,
+
+388
+00:14:41,301 --> 00:14:46,701
+most orthogonal to the other portfolios
+
+389
+00:14:44,401 --> 00:14:48,701
+that you currently do. Right? It's got
+
+390
+00:14:46,701 --> 00:14:51,301
+some constraints in there and you have
+
+391
+00:14:48,701 --> 00:14:53,601
+to define what orthogonal means. We
+
+392
+00:14:51,301 --> 00:14:56,101
+define it in risk space, but so there's
+
+393
+00:14:53,601 --> 00:14:58,501
+a metric for it, but it's by definition
+
+394
+00:14:56,101 --> 00:15:00,301
+different to what you're currently doing
+
+395
+00:14:58,501 --> 00:15:02,701
+today. And so these things are now
+
+396
+00:15:00,301 --> 00:15:05,001
+possible with the use of different
+
+397
+00:15:02,701 --> 00:15:07,101
+agents. Then everything's aggregated
+
+398
+00:15:05,001 --> 00:15:12,301
+together. This is your meta agent
+
+399
+00:15:07,101 --> 00:15:14,501
+Marcus. The CIO agent can adopt a single
+
+400
+00:15:12,301 --> 00:15:16,701
+portfolio construction method or it can
+
+401
+00:15:14,501 --> 00:15:20,101
+blend across all of them. And what's
+
+402
+00:15:16,701 --> 00:15:22,701
+interesting here is that this blend
+
+403
+00:15:20,101 --> 00:15:24,501
+with the narrative that the CIO agent
+
+404
+00:15:22,701 --> 00:15:27,201
+produces, there's a board memo with
+
+405
+00:15:24,501 --> 00:15:29,701
+dissension, with discussion
+
+406
+00:15:27,201 --> 00:15:32,601
+of of all of these. These
+
+407
+00:15:29,701 --> 00:15:34,901
+might might lie outside traditional
+
+408
+00:15:32,601 --> 00:15:36,801
+forecast combination or ensemble
+
+409
+00:15:34,901 --> 00:15:38,901
+methods. In fact, by definition, all of
+
+410
+00:15:36,801 --> 00:15:40,401
+that dissent, right, the
+
+411
+00:15:38,901 --> 00:15:42,301
+revision, the
+
+412
+00:15:40,401 --> 00:15:44,401
+the location or finding of a new
+
+413
+00:15:42,301 --> 00:15:47,801
+portfolio construction method,
+
+414
+00:15:44,401 --> 00:15:50,601
+these are are very hard to replicate in
+
+415
+00:15:47,801 --> 00:15:52,901
+traditional classical methods.
+
+416
+00:15:50,601 --> 00:15:54,801
+We recommend here that a person review
+
+417
+00:15:52,901 --> 00:15:57,501
+this CIO
+
+418
+00:15:54,801 --> 00:15:59,301
+portfolio finally.
+
+419
+00:15:57,501 --> 00:16:01,101
+>> If I come back to initial alignment
+
+420
+00:15:59,301 --> 00:16:02,801
+saying, okay, before the Industrial
+
+421
+00:16:01,101 --> 00:16:05,801
+Revolution opened, we have the
+
+422
+00:16:02,801 --> 00:16:08,501
+electricity engines, we're still at the
+
+423
+00:16:05,801 --> 00:16:09,801
+old arrangement or in the factories.
+
+424
+00:16:08,501 --> 00:16:11,601
+Here it's also it's a little bit
+
+425
+00:16:09,801 --> 00:16:13,501
+arranged as we have it with humans. Is
+
+426
+00:16:11,601 --> 00:16:15,401
+that correct? Or is it
+
+427
+00:16:13,501 --> 00:16:18,102
+>> I I I agree with that. Yeah. I I agree
+
+428
+00:16:15,401 --> 00:16:20,302
+with that. This is one attempt and
+
+429
+00:16:18,102 --> 00:16:22,502
+admittedly it's still small, but
+
+430
+00:16:20,302 --> 00:16:24,602
+certainly you know no one has the
+
+431
+00:16:22,502 --> 00:16:27,302
+ability to get scale
+
+432
+00:16:24,602 --> 00:16:29,302
+with one dedicated specialist for you
+
+433
+00:16:27,302 --> 00:16:32,102
+know one asset class or one sub asset
+
+434
+00:16:29,302 --> 00:16:34,302
+class that's done here, right? But these
+
+435
+00:16:32,102 --> 00:16:35,102
+uh it does open up um
+
+436
+00:16:34,302 --> 00:16:38,502
+uh
+
+437
+00:16:35,102 --> 00:16:40,102
+a new resources and uh new methods. We
+
+438
+00:16:38,502 --> 00:16:42,902
+also don't
+
+439
+00:16:40,102 --> 00:16:45,702
+usually get the same type of structured
+
+440
+00:16:42,902 --> 00:16:47,502
+productive descent that this type of
+
+441
+00:16:45,702 --> 00:16:49,202
+agentic workflow
+
+442
+00:16:47,502 --> 00:16:50,702
+uses and I haven't talked about learning
+
+443
+00:16:49,202 --> 00:16:52,802
+yet, but
+
+444
+00:16:50,702 --> 00:16:54,502
+uh let's talk about that now. Uh the
+
+445
+00:16:52,802 --> 00:16:56,402
+agents can learn
+
+446
+00:16:54,502 --> 00:17:00,102
+yes absolutely they will learn on
+
+447
+00:16:56,402 --> 00:17:01,602
+forecast minus realized returns, but
+
+448
+00:17:00,102 --> 00:17:04,001
+there's another dimension that the
+
+449
+00:17:01,602 --> 00:17:06,001
+agents can learn too, which is I think
+
+450
+00:17:04,001 --> 00:17:09,302
+very special to agents, which is that
+
+451
+00:17:06,001 --> 00:17:12,202
+agents have a reasoning and in our
+
+452
+00:17:09,302 --> 00:17:16,202
+harness we have to specify every agent's
+
+453
+00:17:12,202 --> 00:17:19,102
+decision or action being accompanied by
+
+454
+00:17:16,202 --> 00:17:21,202
+a plain English rationale and that
+
+455
+00:17:19,102 --> 00:17:23,702
+natural language gives us reasoning
+
+456
+00:17:21,202 --> 00:17:26,802
+traces. So it's it's actually not good
+
+457
+00:17:23,702 --> 00:17:29,002
+enough to say well you know equities did
+
+458
+00:17:26,802 --> 00:17:31,902
+well, we forecast them to did well. Did
+
+459
+00:17:29,002 --> 00:17:33,702
+you actually get the reason right of why
+
+460
+00:17:31,902 --> 00:17:35,502
+you forecasted equities were going to do
+
+461
+00:17:33,702 --> 00:17:38,202
+well in the first place? And that's a
+
+462
+00:17:35,502 --> 00:17:40,602
+different dimension that you can also
+
+463
+00:17:38,202 --> 00:17:43,902
+apply learning to.
+
+464
+00:17:40,602 --> 00:17:45,902
+Uh all of these ultimately will have
+
+465
+00:17:43,902 --> 00:17:47,502
+human approval about whether to deploy
+
+466
+00:17:45,902 --> 00:17:50,502
+or to rollback
+
+467
+00:17:47,502 --> 00:17:53,502
+particular change. The change itself can
+
+468
+00:17:50,502 --> 00:17:56,202
+occur in the agent individual agent
+
+469
+00:17:53,502 --> 00:17:58,402
+getting better, but it also can
+
+470
+00:17:56,202 --> 00:18:00,302
+change the entire harness and these
+
+471
+00:17:58,402 --> 00:18:02,302
+skill files
+
+472
+00:18:00,302 --> 00:18:04,202
+these descriptions
+
+473
+00:18:02,302 --> 00:18:06,502
+they can be
+
+474
+00:18:04,202 --> 00:18:09,202
+accessible theoretically by any
+
+475
+00:18:06,502 --> 00:18:11,502
+particular agent. So the entire system
+
+476
+00:18:09,202 --> 00:18:13,702
+can become better not just a particular
+
+477
+00:18:11,502 --> 00:18:14,402
+agent or a particular updating of
+
+478
+00:18:13,702 --> 00:18:16,102
+parameters.
+
+479
+00:18:14,402 --> 00:18:18,402
+>> evolutionary element to it that you
+
+480
+00:18:16,102 --> 00:18:20,303
+replace certain agents?
+
+481
+00:18:18,402 --> 00:18:22,303
+>> Yeah, that's a deep question too about
+
+482
+00:18:20,303 --> 00:18:23,703
+how best to do the
+
+483
+00:18:22,303 --> 00:18:25,903
+learning, right?
+
+484
+00:18:23,703 --> 00:18:28,303
+Um, you could even have a market-based
+
+485
+00:18:25,903 --> 00:18:30,603
+uh type system, right?
+
+486
+00:18:28,303 --> 00:18:32,603
+Agents might have budgets of different
+
+487
+00:18:30,603 --> 00:18:33,703
+credits for example. So I think this is
+
+488
+00:18:32,603 --> 00:18:34,903
+still
+
+489
+00:18:33,703 --> 00:18:39,303
+um
+
+490
+00:18:34,903 --> 00:18:41,903
+uh prime territory for research.
+
+491
+00:18:39,303 --> 00:18:43,203
+>> So you do this within your firm and if
+
+492
+00:18:41,903 --> 00:18:45,503
+somebody wants comes to you and says,
+
+493
+00:18:43,203 --> 00:18:47,403
+can you please manage my money then
+
+494
+00:18:45,503 --> 00:18:49,003
+you have a for this particular client,
+
+495
+00:18:47,403 --> 00:18:49,903
+you have this swarm of agents working
+
+496
+00:18:49,003 --> 00:18:51,803
+for this particular client.
+
+497
+00:18:49,903 --> 00:18:53,103
+>> Yeah, and we can create custom agents
+
+498
+00:18:51,803 --> 00:18:55,803
+for you
+
+499
+00:18:53,103 --> 00:18:58,103
+uh or we can apply those agents on your
+
+500
+00:18:55,803 --> 00:19:00,103
+portfolio. Uh you might actually not
+
+501
+00:18:58,103 --> 00:19:01,703
+even have the need
+
+502
+00:19:00,103 --> 00:19:04,003
+uh to outsource the investment
+
+503
+00:19:01,703 --> 00:19:05,703
+management. And I think eventually
+
+504
+00:19:04,003 --> 00:19:07,603
+uh that's what will happen to even our
+
+505
+00:19:05,703 --> 00:19:10,103
+own money. You know, we'll have an agent
+
+506
+00:19:07,603 --> 00:19:13,003
+to look after our family. We'll have an
+
+507
+00:19:10,103 --> 00:19:15,703
+agent to look after our stock portfolio.
+
+508
+00:19:13,003 --> 00:19:17,603
+Uh different agent for taxes and uh an
+
+509
+00:19:15,703 --> 00:19:19,603
+agent to get the best yield on our money
+
+510
+00:19:17,603 --> 00:19:21,903
+market accounts, right? All of these I
+
+511
+00:19:19,603 --> 00:19:24,703
+think uh that we currently outsource
+
+512
+00:19:21,903 --> 00:19:26,303
+today, perhaps we won't and we'll be be
+
+513
+00:19:24,703 --> 00:19:29,003
+able to uh
+
+514
+00:19:26,303 --> 00:19:31,303
+uh insource them and hopefully
+
+515
+00:19:29,003 --> 00:19:32,403
+uh have lower fees as a result.
+
+516
+00:19:31,303 --> 00:19:34,003
+Now I think there are some really
+
+517
+00:19:32,403 --> 00:19:36,503
+important questions here. You know, does
+
+518
+00:19:34,003 --> 00:19:39,503
+it work? Well, to be honest, I think we
+
+519
+00:19:36,503 --> 00:19:41,503
+won't know for decades, uh but there is
+
+520
+00:19:39,503 --> 00:19:43,603
+information that's new, the productive
+
+521
+00:19:41,503 --> 00:19:46,203
+descent. There are efficiencies,
+
+522
+00:19:43,603 --> 00:19:49,303
+economies of scale that we can uh use
+
+523
+00:19:46,203 --> 00:19:51,603
+today, right? And the rationals, these
+
+524
+00:19:49,303 --> 00:19:53,703
+are very valuable, right? So even though
+
+525
+00:19:51,603 --> 00:19:56,903
+the formal evaluations will take a
+
+526
+00:19:53,703 --> 00:19:58,403
+decades to work through, we can start
+
+527
+00:19:56,903 --> 00:20:00,403
+uh getting the benefits of agentic
+
+528
+00:19:58,403 --> 00:20:02,703
+systems in our current workforce uh
+
+529
+00:20:00,403 --> 00:20:04,703
+workflows uh today.
+
+530
+00:20:02,703 --> 00:20:07,303
+Uh what does the human do? Well, I think
+
+531
+00:20:04,703 --> 00:20:08,803
+we can elevate the human to think about
+
+532
+00:20:07,303 --> 00:20:11,103
+objectives
+
+533
+00:20:08,803 --> 00:20:12,303
+uh at a higher level, uh design the
+
+534
+00:20:11,103 --> 00:20:15,803
+system
+
+535
+00:20:12,303 --> 00:20:17,503
+uh leaving the more tedious um
+
+536
+00:20:15,803 --> 00:20:18,703
+let's say, you know, in the trenches
+
+537
+00:20:17,503 --> 00:20:20,703
+type stuff
+
+538
+00:20:18,703 --> 00:20:22,103
+uh for the agents. I believe uh that the
+
+539
+00:20:20,703 --> 00:20:23,305
+role of the human here is actually
+
+540
+00:20:22,103 --> 00:20:26,005
+elevated.
+
+541
+00:20:23,305 --> 00:20:28,405
+And what are the risks? Well, actually
+
+542
+00:20:26,005 --> 00:20:31,205
+there are many. And on this slide, I
+
+543
+00:20:28,405 --> 00:20:33,605
+just want to show uh some of the
+
+544
+00:20:31,205 --> 00:20:37,705
+different risks uh that are in the
+
+545
+00:20:33,605 --> 00:20:41,005
+literature about um using uh agents or
+
+546
+00:20:37,705 --> 00:20:44,305
+AI. And I'd like to call out uh just uh
+
+547
+00:20:41,005 --> 00:20:45,905
+some of them. Uh look ahead bias, uh
+
+548
+00:20:44,305 --> 00:20:47,805
+non-determinism,
+
+549
+00:20:45,905 --> 00:20:49,605
+and perhaps a question that you asked
+
+550
+00:20:47,805 --> 00:20:51,305
+earlier, Marcus, which is uh the Martin
+
+551
+00:20:49,605 --> 00:20:53,305
+Gale curse. What happens if, you know,
+
+552
+00:20:51,305 --> 00:20:55,705
+all of these agents have exactly the
+
+553
+00:20:53,305 --> 00:20:58,905
+same opinion? Now, there are ways to
+
+554
+00:20:55,705 --> 00:21:01,005
+mitigate all of these. Uh and they
+
+555
+00:20:58,905 --> 00:21:04,505
+should be properties of the harness. Uh
+
+556
+00:21:01,005 --> 00:21:06,705
+they should be uh part of how um uh
+
+557
+00:21:04,505 --> 00:21:10,205
+agents act, so they should be in the the
+
+558
+00:21:06,705 --> 00:21:12,505
+description files. Uh but I think um all
+
+559
+00:21:10,205 --> 00:21:15,205
+of these things won't remove these
+
+560
+00:21:12,505 --> 00:21:17,805
+risks, but certainly they can be uh
+
+561
+00:21:15,205 --> 00:21:20,705
+vastly mitigated by appropriate uh
+
+562
+00:21:17,805 --> 00:21:21,405
+procedures. So let's have a look at um
+
+563
+00:21:20,705 --> 00:21:23,705
+look ahead bias.
+
+564
+00:21:21,405 --> 00:21:26,805
+>> ask you some questions? Is it useful to
+
+565
+00:21:23,705 --> 00:21:28,605
+go back and do back testing with past
+
+566
+00:21:26,805 --> 00:21:30,505
+data? Because, you know, of course, once
+
+567
+00:21:28,605 --> 00:21:32,005
+you employ this, everybody employs these
+
+568
+00:21:30,505 --> 00:21:33,405
+AI agents,
+
+569
+00:21:32,005 --> 00:21:35,705
+the general equilibrium outcome will be
+
+570
+00:21:33,405 --> 00:21:38,105
+a different one. Or is it better to run
+
+571
+00:21:35,705 --> 00:21:40,805
+forward simulations?
+
+572
+00:21:38,105 --> 00:21:43,005
+>> Um I think uh it's a great question, and
+
+573
+00:21:40,805 --> 00:21:44,905
+let me take that in two parts. So
+
+574
+00:21:43,005 --> 00:21:46,805
+um
+
+575
+00:21:44,905 --> 00:21:49,905
+it's not clear, I think, to me at least,
+
+576
+00:21:46,805 --> 00:21:52,405
+but you're the uh consummate uh
+
+577
+00:21:49,905 --> 00:21:54,705
+economist theorist on this, what the
+
+578
+00:21:52,405 --> 00:21:56,305
+equilibrium effects will be.
+
+579
+00:21:54,705 --> 00:21:57,805
+Assuming that people have different
+
+580
+00:21:56,305 --> 00:22:00,605
+endowments and different objectives
+
+581
+00:21:57,805 --> 00:22:03,105
+themselves, and they build those into
+
+582
+00:22:00,605 --> 00:22:06,905
+their agents, right? And the agents
+
+583
+00:22:03,105 --> 00:22:09,405
+reflect uh their preferences, uh then we
+
+584
+00:22:06,905 --> 00:22:12,605
+have the situation kind of today. But I
+
+585
+00:22:09,405 --> 00:22:14,505
+do agree that if agents um
+
+586
+00:22:12,605 --> 00:22:18,205
+do not reflect and have much more
+
+587
+00:22:14,505 --> 00:22:19,605
+uniform uh preferences and actions, then
+
+588
+00:22:18,205 --> 00:22:21,705
+we're in a totally uh different
+
+589
+00:22:19,605 --> 00:22:24,505
+equilibrium. Right? Uh and I so I think
+
+590
+00:22:21,705 --> 00:22:26,805
+this depends on how you direct the
+
+591
+00:22:24,505 --> 00:22:26,906
+agents to to act.
+
+592
+00:22:26,805 --> 00:22:29,006
+>> I mean,
+
+593
+00:22:26,906 --> 00:22:31,706
+>> one big difference is right now of a lot
+
+594
+00:22:29,006 --> 00:22:33,406
+of inertia, to just to trade and all
+
+595
+00:22:31,706 --> 00:22:35,406
+this. I don't follow every day the stock
+
+596
+00:22:33,406 --> 00:22:38,306
+market. But once I have outsourced
+
+597
+00:22:35,406 --> 00:22:40,506
+everything to my agent, he can do every
+
+598
+00:22:38,306 --> 00:22:42,306
+millisecond make some trade.
+
+599
+00:22:40,506 --> 00:22:43,806
+And if everybody does it, so we flash
+
+600
+00:22:42,306 --> 00:22:46,306
+crashes and all these things would be
+
+601
+00:22:43,806 --> 00:22:49,706
+very much more prominent.
+
+602
+00:22:46,306 --> 00:22:51,906
+>> I think that depends on the type of uh
+
+603
+00:22:49,706 --> 00:22:53,006
+uh delegation to the agent and the type
+
+604
+00:22:51,906 --> 00:22:55,106
+of uh
+
+605
+00:22:53,006 --> 00:22:57,806
+um trading. Uh
+
+606
+00:22:55,106 --> 00:23:00,806
+agents currently
+
+607
+00:22:57,806 --> 00:23:03,506
+are very good at coding and research.
+
+608
+00:23:00,806 --> 00:23:06,806
+But they take far more than one
+
+609
+00:23:03,506 --> 00:23:09,306
+millisecond or one minute to often act.
+
+610
+00:23:06,806 --> 00:23:10,506
+And so the vast degree of high frequency
+
+611
+00:23:09,306 --> 00:23:14,006
+trading
+
+612
+00:23:10,506 --> 00:23:16,306
+is not suitable for agents today.
+
+613
+00:23:14,006 --> 00:23:19,306
+Right? But perhaps uh you know that will
+
+614
+00:23:16,306 --> 00:23:22,306
+change in the future. So uh things that
+
+615
+00:23:19,306 --> 00:23:24,306
+are more low frequency or longer horizon
+
+616
+00:23:22,306 --> 00:23:26,306
+asset allocation, which is the
+
+617
+00:23:24,306 --> 00:23:29,806
+application I work through,
+
+618
+00:23:26,306 --> 00:23:31,506
+um or you know perhaps uh weekly
+
+619
+00:23:29,806 --> 00:23:34,306
+rebalancing, maybe some daily
+
+620
+00:23:31,506 --> 00:23:36,406
+strategies, these are much more amenable
+
+621
+00:23:34,306 --> 00:23:39,306
+to agentic workflows.
+
+622
+00:23:36,406 --> 00:23:39,306
+Hope your point is taken.
+
+623
+00:23:39,706 --> 00:23:45,006
+Yeah, so look at her bias. Uh one of the
+
+624
+00:23:42,306 --> 00:23:46,206
+interesting things about agents uh is
+
+625
+00:23:45,006 --> 00:23:48,706
+that
+
+626
+00:23:46,206 --> 00:23:49,706
+it is impossible to actually construct
+
+627
+00:23:48,706 --> 00:23:52,506
+what
+
+628
+00:23:49,706 --> 00:23:54,306
+quant investors um
+
+629
+00:23:52,506 --> 00:23:56,306
+really are familiar with an out of
+
+630
+00:23:54,306 --> 00:23:58,306
+sample back test.
+
+631
+00:23:56,306 --> 00:24:01,706
+Right? And that's partly because the
+
+632
+00:23:58,306 --> 00:24:04,506
+models themselves, the agents, uh they
+
+633
+00:24:01,706 --> 00:24:06,606
+have information that's um uh forward
+
+634
+00:24:04,506 --> 00:24:08,306
+looking. Right? And so asking them to
+
+635
+00:24:06,606 --> 00:24:11,206
+make a decision about something that
+
+636
+00:24:08,306 --> 00:24:13,406
+happened 5 years ago, well they're
+
+637
+00:24:11,206 --> 00:24:15,806
+calibrated with information that has
+
+638
+00:24:13,406 --> 00:24:18,206
+happened 5 years hence. Right? And so
+
+639
+00:24:15,806 --> 00:24:20,206
+the agents themselves have this forward
+
+640
+00:24:18,206 --> 00:24:22,206
+looking bias. Now one way that you can
+
+641
+00:24:20,206 --> 00:24:24,106
+remove that is of course,
+
+642
+00:24:22,206 --> 00:24:26,406
+well let's train the agents only with
+
+643
+00:24:24,106 --> 00:24:28,707
+point in time data. So that that has
+
+644
+00:24:26,406 --> 00:24:31,107
+happened. Uh but these models are still
+
+645
+00:24:28,707 --> 00:24:33,307
+quite limited and small. Uh
+
+646
+00:24:31,107 --> 00:24:34,807
+the ones that in this paper called dated
+
+647
+00:24:33,307 --> 00:24:36,907
+G GPT,
+
+648
+00:24:34,807 --> 00:24:39,907
+uh these have parameters that number in
+
+649
+00:24:36,907 --> 00:24:42,207
+the billions, but the frontier models
+
+650
+00:24:39,907 --> 00:24:45,307
+um you know there are two or three
+
+651
+00:24:42,207 --> 00:24:47,307
+orders of magnitude um uh larger than
+
+652
+00:24:45,307 --> 00:24:49,907
+that. These these these these parameters
+
+653
+00:24:47,307 --> 00:24:51,907
+now are in the the trillions. Another
+
+654
+00:24:49,907 --> 00:24:53,807
+way is that you can do
+
+655
+00:24:51,907 --> 00:24:57,507
+a form of retrieval augmented generation
+
+656
+00:24:53,807 --> 00:24:58,607
+or RAG so that you have the agents uh
+
+657
+00:24:57,507 --> 00:25:01,107
+um
+
+658
+00:24:58,607 --> 00:25:04,907
+you you place data with them in the
+
+659
+00:25:01,107 --> 00:25:06,907
+context and that data is point in time
+
+660
+00:25:04,907 --> 00:25:09,507
+and you ask them to make decisions with
+
+661
+00:25:06,907 --> 00:25:11,807
+only that data. Uh and that helps a
+
+662
+00:25:09,507 --> 00:25:13,007
+little bit, but you also have to
+
+663
+00:25:11,807 --> 00:25:14,407
+um
+
+664
+00:25:13,007 --> 00:25:18,307
+perhaps uh
+
+665
+00:25:14,407 --> 00:25:20,507
+uh modify uh that data. You can mask uh
+
+666
+00:25:18,307 --> 00:25:23,507
+the company name, company products,
+
+667
+00:25:20,507 --> 00:25:25,307
+company personnel. Uh even then it might
+
+668
+00:25:23,507 --> 00:25:28,007
+not be enough. Uh you might actually
+
+669
+00:25:25,307 --> 00:25:29,807
+have to rewrite uh that information and
+
+670
+00:25:28,007 --> 00:25:32,207
+in some cases, you know the companies
+
+671
+00:25:29,807 --> 00:25:35,207
+are so well known that it will be hard
+
+672
+00:25:32,207 --> 00:25:36,807
+to avoid uh this information leakage uh
+
+673
+00:25:35,207 --> 00:25:37,607
+in the first place. All of these
+
+674
+00:25:36,807 --> 00:25:38,907
+procedures I think
+
+675
+00:25:37,607 --> 00:25:40,407
+>> ask it very easily now.
+
+676
+00:25:38,907 --> 00:25:41,507
+>> Yeah they mitigate, but they do not
+
+677
+00:25:40,407 --> 00:25:44,407
+remove
+
+678
+00:25:41,507 --> 00:25:46,607
+uh this concern. Now another one that
+
+679
+00:25:44,407 --> 00:25:49,807
+what makes you know this traditional
+
+680
+00:25:46,607 --> 00:25:51,307
+sort of back test uh impossible is
+
+681
+00:25:49,807 --> 00:25:53,207
+non-determinism.
+
+682
+00:25:51,307 --> 00:25:56,407
+Now the model itself
+
+683
+00:25:53,207 --> 00:25:59,707
+has some parameters, right? The model um
+
+684
+00:25:56,407 --> 00:26:02,107
+uh can can uh spit out uh different
+
+685
+00:25:59,707 --> 00:26:04,307
+answers. Now you can control how
+
+686
+00:26:02,107 --> 00:26:06,507
+different these answers are by some
+
+687
+00:26:04,307 --> 00:26:08,307
+parameters. One important one is called
+
+688
+00:26:06,507 --> 00:26:11,507
+temperature, but even at temperature
+
+689
+00:26:08,307 --> 00:26:13,507
+zero, you will get non-deterministic
+
+690
+00:26:11,507 --> 00:26:15,507
+answers and an illustration of that is
+
+691
+00:26:13,507 --> 00:26:18,507
+through floating point which is on the
+
+692
+00:26:15,507 --> 00:26:20,807
+left hand side uh of the slide and it
+
+693
+00:26:18,507 --> 00:26:21,707
+depends on the order of operations. Now
+
+694
+00:26:20,807 --> 00:26:24,107
+in
+
+695
+00:26:21,707 --> 00:26:28,407
+agentic context uh that order of
+
+696
+00:26:24,107 --> 00:26:31,409
+operations translates to uh how your uh
+
+697
+00:26:28,407 --> 00:26:34,909
+query is processed with all the other
+
+698
+00:26:31,409 --> 00:26:35,909
+queries that come exactly at that same
+
+699
+00:26:34,909 --> 00:26:39,409
+time.
+
+700
+00:26:35,909 --> 00:26:42,209
+And it depends, right? Your output will
+
+701
+00:26:39,409 --> 00:26:44,509
+depend on whether your interaction with
+
+702
+00:26:42,209 --> 00:26:46,809
+your agent happens to be in a data
+
+703
+00:26:44,509 --> 00:26:48,809
+centre, say in Atlanta, or you might get
+
+704
+00:26:46,809 --> 00:26:50,609
+a different answer if your data centre
+
+705
+00:26:48,809 --> 00:26:52,109
+processing your request
+
+706
+00:26:50,609 --> 00:26:57,309
+is in Arizona.
+
+707
+00:26:52,109 --> 00:26:57,309
+Right? And so now I think overall
+
+708
+00:26:57,609 --> 00:27:04,309
+agents are kind of like people.
+
+709
+00:27:00,909 --> 00:27:06,409
+If you asked me, you know, how would I
+
+710
+00:27:04,309 --> 00:27:07,809
+have reacted five years ago when I made
+
+711
+00:27:06,409 --> 00:27:10,109
+a decision?
+
+712
+00:27:07,809 --> 00:27:12,009
+To be honest, I'm not sure at all.
+
+713
+00:27:10,109 --> 00:27:14,709
+There is a point in time today where I
+
+714
+00:27:12,009 --> 00:27:18,209
+can make that information and even today
+
+715
+00:27:14,709 --> 00:27:19,809
+if you ask me the actual reasons why I
+
+716
+00:27:18,209 --> 00:27:22,509
+made that decision, sometimes I might
+
+717
+00:27:19,809 --> 00:27:25,009
+not be very coherent and I can
+
+718
+00:27:22,509 --> 00:27:26,609
+potentially be inconsistent with the
+
+719
+00:27:25,009 --> 00:27:29,009
+previous answers.
+
+720
+00:27:26,609 --> 00:27:31,709
+The fact that agents can give you a
+
+721
+00:27:29,009 --> 00:27:33,309
+rationale, right, if the harness is
+
+722
+00:27:31,709 --> 00:27:36,209
+designed in the proper way, that
+
+723
+00:27:33,309 --> 00:27:37,809
+actually provides to me a bit more
+
+724
+00:27:36,209 --> 00:27:40,209
+accountability
+
+725
+00:27:37,809 --> 00:27:41,509
+and the ability to trace through these
+
+726
+00:27:40,209 --> 00:27:44,409
+decisions,
+
+727
+00:27:41,509 --> 00:27:47,609
+I think better than most human-based
+
+728
+00:27:44,409 --> 00:27:50,009
+processes do it even today.
+
+729
+00:27:47,609 --> 00:27:52,009
+>> But it's not clear that the rationale
+
+730
+00:27:50,009 --> 00:27:53,909
+that would give you this chain of
+
+731
+00:27:52,009 --> 00:27:56,009
+thought that give you is really the
+
+732
+00:27:53,909 --> 00:27:58,709
+actual chain of thought they are used.
+
+733
+00:27:56,009 --> 00:28:00,709
+>> No, no. It is not in fact that has been
+
+734
+00:27:58,709 --> 00:28:02,209
+documented that some of the chain of
+
+735
+00:28:00,709 --> 00:28:03,909
+thought that's being produced when, you
+
+736
+00:28:02,209 --> 00:28:05,709
+know, these
+
+737
+00:28:03,909 --> 00:28:07,109
+things flash across your screen when
+
+738
+00:28:05,709 --> 00:28:09,009
+you're in a
+
+739
+00:28:07,109 --> 00:28:11,409
+chatbot window
+
+740
+00:28:09,009 --> 00:28:12,609
+are actually not very similar or quite
+
+741
+00:28:11,409 --> 00:28:14,909
+dissimilar
+
+742
+00:28:12,609 --> 00:28:17,809
+to the actual reasons that are
+
+743
+00:28:14,909 --> 00:28:19,409
+happening. And I think this falls
+
+744
+00:28:17,809 --> 00:28:21,209
+largely
+
+745
+00:28:19,409 --> 00:28:23,409
+it's due to the fact that we don't
+
+746
+00:28:21,209 --> 00:28:26,009
+understand how these models work in the
+
+747
+00:28:23,409 --> 00:28:26,009
+first place.
+
+748
+00:28:26,509 --> 00:28:31,709
+But I think at least the rationals
+
+749
+00:28:29,309 --> 00:28:34,310
+that are stated
+
+750
+00:28:31,709 --> 00:28:36,910
+in our experience, in my experience,
+
+751
+00:28:34,310 --> 00:28:39,210
+uh it does provide information that uh
+
+752
+00:28:36,910 --> 00:28:41,610
+often is very incomplete with human
+
+753
+00:28:39,210 --> 00:28:44,310
+based decision makings. And it's pretty
+
+754
+00:28:41,610 --> 00:28:47,010
+good. It does mitigate a lot of these uh
+
+755
+00:28:44,310 --> 00:28:47,710
+uh non-deterministic and um
+
+756
+00:28:47,010 --> 00:28:50,610
+uh
+
+757
+00:28:47,710 --> 00:28:53,310
+and uh information leakage uh concerns.
+
+758
+00:28:50,610 --> 00:28:55,110
+But it is not a panacea. I completely
+
+759
+00:28:53,310 --> 00:28:58,310
+uh acknowledge that.
+
+760
+00:28:55,110 --> 00:29:00,310
+Another uh risk is um
+
+761
+00:28:58,310 --> 00:29:02,710
+the smart and go curse that you alluded
+
+762
+00:29:00,310 --> 00:29:03,510
+to earlier Marcus where agents can sort
+
+763
+00:29:02,710 --> 00:29:04,410
+of
+
+764
+00:29:03,510 --> 00:29:06,510
+you know
+
+765
+00:29:04,410 --> 00:29:08,810
+they come out with one opinion.
+
+766
+00:29:06,510 --> 00:29:10,810
+Uh and this is a a documented uh
+
+767
+00:29:08,810 --> 00:29:14,510
+feature. It's called uh the Martin girl
+
+768
+00:29:10,810 --> 00:29:16,510
+curse. Uh and um you might have lots and
+
+769
+00:29:14,510 --> 00:29:18,510
+lots of agents, but actually in effect
+
+770
+00:29:16,510 --> 00:29:21,110
+you only have one agent. And there are
+
+771
+00:29:18,510 --> 00:29:23,710
+ways of also uh um
+
+772
+00:29:21,110 --> 00:29:25,810
+uh mitigating this. You want the agents
+
+773
+00:29:23,710 --> 00:29:27,610
+directions to be quite different. You
+
+774
+00:29:25,810 --> 00:29:29,710
+can choose the agents to have different
+
+775
+00:29:27,610 --> 00:29:30,910
+models, large language models that that
+
+776
+00:29:29,710 --> 00:29:32,910
+helps a lot.
+
+777
+00:29:30,910 --> 00:29:34,310
+Uh and the agents kind of access to
+
+778
+00:29:32,910 --> 00:29:37,035
+different tools, right? Different
+
+779
+00:29:34,310 --> 00:29:38,910
+schools and different tools. Um we want
+
+780
+00:29:37,035 --> 00:29:40,910
+[clears throat] also uh agent
+
+781
+00:29:38,910 --> 00:29:42,810
+interaction to be quite controlled so
+
+782
+00:29:40,910 --> 00:29:44,910
+that agents don't influence each other
+
+783
+00:29:42,810 --> 00:29:47,610
+or they only influence each other in
+
+784
+00:29:44,910 --> 00:29:49,410
+controlled uh ways. For us that means
+
+785
+00:29:47,610 --> 00:29:52,210
+releasing information all at the same
+
+786
+00:29:49,410 --> 00:29:55,210
+time when agents revise their proposals
+
+787
+00:29:52,210 --> 00:29:56,810
+or when agents are asked to vote uh they
+
+788
+00:29:55,210 --> 00:29:58,710
+vote all at the same time and do not
+
+789
+00:29:56,810 --> 00:30:01,210
+vote sequentially so that you know my
+
+790
+00:29:58,710 --> 00:30:03,810
+vote doesn't influences uh you know uh
+
+791
+00:30:01,210 --> 00:30:07,110
+your vote. And so there are various ways
+
+792
+00:30:03,810 --> 00:30:09,010
+to try uh to mitigate this. But again uh
+
+793
+00:30:07,110 --> 00:30:11,710
+just to emphasize that uh
+
+794
+00:30:09,010 --> 00:30:13,710
+uh none of this will be a guarantee that
+
+795
+00:30:11,710 --> 00:30:16,210
+uh these things uh won't won't happen.
+
+796
+00:30:13,710 --> 00:30:18,410
+>> what models do you use to use Claude or
+
+797
+00:30:16,210 --> 00:30:21,210
+ChatGPT or use Kimmy 3 or
+
+798
+00:30:18,410 --> 00:30:24,210
+>> Yes uh yes all of the above. Uh so we do
+
+799
+00:30:21,210 --> 00:30:26,210
+use um uh open source models. Uh and
+
+800
+00:30:24,210 --> 00:30:28,810
+what's also interesting is that
+
+801
+00:30:26,210 --> 00:30:31,510
+uh for different roles uh for example we
+
+802
+00:30:28,810 --> 00:30:33,310
+have auditing agents. Uh it is best to
+
+803
+00:30:31,510 --> 00:30:35,110
+have those agents with a completely
+
+804
+00:30:33,310 --> 00:30:36,411
+different large language model than the
+
+805
+00:30:35,110 --> 00:30:39,411
+main agents.
+
+806
+00:30:36,411 --> 00:30:41,812
+You might also have um different models
+
+807
+00:30:39,411 --> 00:30:44,611
+for different purposes. So you rely on
+
+808
+00:30:41,812 --> 00:30:47,712
+the frontier models, uh, where you want
+
+809
+00:30:44,611 --> 00:30:50,212
+the LLM, large language model, to act as
+
+810
+00:30:47,712 --> 00:30:52,611
+judge; but you can call lesser models
+
+811
+00:30:50,212 --> 00:30:55,011
+for um, uh,
+
+812
+00:30:52,611 --> 00:30:56,611
+things where agents, uh, don't have to
+
+813
+00:30:55,011 --> 00:30:58,312
+make, uh, or
+
+814
+00:30:56,611 --> 00:31:00,511
+don't have to make, um, important
+
+815
+00:30:58,312 --> 00:31:02,611
+decisions or delegations, or for agents
+
+816
+00:31:00,511 --> 00:31:04,712
+only calling tools to give,
+
+817
+00:31:02,611 --> 00:31:06,812
+uh, some numbers that, uh, different
+
+818
+00:31:04,712 --> 00:31:09,011
+agents take up, uh, downstream.
+
+819
+00:31:06,812 --> 00:31:10,411
+>> do you assign to which role is also done
+
+820
+00:31:09,011 --> 00:31:12,812
+by an LLM? [clears throat]
+
+821
+00:31:10,411 --> 00:31:13,312
+>> Uh that can be done by an LLM.
+
+822
+00:31:12,812 --> 00:31:15,212
+>> Uh-huh.
+
+823
+00:31:13,312 --> 00:31:16,212
+>> We currently do not do that, but it is
+
+824
+00:31:15,212 --> 00:31:17,212
+possible.
+
+825
+00:31:16,212 --> 00:31:18,911
+>> Okay.
+
+826
+00:31:17,212 --> 00:31:20,911
+And you give let's say the auditor, you
+
+827
+00:31:18,911 --> 00:31:22,611
+give essentially a reward function such
+
+828
+00:31:20,911 --> 00:31:23,611
+that you find as many mistakes as
+
+829
+00:31:22,611 --> 00:31:25,812
+possible.
+
+830
+00:31:23,611 --> 00:31:27,712
+>> Yeah. So the adversarial agent is
+
+831
+00:31:25,812 --> 00:31:29,511
+actually an example of this that we
+
+832
+00:31:27,712 --> 00:31:31,511
+talked about to find the most different
+
+833
+00:31:29,511 --> 00:31:35,111
+portfolio construction method.
+
+834
+00:31:31,511 --> 00:31:38,312
+Um these adversarial uh agents, I think
+
+835
+00:31:35,111 --> 00:31:41,411
+we we try to employ them uh
+
+836
+00:31:38,312 --> 00:31:44,212
+as often as we can. Uh it does make the
+
+837
+00:31:41,411 --> 00:31:46,312
+the process a lot more uh robust.
+
+838
+00:31:44,212 --> 00:31:47,911
+>> Okay.
+
+839
+00:31:46,312 --> 00:31:49,911
+Cool.
+
+840
+00:31:47,911 --> 00:31:51,911
+>> Now uh we've also covered a few other
+
+841
+00:31:49,911 --> 00:31:54,212
+things along the way, but
+
+842
+00:31:51,911 --> 00:31:56,411
+uh I wanted to close with this slide.
+
+843
+00:31:54,212 --> 00:31:59,611
+You know, we've tried to make a stab at
+
+844
+00:31:56,411 --> 00:32:01,411
+changing the investment process for
+
+845
+00:31:59,611 --> 00:32:04,212
+um asset allocation. Right? We
+
+846
+00:32:01,411 --> 00:32:07,011
+introduced scale. Right? Agents can
+
+847
+00:32:04,212 --> 00:32:09,212
+specialize. Uh we introduce agent
+
+848
+00:32:07,011 --> 00:32:11,511
+interactions or productive descent.
+
+849
+00:32:09,212 --> 00:32:13,712
+Right? And we have a method of learning
+
+850
+00:32:11,511 --> 00:32:16,312
+not only on realized minus forecast
+
+851
+00:32:13,712 --> 00:32:18,911
+returns, but also on rationals or
+
+852
+00:32:16,312 --> 00:32:21,411
+reasonings uh as well.
+
+853
+00:32:18,911 --> 00:32:24,212
+Now I think all of the fields here are
+
+854
+00:32:21,411 --> 00:32:26,511
+uh poised for for revolution. I'll just
+
+855
+00:32:24,212 --> 00:32:29,611
+talk about one of them, uh private
+
+856
+00:32:26,511 --> 00:32:31,212
+markets. Private markets is often um not
+
+857
+00:32:29,611 --> 00:32:32,812
+scalable. Right? At least with public
+
+858
+00:32:31,212 --> 00:32:35,312
+markets, you
+
+859
+00:32:32,812 --> 00:32:36,911
+manage $1 billion essentially the same
+
+860
+00:32:35,312 --> 00:32:37,312
+way that you manage
+
+861
+00:32:36,911 --> 00:32:38,911
+>> Uh-huh.
+
+862
+00:32:37,312 --> 00:32:41,313
+>> $100 million.
+
+863
+00:32:38,911 --> 00:32:43,513
+Uh private markets is is not like that.
+
+864
+00:32:41,313 --> 00:32:45,813
+And one reason is that you have to do a
+
+865
+00:32:43,513 --> 00:32:46,713
+lot of due diligence and the searching.
+
+866
+00:32:45,813 --> 00:32:49,513
+But
+
+867
+00:32:46,713 --> 00:32:52,313
+you don't now have to go into uh a data
+
+868
+00:32:49,513 --> 00:32:55,013
+room. The agents can go in and they can
+
+869
+00:32:52,313 --> 00:32:56,213
+call sub agents for legal or project
+
+870
+00:32:55,013 --> 00:32:58,313
+management
+
+871
+00:32:56,213 --> 00:33:00,413
+or law, right? Or you can have auditing
+
+872
+00:32:58,313 --> 00:33:02,513
+agents, valuation agents. You know, all
+
+873
+00:33:00,413 --> 00:33:06,013
+of these agents now uh can examine
+
+874
+00:33:02,513 --> 00:33:08,313
+different parts of the uh data room um
+
+875
+00:33:06,013 --> 00:33:09,613
+versus humans having to go through the
+
+876
+00:33:08,313 --> 00:33:13,213
+the whole thing.
+
+877
+00:33:09,613 --> 00:33:15,813
+Uh, agents can now go out and uh search
+
+878
+00:33:13,213 --> 00:33:19,413
+uh for new deals. Uh, you might have an
+
+879
+00:33:15,813 --> 00:33:20,913
+agent for each uh fund or uh private
+
+880
+00:33:19,413 --> 00:33:25,213
+equity firm. In fact, you might even
+
+881
+00:33:20,913 --> 00:33:27,513
+have an agent for each uh constituent um
+
+882
+00:33:25,213 --> 00:33:30,413
+uh portfolio company, right? All of this
+
+883
+00:33:27,513 --> 00:33:32,813
+is now possible in a in a short span of
+
+884
+00:33:30,413 --> 00:33:36,613
+of time. So I think all of these areas
+
+885
+00:33:32,813 --> 00:33:38,213
+are going to see exactly what we did for
+
+886
+00:33:36,613 --> 00:33:40,813
+an investment management asset
+
+887
+00:33:38,213 --> 00:33:43,113
+allocation procedure. We have to change
+
+888
+00:33:40,813 --> 00:33:45,513
+the workflows to be centered around the
+
+889
+00:33:43,113 --> 00:33:47,013
+technology.
+
+890
+00:33:45,513 --> 00:33:49,113
+>> So what does this mean for the financial
+
+891
+00:33:47,013 --> 00:33:51,713
+industry? Will we see a lot of many
+
+892
+00:33:49,113 --> 00:33:53,913
+small players in employing a lot of
+
+893
+00:33:51,713 --> 00:33:56,313
+agents, AI agents, or do we is it still
+
+894
+00:33:53,913 --> 00:33:57,813
+focused on the big Black Rocks and
+
+895
+00:33:56,313 --> 00:33:59,713
+Blackstones and
+
+896
+00:33:57,813 --> 00:34:01,413
+and Citibanks and the big companies?
+
+897
+00:33:59,713 --> 00:34:03,313
+Will there be more concentration or will
+
+898
+00:34:01,413 --> 00:34:04,713
+it be more dispersed?
+
+899
+00:34:03,313 --> 00:34:07,213
+Can you make a
+
+900
+00:34:04,713 --> 00:34:09,813
+a guess along this line?
+
+901
+00:34:07,213 --> 00:34:12,712
+>> I think it will be more barbell
+
+902
+00:34:09,813 --> 00:34:14,913
+is my guess. I think it makes it easier
+
+903
+00:34:12,712 --> 00:34:18,313
+uh to create new firms. I'm doing that
+
+904
+00:34:14,913 --> 00:34:20,313
+now with just a few um a few others
+
+905
+00:34:18,313 --> 00:34:23,013
+uh for gentic investments and for
+
+906
+00:34:20,313 --> 00:34:25,513
+efficient after tax uh management.
+
+907
+00:34:23,013 --> 00:34:28,313
+Uh, but at the same time, there are lots
+
+908
+00:34:25,513 --> 00:34:31,313
+of advantages the incumbents uh have as
+
+909
+00:34:28,313 --> 00:34:33,413
+well. I think the sticky middle
+
+910
+00:34:31,313 --> 00:34:36,113
+uh that's an area though that you don't
+
+911
+00:34:33,413 --> 00:34:39,613
+have the nimbleness of the
+
+912
+00:34:36,113 --> 00:34:42,214
+um small young entrant firms,
+
+913
+00:34:39,613 --> 00:34:44,214
+um but you might not have the scale of
+
+914
+00:34:42,214 --> 00:34:45,914
+the really big guys.
+
+915
+00:34:44,214 --> 00:34:47,914
+Um that would be my prediction, but I
+
+916
+00:34:45,914 --> 00:34:49,513
+think
+
+917
+00:34:47,914 --> 00:34:51,114
+>> But who will get the biggest enhancement
+
+918
+00:34:49,513 --> 00:34:52,714
+in terms of service? Do do you think it
+
+919
+00:34:51,114 --> 00:34:54,614
+would be the
+
+920
+00:34:52,714 --> 00:34:56,513
+average American?
+
+921
+00:34:54,614 --> 00:34:57,814
+Or would it be the most wealthy ones?
+
+922
+00:34:56,513 --> 00:34:59,014
+Because the most wealthy ones they might
+
+923
+00:34:57,814 --> 00:35:00,514
+get the best service already with
+
+924
+00:34:59,014 --> 00:35:02,614
+humans.
+
+925
+00:35:00,514 --> 00:35:05,814
+They will just get it in a cheaper way
+
+926
+00:35:02,614 --> 00:35:08,714
+or is it you can now serve way more
+
+927
+00:35:05,814 --> 00:35:10,314
+citizens with this type of products
+
+928
+00:35:08,714 --> 00:35:12,314
+which you couldn't do it in a scalable
+
+929
+00:35:10,314 --> 00:35:15,014
+way.
+
+930
+00:35:12,314 --> 00:35:17,314
+>> To me uh what's
+
+931
+00:35:15,014 --> 00:35:21,014
+really remarkable about uh
+
+932
+00:35:17,314 --> 00:35:22,714
+agentic AI is the democratization of
+
+933
+00:35:21,014 --> 00:35:24,314
+expertise.
+
+934
+00:35:22,714 --> 00:35:26,614
+You know you might have had Google
+
+935
+00:35:24,314 --> 00:35:29,114
+democratize access to knowledge, but you
+
+936
+00:35:26,614 --> 00:35:31,514
+have to apply that knowledge
+
+937
+00:35:29,114 --> 00:35:32,814
+uh still require skill.
+
+938
+00:35:31,514 --> 00:35:35,114
+Agents
+
+939
+00:35:32,814 --> 00:35:35,614
+can do much of that for you.
+
+940
+00:35:35,114 --> 00:35:37,614
+>> Right.
+
+941
+00:35:35,614 --> 00:35:38,514
+>> And I think if we had agents working for
+
+942
+00:35:37,614 --> 00:35:41,114
+us
+
+943
+00:35:38,514 --> 00:35:43,314
+directly, many of the rents that go
+
+944
+00:35:41,114 --> 00:35:47,514
+downstream to
+
+945
+00:35:43,314 --> 00:35:50,214
+uh incumbent uh asset managers or banks
+
+946
+00:35:47,514 --> 00:35:52,214
+um perhaps those now those rents might
+
+947
+00:35:50,214 --> 00:35:55,614
+be kept. Some of those rents at least
+
+948
+00:35:52,214 --> 00:35:58,614
+might be kept uh by the uh individuals.
+
+949
+00:35:55,614 --> 00:36:01,914
+And overall we've kind of seen
+
+950
+00:35:58,614 --> 00:36:04,914
+uh technology really benefit individual
+
+951
+00:36:01,914 --> 00:36:06,814
+investors. It does take decades. Uh I
+
+952
+00:36:04,914 --> 00:36:09,114
+think the adoption is far slower in
+
+953
+00:36:06,814 --> 00:36:11,614
+finance and investments than it is
+
+954
+00:36:09,114 --> 00:36:13,314
+um in in other industries.
+
+955
+00:36:11,614 --> 00:36:14,714
+But the individual has benefited
+
+956
+00:36:13,314 --> 00:36:17,114
+tremendously
+
+957
+00:36:14,714 --> 00:36:19,214
+over the past few decades and I see
+
+958
+00:36:17,114 --> 00:36:20,414
+agentic investments still continuing in
+
+959
+00:36:19,214 --> 00:36:22,514
+that vein.
+
+960
+00:36:20,414 --> 00:36:24,314
+>> But you also see the vanguards and and
+
+961
+00:36:22,514 --> 00:36:26,214
+you know these firms to adopt this
+
+962
+00:36:24,314 --> 00:36:28,714
+agentic agent.
+
+963
+00:36:26,214 --> 00:36:31,314
+>> I think uh they're just beginning,
+
+964
+00:36:28,714 --> 00:36:32,914
+right? And that's why my prediction of
+
+965
+00:36:31,314 --> 00:36:34,814
+uh
+
+966
+00:36:32,914 --> 00:36:37,714
+probably the middle
+
+967
+00:36:34,814 --> 00:36:40,514
+uh is one of the worst places to be.
+
+968
+00:36:37,714 --> 00:36:40,514
+And it will barbell.
+
+969
+00:36:41,014 --> 00:36:46,416
+>> And now I make you the head of the SEC.
+
+970
+00:36:44,216 --> 00:36:48,615
+Would you regulate this agentic
+
+971
+00:36:46,416 --> 00:36:51,216
+investing or what would you what would
+
+972
+00:36:48,615 --> 00:36:52,316
+be watch out for? What what is he,
+
+973
+00:36:51,216 --> 00:36:54,516
+you know,
+
+974
+00:36:52,316 --> 00:36:55,615
+tasks for the regulators to step in or
+
+975
+00:36:54,516 --> 00:36:57,416
+should [clears throat] should we first
+
+976
+00:36:55,615 --> 00:37:00,115
+develop things?
+
+977
+00:36:57,416 --> 00:37:02,716
+>> Yeah, that's a great question too.
+
+978
+00:37:00,115 --> 00:37:04,916
+Uh some of these risks uh I only talked
+
+979
+00:37:02,716 --> 00:37:07,016
+about um look ahead bias and
+
+980
+00:37:04,916 --> 00:37:09,316
+non-determinism and the martingale
+
+981
+00:37:07,016 --> 00:37:11,716
+curse, but I think they have
+
+982
+00:37:09,316 --> 00:37:13,316
+different implications for policy
+
+983
+00:37:11,716 --> 00:37:14,115
+makers,
+
+984
+00:37:13,316 --> 00:37:15,716
+uh
+
+985
+00:37:14,115 --> 00:37:17,516
+regulators,
+
+986
+00:37:15,716 --> 00:37:20,916
+uh the individuals,
+
+987
+00:37:17,516 --> 00:37:22,416
+right, and the um intermediaries uh in
+
+988
+00:37:20,916 --> 00:37:23,816
+markets.
+
+989
+00:37:22,416 --> 00:37:25,416
+Uh
+
+990
+00:37:23,816 --> 00:37:28,416
+we do have
+
+991
+00:37:25,416 --> 00:37:30,416
+pretty good disclosure and enforcement
+
+992
+00:37:28,416 --> 00:37:31,816
+actions today.
+
+993
+00:37:30,416 --> 00:37:34,016
+Uh
+
+994
+00:37:31,816 --> 00:37:35,516
+there still is a person, a fiduciary
+
+995
+00:37:34,016 --> 00:37:37,115
+responsible
+
+996
+00:37:35,516 --> 00:37:39,916
+uh for
+
+997
+00:37:37,115 --> 00:37:41,115
+uh portfolios and for the funds.
+
+998
+00:37:39,916 --> 00:37:42,816
+Right?
+
+999
+00:37:41,115 --> 00:37:44,516
+If there is an agent involved somewhere
+
+1000
+00:37:42,816 --> 00:37:47,016
+in the process,
+
+1001
+00:37:44,516 --> 00:37:48,716
+uh that absolutely happens today, but
+
+1002
+00:37:47,016 --> 00:37:50,416
+there is still a person
+
+1003
+00:37:48,716 --> 00:37:52,016
+uh that is accountable
+
+1004
+00:37:50,416 --> 00:37:55,016
+uh at the end.
+
+1005
+00:37:52,016 --> 00:37:57,316
+If we don't change that, I think
+
+1006
+00:37:55,016 --> 00:37:58,516
+regulation itself won't need much
+
+1007
+00:37:57,316 --> 00:38:01,316
+change.
+
+1008
+00:37:58,516 --> 00:38:03,916
+Uh but if the agent is completely
+
+1009
+00:38:01,316 --> 00:38:06,716
+responsible and becomes a fiduciary in
+
+1010
+00:38:03,916 --> 00:38:09,516
+its own right, then that's a completely
+
+1011
+00:38:06,716 --> 00:38:09,516
+different system.
+
+1012
+00:38:11,216 --> 00:38:15,115
+>> Very good. Thanks a lot Andrew. It was
+
+1013
+00:38:13,316 --> 00:38:17,416
+great to get this outline and to look a
+
+1014
+00:38:15,115 --> 00:38:20,115
+little bit into the future and I think
+
+1015
+00:38:17,416 --> 00:38:21,316
+you in the middle of building it. That's
+
+1016
+00:38:20,115 --> 00:38:22,615
+exciting.
+
+1017
+00:38:21,316 --> 00:38:25,516
+And
+
+1018
+00:38:22,615 --> 00:38:27,115
+I hope to hear again how the situation
+
+1019
+00:38:25,516 --> 00:38:28,516
+will look like in in one or two years
+
+1020
+00:38:27,115 --> 00:38:29,916
+because things are very fast moving,
+
+1021
+00:38:28,516 --> 00:38:31,115
+might be very different in one or two
+
+1022
+00:38:29,916 --> 00:38:31,916
+years.
+
+1023
+00:38:31,115 --> 00:38:32,816
+You think it will be
+
+1024
+00:38:31,916 --> 00:38:35,216
+>> uh
+
+1025
+00:38:32,816 --> 00:38:37,516
+I think Marcus uh will still be around
+
+1026
+00:38:35,216 --> 00:38:40,316
+with this economy to ask humans uh
+
+1027
+00:38:37,516 --> 00:38:42,716
+questions. Andrew Ang on the other hand
+
+1028
+00:38:40,316 --> 00:38:45,416
+uh building the agents and
+
+1029
+00:38:42,716 --> 00:38:47,217
+the harnesses may not.
+
+1030
+00:38:45,416 --> 00:38:49,617
+>> So next time I have to ask the end of
+
+1031
+00:38:47,217 --> 00:38:49,617
+agent.
+
+1032
+00:38:49,717 --> 00:38:50,717
+Thanks.
+
+1033
+00:38:50,417 --> 00:38:51,417
+>> Good talk.
+
+1034
+00:38:50,717 --> 00:38:53,517
+>> you.
+
+1035
+00:38:51,417 --> 00:38:56,117
+And thanks everybody for joining us and
+
+1036
+00:38:53,517 --> 00:38:58,617
+hope to see you soon again.
+
+1037
+00:38:56,117 --> 00:38:58,617
+Thank you.
+
