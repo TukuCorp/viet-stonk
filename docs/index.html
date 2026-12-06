@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vnq — VN Quant System Plan</title>
+<meta name="description" content="Architecture and P0–P4 build plan for viet-stonk's rules-based Vietnam equity trading system (vnq): point-in-time data spine, VN friction simulator, and locked 2025–26 OOS G0 gate.">
+<meta property="og:title" content="vnq — VN Quant System Plan">
+<meta property="og:description" content="A cheap rules-based VN book, proven once before any money goes in. P0–P4 architecture, VN fill frictions, and G0 go/no-go gate.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0b'/%3E%3Crect x='4' y='4' width='24' height='24' fill='%23b8f5d0'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='13' fill='%230b0b0b'%3EVQ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(()=>{try{const t=localStorage.getItem("vnq-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+<style>
+/* VOICE work: a project brief for the owner, scanned in a minute
+   IDEA an exchange order ticket: one route from data to a stamped go/no-go
+   PICTURE fund 5-year returns vs the index, then the module route with three locks
+   COLOUR black and white, one mint field for what matters; night black, mint as ink
+   TYPE Space Grotesk 700 + Inter
+   LAYOUT laptop: title across, mint figure field left, chart right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#0b0b0b,#f1f1f1);--mute:light-dark(#5d5f63,#a3a6aa);--rule:light-dark(#e3e4e6,#26282b);--mint:light-dark(#b8f5d0,#123222);--mintk:light-dark(#0b0b0b,#b8f5d0);--bar:light-dark(#0b0b0b,#e9e9e9);--neg:light-dark(#9a9ca0,#6b6e72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 12px;text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 10px;max-width:68ch}
+a{color:inherit}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+sup a{text-decoration:none;font-size:11px;color:var(--mute);padding:0 1px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);font-size:17px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:4px max(5vw,16px)}
+.nav a{flex:none;text-decoration:none;padding:10px 10px;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--mint);color:var(--mintk);outline:none}
+.theme-btn{margin-left:auto;flex:none;background:none;border:1px solid var(--rule);color:var(--ink);font:500 13px/1 Inter,system-ui,sans-serif;padding:8px 10px;min-height:36px;cursor:pointer}
+.theme-btn:hover,.theme-btn:focus-visible{background:var(--mint);color:var(--mintk);border-color:var(--mintk);outline:none}
+@media(max-width:900px){.nav{position:static;padding:6px max(5vw,16px)}.nav a{padding:8px;min-height:38px;font-size:14px}}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-top:1px solid var(--rule)}
+.field{background:var(--mint);color:var(--mintk);padding:clamp(24px,3vw,44px)}
+.field .num{font-size:clamp(56px,8vw,96px);font-weight:700;line-height:1;margin-bottom:10px}
+.field p{max-width:30ch}
+.chart{padding:clamp(20px,3vw,40px)}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.row .lab{font-weight:500;white-space:nowrap}
+.row .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.track{position:relative;height:22px}
+.track .b{position:absolute;top:0;bottom:0;background:var(--bar)}
+.track .b.neg{background:var(--neg)}
+.track .b.hl{background:var(--mintk)}
+.track .z{position:absolute;top:-6px;bottom:-6px;width:1px;background:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,40px)}
+.panel{border:1px solid var(--rule);padding:20px}
+.db{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center;margin:14px 0}
+.db .line{position:relative;height:28px}
+.db .line i{position:absolute;top:13px;height:2px;background:var(--rule)}
+.db .dot{position:absolute;top:6px;width:16px;height:16px;border-radius:50%;transform:translateX(-50%)}
+.db .dot.a{background:var(--neg)}
+.db .dot.b{background:var(--bar)}
+.db .tag{position:absolute;top:-14px;font-size:13px;white-space:nowrap;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:20px}
+.st{position:relative;border:1.5px solid var(--ink);padding:14px 12px 16px;margin-right:34px;background:var(--bg)}
+.st:last-child{margin-right:0;background:var(--mint);color:var(--mintk);border-color:var(--mintk)}
+.st small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.st:last-child small{color:inherit}
+.st .arr{position:absolute;right:-34px;top:22px;width:34px;text-align:center;font-size:20px}
+.st .arr::before{content:"→"}
+.st .lock{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;background:var(--mint);color:var(--mintk);padding:2px 8px}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:18px}
+.lane{padding:12px 14px;border-left:4px solid var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.lane.m{border-color:var(--mintk);background:var(--mint);color:var(--mintk)}
+@media(max-width:900px){.pipe{grid-template-columns:minmax(0,1fr)}.st{margin:0 0 30px}.st .arr{right:auto;left:16px;top:auto;bottom:-30px;width:auto}.st .arr::before{content:"↓"}}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:18px}
+.spec .card{border:1px solid var(--rule);padding:16px 18px;background:var(--bg)}
+.spec .card h3{margin-bottom:6px}
+.spec .card ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5}
+.spec .card li{margin-bottom:4px}
+details.ref{margin-top:18px;border:1px solid var(--rule);background:var(--bg)}
+details.ref summary{cursor:pointer;padding:12px 16px;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.ref summary::-webkit-details-marker{display:none}
+details.ref summary::after{content:"+";font-family:"Space Grotesk",sans-serif;font-size:20px;line-height:1}
+details.ref[open] summary::after{content:"−"}
+details.ref summary:hover,details.ref summary:focus-visible{background:var(--mint);color:var(--mintk);outline:none}
+.ref-body{padding:16px;border-top:1px solid var(--rule);display:grid;gap:20px}
+.stages{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:18px}
+.sg{padding:12px 10px;border:1.5px solid var(--ink);min-height:118px}
+.sg b{font-family:"Space Grotesk",Inter,sans-serif;font-size:22px;display:block}
+.sg small{font-size:13px;line-height:1.35;display:block}
+.sg.now{background:var(--mint);color:var(--mintk);border-color:var(--mintk)}
+.sg.gate{background:var(--ink);color:var(--bg)}
+.sg.later{border-style:dashed;color:var(--mute);border-color:var(--rule)}
+@media(max-width:760px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.sg{min-height:0}}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start}
+.checks li::before{content:"✓";display:grid;place-items:center;width:24px;height:24px;border:1.5px solid var(--ink);font-weight:700;font-size:14px}
+.axis{position:relative;height:30px;border-top:1px solid var(--ink);margin-top:8px}
+.axis span{position:absolute;top:6px;font-size:13px;transform:translateX(-50%);color:var(--mute);font-variant-numeric:tabular-nums}
+.tl{position:relative;height:46px;margin-top:6px}
+.tl .seg{position:absolute;top:8px;height:30px;display:flex;align-items:center;padding:0 10px;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden}
+.tl .is{background:var(--bar);color:var(--bg)}
+.tl .oos{background:var(--mint);color:var(--mintk);outline:1.5px solid var(--mintk)}
+.ev{position:relative;height:100px}
+.ev div{position:absolute;height:28px;display:flex;align-items:center;border-left:1.5px solid var(--ink);padding-left:6px;font-size:13px;white-space:nowrap}
+.ev div.r{border-left:0;border-right:1.5px solid var(--ink);padding:0 6px 0 0;text-align:right;transform:translateX(-100%)}
+@media(max-width:600px){.ev{height:auto;display:grid;gap:6px}.ev div,.ev div.r{position:static;transform:none;text-align:left;border-right:0;border-left:1.5px solid var(--ink);padding:0 0 0 8px;width:auto}}
+.sess{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.sess .s{height:46px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;border:1.5px solid var(--ink)}
+.sess .s.h{background:var(--ink);color:var(--bg)}
+.sess .s.n{background:var(--mint);color:var(--mintk);border-color:var(--mintk)}
+.next{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.next li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--rule)}
+.next li:first-child{background:var(--mint);color:var(--mintk);border-color:var(--mintk)}
+.who{font-size:13px;font-weight:600;white-space:nowrap;border:1px solid currentColor;padding:2px 8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600}
+.fn{font-size:13px;color:var(--mute);columns:2 320px;gap:32px}
+.fn li{break-inside:avoid;margin-bottom:6px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding:20px max(5vw,16px);font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:6em minmax(0,1fr) 3.8em}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
+@media(max-width:600px){.axis span:nth-child(even){display:none}.tl .seg{padding:0 6px;font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.track .b{transition:width .6s ease}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:20px"><div class="wrap">
+<h1>A cheap rules-based VN book, proven once before any money goes in</h1>
+<p class="lede">The plan for viet-stonk's trading system (<code>vnq</code>). Build a point-in-time data spine and a VN-rules simulator, then test two strategies against VinaCapital and Dragon Capital funds in a single locked out-of-sample run. As of 6 Dec 2026.</p>
+</div></header>
+<nav class="nav" aria-label="Sections">
+ <a href="#why">Why</a>
+ <a href="#arch">Architecture</a>
+ <a href="#plan">Plan</a>
+ <a href="#time">Timeline</a>
+ <a href="#next">Next steps</a>
+ <a href="#src">Sources</a>
+ <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color theme">Theme</button>
+</nav>
+
+<section class="hero" id="why">
+ <div class="field">
+  <div class="num">~2%/yr</div>
+  <p><b>Fee head start.</b> The funds charge 1.75–2.0% a year in management fees.<sup><a href="#f-1">1</a></sup> A low-cost systematic book starts that far ahead before any skill.</p>
+  <p style="margin-top:18px"><b>2 of 4</b> funds beat the VN-Index over 5 years.</p>
+ </div>
+ <div class="chart">
+  <h3>Five-year return to Sep/Oct 2026, net of fees</h3>
+  <div id="funds"></div>
+  <p class="note">The VN-Index figure is computed from two factsheet anchors.<sup><a href="#f-1">1</a></sup><sup><a href="#f-2">2</a></sup><sup><a href="#f-15">15</a></sup><sup><a href="#f-16">16</a></sup></p>
+ </div>
+</section>
+
+<section class="band"><div class="wrap g2">
+ <div class="panel">
+  <h2>LLM traders show no proven edge</h2>
+  <p class="lede">So no LLM sits in the trade path. Agents build and review the code.</p>
+  <div class="key"><span style="--c:var(--neg)">AI or LLM strategy</span><span style="--c:var(--bar)">Plain benchmark</span></div>
+  <div id="dumb"></div>
+ </div>
+ <div class="panel">
+  <h2>A backtest proves only big edges</h2>
+  <p class="lede">The yearly edge needed for t = 1.96 over 10 years. Paper trading tests the plumbing, not the alpha.<sup><a href="#f-6">6</a></sup></p>
+  <div id="power"></div>
+  <p class="note">Tracking error versus the benchmark on the left.</p>
+ </div>
+</div></section>
+
+<section class="band" id="arch" style="border-top:1px solid var(--rule)"><div class="wrap">
+ <h2>One route from raw data to a stamped verdict</h2>
+ <p class="lede">Three locks stop the three bugs that could fake a pass: peeking at future data, ignoring VN fill rules, and uncounted trials.</p>
+ <div class="pipe" id="pipe"></div>
+ <div class="lanes">
+  <div class="lane"><h3>Who builds</h3>Codex and agy write the code. Claude writes the specs and failing tests first, then reviews.</div>
+  <div class="lane"><h3>Stack</h3>Python, DuckDB over Parquet, skfolio for walk-forward<sup><a href="#f-7">7</a></sup>, import-linter guarding the locks.</div>
+  <div class="lane m"><h3>Not in the trade path</h3>No LLM signals before G0. The agent layer waits for P5.</div>
+ </div>
+ <div class="spec">
+  <div class="card">
+   <h3>Strategies under test (long-only)</h3>
+   <ul>
+    <li><b>C1 — ETF + cash trend filter:</b> VN30 / VNDiamond ETF rotated to cash on trend signals.</li>
+    <li><b>C2 — Liquid momentum + low-vol:</b> Monthly top-N ADTV universe on HOSE/HNX, stitching CafeF delisted names to curb survivorship bias.</li>
+    <li><b>Deferred:</b> C3 value/quality (free statements are restated and undated; SSC filings archive from P0 for a future forward test).</li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3>VN fill frictions (in-house sim)</h3>
+   <ul>
+    <li><b>Settlement &amp; lots:</b> T+2 afternoon fills, 100-share lots, raw trade prices with PIT <code>adj_factor</code> (never back-adjusted).</li>
+    <li><b>Price bands:</b> HOSE ±7%, HNX ±10%, UPCoM ±15%; locked-limit sessions do not fill.</li>
+    <li><b>Liquidity &amp; tax:</b> 10% ADTV participation cap, half-spread slippage by ADTV bucket, 0.1% sale tax, 5% cash dividend tax.</li>
+   </ul>
+  </div>
+ </div>
+ <details class="ref">
+  <summary>Module map, point-in-time <code>known_at</code> rules, and enforcement</summary>
+  <div class="ref-body">
+   <div class="g2">
+    <div>
+     <h3>Package layout (<code>src/vnq/</code>)</h3>
+     <div class="scroll"><table class="stack">
+      <thead><tr><th>Module</th><th>Role &amp; boundary</th></tr></thead>
+      <tbody id="mods"></tbody>
+     </table></div>
+    </div>
+    <div>
+     <h3><code>known_at</code> rules (enforced by <code>vnq.store</code>)</h3>
+     <div class="scroll"><table class="stack">
+      <thead><tr><th>Table</th><th>First knowable timestamp</th></tr></thead>
+      <tbody id="pit"></tbody>
+     </table></div>
+    </div>
+   </div>
+   <p class="note" style="margin:0"><b>Enforcement:</b> <code>import-linter</code> blocks <code>_internal</code> access, enforces downward-only layers, and restricts <code>duckdb</code> to <code>store/_internal</code> and HTTP to <code>sources/_http.py</code>. A repo test caps every code file at 1,000 lines from the first commit. Every backtest appends to git-tracked <code>trials.tsv</code>.</p>
+  </div>
+ </details>
+</div></section>
+
+<section class="band" id="plan" style="background:color-mix(in srgb,var(--ink) 3%,var(--bg))"><div class="wrap">
+ <h2>Five phases to a go/no-go, three more after it</h2>
+ <div class="stages" id="stages"></div>
+ <div class="g2" style="margin-top:28px">
+  <div>
+   <h3>G0 passes only if every test holds on 2025–26</h3>
+   <ul class="checks" id="checks" style="margin-top:12px"></ul>
+   <p class="note">OOS 2025–26 is protected by discipline (project <code>CLAUDE.md</code> rule, no code lock). Any <code>trials.tsv</code> row with <code>end &gt;= 2025-01-01</code> sets <code>touches_oos</code> and prints at the top of the G0 report.</p>
+  </div>
+  <div>
+   <h3>Round-trip cost, before slippage</h3>
+   <div id="cost"></div>
+   <p class="note">Commission on both sides plus the 0.1% sale tax.<sup><a href="#f-8">8</a></sup><sup><a href="#f-9">9</a></sup><sup><a href="#f-10">10</a></sup> G0 must pass at the SSI case, and all three cases get reported. Cash dividends take a 5% tax.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="time"><div class="wrap">
+ <h2>Ten years to test on, two of them locked away</h2>
+ <div class="axis" id="axis"></div>
+ <div class="tl" id="tl"></div>
+ <div class="ev" id="ev"></div>
+ <h3 style="margin-top:28px">Build effort in agent sessions, not calendar days</h3>
+ <div class="sess" id="sess"></div>
+ <p class="note">Mint marks this window. Black marks a human checkpoint. Outside waits: Claude quota resets 7 Dec 2026. KYC, the API key, the OTP device and a lawyer check come only at P7.</p>
+</div></section>
+
+<section class="band" id="next" style="border-top:1px solid var(--rule)"><div class="wrap g2">
+ <div>
+  <h2>Next steps</h2>
+  <ul class="next" id="nextl"></ul>
+ </div>
+ <div>
+  <h2>Still open</h2>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Question</th><th>Default</th></tr></thead>
+   <tbody id="open"></tbody>
+  </table></div>
+ </div>
+</div></section>
+
+<section class="band" id="src" style="border-top:1px solid var(--rule)"><div class="wrap">
+ <h3>Sources</h3>
+ <ol class="fn" id="fn"></ol>
+</div></section>
+
+<footer><div class="wrap">
+ <span><code>vnq</code> working plan · own-account trading · P0–P4 to G0</span>
+ <span><a href="https://github.com/TukuCorp/viet-stonk" target="_blank" rel="noopener noreferrer">TukuCorp/viet-stonk</a></span>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+const btn=$("themeBtn");
+const setLabel=()=>{const d=document.documentElement.dataset.theme;btn.textContent=d==="dark"?"Light":d==="light"?"Dark":"Theme";};
+setLabel();
+btn.addEventListener("click",()=>{
+ const cur=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+ const nxt=cur==="dark"?"light":"dark";
+ document.documentElement.dataset.theme=nxt;
+ try{localStorage.setItem("vnq-theme",nxt);}catch(e){}
+ setLabel();
+});
+
+const funds=[["VEOF",30.7],["VESAF",27.6],["VN-Index",20.6,1],["DCDS",17.8],["DCDE",-4.3]];
+const lo=-10,hi=35,pct=v=>(v-lo)/(hi-lo)*100;
+$("funds").innerHTML=funds.map(([n,v,h])=>{const a=pct(Math.min(0,v)),w=Math.abs(pct(v)-pct(0));return `<div class="row"><span class="lab">${n}</span><div class="track"><i class="z" style="left:${pct(0)}%"></i><i class="b${v<0?" neg":""}${h?" hl":""}" style="left:${a}%;width:${w}%"></i></div><span class="val">${v>0?"+":""}${v.toFixed(1)}%</span></div>`}).join("");
+
+const dumb=[["AIEQ, %/yr",9.40,14.62,"AIEQ","S&P 500",0,16,3],["FinCon Sharpe",0.389,0.703,"FinCon","Buy-hold",0,0.8,4]];
+$("dumb").innerHTML=dumb.map(([n,a,b,la,lb,mn,mx,f])=>{const p=v=>4+(v-mn)/(mx-mn)*92;return `<div class="db"><span>${n}<sup><a href="#f-${f}">${f}</a></sup></span><div class="line"><i style="left:${p(a)}%;width:${p(b)-p(a)}%"></i><span class="dot a" style="left:${p(a)}%"></span><span class="dot b" style="left:${p(b)}%"></span><span class="tag" style="left:${p(a)}%">${a}</span><span class="tag" style="left:${p(b)}%">${b}</span></div></div>`}).join("")+`<p class="note">rta-bench: 91 runs and no significant alpha. A median 78% of return came from market and style exposure.<sup><a href="#f-5">5</a></sup></p>`;
+
+const pw=[["4% TE",2.48],["6% TE",3.72],["8% TE",4.96],["10% TE",6.20]];
+$("power").innerHTML=pw.map(([n,v])=>`<div class="row"><span class="lab">${n}</span><div class="track"><i class="b" style="left:0;width:${v/7*100}%"></i></div><span class="val">${v.toFixed(2)}%</span></div>`).join("");
+
+const pipe=[["Sources","Vietstock, CafeF incl. delisted, Fmarket, VinaCapital, Dragon, VnExpress, SSC","1"],["Archive","Weekly job on Windows Task Scheduler, no LLM","1"],["Store","DuckDB over Parquet; the only read is as_of(t)","1","No future data"],["Market","Raw prices + adj factors, monthly ADTV universe","1"],["Strategies + sim","C1, C2 return weights; sim fills T+2, bands, 100-share lots, taxes","1","VN fill rules"],["Trials → G0","Every run logged to trials.tsv; verdict = all tests pass","","Every trial counted"]];
+$("pipe").innerHTML=pipe.map(([n,d,arr,lock])=>`<div class="st"><h3>${n}</h3><small>${d}</small>${lock?`<span class="lock">Lock: ${lock}</span>`:""}${arr?`<span class="arr" aria-hidden="true"></span>`:""}</div>`).join("");
+
+const mods=[["store","Store, View, TABLES — owns I1 (as_of only; DuckDB hidden in _internal)"],["sources","Pure plan()/parse() + single _http.py seam (live & recorded fixtures)"],["archive","Weekly P0 runner: plan, fetch, put_raw, parse, ingest"],["market","Source precedence, delisted stitching, raw bars + adj_factor, ADTV universe"],["strategies","C1 & C2 return target weights only (never orders, never store)"],["sim / costs","Private engine in _internal (owns I2); SSI (gate), TCBS, retail presets"],["trials / g0","trials.run() logs trials.tsv before returning (owns I3); bench + G0 verdict"]];
+$("mods").innerHTML=mods.map(([m,r])=>`<tr><td data-l="Module"><code>${m}</code></td><td data-l="Role">${r}</td></tr>`).join("");
+
+const pit=[["bars_daily","15:00 ICT on the trade date"],["adj_factors","Ex-date 09:00 ICT (or announcement date if available)"],["fund_nav","NAV date + 1 business day, 09:00 ICT"],["listings / delistings","Effective date"],["news","RSS pubDate, else fetched_at"],["filings","SSC portal publish timestamp"]];
+$("pit").innerHTML=pit.map(([t,k])=>`<tr><td data-l="Table"><code>${t}</code></td><td data-l="known_at">${k}</td></tr>`).join("");
+
+const stages=[["P0","Archiver + package skeleton","now"],["P1","Price spine, delisted names, universe",""],["P2","VN friction simulator",""],["P3","In-sample C1, C2; human review",""],["P4","One OOS run → G0","gate"],["P5","Agent layer","later"],["P6","6+ months paper","later"],["P7","Small live, ETF only","later"]];
+$("stages").innerHTML=stages.map(([p,d,c])=>`<div class="sg ${c}"><b>${p}</b><small>${d}</small></div>`).join("");
+
+const checks=["Net CAGR beats the five-fund blend, with and without DCDE","Net CAGR beats the VN30 ETF","Sharpe beats the blend","Max drawdown no worse than the blend's","Beats at least 95% of 1,000 random same-turnover portfolios","Edge not only from 2025–26","Deflated Sharpe and PBO reported from the full trial count"];
+$("checks").innerHTML=checks.map(c=>`<li>${c}</li>`).join("");
+
+const cost=[["TCBS",0.16],["SSI · gate",0.40,1],["Retail",0.60]];
+$("cost").innerHTML=cost.map(([n,v,h])=>`<div class="row"><span class="lab">${n}</span><div class="track"><i class="b${h?" hl":""}" style="left:0;width:${v/0.7*100}%"></i></div><span class="val">${v.toFixed(2)}%</span></div>`).join("");
+
+const y0=2016,y1=2027.5,x=y=>(y-y0)/(y1-y0)*100;
+$("axis").innerHTML=[2016,2018,2020,2022,2024,2026].map(y=>`<span style="left:${x(y)}%">${y}</span>`).join("");
+$("tl").innerHTML=`<div class="seg is" style="left:0;width:${x(2025)}%">In-sample 2016–24</div><div class="seg oos" style="left:${x(2025)}%;width:${x(2027)-x(2025)}%">OOS</div>`;
+const ev=[[2025.34,"KRX trading system live, 5 May 2025",11,1],[2026.72,"FTSE Secondary EM inclusion, 21 Sep 2026",12,1],[2027.16,"Securities Law sandbox opens, 1 Mar 2027",13,1]];
+$("ev").innerHTML=ev.map(([y,t,f,r],i)=>`<div class="${r?"r":""}" style="left:${x(y)}%;top:${i*34}px">${t}<sup><a href="#f-${f}">${f}</a></sup></div>`).join("");
+
+const sess=[["P0",1,"n"],["P1",2.5,""],["P2",2,""],["P3",2,""],["Review IS",0.8,"h"],["P4",1,""],["Go / no-go",1,"h"]];
+$("sess").innerHTML=sess.map(([n,w,c])=>`<div class="s ${c}" style="flex:${w} 1 ${Math.max(64,w*52)}px">${n}${c===""||c==="n"?` · ${w===2.5?"2–3":w}`:""}</div>`).join("");
+
+const nextl=[["Write the P0 plan to activeContext.md, with the specs and failing tests for skeleton, store, archive and fund NAV sources","Claude"],["Build the package skeleton: pyproject, import-linter locks, 1,000-line check","Codex"],["Port the Fmarket, VinaCapital, Dragon, VnExpress and SSC fetchers, tested on saved responses","Codex"],["Register the weekly Task Scheduler job, with a Drive backup zip","Owner"],["Review P0 in a fresh context, then start P1 after the 7 Dec quota reset","Claude"]];
+$("nextl").innerHTML=nextl.map(([t,w])=>`<li><span>${t}</span><span class="who">${w}</span></li>`).join("");
+
+const open=[["Who builds which phase?","Codex: scrapers. agy: sim and G0, against Claude's tests"],["Where is data/raw backed up?","A weekly zip to Google Drive"],["G0 deliverable?","A markdown report plus a private page with charts"],["Legal check before live?","Ask a Vietnamese securities lawyer before P7<sup><a href='#f-14'>14</a></sup>"]];
+$("open").innerHTML=open.map(([q,d])=>`<tr><td data-l="Question">${q}</td><td data-l="Default">${d}</td></tr>`).join("");
+
+const fn=[["VinaCapital VESAF factsheet, Sep 2026 (fees; index anchor)","https://vinacapital.com/wp-content/uploads/2026/10/20261015-VINACAPITAL-VESAF_Monthly-Factsheet_Sep-2026-EN.pdf"],["VinaCapital VEOF factsheet, Sep 2026","https://vinacapital.com/wp-content/uploads/2026/10/20261015-VINACAPITAL-VEOF_Monthly-Factsheet_Sep-2026-EN.pdf"],["Amplify AIEQ, returns since 2017 inception, to 2025-12-31","https://amplifyetfs.com/AIEQ"],["Li, Kim, Cucuringu, Ma, FINSABER, arXiv:2505.07078 (KDD 2026)","https://arxiv.org/abs/2505.07078"],["Wang, rta-bench-1, arXiv:2611.19530, Nov 2026","https://arxiv.org/abs/2611.19530"],["Power maths: D* = 1.96 × TE / √years (computed; Harvey, Liu & Zhu set the t > 3 bar for new factors)","https://doi.org/10.1093/rfs/hhv059"],["skfolio, BSD-3","https://github.com/skfolio/skfolio"],["TCBS developer portal (0.03%)","https://developers.tcbs.com.vn/"],["SSI FastConnect service overview (0.15%)","https://developers.ssi.com.vn/docs/faq/service-overview"],["0.1% sale tax: Decree 253/2026/ND-CP Art. 10(2)","https://xaydungchinhsach.chinhphu.vn/thue-thu-nhap-ca-nhan-doi-voi-thu-nhap-tu-chuyen-nhuong-chung-khoan-119260703164200344.htm"],["SSC, KRX system launch, 5 May 2025","https://ssc.gov.vn/webcenter/portal/ssc/pages_r/l/chitit?dDocName=APPSSCGOVVN1620154581"],["FTSE Russell, Sep 2026 country classification review","https://www.lseg.com/en/media-centre/press-releases/ftse-russell/2026/ftse-country-classification-review-september-2026"],["Securities Law amendment passed 13 Nov 2026 (sandbox from 1 Mar 2027)","https://xaydungchinhsach.chinhphu.vn/quoc-hoi-thong-qua-luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-chung-khoan-119261113094839658.htm"],["SSC on robot order placement not yet permitted, VietnamFinance, 13 Sep 2023","https://vietnamfinance.vn/ubcknn-dieu-kien-phap-ly-va-ha-tang-cong-nghe-chua-phu-hop-de-dat-lenh-bang-robot-d100645.html"],["Dragon Capital DCDS fund report, Oct 2026","https://dragonx-cms.dragoncapital.com.vn/uploads/bao_cao_hoat_dong_quy_thang_10_2026_quy_dcds_DCDS_202610_VN_5f38e94820.pdf"],["Dragon Capital DCDE fund report, Oct 2026","https://dragonx-cms.dragoncapital.com.vn/uploads/bao_cao_hoat_dong_quy_thang_10_2026_quy_dcde_DCDE_202610_VN_ec7556d6a3.pdf"]];
+$("fn").innerHTML=fn.map(([t,u],i)=>{const s=u.replace(/^https?:\/\//,"");const d=s.length>60?s.slice(0,60)+"…":s;return `<li id="f-${i+1}">${t}. <a href="${u}" target="_blank" rel="noopener noreferrer">${d}</a></li>`}).join("");
+}
+</script>
+</body>
+</html>
