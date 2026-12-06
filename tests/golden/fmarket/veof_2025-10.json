@@ -1,0 +1,307 @@
+{
+ "fund": "VEOF",
+ "productId": 20,
+ "data": [
+  {
+   "id": 40979,
+   "createdAt": 1756894138234,
+   "nav": 37654.73,
+   "navDate": "2025-09-03",
+   "productId": 20
+  },
+  {
+   "id": 41026,
+   "createdAt": 1756981965414,
+   "nav": 37851.42,
+   "navDate": "2025-09-04",
+   "productId": 20
+  },
+  {
+   "id": 41071,
+   "createdAt": 1757066905491,
+   "nav": 38239.77,
+   "navDate": "2025-09-05",
+   "productId": 20
+  },
+  {
+   "id": 41110,
+   "createdAt": 1757326040732,
+   "nav": 37423.98,
+   "navDate": "2025-09-08",
+   "productId": 20
+  },
+  {
+   "id": 41144,
+   "createdAt": 1757411849597,
+   "nav": 36545.81,
+   "navDate": "2025-09-09",
+   "productId": 20
+  },
+  {
+   "id": 41199,
+   "createdAt": 1757498544993,
+   "nav": 36885.54,
+   "navDate": "2025-09-10",
+   "productId": 20
+  },
+  {
+   "id": 41251,
+   "createdAt": 1757585391916,
+   "nav": 36916.3,
+   "navDate": "2025-09-11",
+   "productId": 20
+  },
+  {
+   "id": 41292,
+   "createdAt": 1757669971194,
+   "nav": 37221.37,
+   "navDate": "2025-09-12",
+   "productId": 20
+  },
+  {
+   "id": 41332,
+   "createdAt": 1757930835595,
+   "nav": 37445.31,
+   "navDate": "2025-09-15",
+   "productId": 20
+  },
+  {
+   "id": 41384,
+   "createdAt": 1758017214547,
+   "nav": 37910.92,
+   "navDate": "2025-09-16",
+   "productId": 20
+  },
+  {
+   "id": 41427,
+   "createdAt": 1758103337591,
+   "nav": 37842.57,
+   "navDate": "2025-09-17",
+   "productId": 20
+  },
+  {
+   "id": 41479,
+   "createdAt": 1758189728353,
+   "nav": 37313.58,
+   "navDate": "2025-09-18",
+   "productId": 20
+  },
+  {
+   "id": 41521,
+   "createdAt": 1758275532751,
+   "nav": 37226.49,
+   "navDate": "2025-09-19",
+   "productId": 20
+  },
+  {
+   "id": 41559,
+   "createdAt": 1758534793819,
+   "nav": 36978.99,
+   "navDate": "2025-09-22",
+   "productId": 20
+  },
+  {
+   "id": 41609,
+   "createdAt": 1758622235636,
+   "nav": 36316.5,
+   "navDate": "2025-09-23",
+   "productId": 20
+  },
+  {
+   "id": 41649,
+   "createdAt": 1758707652244,
+   "nav": 36348.61,
+   "navDate": "2025-09-24",
+   "productId": 20
+  },
+  {
+   "id": 41695,
+   "createdAt": 1758794772236,
+   "nav": 37061.65,
+   "navDate": "2025-09-25",
+   "productId": 20
+  },
+  {
+   "id": 41741,
+   "createdAt": 1758880748942,
+   "nav": 36966.69,
+   "navDate": "2025-09-26",
+   "productId": 20
+  },
+  {
+   "id": 41782,
+   "createdAt": 1759140401927,
+   "nav": 36757.85,
+   "navDate": "2025-09-29",
+   "productId": 20
+  },
+  {
+   "id": 41836,
+   "createdAt": 1759227287304,
+   "nav": 36558.56,
+   "navDate": "2025-09-30",
+   "productId": 20
+  },
+  {
+   "id": 41880,
+   "createdAt": 1759313951380,
+   "nav": 36257.44,
+   "navDate": "2025-10-01",
+   "productId": 20
+  },
+  {
+   "id": 41929,
+   "createdAt": 1759400432607,
+   "nav": 36455.04,
+   "navDate": "2025-10-02",
+   "productId": 20
+  },
+  {
+   "id": 41972,
+   "createdAt": 1759484471903,
+   "nav": 36068.62,
+   "navDate": "2025-10-03",
+   "productId": 20
+  },
+  {
+   "id": 42010,
+   "createdAt": 1759745013902,
+   "nav": 35636.53,
+   "navDate": "2025-10-06",
+   "productId": 20
+  },
+  {
+   "id": 42057,
+   "createdAt": 1759831320809,
+   "nav": 36865.12,
+   "navDate": "2025-10-07",
+   "productId": 20
+  },
+  {
+   "id": 42102,
+   "createdAt": 1759918414644,
+   "nav": 36516.26,
+   "navDate": "2025-10-08",
+   "productId": 20
+  },
+  {
+   "id": 42150,
+   "createdAt": 1760003864856,
+   "nav": 36835.99,
+   "navDate": "2025-10-09",
+   "productId": 20
+  },
+  {
+   "id": 42195,
+   "createdAt": 1760092331336,
+   "nav": 37127.42,
+   "navDate": "2025-10-10",
+   "productId": 20
+  },
+  {
+   "id": 42233,
+   "createdAt": 1760349237098,
+   "nav": 37368.59,
+   "navDate": "2025-10-13",
+   "productId": 20
+  },
+  {
+   "id": 42280,
+   "createdAt": 1760436147732,
+   "nav": 37510.22,
+   "navDate": "2025-10-14",
+   "productId": 20
+  },
+  {
+   "id": 42326,
+   "createdAt": 1760522026212,
+   "nav": 37135.39,
+   "navDate": "2025-10-15",
+   "productId": 20
+  },
+  {
+   "id": 42376,
+   "createdAt": 1760608454768,
+   "nav": 37206.93,
+   "navDate": "2025-10-16",
+   "productId": 20
+  },
+  {
+   "id": 42417,
+   "createdAt": 1760694311488,
+   "nav": 37409.22,
+   "navDate": "2025-10-17",
+   "productId": 20
+  },
+  {
+   "id": 42459,
+   "createdAt": 1760954153297,
+   "nav": 36956.84,
+   "navDate": "2025-10-20",
+   "productId": 20
+  },
+  {
+   "id": 42510,
+   "createdAt": 1761041003335,
+   "nav": 34817.39,
+   "navDate": "2025-10-21",
+   "productId": 20
+  },
+  {
+   "id": 42553,
+   "createdAt": 1761125811465,
+   "nav": 35447.64,
+   "navDate": "2025-10-22",
+   "productId": 20
+  },
+  {
+   "id": 42600,
+   "createdAt": 1761213466155,
+   "nav": 35811.06,
+   "navDate": "2025-10-23",
+   "productId": 20
+  },
+  {
+   "id": 42649,
+   "createdAt": 1761300724020,
+   "nav": 35781.58,
+   "navDate": "2025-10-24",
+   "productId": 20
+  },
+  {
+   "id": 47538,
+   "createdAt": 1761559016171,
+   "nav": 35684.99,
+   "navDate": "2025-10-27",
+   "productId": 20
+  },
+  {
+   "id": 47587,
+   "createdAt": 1761645867750,
+   "nav": 35244.76,
+   "navDate": "2025-10-28",
+   "productId": 20
+  },
+  {
+   "id": 47632,
+   "createdAt": 1761732207852,
+   "nav": 35805.52,
+   "navDate": "2025-10-29",
+   "productId": 20
+  },
+  {
+   "id": 47674,
+   "createdAt": 1761817648328,
+   "nav": 36195.76,
+   "navDate": "2025-10-30",
+   "productId": 20
+  },
+  {
+   "id": 47728,
+   "createdAt": 1761903782328,
+   "nav": 36197.62,
+   "navDate": "2025-10-31",
+   "productId": 20
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+# Active Context
+
+## 2026-12-06 — Execute `vnq` Phases P0, P1, P2 via `/necro` (`opencode/tinsel-alpha-free`)
+
+**Goal:** Build and test the first three phases of `src/vnq/` (P0 archiver & store, P1 equity sources & market, P2 VN friction simulator, costs & trials) using 2-wave OpenCode `/necro` lanes on `opencode/tinsel-alpha-free`, keeping `agy` orchestration quota burn minimal.
+
+### Plan
+- [x] **Wave 1 — P0 (`vnq-p0`):**
+  - `pyproject.toml`, `import-linter` contracts, `tests/test_repo_rules.py` (1,000-line file cap + registry checks), project `CLAUDE.md` (OOS discipline rule DEC-007)
+  - `src/vnq/store/` (`Store`, `View`, `TABLES`, `_internal/` DuckDB + Parquet PIT store, owns I1)
+  - `src/vnq/sources/` (`Source` protocol, `Raw`, `Request`, `_http.py` live/recorded seam, P0 sources: `fmarket`, `vinacapital`, `dragon`, `vnexpress_rss`, `ssc_filings`)
+  - `src/vnq/archive.py` (`run(store, sources, now, fetch=...)`) & `src/vnq/cli.py` (`vnq archive`)
+  - `scripts/register_p0_task.ps1` (Windows Task Scheduler registration script, not auto-registered)
+  - Golden fixtures in `tests/golden/<source>/` + integration tests for `store` and `archive`
+- [x] **Wave 2 — P1 (`vnq-p1`) & P2 (`vnq-p2`) in parallel:**
+  - `vnq-p1`: Equity sources (`vietstock`, `cafef`, `cafef_delisted`, `vndirect`) + `src/vnq/market/` (`Market`: bars, returns, monthly ADTV universe incl. delisted, series) + golden tests
+  - `vnq-p2`: `src/vnq/costs.py`, `src/vnq/strategies/` (`Strategy` protocol + `c1_etf_trend.py`), `src/vnq/sim/` (`_internal/frictions.py` + `_internal/engine.py`, owns I2), `src/vnq/trials.py` (`TrialConfig`, `run`, `history`, append-only `trials.tsv`, owns I3) + unit/golden tests
+- [x] **Verification:** Run `pytest` and `lint-imports` across the integrated `src/vnq/` package and record results below.
+
+### Results (2026-12-06)
+- **Model & cost:** Executed all 3 phases via 2-wave `/necro` OpenCode `/goal` lanes on `opencode/tinsel-alpha-free` (zero `opencode-go` quota burned; minimal `agy` orchestration turns).
+- **Integrated verification:**
+  - `python -m pytest -q` → **98 passed in 17.49s**
+  - `lint-imports` → **6 kept, 0 broken** (57 files, 153 dependencies)
+  - `ruff check src tests` → **All checks passed!**
+- **Honest follow-ups before P3 backfill:**
+  1. Add `source` to `NATURAL_KEYS["bars_daily"]` in `src/vnq/store/_internal/duck.py` so `Market.resolve_precedence` wins regardless of `fetched_at`.
+  2. Rediscover CafeF `PriceHistory.ashx` current request params (`cafef` / `cafef_delisted` fixtures are representative/synthetic; `vietstock` & `vndirect` are live-captured).
+  3. Capture live `ssc_filings` fixture when `congbothongtin.ssc.gov.vn` DNS is reachable, and wire VinaCapital current NAV documents beyond the stale 2022 HTML block.
+  4. Run `scripts/register_p0_task.ps1` when ready to activate the weekly Windows Task Scheduler job.
+
+## 2026-12-06 — `vnq-p0` (Wave 1: skeleton, PIT store, P0 sources, archive, CLI)
+
+Brief: `vnq-brief-p0.md`. Summary output: `vnq-p0.md`. Scratch: `_vnq_necro/`.
+
+- [x] `pyproject.toml` (src layout, console script `vnq`), import-linter contracts, `CLAUDE.md` (DEC-007), `.gitignore` (`data/`, `_vnq_necro/`)
+- [x] Tests first (red): `tests/test_repo_rules.py`, `test_store.py`, `test_sources_p0.py`, `test_archive.py` + golden fixtures; confirm failures
+- [x] `src/vnq/store/` (`Store`, `View`, `TABLES`, `RawRef`, DuckDB only in `_internal/`)
+- [x] `src/vnq/sources/` (pure `plan`/`parse`, `_http.py` seam, 5 P0 sources) + golden fixtures
+- [x] `src/vnq/archive.py`, `src/vnq/cli.py`, `scripts/register_p0_task.ps1` (written, not executed)
+- [x] Prove import-linter catches a scratch violation, then clean `lint-imports` exits 0
+- [x] Green `pytest`; write `vnq-p0.md`; last action `hc send t163 ...`
+
+### Results (2026-12-06)
+- `python -m pytest -q` → 27 passed, exit 0. `lint-imports` → 6 kept / 0 broken, exit 0 (scratch `import duckdb` in `sources/fmarket.py` → BROKEN exit 1, reverted).
+- `ruff check src tests` → all checks passed. `vnq archive --dry-run` smoke OK. PS registration script parse-checked, not executed.
+- Caveats: VinaCapital page NAV block stale (2022), SSC portal DNS-unreachable → representative fixture; details in `vnq-p0.md`.
+
+Live-probe notes (2026-12-06): Fmarket monthly windows return single shifted rows (wide window returns full history) — keep every monthly slice per brief, never window-filter in `parse`. Dragon endpoint `api.dragoncapital.com.vn/nav/getAllLatestNav.php` (latest snapshot only). VinaCapital fund-page `NAV/Unit as of` block is stale (2022); raw page archived, caveat for Wave 2. SSC disclosure portal `congbothongtin.ssc.gov.vn` DNS-unreachable from this host; parser built to its documented table columns, fixture adapted/synthetic. VnExpress RSS live.
+
+
+## 2026-12-06 — Execute `vnq` Phases P3 & P4 via `/necro` (`opencode/tinsel-alpha-free`) + `agy` Review/Audit/Verify
+
+**Goal:** Build and test Phases P3 (store multi-source key fix + C2 momentum/low-vol strategy + IS golden test) and P4 (`vnq.bench`, `vnq.g0`, CLI `trial`/`g0` + golden tests) in parallel via `/necro` OpenCode `/goal` lanes on `opencode/tinsel-alpha-free`, then perform a fresh-eyed `agy` review/audit/verification pass across P0–P4 (keeping `agy` weekly quota burn ≤ 5%).
+
+### Plan
+- [x] Write disjoint briefs `vnq-brief-p3.md` and `vnq-brief-p4.md` (preserving DEC-007 OOS discipline: synthetic/in-sample fixtures on `tmp_path` only).
+- [x] Run parallel `/necro` lanes (`vnq-p3` and `vnq-p4`) on `opencode/tinsel-alpha-free` via `_vnq_necro/launch_tinsel.py`.
+- [x] Clean up necro terminals and run integrated verification (`pytest`, `lint-imports`, `ruff`, CLI smoke checks).
+- [x] Perform `agy` review/audit/verify across P0–P4 (invariants I1/I2/I3, import-linter privacy contracts, OOS discipline, G0 criteria, file-size cap) and fix any real defects.
+- [x] Record final audit results below and check `quota-axi`.
+
+### Results & `agy` Audit (2026-12-06)
+- **Model & cost:** P3 (`vnq-p3`) and P4 (`vnq-p4`) executed in parallel via `/necro` OpenCode `/goal` lanes on `opencode/tinsel-alpha-free` (zero `opencode-go` quota burned; stayed at 13% weekly; minimal `agy` orchestration + audit turns).
+- **`agy` audit findings fixed directly:**
+  1. `src/vnq/g0.py`: missing benchmark series (`< 2` obs) previously evaluated `_metrics()` as `(0.0, 0.0, 0.0)`, allowing a positive strategy to silently pass against empty benchmarks; fixed to **fail closed** (`passed=False`, `threshold=nan`) + regression test `test_g0_fails_closed_when_benchmarks_missing`.
+  2. `src/vnq/g0.py`: `random_control` now uses `oos.config.cost` (default `"ssi"`) instead of hardcoding `"ssi"`, so TCBS/retail comparison reports match strategy costs.
+  3. `src/vnq/cli.py`: `_cmd_g0` post-hoc `as_of` advanced to `oos_end + 5 days` so `fund_nav` rows (`known_at = nav_date + 1bd 09:00 ICT`) at the end of the OOS window are not truncated.
+  4. `src/vnq/bench/__init__.py`: `_sector_matched_picks` fallback skips already-held stocks before falling back to `dropped[i, j]`, preventing silent weight overwrite.
+  5. `pyproject.toml`: added 2 `import-linter` contracts enforcing `_internal` privacy for `vnq.sim._internal` (only `vnq.trials` may call engine — I3) and `vnq.market._internal` (design §5).
+- **Integrated verification (post-audit):**
+  - `python -m pytest -q` → **151 passed in 73.50s**
+  - `lint-imports` → **Contracts: 8 kept, 0 broken** (58 files, 178 dependencies)
+  - `ruff check src tests` → **All checks passed!**
+  - OOS discipline (DEC-007): repo-root `trials.tsv` does not exist; zero real 2025–26 data touched.
+
+
+## 2026-12-06 — Full Send to G0: Live Sources, Drive/Scheduler, Backfill, Real IS + One-Shot OOS G0 Verdict
+
+**Goal:** Resolve remaining live-source caveats, activate weekly P0 archiver + `gws` Drive backup, run live P0/P1 historical backfill (2016–2026), run real P3 in-sample C1/C2 trials (2016–2024), run the one-shot P4 OOS 2025–26 G0 verdict on default C1 & C2, audit/verify with `agy` (≤ 5% weekly burn from 92% baseline → floor 87%), and commit + push to `origin/main`.
+
+### Plan
+- [x] Record `agy` quota baseline (`gemini_weekly`: 92%, `gemini_5h`: 78%) and write Wave 1 briefs (`vnq-brief-sources-fix.md`, `vnq-brief-ops-drive.md`).
+- [x] **Wave 1 (parallel `/necro` on `opencode/tinsel-alpha-free`):**
+  - `vnq-sources-fix`: fix `cafef`, `cafef_delisted`, `vinacapital`, probe `ssc_filings`, capture live golden fixtures.
+  - `vnq-ops-drive`: wire `gws` Google Drive raw backup in `scripts/run_p0_archive.ps1` and register `vnq-weekly-archive` in Windows Task Scheduler.
+- [x] **Wave 2 (`vnq-backfill-g0` on `opencode/tinsel-alpha-free`):**
+  - Live P0 archive + P1 2016–2026 historical backfill into `data/` + data spot-checks.
+  - Real P3 IS trials (2016–2024) for C1 & C2 (`ssi`, `tcbs`, `retail`).
+  - One-shot P4 OOS 2025–26 G0 verdict (`cost=ssi`) for default C1 & C2 → `reports/g0-c1.md`, `reports/g0-c2.md`.
+- [x] **`agy` Review / Audit / Verify:** verify tests, `lint-imports`, `ruff`, `trials.tsv`, G0 reports, Task Scheduler, and `agy` quota (≥ 87% weekly).
+- [x] Commit & push `src/vnq/`, `tests/`, `pyproject.toml`, `CLAUDE.md`, `scripts/`, `trials.tsv`, `reports/g0-*.md`, `activeContext.md`, `.gitignore` to `origin/main`.
+
+### Results & `agy` Audit (2026-12-06)
+- **Live sources (`vnq-sources-fix`):** `cafef` (`cafef.vn` US `MM/DD/YYYY`), `cafef_delisted` (`ROS`, `BCG`, `TCD`, `AMD`), and `vinacapital` (daily XLSX via stdlib zip/XML) all live-captured; `ssc_filings` still DNS-blocked upstream (`congbothongtin.ssc.gov.vn`).
+- **Ops & Drive (`vnq-ops-drive`):** registered weekly Windows Task Scheduler job `vnq-weekly-archive` (`State: Ready`, Monday 07:00, `StartWhenAvailable: True`) + wired `gws` Google Drive raw backup (`vnq-raw-backups`, ID `1SECpiAbGDMZAdLObizMfLH1G86Yd4vWZ`).
+- **Backfill (`scripts/backfill_2016_2026.py`):** 161,075 bars across 56 tickers (50 liquid + `VNINDEX` + `E1VFVN30` + 4 delisted; VNDirect promoted for 45 tickers outside Vietstock demo whitelist per ASM-001), full 5-fund NAVs through `2026-12-03`, `OOS_END = 2026-12-04`.
+- **`agy` audit catch fixed directly:** `vnq.bench.blend()` previously averaged weekly-published fund multi-day returns (`VEOF`/`VESAF` pre-2022) with daily-published fund returns (`DCDS`/`DCDE`), inflating IS blend CAGR from **15.56%** to **26.75%** (+11.2pp/yr double-counting). Fixed by forward-filling each fund's NAV onto the union date grid from its first observation before `pct_change()`, added regression test `test_blend_mixed_daily_and_weekly_no_double_counting`, and refreshed `reports/g0-c1.md` & `reports/g0-c2.md` from existing `trials.tsv` rows (no extra OOS runs).
+- **One-Shot OOS 2025–26 G0 Verdict (cost=ssi, 10 logged trials, 2 `touches_oos=True`):**
+  - **C1 (`c1_etf_trend`):** **FAIL (6/9)** — OOS CAGR `+5.63%`, Sharpe `0.452`, MDD `-20.0%` (beats fund blends and MDD bounds, but fails VN30 ETF `+17.22%`, random 95% bar at `84.2%`, and IS edge `8.14% < 15.56%`).
+  - **C2 (`c2_mom_lowvol`):** **FAIL (6/9)** — OOS CAGR `+3.34%`, Sharpe `0.324`, MDD `-19.2%` (beats fund blends and MDD bounds, but fails VN30 ETF `+17.22%`, random 95% bar at `58.5%`, and IS edge `4.79% < 15.56%`).
+  - **Trusted NO-GO** for both default candidates under strict DEC-012 rules.
+- **Verification:** `155 passed in 15.51s`, `lint-imports` **8 kept / 0 broken**, `ruff` clean, `vnq-weekly-archive` `Ready`, `agy` quota **93% weekly** (0% net burn vs 92% baseline; well under 5% cap).
+
+## 2026-12-06 — `vnq-backfill-g0` (live backfill + IS trials + one-shot OOS G0)
+
+Brief: `vnq-brief-backfill-g0.md`. Output: `vnq-backfill-g0.md`. Owner-authorized (DEC-007) one-shot OOS on default C1/C2 only — each candidate's OOS run exactly once via `vnq g0`, no tuning/re-runs. `trials.tsv` append-only.
+
+- [ ] Probe live endpoints (fmarket wide vs monthly, vietstock wide range, cafef) — **done**: fmarket monthly = 1 shifted row; wide truncated at 2025-10-31 for to=2026-12-06 but to=2027-06-30 reaches 2026-12-04 (union of wide windows); vietstock PageSize=3000 returns full 2016–2026 in 1 req/ticker (2726 rows VNM), E1VFVN30 null on vietstock demo → cafef monthly; cafef PageSize cap 30 → monthly slices.
+- [x] Write `scripts/backfill_2016_2026.py` (297 lines, ruff-clean, `Store`+`sources`+`archive`, no direct `duckdb`) and run it: P0 archive (35d, CLI-equivalent) + wide-window fmarket union (5 funds) + vietstock whitelist (BVH/SSI/VCB/VIC/VNM only) + vndirect `code:` wide for all 50 + E1VFVN30/VNINDEX + delisted (ROS/BCG/TCD/AMD) into `data/`; spot-checks logged (`data/backfill_spotcheck.json`): bars 161,075 rows/56 tickers to 2026-12-04, adj 68 rows/5 tickers, fund NAVs full to 2026-12-03, news 61. Pure optimizations applied (DuckDB conn/DESCRIBE cache, Market memoization, engine Market reuse): reads 82ms→28ms, suite 73s→15s, 154 passed / 8 contracts kept.
+- [x] P3 IS trials 2016–2024 via `vnq trial`: C1 `{}` × (ssi, tcbs, retail); C2 `{"top_n":50,"n_hold":20}` × (ssi, tcbs, retail). C2 ssi timed at 378s after optimization. Results in `vnq-backfill-g0.md` §3.
+- [x] `OOS_END=2026-12-04`; `vnq g0` ONCE each for C1/C2 (ssi, seed 0, random-n 1000) → `reports/g0-c1.md`, `reports/g0-c2.md`. **Both FAIL (exit 1)**, 6/9 criteria each; DSR 0.198/0.129, PBO 0 (proxy). No re-runs.
+- [x] Verify: `python -m pytest -q` → 154 passed exit 0; `lint-imports` → 8 kept exit 0; `ruff check src tests` → clean exit 0. `trials.tsv` = header + 10 rows (exactly 2 `touches_oos=True`). Wrote `vnq-backfill-g0.md`; last action `hc send t163 ...`.
+
+### Results (2026-12-06, `vnq-backfill-g0`)
+- **Data:** `data/` backfilled 2016–2026 — bars 161,075 rows/56 tickers to 2026-12-04, adj 68/5 tickers, fund NAVs full to 2026-12-03, news 61. Corrections vs brief assumptions: fmarket needs wide-window union (monthly = shifted single rows; wide to=2026-12-06 truncates 2025-10-31); vietstock demo serves only BVH/SSI/VCB/VIC/VNM of the 50 → vndirect `code:` wide for the rest (adj factors therefore 5 tickers only); E1VFVN30 via cafef; BCG/TCD cafef history only from 2026-07-24.
+- **IS (2016–2024):** C1 ssi/tcbs/retail CAGR 8.1%/8.8%/7.6%; C2 4.8%/6.2%/3.8% (MDD ≈ −48…−50%). C2 trial runtime 378–391s after pure optimizations (DuckDB conn/DESCRIBE cache, Market memoization, engine instance reuse; 154 tests + 8 contracts green before and after).
+- **OOS G0 (2025–2026-12-04, one-shot each, no re-runs):** C1 FAIL 6/9 (DSR 0.198), C2 FAIL 6/9 (DSR 0.129); both fail `cagr_gt_vn30_etf`, `beats_random_95pct`, `edge_not_only_oos`. Trusted NO-GO ×2. Exactly 2 `touches_oos=True` rows in `trials.tsv`.
+- Full evidence: `vnq-backfill-g0.md`, `reports/g0-c1.md`, `reports/g0-c2.md`, `data/backfill_spotcheck.json`.

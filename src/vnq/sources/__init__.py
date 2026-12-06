@@ -1,0 +1,67 @@
+"""vnq.sources: external data behind a pure plan/parse seam over HTTP.
+
+`plan(since, now)` and `parse(raw)` are pure; all network I/O sits in
+`vnq.sources._http` (live_fetch + RecordedFetcher adapters). Sources never
+import vnq.store: the archive moves their output into the store.
+"""
+
+from datetime import date, datetime
+from typing import Protocol, runtime_checkable
+
+import pandas as pd
+
+from vnq.sources._http import RecordedFetcher, live_fetch
+from vnq.sources._types import Raw, Request, TableName
+from vnq.sources.cafef import CafefSource
+from vnq.sources.cafef_delisted import CafefDelistedSource
+from vnq.sources.dragon import DragonSource
+from vnq.sources.fmarket import FmarketSource
+from vnq.sources.ssc_filings import SscFilingsSource
+from vnq.sources.vietstock import VietstockSource
+from vnq.sources.vinacapital import VinacapitalSource
+from vnq.sources.vndirect import VndirectSource
+from vnq.sources.vnexpress_rss import VnexpressRssSource
+
+__all__ = [
+    "SOURCES",
+    "Raw",
+    "RecordedFetcher",
+    "Request",
+    "Source",
+    "TableName",
+    "get_source",
+    "live_fetch",
+]
+
+
+@runtime_checkable
+class Source(Protocol):
+    name: str
+
+    def plan(self, since: date, now: datetime) -> list[Request]:
+        """Pure: which requests to make for [since, now]."""
+        ...
+
+    def parse(self, raw: Raw) -> dict[TableName, pd.DataFrame]:
+        """Pure: raw payload -> normalized tables (sets known_at per design section 4)."""
+        ...
+
+
+SOURCES: tuple[Source, ...] = (
+    FmarketSource(),
+    VinacapitalSource(),
+    DragonSource(),
+    VnexpressRssSource(),
+    SscFilingsSource(),
+    VietstockSource(),
+    CafefSource(),
+    CafefDelistedSource(),
+    VndirectSource(),
+)
+
+
+def get_source(name: str) -> Source:
+    for source in SOURCES:
+        if source.name == name:
+            return source
+    raise KeyError(f"unknown source {name!r}: expected one of {[s.name for s in SOURCES]}")

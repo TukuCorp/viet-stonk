@@ -1,0 +1,116 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vnq"
+version = "0.1.0"
+description = "Point-in-time VN market data store, archive, simulator and G0 gate (P0-P4)."
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb",
+    "httpx",
+    "pandas",
+    "pyarrow",
+]
+
+[project.optional-dependencies]
+dev = [
+    "import-linter",
+    "pytest",
+    "ruff",
+]
+
+[project.scripts]
+vnq = "vnq.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vnq"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.importlinter]
+root_package = "vnq"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "downward-only layers (cli -> archive -> sources/store)"
+type = "layers"
+layers = [
+    "vnq.cli",
+    "vnq.g0",
+    "vnq.archive",
+    "vnq.bench",
+    "vnq.trials",
+    "vnq.sim",
+    "vnq.strategies",
+    "vnq.costs",
+    "vnq.market",
+    "vnq.sources",
+    "vnq.store",
+]
+
+[[tool.importlinter.contracts]]
+name = "duckdb only inside vnq.store._internal"
+type = "forbidden"
+source_modules = ["vnq"]
+forbidden_modules = ["duckdb"]
+ignore_imports = [
+    "vnq.store._internal.duck -> duckdb",
+]
+
+[[tool.importlinter.contracts]]
+name = "httpx/requests only inside vnq.sources._http"
+type = "forbidden"
+source_modules = ["vnq"]
+forbidden_modules = ["httpx", "requests"]
+ignore_imports = [
+    "vnq.sources._http -> httpx",
+]
+
+[[tool.importlinter.contracts]]
+name = "vnq.store._internal is private to vnq.store"
+type = "forbidden"
+source_modules = ["vnq"]
+forbidden_modules = ["vnq.store._internal"]
+ignore_imports = [
+    "vnq.store -> vnq.store._internal.duck",
+]
+
+[[tool.importlinter.contracts]]
+name = "vnq.sources never imports vnq.store"
+type = "forbidden"
+source_modules = ["vnq.sources"]
+forbidden_modules = ["vnq.store"]
+
+[[tool.importlinter.contracts]]
+name = "vnq.strategies never imports vnq.store or vnq.sim"
+type = "forbidden"
+source_modules = ["vnq.strategies"]
+forbidden_modules = ["vnq.store", "vnq.sim"]
+
+[[tool.importlinter.contracts]]
+name = "vnq.sim._internal is private (only vnq.trials may invoke engine)"
+type = "forbidden"
+source_modules = ["vnq"]
+forbidden_modules = ["vnq.sim._internal"]
+ignore_imports = [
+    "vnq.trials -> vnq.sim._internal.engine",
+    "vnq.sim._internal.engine -> vnq.sim._internal.frictions",
+]
+
+[[tool.importlinter.contracts]]
+name = "vnq.market._internal is private to vnq.market"
+type = "forbidden"
+source_modules = ["vnq"]
+forbidden_modules = ["vnq.market._internal"]
+ignore_imports = [
+    "vnq.market -> vnq.market._internal.adjust",
+    "vnq.market -> vnq.market._internal.precedence",
+    "vnq.market -> vnq.market._internal.universe",
+]

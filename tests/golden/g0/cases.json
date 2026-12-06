@@ -1,0 +1,114 @@
+{
+  "windows": {
+    "is_start": "2023-01-02",
+    "is_end": "2023-03-24",
+    "oos_start": "2024-01-02",
+    "oos_end": "2024-03-25"
+  },
+  "cases": [
+    {
+      "name": "all_pass",
+      "fund_daily": 0.001,
+      "dcde_daily": 0.001,
+      "drop_dates": ["2023-02-13", "2024-02-13"],
+      "drop_factor": 0.8,
+      "etf_daily": 0.0002,
+      "stock_drift": -0.001,
+      "oos": {"cagr": 0.2, "sharpe": 1.0, "mdd": -0.05, "turnover": 1.0},
+      "is": {"cagr": 0.1, "sharpe": 0.8, "mdd": -0.04, "turnover": 1.0},
+      "expected_passed": true,
+      "expected_failed": []
+    },
+    {
+      "name": "mdd_worse_than_blend",
+      "fund_daily": 0.001,
+      "dcde_daily": 0.001,
+      "drop_dates": ["2023-02-13", "2024-02-13"],
+      "drop_factor": 0.8,
+      "etf_daily": 0.0002,
+      "stock_drift": -0.001,
+      "oos": {"cagr": 0.2, "sharpe": 1.0, "mdd": -0.6, "turnover": 1.0},
+      "is": {"cagr": 0.1, "sharpe": 0.8, "mdd": -0.04, "turnover": 1.0},
+      "expected_passed": false,
+      "expected_failed": ["mdd_le_blend_with_dcde"]
+    },
+    {
+      "name": "loses_to_blend_no_dcde",
+      "fund_daily": 0.002,
+      "dcde_daily": -0.01,
+      "drop_dates": [],
+      "drop_factor": 0.8,
+      "etf_daily": 0.0,
+      "stock_drift": -0.001,
+      "oos": {"cagr": 0.2, "sharpe": 1.0, "mdd": 0.0, "turnover": 1.0},
+      "is": {"cagr": 2.0, "sharpe": 0.8, "mdd": -0.04, "turnover": 1.0},
+      "expected_passed": false,
+      "expected_failed": ["cagr_gt_blend_no_dcde"]
+    },
+    {
+      "name": "loses_to_vn30_etf",
+      "fund_daily": 0.001,
+      "dcde_daily": 0.001,
+      "drop_dates": ["2023-02-13", "2024-02-13"],
+      "drop_factor": 0.8,
+      "etf_daily": 0.004,
+      "stock_drift": -0.001,
+      "oos": {"cagr": 0.2, "sharpe": 1.0, "mdd": -0.05, "turnover": 1.0},
+      "is": {"cagr": 0.1, "sharpe": 0.8, "mdd": -0.04, "turnover": 1.0},
+      "expected_passed": false,
+      "expected_failed": ["cagr_gt_vn30_etf"]
+    },
+    {
+      "name": "pbo_random_not_beaten",
+      "fund_daily": 0.001,
+      "dcde_daily": 0.001,
+      "drop_dates": ["2023-02-13", "2024-02-13"],
+      "drop_factor": 0.8,
+      "etf_daily": 0.0002,
+      "stock_drift": 0.004,
+      "oos": {"cagr": 0.05, "sharpe": 1.0, "mdd": -0.05, "turnover": 1.0},
+      "is": {"cagr": 0.1, "sharpe": 0.8, "mdd": -0.04, "turnover": 1.0},
+      "expected_passed": false,
+      "expected_failed": ["beats_random_95pct"]
+    },
+    {
+      "name": "sharpe_loses_to_blend",
+      "fund_daily": 0.001,
+      "dcde_daily": 0.001,
+      "drop_dates": ["2023-02-13", "2024-02-13"],
+      "drop_factor": 0.8,
+      "etf_daily": 0.0002,
+      "stock_drift": -0.001,
+      "oos": {"cagr": 0.2, "sharpe": -2.0, "mdd": -0.05, "turnover": 1.0},
+      "is": {"cagr": 0.1, "sharpe": 0.8, "mdd": -0.04, "turnover": 1.0},
+      "expected_passed": false,
+      "expected_failed": ["sharpe_gt_blend_with_dcde"]
+    },
+    {
+      "name": "edge_only_in_oos",
+      "fund_daily": 0.001,
+      "dcde_daily": 0.001,
+      "drop_dates": ["2023-02-13", "2024-02-13"],
+      "drop_factor": 0.8,
+      "etf_daily": 0.0002,
+      "stock_drift": -0.001,
+      "oos": {"cagr": 0.2, "sharpe": 1.0, "mdd": -0.05, "turnover": 1.0},
+      "is": {"cagr": -0.9, "sharpe": 0.8, "mdd": -0.04, "turnover": 1.0},
+      "expected_passed": false,
+      "expected_failed": ["edge_not_only_oos"]
+    },
+    {
+      "name": "cagr_loses_to_blend_with_dcde",
+      "fund_daily": 0.001,
+      "dcde_daily": 0.001,
+      "drop_dates": ["2023-02-13", "2024-02-13"],
+      "drop_factor": 0.8,
+      "etf_daily": 0.0002,
+      "stock_drift": -0.001,
+      "oos": {"cagr": -0.9, "sharpe": 1.0, "mdd": -0.05, "turnover": 1.0},
+      "is": {"cagr": 0.1, "sharpe": 0.8, "mdd": -0.04, "turnover": 1.0},
+      "expected_passed": false,
+      "expected_failed": ["cagr_gt_blend_with_dcde"]
+    }
+  ]
+}

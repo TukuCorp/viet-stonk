@@ -1,0 +1,53 @@
+{
+ "DCBA": {
+  "last_year_nav_ccq": ""
+ },
+ "DCBF": {
+  "trade_code": "DCBF",
+  "id": "17073",
+  "fund_id": "4",
+  "created": "2026-03-24 00:00:00",
+  "modified": "0000-00-00 00:00:00",
+  "nav_ccq": "29431.19",
+  "trade_date": "2026-03-25 00:00:00",
+  "nav_change": "43.07",
+  "per_nav_change": "0.15",
+  "total_nav": "1429446627474",
+  "highest_level": "0",
+  "lowest_level": "0",
+  "nav_date": "2026-03-24",
+  "last_year_nav_ccq": "28990.47"
+ },
+ "DCDE": {
+  "trade_code": "DCDE",
+  "id": "17082",
+  "fund_id": "2",
+  "created": "2026-03-25 00:00:00",
+  "modified": "0000-00-00 00:00:00",
+  "nav_ccq": "30470.05",
+  "trade_date": "2026-03-26 00:00:00",
+  "nav_change": "696.60",
+  "per_nav_change": "2.34",
+  "total_nav": "957164774578",
+  "highest_level": "0",
+  "lowest_level": "0",
+  "nav_date": "2026-03-25",
+  "last_year_nav_ccq": "31003.96"
+ },
+ "DCDS": {
+  "trade_code": "DCDS",
+  "id": "17081",
+  "fund_id": "1",
+  "created": "2026-03-25 00:00:00",
+  "modified": "0000-00-00 00:00:00",
+  "nav_ccq": "100237.48",
+  "trade_date": "2026-03-26 00:00:00",
+  "nav_change": "2313.85",
+  "per_nav_change": "2.36",
+  "total_nav": "5765443828845",
+  "highest_level": "0",
+  "lowest_level": "0",
+  "nav_date": "2026-03-25",
+  "last_year_nav_ccq": "107127.08"
+ }
+}
