@@ -43,6 +43,9 @@ name = "downward-only layers (cli -> archive -> sources/store)"
 type = "layers"
 layers = [
     "vnq.cli",
+    "vnq.broker",
+    "vnq.agents",
+    "vnq.paper",
     "vnq.g0",
     "vnq.archive",
     "vnq.bench",

@@ -14,6 +14,7 @@ import pandas as pd
 
 from vnq.strategies.c1_etf_trend import C1EtfTrend
 from vnq.strategies.c2_mom_lowvol import C2MomLowVol
+from vnq.strategies.c3_quality_value import C3QualityValue
 
 
 @runtime_checkable
@@ -33,6 +34,7 @@ class Strategy(Protocol):
 STRATEGIES: dict[str, Strategy] = {
     C1EtfTrend.name: C1EtfTrend(),
     C2MomLowVol.name: C2MomLowVol(),
+    C3QualityValue.name: C3QualityValue(),
 }
 
-__all__ = ["STRATEGIES", "Strategy", "C1EtfTrend", "C2MomLowVol"]
+__all__ = ["STRATEGIES", "Strategy", "C1EtfTrend", "C2MomLowVol", "C3QualityValue"]

@@ -1,7 +1,8 @@
-"""Console entry point: `vnq archive` (P0), `vnq trial` and `vnq g0` (P4)."""
+"""Console entry point: `vnq archive`, `trial`, `g0`, `agents`, `paper`, `approve`, `live`."""
 
 import argparse
 import json
+import os
 import shutil
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
@@ -9,7 +10,31 @@ from pathlib import Path
 from vnq import archive
 from vnq import g0 as _g0
 from vnq import trials as _trials
+from vnq.agents import build_macro_brief, run_multi_seed
+from vnq.broker import (
+    G2Gate,
+    KillSwitch,
+    LiveNotArmedError,
+    MockBroker,
+    OrderRequest,
+    RiskGuard,
+    RiskLimits,
+    RiskViolationError,
+    SafeExecutor,
+    SsiBroker,
+    TcbsBroker,
+    approval_for,
+)
 from vnq.market import Market
+from vnq.paper import (
+    ApproveStore,
+    PaperLedger,
+    check_g1_health,
+    create_approve_server,
+    order_payload_sha256 as paper_order_sha256,
+    propose_orders,
+    render_approve_html,
+)
 from vnq.sources import SOURCES, get_source
 from vnq.store import Store
 
@@ -78,6 +103,16 @@ def _params_arg(value: str) -> dict:
     return parsed
 
 
+def _grid_arg(value: str):
+    try:
+        parsed = json.loads(value)
+    except (json.JSONDecodeError, TypeError) as exc:
+        raise argparse.ArgumentTypeError(f"--grid must be valid JSON: {exc}") from exc
+    if not isinstance(parsed, (list, dict)):
+        raise argparse.ArgumentTypeError("--grid must be a JSON list or object")
+    return parsed
+
+
 def _print_trial(result) -> None:
     config = result.config
     print(f"strategy: {config.strategy}")
@@ -123,16 +158,22 @@ def _cmd_g0(args: argparse.Namespace) -> int:
     try:
         is_result = _trials.run(
             _trials.TrialConfig(
-                strategy=args.strategy, params=args.params,
-                start=args.is_start, end=args.is_end, cost=args.cost,
+                strategy=args.strategy,
+                params=args.params,
+                start=args.is_start,
+                end=args.is_end,
+                cost=args.cost,
             ),
             store,
             trials_path=trials_path,
         )
         oos_result = _trials.run(
             _trials.TrialConfig(
-                strategy=args.strategy, params=args.params,
-                start=args.oos_start, end=args.oos_end, cost=args.cost,
+                strategy=args.strategy,
+                params=args.params,
+                start=args.oos_start,
+                end=args.oos_end,
+                cost=args.cost,
             ),
             store,
             trials_path=trials_path,
@@ -141,13 +182,15 @@ def _cmd_g0(args: argparse.Namespace) -> int:
         print(f"error: {exc}")
         return 2
     history = _trials.history(trials_path)
-    # Post-hoc G0 evaluation: fund_nav carries known_at = nav_date + 1bd 09:00 ICT,
-    # so advance as_of past weekend/holiday lag; blend/series still slice strictly to [start, end].
     eval_as_of = datetime.combine(args.oos_end + timedelta(days=5), time(15, 0), tzinfo=ICT)
     market = Market(store.as_of(eval_as_of))
     verdict = _g0.verdict(
-        oos_result, is_result, history, market,
-        random_n=args.random_n, random_seed=args.seed,
+        oos_result,
+        is_result,
+        history,
+        market,
+        random_n=args.random_n,
+        random_seed=args.seed,
     )
     report = _g0.format_report(verdict)
     if args.report:
@@ -166,25 +209,317 @@ def _cmd_g0(args: argparse.Namespace) -> int:
     return 0 if verdict.passed else 1
 
 
+# -- P5: agents ---------------------------------------------------------------
+
+
+def _cmd_agents_macro(args: argparse.Namespace) -> int:
+    store = Store(Path(args.root))
+    as_of = datetime.combine(args.date, time(15, 0), tzinfo=ICT)
+    view = store.as_of(as_of)
+    market = Market(view)
+    brief = build_macro_brief(view, market, args.date, lookback_days=args.lookback)
+    print(f"as_of: {brief.as_of.isoformat()}")
+    print(f"regime: {brief.regime}")
+    print(f"trailing_return: {brief.trailing_return:.6f}")
+    print(f"realized_vol: {brief.realized_vol:.6f}")
+    print(f"news_count: {brief.news_count} filings_count: {brief.filings_count}")
+    for hl in brief.headlines:
+        print(f"  - {hl}")
+    return 0
+
+
+def _cmd_agents_research(args: argparse.Namespace) -> int:
+    store = Store(Path(args.root))
+    try:
+        summaries = run_multi_seed(
+            args.strategy,
+            args.grid,
+            args.start,
+            args.end,
+            store,
+            Path(args.trials_path),
+            cost=args.cost,
+        )
+    except ValueError as exc:
+        print(f"error: {exc}")
+        return 2
+    for rank, s in enumerate(summaries, start=1):
+        print(
+            f"#{rank} {s.strategy} params={json.dumps(dict(s.params), sort_keys=True)} "
+            f"cagr={s.cagr:.4f} sharpe={s.sharpe:.3f} mdd={s.mdd:.4f} "
+            f"spread=[{s.cagr_min:.4f},{s.cagr_median:.4f},{s.cagr_max:.4f}]"
+        )
+    return 0
+
+
+# -- P6: paper & approve ------------------------------------------------------
+
+
+def _latest_ledger_nav(state_dir: Path, ledger: PaperLedger) -> float:
+    nav_path = state_dir / "nav.jsonl"
+    if nav_path.is_file():
+        lines = [ln.strip() for ln in nav_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        if lines:
+            try:
+                return float(json.loads(lines[-1]).get("total_nav_vnd", ledger.cash_vnd))
+            except (json.JSONDecodeError, TypeError, ValueError):
+                pass
+    return float(ledger.cash_vnd)
+
+
+def _cmd_paper_propose(args: argparse.Namespace) -> int:
+    state_dir = Path(args.state_dir)
+    store = Store(Path(args.root))
+    as_of = datetime.combine(args.date, time(15, 0), tzinfo=ICT)
+    market = Market(store.as_of(as_of))
+    ledger = PaperLedger(state_dir, cost_name=args.cost)
+    try:
+        orders = propose_orders(
+            args.strategy,
+            market,
+            ledger,
+            args.date,
+            params=args.params,
+            cost_name=args.cost,
+        )
+    except (KeyError, ValueError) as exc:
+        print(f"error: {exc}")
+        return 2
+    approve = ApproveStore(state_dir)
+    approve.save_batch(args.date, orders)
+    html = render_approve_html(
+        orders,
+        approve.latest_decisions(args.date),
+        batch_date=args.date,
+        ledger_nav_vnd=_latest_ledger_nav(state_dir, ledger),
+    )
+    html_path = state_dir / f"approve_list_{args.date:%Y%m%d}.html"
+    html_path.write_text(html, encoding="utf-8")
+    for order in orders:
+        print(
+            f"{order.order_id} {order.side} {order.ticker} {order.shares} @ "
+            f"{order.limit_price_vnd:.0f} VND (adtv={order.adtv_pct:.2f}%)"
+        )
+    print(f"proposed: {len(orders)} order(s); approve_html={html_path}")
+    return 0
+
+
+def _cmd_paper_health(args: argparse.Namespace) -> int:
+    ledger = PaperLedger(Path(args.state_dir))
+    report = check_g1_health(ledger, backtest_worst_mdd=args.backtest_worst_mdd)
+    print(
+        f"G1 health: {'OK' if report.healthy else 'ALERT'} "
+        f"mdd={report.max_drawdown:.4f} unfillable={report.unfillable_count} "
+        f"data_incidents={report.data_incidents}"
+    )
+    for alert in report.alerts:
+        print(f"  ALERT: {alert}")
+    return 0 if report.healthy else 1
+
+
+def _cmd_approve_list(args: argparse.Namespace) -> int:
+    approve = ApproveStore(Path(args.state_dir))
+    orders = approve.load_batch(args.date)
+    decisions = approve.latest_decisions(args.date)
+    for order in orders:
+        dec = decisions.get(order.order_id)
+        status = dec.status if dec else "pending"
+        approver = dec.approver if dec else "-"
+        print(
+            f"{order.order_id} {order.side} {order.ticker} {order.shares} @ "
+            f"{order.limit_price_vnd:.0f} status={status} approver={approver}"
+        )
+    print(f"total: {len(orders)} order(s)")
+    return 0
+
+
+def _cmd_approve_serve(args: argparse.Namespace) -> int:
+    server = create_approve_server(
+        Path(args.state_dir), args.date, host=args.host, port=args.port
+    )
+    host, port = server.server_address[:2]
+    print(f"Approve-list UI serving at http://{host}:{port}/ (Ctrl-C to stop)")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+    return 0
+
+
+# -- P7: live -----------------------------------------------------------------
+
+
+def _build_broker(name: str, env: dict[str, str]):
+    key = name.strip().lower()
+    if key == "mock":
+        return MockBroker()
+    if key == "tcbs":
+        return TcbsBroker(
+            api_key=env.get("TCBS_API_KEY", ""),
+            account_no=env.get("TCBS_ACCOUNT_NO", ""),
+        )
+    if key == "ssi":
+        return SsiBroker(
+            consumer_id=env.get("SSI_CONSUMER_ID", ""),
+            consumer_secret=env.get("SSI_CONSUMER_SECRET", ""),
+            account_no=env.get("SSI_ACCOUNT_NO", ""),
+            uat=env.get("SSI_UAT", "1") != "0",
+        )
+    raise ValueError(f"unsupported broker {name!r}; expected mock, tcbs, or ssi")
+
+
+def _cmd_live_readiness(args: argparse.Namespace) -> int:
+    lawyer_path = Path(args.lawyer_signoff) if args.lawyer_signoff else None
+    report = G2Gate.check_readiness(
+        broker_name=args.broker,
+        env=os.environ,
+        state_dir=Path(args.state_dir),
+        g1_paper_months=args.g1_months,
+        lawyer_signoff_path=lawyer_path,
+    )
+    print(f"G2 readiness ({args.broker}): {'READY' if report.ready else 'BLOCKED'}")
+    for name, ok, detail in report.checks:
+        print(f"  {name}: {'PASS' if ok else 'FAIL'} ({detail})")
+    return 0 if report.ready else 1
+
+
+def _cmd_live_submit(args: argparse.Namespace) -> int:
+    state_dir = Path(args.state_dir)
+    audit_dir = Path(args.audit_dir)
+    approve = ApproveStore(state_dir)
+    orders = approve.load_batch(args.date)
+    decisions = approve.latest_decisions(args.date)
+    try:
+        broker = _build_broker(args.broker, dict(os.environ))
+    except ValueError as exc:
+        print(f"error: {exc}")
+        return 2
+    guard = RiskGuard(RiskLimits.g2_defaults(), KillSwitch(state_dir / "kill_switch.flag"))
+    executor = SafeExecutor(broker, guard, audit_dir, dry_run=not args.live)
+
+    submitted = 0
+    errors = 0
+    for proposed in orders:
+        rec = decisions.get(proposed.order_id)
+        if rec is None or rec.status not in ("approved", "edited"):
+            continue
+        expected_p6 = paper_order_sha256(
+            proposed, shares=rec.approved_shares, limit_price_vnd=rec.approved_price_vnd
+        )
+        if rec.payload_sha256 != expected_p6:
+            print(f"REJECT {proposed.order_id}: P6 approval hash mismatch (tampered)")
+            errors += 1
+            continue
+        req = OrderRequest(
+            order_id=proposed.order_id,
+            ticker=proposed.ticker,
+            side=proposed.side,
+            shares=int(rec.approved_shares),
+            limit_price_vnd=int(round(rec.approved_price_vnd)),
+        )
+        proof = approval_for(req, rec.approver, rec.timestamp_utc)
+        try:
+            ack = executor.submit(req, proof, env=os.environ)
+        except (RiskViolationError, LiveNotArmedError) as exc:
+            print(f"REJECT {req.order_id}: {exc}")
+            errors += 1
+            continue
+        print(f"{ack.status} {ack.order_id} -> broker_order_id={ack.broker_order_id}")
+        submitted += 1
+    print(f"submitted: {submitted} rejected: {errors} dry_run={not args.live}")
+    return 1 if errors else 0
+
+
+def _cmd_live_halt(args: argparse.Namespace) -> int:
+    ks = KillSwitch(Path(args.state_dir) / "kill_switch.flag")
+    ks.engage(args.reason)
+    print(f"KILL SWITCH ENGAGED: {ks.flag_path} ({args.reason})")
+    return 0
+
+
+def _register_p57_parsers(sub) -> None:
+    p_agents = sub.add_parser("agents", help="P5 agent layer (macro brief, IS multi-seed research)")
+    sub_a = p_agents.add_subparsers(dest="agents_cmd", required=True)
+    p_am = sub_a.add_parser("macro", help="build PIT macro brief for a date")
+    p_am.add_argument("--root", default="data")
+    p_am.add_argument("--date", required=True, type=_date_arg)
+    p_am.add_argument("--lookback", type=int, default=30)
+    p_am.set_defaults(func=_cmd_agents_macro)
+
+    p_ar = sub_a.add_parser("research", help="run IS-only multi-seed research (DEC-007 enforced)")
+    p_ar.add_argument("--strategy", required=True)
+    p_ar.add_argument("--start", required=True, type=_date_arg)
+    p_ar.add_argument("--end", required=True, type=_date_arg)
+    p_ar.add_argument("--grid", required=True, type=_grid_arg)
+    p_ar.add_argument("--cost", default="ssi")
+    p_ar.add_argument("--root", default="data")
+    p_ar.add_argument("--trials-path", default="trials.tsv")
+    p_ar.set_defaults(func=_cmd_agents_research)
+
+    p_paper = sub.add_parser("paper", help="P6 paper ledger & proposal generator")
+    sub_p = p_paper.add_subparsers(dest="paper_cmd", required=True)
+    p_pp = sub_p.add_parser("propose", help="generate board-lot proposals + approve-list HTML")
+    p_pp.add_argument("--root", default="data")
+    p_pp.add_argument("--state-dir", default="data/paper")
+    p_pp.add_argument("--strategy", default="c1_etf_trend")
+    p_pp.add_argument("--cost", default="ssi")
+    p_pp.add_argument("--params", default="{}", type=_params_arg)
+    p_pp.add_argument("--date", required=True, type=_date_arg)
+    p_pp.set_defaults(func=_cmd_paper_propose)
+
+    p_ph = sub_p.add_parser("health", help="check G1 paper kill/demote health rules")
+    p_ph.add_argument("--state-dir", default="data/paper")
+    p_ph.add_argument("--backtest-worst-mdd", type=float, default=-0.25)
+    p_ph.set_defaults(func=_cmd_paper_health)
+
+    p_app = sub.add_parser("approve", help="P6 Circular 121 human approve-list")
+    sub_ap = p_app.add_subparsers(dest="approve_cmd", required=True)
+    p_apl = sub_ap.add_parser("list", help="list proposed orders and approval statuses")
+    p_apl.add_argument("--state-dir", default="data/paper")
+    p_apl.add_argument("--date", required=True, type=_date_arg)
+    p_apl.set_defaults(func=_cmd_approve_list)
+
+    p_aps = sub_ap.add_parser("serve", help="serve local 127.0.0.1 approve-list HTML UI")
+    p_aps.add_argument("--state-dir", default="data/paper")
+    p_aps.add_argument("--date", required=True, type=_date_arg)
+    p_aps.add_argument("--host", default="127.0.0.1")
+    p_aps.add_argument("--port", type=int, default=8765)
+    p_aps.set_defaults(func=_cmd_approve_serve)
+
+    p_live = sub.add_parser("live", help="P7 G2 broker readiness, dry-run/live submit & kill switch")
+    sub_l = p_live.add_subparsers(dest="live_cmd", required=True)
+    p_lr = sub_l.add_parser("readiness", help="evaluate G2 pre-live readiness gate")
+    p_lr.add_argument("--broker", default="tcbs")
+    p_lr.add_argument("--state-dir", default="data/paper")
+    p_lr.add_argument("--g1-months", type=int, default=0)
+    p_lr.add_argument("--lawyer-signoff", default=None)
+    p_lr.set_defaults(func=_cmd_live_readiness)
+
+    p_ls = sub_l.add_parser("submit", help="submit Circular-121 approved batch (dry-run default)")
+    p_ls.add_argument("--broker", default="mock")
+    p_ls.add_argument("--state-dir", default="data/paper")
+    p_ls.add_argument("--audit-dir", default="data/live")
+    p_ls.add_argument("--date", required=True, type=_date_arg)
+    p_ls.add_argument("--live", action="store_true", help="disable dry-run (needs LIVE_TRADING_ARMED=1)")
+    p_ls.set_defaults(func=_cmd_live_submit)
+
+    p_lh = sub_l.add_parser("halt", help="engage file-backed kill switch immediately")
+    p_lh.add_argument("--state-dir", default="data/paper")
+    p_lh.add_argument("--reason", required=True)
+    p_lh.set_defaults(func=_cmd_live_halt)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="vnq", description="vnq point-in-time VN quant system")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_archive = sub.add_parser("archive", help="fetch all sources into the store (weekly job)")
     p_archive.add_argument("--root", default="data", help="store root directory (default: data)")
-    p_archive.add_argument(
-        "--sources",
-        default=None,
-        help="comma-separated source names to run (default: all registered sources)",
-    )
-    p_archive.add_argument(
-        "--dry-run", action="store_true", help="print planned requests without fetching or writing"
-    )
-    p_archive.add_argument(
-        "--backup-drive",
-        default=None,
-        help="optional directory: after a successful run, zip data/raw there",
-    )
+    p_archive.add_argument("--sources", default=None, help="comma-separated source names")
+    p_archive.add_argument("--dry-run", action="store_true", help="print planned requests only")
+    p_archive.add_argument("--backup-drive", default=None, help="optional directory for raw zip")
     p_archive.set_defaults(func=_cmd_archive)
 
     p_trial = sub.add_parser("trial", help="run one backtest trial and log it (I3)")
@@ -194,29 +529,25 @@ def main(argv: list[str] | None = None) -> int:
     p_trial.add_argument("--cost", default="ssi", help="cost preset (default: ssi)")
     p_trial.add_argument("--params", default="{}", type=_params_arg, help="strategy params JSON")
     p_trial.add_argument("--root", default="data", help="store root directory (default: data)")
-    p_trial.add_argument(
-        "--trials-path", default="trials.tsv", help="append-only trial log (default: trials.tsv)"
-    )
+    p_trial.add_argument("--trials-path", default="trials.tsv", help="append-only trial log")
     p_trial.set_defaults(func=_cmd_trial)
 
     p_g0 = sub.add_parser("g0", help="run IS + OOS trials and evaluate the G0 gate")
     p_g0.add_argument("--strategy", required=True, help="registered strategy name")
-    p_g0.add_argument("--is-start", required=True, type=_date_arg, help="IS window start YYYY-MM-DD")
-    p_g0.add_argument("--is-end", required=True, type=_date_arg, help="IS window end YYYY-MM-DD")
-    p_g0.add_argument("--oos-start", required=True, type=_date_arg, help="OOS window start YYYY-MM-DD")
-    p_g0.add_argument("--oos-end", required=True, type=_date_arg, help="OOS window end YYYY-MM-DD")
-    p_g0.add_argument(
-        "--cost", default="ssi", help="cost preset (default: ssi; DEC-013 requires ssi for G0)"
-    )
-    p_g0.add_argument("--params", default="{}", type=_params_arg, help="strategy params JSON")
-    p_g0.add_argument("--root", default="data", help="store root directory (default: data)")
-    p_g0.add_argument(
-        "--trials-path", default="trials.tsv", help="append-only trial log (default: trials.tsv)"
-    )
-    p_g0.add_argument("--report", default=None, help="optional markdown report output path")
-    p_g0.add_argument("--random-n", type=int, default=1000, help="random portfolios (default: 1000)")
-    p_g0.add_argument("--seed", type=int, default=0, help="random-control seed (default: 0)")
+    p_g0.add_argument("--is-start", required=True, type=_date_arg)
+    p_g0.add_argument("--is-end", required=True, type=_date_arg)
+    p_g0.add_argument("--oos-start", required=True, type=_date_arg)
+    p_g0.add_argument("--oos-end", required=True, type=_date_arg)
+    p_g0.add_argument("--cost", default="ssi")
+    p_g0.add_argument("--params", default="{}", type=_params_arg)
+    p_g0.add_argument("--root", default="data")
+    p_g0.add_argument("--trials-path", default="trials.tsv")
+    p_g0.add_argument("--report", default=None)
+    p_g0.add_argument("--random-n", type=int, default=1000)
+    p_g0.add_argument("--seed", type=int, default=0)
     p_g0.set_defaults(func=_cmd_g0)
+
+    _register_p57_parsers(sub)
 
     args = parser.parse_args(argv)
     return int(args.func(args))
