@@ -1,0 +1,4 @@
+id	pillar	description
+strat_vndiamond_etf_trend	Pillar1_Alpha	VNDiamond ETF (FUEVFVND) + cash trend filter vs E1VFVN30/VEOF
+data_fiinpro_x	Pillar2_DataExec	FiinPro-X / FiinTrade subscription (PIT financials & corp actions ROI at 100-500m VND)
+bench_e1vfvn30_dca	Pillar4_StopDCA	Pure DCA into DCVFMVN30 ETF (E1VFVN30)

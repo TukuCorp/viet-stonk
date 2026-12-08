@@ -147,3 +147,17 @@ Note on `--horde`: per `necro` skill §1b/§3b, `--horde` is for 40+ identical T
   - `lint-imports` → **Contracts: 8 kept, 0 broken** (93 files, 334 dependencies)
   - `ruff check src tests` → **All checks passed!**
   - `hc ls` → all 3 lanes + stall watcher cleanly removed; all 3 `treehouse` worktrees released and lane branches deleted.
+
+## 2026-12-08 — `vnact-verify` (independent audit of `vnopt-sample.tsv`, 25 rows)
+
+Brief: `vnact-brief-verify.md`. Output: `vnact-verify.md`. Scratch: `_vnact/`. No `src/`, `tests/`, `trials.tsv` or other lane files touched.
+
+- [x] Re-opened each cited URL (max 2 fetches/searches per row: Python fetch with PDF extraction first, then `webfetch`/`websearch`/targeted re-read only where blocked) and checked `annual_cost` + `evidence_metric` numbers and the original `label`.
+- [x] Wrote `vnact-verify.md`: scorecard CONFIRMED 18, DOWNGRADE_LABEL 2, CORRECTION_NEEDED 1, UNREACHABLE 4 (of 25); full 25-row table (`id`, `original_label`, `verified_status`, `checked_url`, `finding`); top corrections for the PURSUE/HYBRID rows.
+- [x] Verified with `_vnact/check_report.py`: 25 table rows in sample order, labels/URLs match TSV, counts sum to 25, UTF-8 clean.
+
+### Results (2026-12-08, `vnact-verify`)
+- **Downgrades:** `strat_earnings_surprise_pead` VERIFIED→PARTIAL (ScienceDirect 403; abstract confirms PEAD existence/direction but not the claimed 3.70%/6.50% long-short returns, 2009-2020 span or 20,491 firm-quarters); `bench_fuemav30_kiv30` VERIFIED→PARTIAL on cited URL (KIM factsheet exact for FUEKIV30 0.55%/NAV 2,597.6bn; FUEMAV30 0.6% correct per Mirae factsheet but absent from cited KIM PDF). PURSUE stands on FUEKIV30 leg alone.
+- **Correction:** `bench_ssisca_dca` citation stale (SSI page data as of 31 Oct 2024); its +11.99% 2025 figure is correct in SSIAM's 2025 performance report — repoint citation.
+- **Unreachable (2 attempts each, no guessing):** `strat_dual_momentum_vn` (SSRN), `data_wichart` (Facebook), `hybrid_80_etf_20_sat` + `bench_fuevfvnd_dca` (Dragon Capital JS shells). `bench_e1vfvn30_dca` is not in the sample; its figures inside `hybrid_80_etf_20_sat` are unverified.
+- **Confirmed highlights:** TCBS Zero Fee verbatim (0 VND + 0.03% exchange, from 2023-01-01 excl. iWealth referrals); all VinaCapital VEOF/VESAF/VMEEF fees and calendar returns exact; SSIAM VNFIN Lead, FiinPro-X, FireAnt, Simplize, SSC 20-day rule, VN30 futures specs, JFE vol-managed 53/103 all exact.

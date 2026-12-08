@@ -1,0 +1,10 @@
+id	pillar	description
+hybrid_vol_target_etf	Pillar3_Hybrid	Volatility-targeted VN30/VNDiamond ETF (scale exposure by 20d realized vol)
+hybrid_drawdown_dca	Pillar3_Hybrid	Value-averaging / drawdown-weighted DCA into E1VFVN30 + VEOF
+hybrid_vn_plus_global	Pillar3_Hybrid	VN domestic core + global/US ETF (VWRA/VOO) via legal VN channels
+hybrid_midcap_vesaf_sat	Pillar3_Hybrid	E1VFVN30 large-cap core + VESAF small/midcap satellite
+hybrid_div_income_core	Pillar3_Hybrid	High-dividend VN blue-chip basket (0% TER) + VEOF growth sleeve
+hybrid_vnq_as_risk_overlay	Pillar3_Hybrid	Keep vnq strictly as macro/drawdown alert & rebalance discipline tool
+bench_e1vfvn30_dca	Pillar4_StopDCA	Pure DCA into DCVFMVN30 ETF (E1VFVN30)
+bench_fuevfvnd_dca	Pillar4_StopDCA	Pure DCA into DCVFMVN Diamond ETF (FUEVFVND)
+bench_fuessvfl_dca	Pillar4_StopDCA	Pure DCA into SSIAM VNFIN Lead ETF (FUESSVFL)

@@ -1,0 +1,11 @@
+id	pillar	description
+strat_vndiamond_etf_trend	Pillar1_Alpha	VNDiamond ETF (FUEVFVND) + cash trend filter vs E1VFVN30/VEOF
+strat_vnfinlead_etf_rot	Pillar1_Alpha	VN sector ETF rotation (E1VFVN30, FUEVFVND, FUESSVFL, FUEKIV30)
+strat_dual_momentum_vn	Pillar1_Alpha	Antonacci Dual Momentum adapted to VN30/VNDiamond/VN bond fund
+strat_short_term_mom	Pillar1_Alpha	HOSE short-term 4-week momentum / 1-week hold net of TCBS 0.03%+0.1% tax
+strat_earnings_surprise_pead	Pillar1_Alpha	Post-Earnings Announcement Drift (PEAD) on HOSE quarterly earnings
+strat_cash_dividend_yield	Pillar1_Alpha	High cash dividend yield + payout stability basket on HOSE
+strat_ep_quality_c3	Pillar1_Alpha	Earnings-to-Price (E/P) + ROE/low-leverage quality (C3 on PIT filings)
+strat_low_ivol	Pillar1_Alpha	Low idiosyncratic volatility (IVOL) anomaly on HOSE
+strat_foreign_flow_froom	Pillar1_Alpha	Foreign net-buying & FOL (foreign ownership limit) room-fill signal
+strat_insider_buy_ssc	Pillar1_Alpha	SSC insider / major shareholder buy-registration event strategy

@@ -1,0 +1,11 @@
+id	pillar	description
+data_ssc_pdf_pipeline	Pillar2_DataExec	Self-built free SSC/HOSE/HNX quarterly PDF parser for zero-cost PIT C3
+exec_tcbs_iflash_zero	Pillar2_DataExec	TCBS iFlash 0% commission (0.03% exchange fee) vs SSI 0.15% net return impact
+exec_dnse_entradex	Pillar2_DataExec	DNSE EntradeX / Lightspeed API (fees, margin, API stability for retail)
+exec_vn30f1m_hedge	Pillar2_DataExec	VN30F1M index futures overlay for drawdown hedging at 100-500m VND
+exec_covered_warrants	Pillar2_DataExec	HOSE Covered Warrants (CW) convexity sleeve (spread/cost reality check)
+tool_vnquant_open	Pillar2_DataExec	Existing VN open-source quant stacks (vnstock, vnquant, quantstats) vs vnq
+hybrid_80_etf_20_sat	Pillar3_Hybrid	80% E1VFVN30/FUEVFVND core + 20% systematic or event satellite
+hybrid_70_veof_30_etf	Pillar3_Hybrid	70% VEOF/VESAF active funds + 30% low-cost VNDiamond/VN30 ETF
+hybrid_barbell_etf_bond	Pillar3_Hybrid	VN equity ETF + VN bond fund (TCBF/VFF/DCBF) dynamic rebalancing
+hybrid_etf_gold_sjc	Pillar3_Hybrid	VN equity ETF + Vietnam gold / SJC inflation hedge allocation

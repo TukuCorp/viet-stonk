@@ -1,0 +1,10 @@
+id	pillar	description
+bench_fuemav30_kiv30	Pillar4_StopDCA	Mirae Asset / KIM VN30 ETFs (FUEMAV30, FUEKIV30) lowest TER comparison
+bench_veof_dca	Pillar4_StopDCA	Pure DCA into VinaCapital Equity Opportunity Fund (VEOF)
+bench_vesaf_dca	Pillar4_StopDCA	Pure DCA into VinaCapital Equity Special Access Fund (VESAF)
+bench_vmeef_dca	Pillar4_StopDCA	Pure DCA into VinaCapital Modern Economy Equity Fund (VMEEF)
+bench_dcds_dca	Pillar4_StopDCA	Pure DCA into Dragon Capital Dynamic Securities Fund (DCDS)
+bench_ssisca_dca	Pillar4_StopDCA	Pure DCA into SSI Sustainable Competitive Advantage Fund (SSI-SCA)
+bench_vcbf_bcf	Pillar4_StopDCA	Pure DCA into VCBF Blue Chip Fund (VCBF-BCF) and VCBF-MGF
+bench_vn_term_deposit	Pillar4_StopDCA	Vietnam bank 12m term deposit / money market hurdle rate (2025-2026)
+bench_offshore_vn_etf	Pillar4_StopDCA	Offshore VN ETFs/CEFs (VNM, XFVT, VEIL London discount) vs onshore

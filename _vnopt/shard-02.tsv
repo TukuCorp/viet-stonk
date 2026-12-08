@@ -1,0 +1,11 @@
+id	pillar	description
+strat_index_rebal_vn30	Pillar1_Alpha	VN30 / VNDiamond / FTSE Secondary EM index inclusion event trade
+strat_rights_bonus_arb	Pillar1_Alpha	Stock dividend / rights issue ex-date & post-dilution mean reversion
+strat_bank_pb_roe	Pillar1_Alpha	Vietnam banking sector P/B-vs-ROE valuation dispersion (VN30 ~45% banks)
+strat_margin_overhang_rev	Pillar1_Alpha	Broker margin-call / forced-liquidation washout reversal on HOSE
+strat_macro_credit_regime	Pillar1_Alpha	SBV policy rate / credit growth / USD-VND macro regime equity timing
+strat_multi_factor_blend	Pillar1_Alpha	Equal-risk monthly blend of Momentum + Value(E/P) + Quality + Low-Vol
+data_fiinpro_x	Pillar2_DataExec	FiinPro-X / FiinTrade subscription (PIT financials & corp actions ROI at 100-500m VND)
+data_wichart	Pillar2_DataExec	WiChart / WiGroup financial & macro API (cost vs edge at 100-500m VND)
+data_fireant_pro	Pillar2_DataExec	FireAnt Pro / API (intraday, foreign flow, alerts cost vs ROI)
+data_simplize_stockbiz	Pillar2_DataExec	Simplize / Vietstock / CafeF paid tiers (full adj_factors & financials)
