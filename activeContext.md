@@ -117,3 +117,33 @@ Brief: `vnq-brief-backfill-g0.md`. Output: `vnq-backfill-g0.md`. Owner-authorize
 - **IS (2016–2024):** C1 ssi/tcbs/retail CAGR 8.1%/8.8%/7.6%; C2 4.8%/6.2%/3.8% (MDD ≈ −48…−50%). C2 trial runtime 378–391s after pure optimizations (DuckDB conn/DESCRIBE cache, Market memoization, engine instance reuse; 154 tests + 8 contracts green before and after).
 - **OOS G0 (2025–2026-12-04, one-shot each, no re-runs):** C1 FAIL 6/9 (DSR 0.198), C2 FAIL 6/9 (DSR 0.129); both fail `cagr_gt_vn30_etf`, `beats_random_95pct`, `edge_not_only_oos`. Trusted NO-GO ×2. Exactly 2 `touches_oos=True` rows in `trials.tsv`.
 - Full evidence: `vnq-backfill-g0.md`, `reports/g0-c1.md`, `reports/g0-c2.md`, `data/backfill_spotcheck.json`.
+
+
+## 2026-12-08 — Build P5–P7 via `/necro --code --goal` (`opencode/tinsel-alpha-free`) + `agy` Integration & Audit
+
+**Goal:** Build the remaining roadmap phases P5 (agent layer: researcher, macro, critic panel, post-mortem, C3/C4 scaffolds), P6 (paper ledger G1, approve-list workflow + HTML UI, weekly scheduler scripts), and P7 (live broker adapter G2 for TCBS/SSI, pre-trade risk guard, kill switch, Circular 121 reconciliation & readiness gate) in 3 parallel isolated `treehouse` worktrees on `opencode/tinsel-alpha-free` (zero `opencode-go` burn, `agy` weekly burn capped ≤ 5%), then merge, wire shared files (`pyproject.toml`, `src/vnq/cli.py`), audit, and verify.
+
+Note on `--horde`: per `necro` skill §1b/§3b, `--horde` is for 40+ identical TSV shards and is incompatible with `--code`; 3 disjoint `--code --goal` worktree lanes (`p57-p5`, `p57-p6`, `p57-p7`) provide maximum conflict-free parallelism for P5–P7.
+
+### Plan
+- [x] Cut branch `necro/p57` from `main` and acquire 3 `treehouse` worktrees (`necro/p57-p5`, `necro/p57-p6`, `necro/p57-p7`).
+- [x] Write disjoint code-lane briefs (`p57-brief-p5.md`, `p57-brief-p6.md`, `p57-brief-p7.md`) and launch all 3 `/goal` lanes on `opencode/tinsel-alpha-free` with stall watcher.
+- [x] Review diffs, merge `necro/p57-p5`, `necro/p57-p6`, `necro/p57-p7` one by one into `necro/p57`, running `pytest` + `lint-imports` + `ruff` after each merge.
+- [x] Wire shared files (`pyproject.toml` import-linter layers, `src/vnq/cli.py` subcommands `agents`/`paper`/`approve`/`live`, and `STRATEGIES` registration of `C3QualityValue`).
+- [x] Run `agy` fresh-eyed audit/verification (invariants I1–I3, Circular 121 approval/kill-switch safety, OOS discipline DEC-007, 1,000-line cap, `shot.py` on approve-list HTML UI), clean up lanes & worktrees, check `quota-axi`, and record results below.
+
+### Results & `agy` Audit (2026-12-08)
+- **Model & cost:** Executed P5 (`p57-p5`), P6 (`p57-p6`), and P7 (`p57-p7`) in parallel via 3 isolated `treehouse` worktrees on `opencode/tinsel-alpha-free` (`/goal` mode, ~9 min wall clock total, **0% `opencode-go` quota burned**; minimal `agy` orchestration/wiring/audit turns).
+- **Deliverables merged:**
+  - **P5 (`src/vnq/agents/`):** `run_multi_seed` (with hard DEC-007 OOS guard), `propose_candidates`, `build_macro_brief` (PIT `View`/`Market`), `CriticPanel` (consensus, high-confidence veto, append-only `critic_log.jsonl`, `martingale_alert` for Open Question #5), `generate_postmortem` + markdown, `run_c4_ablation`, and `C3QualityValue` (moved to `src/vnq/strategies/c3_quality_value.py` + registered in `STRATEGIES` with re-export from `vnq.agents.c3_quality_value` to preserve downward-only layers).
+  - **P6 (`src/vnq/paper/` + `scripts/run_p6_weekly.ps1`, `scripts/register_p6_task.ps1`):** `PaperLedger` (T+2 business-day settlement, 100-share board lots, locked-limit/out-of-band refusal logged as incidents, `COSTS` commission + 0.1% sale tax + 5% dividend tax, JSON/JSONL persistence), `propose_orders`, `ApproveStore` (Circular 121 append-only `approvals.jsonl`), responsive mobile-friendly approve-list HTML (verified via `shot.py` 393px phone, no overflow) + stdlib `127.0.0.1` server, `check_g1_health`. Task Scheduler registration intentionally not auto-executed.
+  - **P7 (`src/vnq/broker/`):** `TcbsBroker` (8 req/s rate limit, stdlib `urllib.request` transport — zero `httpx`/`requests`), `SsiBroker` (UAT default, per-order PIN/OTP hook), `MockBroker`, `KillSwitch` (`emergency_halt` cancels open orders), `RiskGuard` (7 fail-closed checks: kill switch, Circular 121 approval hash, G2 ETF-only whitelist, 100-share lots, VND 20m notional cap, 1% daily loss cap, max position weight), `SafeExecutor` (dry-run default; live fails closed without `LIVE_TRADING_ARMED=1`), `G2Gate.check_readiness`, `reconcile_daily`.
+- **`agy` audit & wiring catches:**
+  1. Verified P6 (`paper._types.order_payload_sha256`, 12 fields) vs P7 (`broker._types.order_payload_sha256`, 5 execution fields) hash schemas and bridged them in `cli.py` (`vnq live submit`) by verifying the P6 approval hash first before constructing P7 `OrderRequest` + `ApprovalProof` (tested with tamper-rejection in `tests/test_cli_p57.py`).
+  2. Moved `C3QualityValue` implementation into `src/vnq/strategies/c3_quality_value.py` so `STRATEGIES` registration stays strictly downward-only under `import-linter`.
+  3. Added `vnq.broker`, `vnq.agents`, `vnq.paper` to `pyproject.toml` `import-linter` layers contract.
+- **Integrated verification:**
+  - `python -m pytest -q` → **246 passed in 23.27s** (155 P0–P4 + 18 P5 + 26 P6 + 42 P7 + 5 CLI/bridge integration tests)
+  - `lint-imports` → **Contracts: 8 kept, 0 broken** (93 files, 334 dependencies)
+  - `ruff check src tests` → **All checks passed!**
+  - `hc ls` → all 3 lanes + stall watcher cleanly removed; all 3 `treehouse` worktrees released and lane branches deleted.
