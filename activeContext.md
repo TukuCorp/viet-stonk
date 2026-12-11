@@ -161,3 +161,13 @@ Brief: `vnact-brief-verify.md`. Output: `vnact-verify.md`. Scratch: `_vnact/`. N
 - **Correction:** `bench_ssisca_dca` citation stale (SSI page data as of 31 Oct 2024); its +11.99% 2025 figure is correct in SSIAM's 2025 performance report — repoint citation.
 - **Unreachable (2 attempts each, no guessing):** `strat_dual_momentum_vn` (SSRN), `data_wichart` (Facebook), `hybrid_80_etf_20_sat` + `bench_fuevfvnd_dca` (Dragon Capital JS shells). `bench_e1vfvn30_dca` is not in the sample; its figures inside `hybrid_80_etf_20_sat` are unverified.
 - **Confirmed highlights:** TCBS Zero Fee verbatim (0 VND + 0.03% exchange, from 2023-01-01 excl. iWealth referrals); all VinaCapital VEOF/VESAF/VMEEF fees and calendar returns exact; SSIAM VNFIN Lead, FiinPro-X, FireAnt, Simplize, SSC 20-day rule, VN30 futures specs, JFE vol-managed 53/103 all exact.
+
+
+## 2026-12-11 — Backtest pipeline + visual artifact (`/necro --code --goal`, `opencode-go/muse-ember-1.1-free`)
+
+Goal: `vnq report` backtests strategies vs VNINDEX / VN30 ETF / funds (in-sample 2016-2024) and writes a visual HTML page, published as an artifact. Claude weekly burn cap 5% (start: 38% left).
+
+- [ ] Lanes `btdata` (collect + CLI) and `btviz` (renderer), contract in `bt-contract.md`
+- [ ] Merge into `necro/bt`, pytest / lint-imports / ruff
+- [ ] Real in-sample run in main checkout, phone screenshot check
+- [ ] Publish artifact
