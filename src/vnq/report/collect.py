@@ -36,7 +36,7 @@ _OOS_START = date(2025, 1, 1)
 _STRATEGY_SPECS: tuple[tuple[str, dict, str], ...] = (
     ("c1_etf_trend", {}, "C1 ETF trend"),
     ("c2_mom_lowvol", {"top_n": 50, "n_hold": 20}, "C2 momentum low-vol"),
-    ("c3_quality_value", {}, "C3 quality value"),
+    ("c3_quality_value", {}, "C3 low-vol (price only)"),
 )
 _DEFAULT_PARAMS: dict[str, dict] = {sid: dict(params) for sid, params, _ in _STRATEGY_SPECS}
 _GATE_FILES: tuple[tuple[str, str], ...] = (
@@ -135,14 +135,17 @@ def _metrics_daily(clean: pd.Series) -> dict:
     cagr = 0.0
     if years > 0 and first > 0 and last > 0:
         cagr = (last / first) ** (1.0 / years) - 1.0
-    returns = clean.pct_change().dropna()
+    # Weekly returns for every series: some funds price weekly, so annualising
+    # raw observations by sqrt(252) would inflate their vol and Sharpe.
+    stamped = pd.Series(clean.to_numpy(dtype=float), index=pd.to_datetime(list(clean.index)))
+    returns = stamped.resample("W").last().dropna().pct_change().dropna()
     vol = 0.0
     sharpe = 0.0
     if len(returns) >= 2:
         std = float(returns.std(ddof=1))
         if std > 0 and math.isfinite(std):
-            vol = std * math.sqrt(252.0)
-            sharpe = float(returns.mean()) / std * math.sqrt(252.0)
+            vol = std * math.sqrt(52.0)
+            sharpe = float(returns.mean()) / std * math.sqrt(52.0)
     drawdown = clean / clean.cummax() - 1.0
     mdd = float(drawdown.min()) if len(drawdown) else 0.0
     return {

@@ -126,6 +126,48 @@ def _find(series_list: list[dict], kind: str, needle: str) -> dict | None:
     return candidates[0]
 
 
+def _full_history(series: dict) -> bool:
+    nav = series.get("nav")
+    return not isinstance(nav, list) or any(_num(v) is not None for v in nav[:5])
+
+
+def _mark_short_histories(data: dict) -> dict:
+    dates = data.get("dates") or []
+    out = []
+    for s in data.get("series") or []:
+        if isinstance(s, dict) and not _full_history(s):
+            first = next((d for d, v in zip(dates, s["nav"]) if _num(v) is not None), None)
+            if first:
+                s = {**s, "label": f"{_label(s)} (from {str(first)[:4]})"}
+        out.append(s)
+    return {**data, "series": out}
+
+
+def _warnings_html(data: dict) -> str:
+    """Weekly moves over 20% are almost always price-data faults; show them."""
+    dates = data.get("dates") or []
+    found = []
+    for s in _series_list(data):
+        if _kind(s) not in ("fund", "etf", "index"):
+            continue
+        nav = [_num(v) for v in s.get("nav") or []]
+        for day, prev, cur in zip(dates[1:], nav, nav[1:]):
+            if prev and cur and abs(cur / prev - 1) > 0.2:
+                note = " (C1 trades it)" if _kind(s) == "etf" else ""
+                found.append(f"{_label(s)} {_pct_whole(cur / prev - 1)} in week of {day}{note}")
+    if not found:
+        return ""
+    items = "".join(f"<li>{_esc(f)}</li>" for f in found)
+    return (
+        '<div style="margin:12px 0;padding:10px 14px;border:1px solid #c98a00;border-radius:10px">'
+        f'<strong>⚠ Data warning: suspect price jumps</strong><ul style="margin:6px 0 0">{items}</ul></div>'
+    )
+
+
+def _pct_whole(value: float) -> str:
+    return f"{value * 100:+.0f}%"
+
+
 def _years(data: dict) -> tuple[str, str]:
     meta = data.get("meta") if isinstance(data.get("meta"), dict) else {}
     start = meta.get("start") if isinstance(meta.get("start"), str) else ""
@@ -152,7 +194,7 @@ def _tiles_html(series_list: list[dict]) -> str:
     entries = [
         ("Best strategy", _best(series_list, "strategy")),
         ("E1VFVN30", _find(series_list, "etf", "E1VFVN30")),
-        ("Best fund", _best(series_list, "fund")),
+        ("Best fund", _best([s for s in series_list if _full_history(s)], "fund")),
         ("VNINDEX", _find(series_list, "index", "VNINDEX")),
     ]
     tiles = []
@@ -390,7 +432,7 @@ def _skipped_html(data: dict) -> str:
 
 def render(data: dict) -> str:
     """Render the bt-contract dict as one self-contained HTML page."""
-    cleaned = _clean(data if isinstance(data, dict) else {})
+    cleaned = _mark_short_histories(_clean(data if isinstance(data, dict) else {}))
     series_list = _series_list(cleaned)
     kinds = {_kind(s) for s in series_list}
     sy, ey = _years(cleaned)
@@ -438,6 +480,7 @@ def render(data: dict) -> str:
         '<section id="tiles" aria-label="Verdict">'
         f'<div class="tiles">{_tiles_html(series_list)}</div>'
         f"{_gate_html(cleaned, series_list)}"
+        f"{_warnings_html(cleaned)}"
         "</section>\n"
         '<div id="legend" class="legend" aria-label="Series"></div>\n'
         '<section class="card" id="growth">'
