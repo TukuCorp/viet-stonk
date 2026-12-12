@@ -35,6 +35,7 @@ from vnq.paper import (
     propose_orders,
     render_approve_html,
 )
+from vnq.report.collect import collect as _collect_report
 from vnq.sources import SOURCES, get_source
 from vnq.store import Store
 
@@ -439,6 +440,52 @@ def _cmd_live_halt(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_report(args: argparse.Namespace) -> int:
+    if args.from_json:
+        json_path = Path(args.from_json)
+        try:
+            data = json.loads(json_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"error: cannot read --from-json {json_path}: {exc}")
+            return 2
+        if not isinstance(data, dict):
+            print(f"error: --from-json {json_path} must contain a JSON object")
+            return 2
+    else:
+        store = Store(Path(args.root))
+        try:
+            data = _collect_report(
+                store,
+                trials_path=Path(args.trials_path),
+                reports_dir=Path(args.reports_dir),
+                start=args.start,
+                end=args.end,
+                cost=args.cost,
+            )
+        except ValueError as exc:
+            print(f"error: {exc}")
+            return 2
+        json_out = Path(args.json)
+        json_out.parent.mkdir(parents=True, exist_ok=True)
+        json_out.write_text(
+            json.dumps(data, indent=2, allow_nan=False), encoding="utf-8"
+        )
+        print(f"json written: {json_out}")
+    # Imported inside the command: vnq.report.html is built by the btviz lane.
+    try:
+        from vnq.report.html import render
+    except ImportError as exc:
+        print(f"error: vnq.report.html.render unavailable: {exc}")
+        return 2
+
+    html_text = render(data)
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(html_text, encoding="utf-8")
+    print(f"report written: {out_path}")
+    return 0
+
+
 def _register_p57_parsers(sub) -> None:
     p_agents = sub.add_parser("agents", help="P5 agent layer (macro brief, IS multi-seed research)")
     sub_a = p_agents.add_subparsers(dest="agents_cmd", required=True)
@@ -546,6 +593,24 @@ def main(argv: list[str] | None = None) -> int:
     p_g0.add_argument("--random-n", type=int, default=1000)
     p_g0.add_argument("--seed", type=int, default=0)
     p_g0.set_defaults(func=_cmd_g0)
+
+    p_report = sub.add_parser(
+        "report", help="backtest strategies vs market/funds and write an HTML report"
+    )
+    p_report.add_argument("--out", default="reports/backtest.html", help="HTML output path")
+    p_report.add_argument("--json", default="reports/backtest.json", help="JSON output path")
+    p_report.add_argument(
+        "--from-json",
+        default=None,
+        help="re-render from a saved report JSON instead of running trials",
+    )
+    p_report.add_argument("--root", default="data", help="store root directory (default: data)")
+    p_report.add_argument("--trials-path", default="trials.tsv", help="append-only trial log")
+    p_report.add_argument("--reports-dir", default="reports", help="directory holding g0-*.md")
+    p_report.add_argument("--start", type=_date_arg, default=date(2016, 1, 1))
+    p_report.add_argument("--end", type=_date_arg, default=date(2024, 12, 31))
+    p_report.add_argument("--cost", default="ssi")
+    p_report.set_defaults(func=_cmd_report)
 
     _register_p57_parsers(sub)
 

@@ -26,6 +26,42 @@ flowchart TD
 
 Each research question starts as a `*-brief-*.md` prompt file and produces a matching report markdown file plus supporting artifacts inside `_vnalpha/`, `_vnbeat/`, or `_vnlessons/`. HTML reviews and agent scratchpads live under `.lavish/` and `.coop/`.
 
+## vnq package
+
+`vnq` is the point-in-time VN market data store, archive, simulator and G0 gate in `src/vnq/`.
+
+Layering is downward-only, enforced by import-linter contracts in `pyproject.toml`:
+
+- Order: `cli` -> `report` -> `broker` -> `agents` -> `paper` -> `g0` -> `archive` -> `bench` -> `trials` -> `sim` -> `strategies` -> `costs` -> `market` -> `sources` -> `store`.
+- `duckdb` only inside `vnq.store._internal`; `httpx`/`requests` only inside `vnq.sources._http`.
+- `vnq.store._internal` and `vnq.market._internal` are private to their packages; only `vnq.trials` may invoke `vnq.sim._internal`.
+- `vnq.sources` never imports `vnq.store`; `vnq.strategies` never imports `vnq.store` or `vnq.sim`.
+
+CLI commands listed by `vnq --help`:
+
+- `archive` — fetch all sources into the store (weekly job)
+- `trial` — run one backtest trial and log it
+- `g0` — run IS + OOS trials and evaluate the G0 gate
+- `report` — backtest strategies vs market/funds and write an HTML report
+- `agents` — P5 agent layer (macro brief, IS multi-seed research)
+- `paper` — P6 paper ledger and proposal generator
+- `approve` — P6 Circular 121 human approve-list
+- `live` — P7 G2 broker readiness, dry-run/live submit and kill switch
+
+OOS rule: in-sample is 2016-2024. The 2025-26 window is out-of-sample, so do not run, tune, inspect or reason from any strategy result touching 2025-01-01 or later, except the single pre-registered OOS run at the G0 gate.
+
+Trial log: `trials.tsv` is append-only; never edit, delete, reorder or rewrite existing rows. The only writer is `vnq.trials.run()`, which appends before returning, and every simulator run goes through it.
+
+Backtest report: `vnq report` takes about 55 minutes and appends 3 trials, and writes `reports/backtest.html`. `vnq report --from-json reports/backtest.json` only re-renders from saved JSON.
+
+In-sample 2016-2024 CAGR was C1 8.1%, C3 5.2% and C2 4.8%, against E1VFVN30 9.7% and VNINDEX 9.2% (in-sample, not a forecast):
+
+| Strategy | 2016-2024 CAGR |
+|---|---|
+| C1 | 8.1% |
+| C3 | 5.2% |
+| C2 | 4.8% |
+
 ## Disclaimer
 
 This repository contains personal market research notes and scripts for study only. Nothing here is investment advice.
