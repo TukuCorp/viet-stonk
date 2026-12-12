@@ -167,7 +167,13 @@ Brief: `vnact-brief-verify.md`. Output: `vnact-verify.md`. Scratch: `_vnact/`. N
 
 Goal: `vnq report` backtests strategies vs VNINDEX / VN30 ETF / funds (in-sample 2016-2024) and writes a visual HTML page, published as an artifact. Claude weekly burn cap 5% (start: 38% left).
 
-- [ ] Lanes `btdata` (collect + CLI) and `btviz` (renderer), contract in `bt-contract.md`
-- [ ] Merge into `necro/bt`, pytest / lint-imports / ruff
-- [ ] Real in-sample run in main checkout, phone screenshot check
-- [ ] Publish artifact
+- [x] Lanes `btdata` (collect + CLI) and `btviz` (renderer), contract in `bt-contract.md`
+- [x] Merge into `necro/bt`, pytest / lint-imports / ruff
+- [x] Real in-sample run in main checkout, phone screenshot check
+- [x] Publish artifact
+
+### Results
+- Page: https://claude.ai/artifact/MwPGBibRgdE6uLJzXmBJRa (private). Rebuild: `vnq report` (about 55 min, appends 3 trials); re-render only: `vnq report --from-json reports/backtest.json`.
+- IS 2016-2024 CAGR: C1 8.1%, C3 5.2%, C2 4.8% vs E1VFVN30 9.7%, VNINDEX 9.2%, fund blend 14.8-15.6%.
+- Open data faults: E1VFVN30 gap in 2017 (+41% jump week of 2017-12-15, C1 trades it); DCDS/DCDE spike Jan 2020.
+- 275 tests pass, 8 import contracts kept, ruff clean. Post-merge fixes are uncommitted on `necro/bt`.
