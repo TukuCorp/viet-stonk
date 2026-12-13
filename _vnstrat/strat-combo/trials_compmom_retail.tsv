@@ -1,0 +1,2 @@
+ts	git_sha	dirty	config_hash	strategy	params_json	start	end	cost	cagr	sharpe	mdd	turnover	touches_oos
+2026-12-13T12:08:56+00:00	584039a3c988bcdd077f3dac44dbf7db9df8696c	True	442a9d57448b2bd2	combo_compmom_tier	"{""max_weight"":0.2,""min_hist"":100,""n_hold"":12,""regime"":""tier100_50"",""score"":""compmom"",""top_n"":50,""weighting"":""equal""}"	2016-01-01	2024-12-31	retail	0.10300999859042648	0.5950039167241158	-0.3863890224060702	3.275842051939406	False

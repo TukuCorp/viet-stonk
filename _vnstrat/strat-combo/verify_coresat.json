@@ -1,0 +1,11 @@
+[
+ {
+  "strategy": "combo_coresat_dyn_nosplit",
+  "cost": "ssi",
+  "config_hash": "5b8061eab00377dd",
+  "cagr": 0.0907412387439237,
+  "sharpe": 0.5364009463513941,
+  "mdd": -0.4251769428392439,
+  "turnover": 3.0207156239629724
+ }
+]

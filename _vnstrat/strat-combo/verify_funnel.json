@@ -1,0 +1,11 @@
+[
+ {
+  "strategy": "combo_funnel_mom126_nosplit_dd50",
+  "cost": "ssi",
+  "config_hash": "05d6837ddb9421b6",
+  "cagr": 0.09668338402842114,
+  "sharpe": 0.49765373483709374,
+  "mdd": -0.4760283954109027,
+  "turnover": 2.5406063453061636
+ }
+]

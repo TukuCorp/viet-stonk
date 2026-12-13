@@ -1,0 +1,14 @@
+bars_rows=132699 cols=['date', 'ticker', 'open', 'high', 'low', 'close', 'volume', 'value_vnd', 'exchange', 'source', 'known_at', 'fetched_at', 'src_sha256', 'src_source']
+date_min=2015-01-05 date_max=2024-12-31
+n_tickers=54 tickers=ACB,AMD,ANV,BCM,BID,BVH,CTG,DCM,DGC,DGW,DIG,DPM,DXG,E1VFVN30,FPT,FRT,GAS,GEX,GVR,HCM,HDB,HPG,HSG,KBC,KDH,MBB,MSN,MWG,NKG,NLG,NVL,PDR,PLX,PNJ,POW,REE,ROS,SAB,SHB,SSI,STB,TCB,TPB,VCB,VCI,VHC,VHM,VIC,VJC,VND,VNINDEX,VNM,VPB,VRE
+exchanges=['HNX', 'HOSE', 'UPCOM']
+sources=['cafef', 'cafef_delisted', 'vietstock', 'vndirect']
+known_at_min=2015-01-05 08:00:00+00:00 known_at_max=2024-12-31 08:00:00+00:00
+vnindex_rows=2248
+e1_rows=1731
+VNINDEX: 2016-01-04..2024-12-31 n=2248
+E1VFVN30: 2016-01-03..2024-12-31 n=1731
+adj_rows=55 cols=['ticker', 'ex_date', 'adj_factor', 'source', 'known_at', 'fetched_at', 'src_sha256', 'src_source']
+adj_tickers=['BVH', 'SSI', 'VCB', 'VIC', 'VNM']
+adj_ex_min=2016-06-03 adj_ex_max=2024-12-26
+delist_rows=0

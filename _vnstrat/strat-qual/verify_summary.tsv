@@ -1,0 +1,7 @@
+label	strategy	params	cost	cagr	sharpe	mdd	turnover	config_hash	touches_oos
+bab_score2_ssi	qual_bab	{'top_n': 50, 'n_hold': 10, 'buffer_top': 25, 'beta_window': 126, 'trend_window': 126, 'vol_window': 252, 'beta_weight': 0.5, 'max_weight': 0.25, 'weighting': 'score2'}	ssi	0.116832	0.605532	-0.489829	2.798702	321c1e70c0a059ac	False
+wfrog_ssi	qual_wfrog	{'top_n': 50, 'n_hold': 6, 'buffer_top': 20, 'weeks': 26, 'trend_window': 126, 'vol_window': 126, 'weighting': 'equal', 'max_weight': 0.25}	ssi	0.129678	0.597130	-0.517625	2.374070	f9256053be42ac70	False
+capture_ssi	qual_capture	{'top_n': 50, 'n_hold': 10, 'buffer_top': 25, 'window': 252, 'vol_window': 252, 'use_sma200': True, 'weighting': 'equal', 'max_weight': 0.25}	ssi	0.052651	0.336200	-0.541504	2.282262	7de640046dd26b69	False
+bab_score_ssi	qual_bab	{'top_n': 50, 'n_hold': 10, 'buffer_top': 25, 'beta_window': 126, 'trend_window': 126, 'vol_window': 252, 'beta_weight': 0.5, 'max_weight': 0.25, 'weighting': 'score'}	ssi	0.104986	0.562853	-0.499528	2.529320	457d7c8b5df237ec	False
+bab_n8_ssi	qual_bab	{'top_n': 50, 'n_hold': 8, 'buffer_top': 20, 'beta_window': 126, 'trend_window': 126, 'vol_window': 252, 'beta_weight': 0.5, 'max_weight': 0.25, 'weighting': 'score2'}	ssi	0.147000	0.712621	-0.449034	2.729705	25b8b14d1e1728b6	False
+clenow_ssi	qual_clenow	{'top_n': 50, 'n_hold': 10, 'buffer_top': 25, 'window': 252, 'vol_window': 252, 'use_sma200': True, 'weighting': 'equal', 'max_weight': 0.25}	ssi	0.075696	0.422842	-0.555147	2.460864	b659b9fe0cf81ae5	False

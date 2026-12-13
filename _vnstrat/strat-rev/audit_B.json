@@ -1,0 +1,137 @@
+[
+ {
+  "label": "VERIFIED",
+  "note": "",
+  "strategy": "rev_midmom126_n10",
+  "cost": "ssi",
+  "params": {
+   "mode": "mom",
+   "mom_window": 126,
+   "mom_skip": 0,
+   "trend": "none",
+   "slice_lo": 14,
+   "top_n": 50,
+   "n_hold": 10,
+   "buffer": 0,
+   "max_weight": 0.2,
+   "min_hist": 120
+  },
+  "config_hash": "ca3e63bf10daa5e6",
+  "cagr": 0.148457,
+  "sharpe": 0.6902,
+  "mdd": -0.552414,
+  "turnover": 3.7476,
+  "touches_oos": false,
+  "beats_market_9.73": true,
+  "beats_funds_15.56": false,
+  "annual_returns": {
+   "2016": 0.128697,
+   "2017": 0.536603,
+   "2018": 0.038826,
+   "2019": -0.197064,
+   "2020": 0.62586,
+   "2021": 0.904596,
+   "2022": -0.301759,
+   "2023": 0.067564,
+   "2024": 0.039956
+  },
+  "cagr_2016_2019": 0.096915,
+  "cagr_2020_2022": 0.288543,
+  "cagr_2023_2024": 0.034756,
+  "n_trades": 1274,
+  "ticker_contrib_top10": [
+   {
+    "ticker": "NKG",
+    "contrib_vnd": 654676482.0,
+    "resid_shares": 0,
+    "last_close": 14450.0,
+    "buys": 15,
+    "sells": 30,
+    "share_of_positive": 0.1278
+   },
+   {
+    "ticker": "FRT",
+    "contrib_vnd": 540994822.0,
+    "resid_shares": 1900,
+    "last_close": 185600.0,
+    "buys": 7,
+    "sells": 19,
+    "share_of_positive": 0.1056
+   },
+   {
+    "ticker": "DGC",
+    "contrib_vnd": 471372032.0,
+    "resid_shares": 0,
+    "last_close": 116600.0,
+    "buys": 20,
+    "sells": 21,
+    "share_of_positive": 0.092
+   },
+   {
+    "ticker": "PDR",
+    "contrib_vnd": 419267838.0,
+    "resid_shares": 0,
+    "last_close": 20700.0,
+    "buys": 25,
+    "sells": 23,
+    "share_of_positive": 0.0818
+   },
+   {
+    "ticker": "VND",
+    "contrib_vnd": 374703715.0,
+    "resid_shares": 0,
+    "last_close": 12600.0,
+    "buys": 14,
+    "sells": 17,
+    "share_of_positive": 0.0731
+   },
+   {
+    "ticker": "DPM",
+    "contrib_vnd": 370997165.0,
+    "resid_shares": 0,
+    "last_close": 35000.0,
+    "buys": 16,
+    "sells": 17,
+    "share_of_positive": 0.0724
+   },
+   {
+    "ticker": "DGW",
+    "contrib_vnd": 257240750.0,
+    "resid_shares": 0,
+    "last_close": 40200.0,
+    "buys": 21,
+    "sells": 25,
+    "share_of_positive": 0.0502
+   },
+   {
+    "ticker": "VHC",
+    "contrib_vnd": 253482550.0,
+    "resid_shares": 4600,
+    "last_close": 70500.0,
+    "buys": 14,
+    "sells": 24,
+    "share_of_positive": 0.0495
+   },
+   {
+    "ticker": "GVR",
+    "contrib_vnd": 206581420.0,
+    "resid_shares": 0,
+    "last_close": 30350.0,
+    "buys": 15,
+    "sells": 15,
+    "share_of_positive": 0.0403
+   },
+   {
+    "ticker": "FPT",
+    "contrib_vnd": 195786688.0,
+    "resid_shares": 0,
+    "last_close": 152500.0,
+    "buys": 8,
+    "sells": 10,
+    "share_of_positive": 0.0382
+   }
+  ],
+  "final_nav": 3472662409.0,
+  "seconds": 4444.3
+ }
+]

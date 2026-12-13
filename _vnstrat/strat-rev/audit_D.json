@@ -1,0 +1,138 @@
+[
+ {
+  "label": "VERIFIED",
+  "note": "",
+  "strategy": "rev_midamihud_mom",
+  "cost": "ssi",
+  "params": {
+   "mode": "amihud_mom",
+   "ami_w": 0.3,
+   "mom_window": 126,
+   "mom_skip": 0,
+   "trend": "none",
+   "slice_lo": 14,
+   "top_n": 50,
+   "n_hold": 15,
+   "buffer": 0,
+   "max_weight": 0.2,
+   "min_hist": 120
+  },
+  "config_hash": "ecb4d56dd7546522",
+  "cagr": 0.136928,
+  "sharpe": 0.6886,
+  "mdd": -0.502781,
+  "turnover": 3.7,
+  "touches_oos": false,
+  "beats_market_9.73": true,
+  "beats_funds_15.56": false,
+  "annual_returns": {
+   "2016": 0.059677,
+   "2017": 0.7284,
+   "2018": -0.02936,
+   "2019": -0.174314,
+   "2020": 0.73789,
+   "2021": 0.758075,
+   "2022": -0.332175,
+   "2023": 0.078247,
+   "2024": -0.017974
+  },
+  "cagr_2016_2019": 0.100927,
+  "cagr_2020_2022": 0.262903,
+  "cagr_2023_2024": 0.010759,
+  "n_trades": 1879,
+  "ticker_contrib_top10": [
+   {
+    "ticker": "NKG",
+    "contrib_vnd": 557884246.0,
+    "resid_shares": 0,
+    "last_close": 14450.0,
+    "buys": 20,
+    "sells": 37,
+    "share_of_positive": 0.1549
+   },
+   {
+    "ticker": "DGC",
+    "contrib_vnd": 396111585.0,
+    "resid_shares": 0,
+    "last_close": 116600.0,
+    "buys": 22,
+    "sells": 21,
+    "share_of_positive": 0.11
+   },
+   {
+    "ticker": "FRT",
+    "contrib_vnd": 351733420.0,
+    "resid_shares": 1100,
+    "last_close": 185600.0,
+    "buys": 13,
+    "sells": 24,
+    "share_of_positive": 0.0977
+   },
+   {
+    "ticker": "PDR",
+    "contrib_vnd": 248767312.0,
+    "resid_shares": 0,
+    "last_close": 20700.0,
+    "buys": 32,
+    "sells": 33,
+    "share_of_positive": 0.0691
+   },
+   {
+    "ticker": "GVR",
+    "contrib_vnd": 234281390.0,
+    "resid_shares": 0,
+    "last_close": 30350.0,
+    "buys": 20,
+    "sells": 23,
+    "share_of_positive": 0.065
+   },
+   {
+    "ticker": "VND",
+    "contrib_vnd": 203241555.0,
+    "resid_shares": 0,
+    "last_close": 12600.0,
+    "buys": 24,
+    "sells": 26,
+    "share_of_positive": 0.0564
+   },
+   {
+    "ticker": "DXG",
+    "contrib_vnd": 202026618.0,
+    "resid_shares": 0,
+    "last_close": 15600.0,
+    "buys": 11,
+    "sells": 13,
+    "share_of_positive": 0.0561
+   },
+   {
+    "ticker": "VHC",
+    "contrib_vnd": 170664435.0,
+    "resid_shares": 2800,
+    "last_close": 70500.0,
+    "buys": 28,
+    "sells": 32,
+    "share_of_positive": 0.0474
+   },
+   {
+    "ticker": "DPM",
+    "contrib_vnd": 160070038.0,
+    "resid_shares": 0,
+    "last_close": 35000.0,
+    "buys": 23,
+    "sells": 22,
+    "share_of_positive": 0.0444
+   },
+   {
+    "ticker": "MSN",
+    "contrib_vnd": 149730125.0,
+    "resid_shares": 0,
+    "last_close": 70000.0,
+    "buys": 15,
+    "sells": 17,
+    "share_of_positive": 0.0416
+   }
+  ],
+  "final_nav": 3171425263.0,
+  "seconds": 5111.4
+ }
+]

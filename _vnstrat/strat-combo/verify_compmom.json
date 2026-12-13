@@ -1,0 +1,11 @@
+[
+ {
+  "strategy": "combo_compmom_tier",
+  "cost": "ssi",
+  "config_hash": "6068bc7b0fdaa68a",
+  "cagr": 0.11012969923562399,
+  "sharpe": 0.6279503613155445,
+  "mdd": -0.3783660455973259,
+  "turnover": 3.275301718118514
+ }
+]

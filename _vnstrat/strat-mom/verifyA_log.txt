@@ -1,0 +1,1 @@
+﻿mom_blend_both_fixed         cost=ssi    CAGR    9.75% Sharpe  0.57 MDD  -48.3% TO 2.25 hash=b242be7e7ff8385d (1915s)

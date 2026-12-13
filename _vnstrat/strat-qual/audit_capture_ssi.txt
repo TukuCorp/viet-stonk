@@ -1,0 +1,10 @@
+# capture_ssi
+total_profit=586,437,764 flag=FLAG>35% top1_share=0.353
+cagr_2016_2019=-0.24% cagr_2020_2024=9.61%
+annual: 2016=+1.0% 2017=+15.7% 2018=-7.3% 2019=-8.6% 2020=+34.0% 2021=+101.9% 2022=-50.5% 2023=+21.6% 2024=-1.7%
+top5 contributors:
+  DGC: contrib 206,833,900 (35.3% of profit) end_shares=0
+  DCM: contrib 204,865,968 (34.9% of profit) end_shares=4100
+  SSI: contrib 158,058,778 (27.0% of profit) end_shares=0
+  REE: contrib 143,529,455 (24.5% of profit) end_shares=2300
+  PDR: contrib 140,102,425 (23.9% of profit) end_shares=0

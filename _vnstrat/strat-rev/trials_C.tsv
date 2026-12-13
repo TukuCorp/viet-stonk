@@ -1,0 +1,2 @@
+ts	git_sha	dirty	config_hash	strategy	params_json	start	end	cost	cagr	sharpe	mdd	turnover	touches_oos
+2026-12-13T11:28:03+00:00	584039a3c988bcdd077f3dac44dbf7db9df8696c	True	ec51063690da62dc	rev_volobv_buf	"{""buffer"":30,""max_weight"":0.2,""min_hist"":120,""mode"":""obv_mom"",""mom_skip"":0,""mom_window"":126,""n_hold"":20,""top_n"":50,""trend"":""none""}"	2016-01-01	2024-12-31	ssi	0.10769107592758198	0.5582751824945004	-0.5766291118565499	2.7390936818337557	False

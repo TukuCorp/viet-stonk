@@ -1,0 +1,10 @@
+# bab_n8_ssi
+total_profit=2,433,231,565 flag=FLAG>35% top1_share=0.371
+cagr_2016_2019=8.75% cagr_2020_2024=19.46%
+annual: 2016=+13.7% 2017=+38.3% 2018=-5.1% 2019=-6.4% 2020=+40.6% 2021=+104.8% 2022=-37.6% 2023=+14.0% 2024=+19.9%
+top5 contributors:
+  FRT: contrib 903,667,562 (37.1% of profit) end_shares=2300
+  DGC: contrib 585,272,080 (24.1% of profit) end_shares=0
+  PDR: contrib 446,078,590 (18.3% of profit) end_shares=0
+  DIG: contrib 335,473,042 (13.8% of profit) end_shares=0
+  DPM: contrib 326,161,988 (13.4% of profit) end_shares=0

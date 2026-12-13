@@ -1,0 +1,2 @@
+﻿mom120_excllimit             cost=tcbs   CAGR   10.59% Sharpe  0.55 MDD  -50.8% TO 2.69 hash=516baf8df927adb6 (2040s)
+mom120_excllimit             cost=retail CAGR    9.35% Sharpe  0.50 MDD  -51.3% TO 2.68 hash=6e0e62a626cfcf98 (5076s)

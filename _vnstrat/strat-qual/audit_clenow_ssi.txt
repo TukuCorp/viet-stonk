@@ -1,0 +1,10 @@
+# clenow_ssi
+total_profit=927,574,346 flag=ok top1_share=0.298
+cagr_2016_2019=3.13% cagr_2020_2024=10.98%
+annual: 2016=+15.5% 2017=+25.7% 2018=-12.7% 2019=-10.7% 2020=+28.1% 2021=+90.0% 2022=-43.6% 2023=+21.6% 2024=+2.1%
+top5 contributors:
+  DGC: contrib 276,030,545 (29.8% of profit) end_shares=0
+  DCM: contrib 220,614,120 (23.8% of profit) end_shares=5000
+  SSI: contrib 184,614,965 (19.9% of profit) end_shares=0
+  NKG: contrib 175,859,876 (19.0% of profit) end_shares=0
+  HSG: contrib 139,039,958 (15.0% of profit) end_shares=0

@@ -1,0 +1,136 @@
+[
+ {
+  "label": "VERIFIED",
+  "note": "",
+  "strategy": "rev_volobv_buf",
+  "cost": "ssi",
+  "params": {
+   "mode": "obv_mom",
+   "mom_window": 126,
+   "mom_skip": 0,
+   "trend": "none",
+   "top_n": 50,
+   "n_hold": 20,
+   "buffer": 30,
+   "max_weight": 0.2,
+   "min_hist": 120
+  },
+  "config_hash": "ec51063690da62dc",
+  "cagr": 0.107691,
+  "sharpe": 0.5583,
+  "mdd": -0.576629,
+  "turnover": 2.7391,
+  "touches_oos": false,
+  "beats_market_9.73": true,
+  "beats_funds_15.56": false,
+  "annual_returns": {
+   "2016": 0.071474,
+   "2017": 0.500009,
+   "2018": -0.1494,
+   "2019": -0.093107,
+   "2020": 0.466543,
+   "2021": 1.140709,
+   "2022": -0.50987,
+   "2023": 0.263353,
+   "2024": 0.040996
+  },
+  "cagr_2016_2019": 0.055327,
+  "cagr_2020_2022": 0.150884,
+  "cagr_2023_2024": 0.124916,
+  "n_trades": 2081,
+  "ticker_contrib_top10": [
+   {
+    "ticker": "DIG",
+    "contrib_vnd": 259153893.0,
+    "resid_shares": 0,
+    "last_close": 18900.0,
+    "buys": 27,
+    "sells": 31,
+    "share_of_positive": 0.1139
+   },
+   {
+    "ticker": "FRT",
+    "contrib_vnd": 199323042.0,
+    "resid_shares": 600,
+    "last_close": 185600.0,
+    "buys": 12,
+    "sells": 24,
+    "share_of_positive": 0.0876
+   },
+   {
+    "ticker": "VHC",
+    "contrib_vnd": 177093468.0,
+    "resid_shares": 1600,
+    "last_close": 70500.0,
+    "buys": 12,
+    "sells": 24,
+    "share_of_positive": 0.0779
+   },
+   {
+    "ticker": "GVR",
+    "contrib_vnd": 148046188.0,
+    "resid_shares": 0,
+    "last_close": 30350.0,
+    "buys": 10,
+    "sells": 20,
+    "share_of_positive": 0.0651
+   },
+   {
+    "ticker": "PDR",
+    "contrib_vnd": 120872415.0,
+    "resid_shares": 5900,
+    "last_close": 20700.0,
+    "buys": 27,
+    "sells": 37,
+    "share_of_positive": 0.0531
+   },
+   {
+    "ticker": "HCM",
+    "contrib_vnd": 113435972.0,
+    "resid_shares": 0,
+    "last_close": 29400.0,
+    "buys": 20,
+    "sells": 27,
+    "share_of_positive": 0.0499
+   },
+   {
+    "ticker": "SSI",
+    "contrib_vnd": 112419028.0,
+    "resid_shares": 5000,
+    "last_close": 26050.0,
+    "buys": 24,
+    "sells": 31,
+    "share_of_positive": 0.0494
+   },
+   {
+    "ticker": "NKG",
+    "contrib_vnd": 108911657.0,
+    "resid_shares": 0,
+    "last_close": 14450.0,
+    "buys": 24,
+    "sells": 36,
+    "share_of_positive": 0.0479
+   },
+   {
+    "ticker": "ROS",
+    "contrib_vnd": 106254248.0,
+    "resid_shares": 0,
+    "last_close": 0.0,
+    "buys": 11,
+    "sells": 9,
+    "share_of_positive": 0.0467
+   },
+   {
+    "ticker": "DGC",
+    "contrib_vnd": 100387248.0,
+    "resid_shares": 0,
+    "last_close": 116600.0,
+    "buys": 15,
+    "sells": 26,
+    "share_of_positive": 0.0441
+   }
+  ],
+  "final_nav": 2508963165.5,
+  "seconds": 5516.4
+ }
+]

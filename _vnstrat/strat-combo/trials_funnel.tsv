@@ -1,0 +1,2 @@
+ts	git_sha	dirty	config_hash	strategy	params_json	start	end	cost	cagr	sharpe	mdd	turnover	touches_oos
+2026-12-13T11:08:35+00:00	584039a3c988bcdd077f3dac44dbf7db9df8696c	True	05d6837ddb9421b6	combo_funnel_mom126_nosplit_dd50	"{""dd_min"":0.5,""max_weight"":0.2,""min_hist"":100,""n_hold"":10,""nosplit"":true,""score"":""mom126"",""top_n"":50,""weighting"":""equal""}"	2016-01-01	2024-12-31	ssi	0.09668338402842114	0.49765373483709374	-0.4760283954109027	2.5406063453061636	False

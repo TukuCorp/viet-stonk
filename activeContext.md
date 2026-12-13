@@ -177,3 +177,38 @@ Goal: `vnq report` backtests strategies vs VNINDEX / VN30 ETF / funds (in-sample
 - IS 2016-2024 CAGR: C1 8.1%, C3 5.2%, C2 4.8% vs E1VFVN30 9.7%, VNINDEX 9.2%, fund blend 14.8-15.6%.
 - Open data faults: E1VFVN30 gap in 2017 (+41% jump week of 2017-12-15, C1 trades it); DCDS/DCDE spike Jan 2020.
 - 275 tests pass, 8 import contracts kept, ruff clean. Post-merge fixes are uncommitted on `necro/bt`.
+
+## 2026-12-13 — `vnstrat-strat-regime` (Market-Regime / Breadth / Vol-Targeting & Defensive Rotation)
+
+Brief: `vnstrat-brief-strat-regime.md`. Output: `vnstrat-strat-regime.md`. Scratch: `_vnstrat/strat-regime/`. Strict IS 2016-01-01..2024-12-31, no OOS access.
+
+- [x] Probe data PIT view <=2024-12-31 (54 tickers incl VNINDEX/E1VFVN30, 2015 warmup, adj only 5 tickers)
+- [x] Stage 1: `_vnstrat/strat-regime/screen.py` — 112 variants (4 rounds, obs-basis feature fix) -> `screen_results.tsv`; best SCREENED 15.08%, 0 beat funds 15.56%
+- [x] Stage 2: `_vnstrat/strat-regime/strategies.py` (3 distinct, Market-only) + `verify.py` exact `vnq.trials.run()` ssi (+tcbs/retail best) -> `trials.tsv` (5 rows, all touches_oos=False)
+- [x] Robustness: annual 2016-2024 (2018/2020/2022), sub-period split, concentration audit (`audit.py`), parameter neighborhood (`neighborhood.py`, SCREENED), touches_oos check (`check_final.py`)
+- [x] Write `vnstrat-strat-regime.md`, verify vs trials.tsv, git status clean for src/tests/root trials.tsv, then `hc send t1qn ...`
+
+### Results (2026-12-13, `vnstrat-strat-regime`)
+- **VERIFIED ssi (0 beat both hurdles):** tier 11.44%/0.647/−39.5% (`9a1ee7fae2321977`), ma150_blend15 10.26%/0.613/−33.6% (`c03a3841baf28c7d`), hybrid_calmhalf 7.37%/0.466/−50.0% (`7d876d104ab746a3`). Best = tier also tcbs 12.29% (`dc0577e0ded1b6f2`), retail 10.68% (`57d6059ff47881ea`).
+- Screened weekly-hybrid leader (15.08%) fails exact (weekly drift turnover 4.82). Regime gates protect 2018/2022 but miss 2019/2023-24; no fund-beating verified strategy in this lane. E1VFVN30-in-universe episodes disclosed in report §3e.
+- Full evidence: `vnstrat-strat-regime.md`, `_vnstrat/strat-regime/trials.tsv`, `screen_results.tsv`, `audit_summary.tsv`.
+
+
+## 2026-12-13 — 5-Lane Strategy Research (`/necro --goal`, `opencode-go/muse-ember-1.1-free`)
+
+**Goal:** Run 5 OpenCode `/goal` lanes on `opencode-go/muse-ember-1.1-free` (IS 2016–2024 only, DEC-007; `agy` weekly burn cap ≤ 3% from 97% baseline → floor 94%) to identify 3+ distinct strategies beating both market (`E1VFVN30` 9.73% / `VNINDEX` 9.19%) and active fund blend (`blend_no_dcde` 15.56%) net of VN frictions (`cost="ssi"`).
+
+### Plan
+- [x] Write 5 disjoint briefs (`vnstrat-brief-strat-{mom,regime,rev,qual,combo}.md`) covering momentum/breakouts, regime/breadth/vol-targeting, reversal/pullbacks/liquidity-flow, quality/BAB/frog-in-the-pan, and multi-factor/core-satellite composites.
+- [x] Execute all 5 OpenCode `/goal` lanes on `opencode-go/muse-ember-1.1-free` in 2 RAM-safe waves (Wave 1: `strat-mom`, `strat-regime`, `strat-qual`; Wave 2: `strat-rev`, `strat-combo` after Wave 1 freed Windows commit memory).
+- [x] Verify all 24 exact `vnq.trials.run()` rows (`_vnstrat/verify_all.py`, 100% `touches_oos=False`) and audit data faults (`_vnstrat/audit_splits.py`).
+- [x] Clean up all necro lanes & watchers, write synthesized report `vnstrat-report.md`, and verify `agy` quota (≥ 94% weekly).
+
+### Results (2026-12-13)
+- **Deliverable:** `vnstrat-report.md` (24 VERIFIED `vnq.trials.run()` trials across 5 lanes, 100% `touches_oos=False`, `src/`/`tests/`/root `trials.tsv` untouched).
+- **Verdict:** **0 of 24** VERIFIED runs beat `blend_no_dcde` (15.56% `ssi`) because of a **critical `data/` fault**: `adj_factors` covers only 5/56 tickers (`BVH, SSI, VCB, VIC, VNM`), leaving **169 unadjusted stock-dividend/split drops < −10% across 47 VNDirect tickers** booked as fake portfolio losses in the simulator.
+- **Top 3 distinct VERIFIED strategies (even with the unadjusted-split handicap):**
+  1. `qual_bab` (`strat-qual`, Low-Beta + 126d trend, `n=8, buf=20`): **14.70% `ssi`** / **15.43% `tcbs`** (Sharpe 0.713, MDD −44.9%, `25b8b14d1e1728b6`)
+  2. `rev_midmom126_buf` (`strat-rev`, ADTV rank 15–50 mid-cap + 126d mom, `n=15, buf=25`): **14.30% `ssi`** (Sharpe 0.730, MDD −55.1%, turnover 1.70, `8121c6a0ec3a883f`)
+  3. `regime_tier_mom126` (`strat-regime`) / `combo_compmom_tier` (`strat-combo`, MA100/MA50 tiered throttle): **11.44% / 11.01% `ssi`** (**12.29% / 11.99% `tcbs`**, MDD **−39.5% / −37.8%**)
+- **Next step:** Backfill `adj_factors` for all 50+ tickers before re-testing top candidates and running G0.

@@ -1,0 +1,10 @@
+# wfrog_ssi
+total_profit=1,994,102,362 flag=ok top1_share=0.293
+cagr_2016_2019=10.06% cagr_2020_2024=15.14%
+annual: 2016=+23.8% 2017=+31.7% 2018=-13.6% 2019=+4.0% 2020=+47.9% 2021=+74.3% 2022=-38.6% 2023=+10.4% 2024=+16.8%
+top5 contributors:
+  FRT: contrib 585,126,640 (29.3% of profit) end_shares=2600
+  HSG: contrib 511,563,342 (25.7% of profit) end_shares=0
+  VND: contrib 438,633,645 (22.0% of profit) end_shares=0
+  SSI: contrib 355,701,495 (17.8% of profit) end_shares=0
+  PDR: contrib 247,110,870 (12.4% of profit) end_shares=0

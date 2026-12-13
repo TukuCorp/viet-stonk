@@ -1,0 +1,29 @@
+[
+ {
+  "strategy": "regime_tier_mom126",
+  "cost": "ssi",
+  "config_hash": "9a1ee7fae2321977",
+  "cagr": 0.11444133812771651,
+  "sharpe": 0.6470798934292081,
+  "mdd": -0.3946104277783511,
+  "turnover": 3.2623973725611797
+ },
+ {
+  "strategy": "regime_tier_mom126",
+  "cost": "tcbs",
+  "config_hash": "dc0577e0ded1b6f2",
+  "cagr": 0.12285005810973781,
+  "sharpe": 0.6858510791695451,
+  "mdd": -0.38261783809548044,
+  "turnover": 3.2582491906010853
+ },
+ {
+  "strategy": "regime_tier_mom126",
+  "cost": "retail",
+  "config_hash": "57d6059ff47881ea",
+  "cagr": 0.10677910122413437,
+  "sharpe": 0.6121128503270412,
+  "mdd": -0.40410114822213417,
+  "turnover": 3.261902051195453
+ }
+]

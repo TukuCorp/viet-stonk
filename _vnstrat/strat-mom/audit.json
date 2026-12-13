@@ -1,0 +1,684 @@
+[
+ {
+  "label": "VERIFIED",
+  "note": "",
+  "strategy": "mom_blend_both_fixed",
+  "cost": "ssi",
+  "params": {
+   "mode": "blend",
+   "blend_windows": [
+    [
+     60,
+     10
+    ],
+    [
+     120,
+     10
+    ],
+    [
+     252,
+     10
+    ]
+   ],
+   "lookback": 120,
+   "skip": 10,
+   "filter": "both",
+   "filter_mom_lookback": 120,
+   "filter_mom_skip": 10,
+   "ma_window": 200,
+   "top_n": 50,
+   "n_hold": 20,
+   "weighting": "equal",
+   "max_weight": 0.2,
+   "fixed_slot": true
+  },
+  "config_hash": "b242be7e7ff8385d",
+  "cagr": 0.097539,
+  "sharpe": 0.574,
+  "mdd": -0.482728,
+  "turnover": 2.2464,
+  "touches_oos": false,
+  "beats_market_9.73": true,
+  "beats_funds_15.56": false,
+  "annual_returns": {
+   "2016": 0.009116,
+   "2017": 0.43594,
+   "2018": -0.072321,
+   "2019": -0.049962,
+   "2020": 0.35457,
+   "2021": 0.74672,
+   "2022": -0.245273,
+   "2023": 0.091227,
+   "2024": -0.07192
+  },
+  "cagr_2016_2019": 0.063185,
+  "cagr_2020_2024": 0.125146,
+  "n_trades": 1562,
+  "ticker_contrib_top10": [
+   {
+    "ticker": "DIG",
+    "contrib_vnd": 277090172.0,
+    "resid_shares": 0,
+    "last_close": 18900.0,
+    "buys": 18,
+    "sells": 25,
+    "share_of_positive": 0.1328
+   },
+   {
+    "ticker": "FRT",
+    "contrib_vnd": 224224688.0,
+    "resid_shares": 600,
+    "last_close": 185600.0,
+    "buys": 7,
+    "sells": 19,
+    "share_of_positive": 0.1074
+   },
+   {
+    "ticker": "DGC",
+    "contrib_vnd": 156610525.0,
+    "resid_shares": 0,
+    "last_close": 116600.0,
+    "buys": 13,
+    "sells": 23,
+    "share_of_positive": 0.075
+   },
+   {
+    "ticker": "SSI",
+    "contrib_vnd": 156438985.0,
+    "resid_shares": 0,
+    "last_close": 26050.0,
+    "buys": 21,
+    "sells": 26,
+    "share_of_positive": 0.075
+   },
+   {
+    "ticker": "NKG",
+    "contrib_vnd": 148432876.0,
+    "resid_shares": 0,
+    "last_close": 14450.0,
+    "buys": 19,
+    "sells": 31,
+    "share_of_positive": 0.0711
+   },
+   {
+    "ticker": "DCM",
+    "contrib_vnd": 147180370.0,
+    "resid_shares": 0,
+    "last_close": 35600.0,
+    "buys": 18,
+    "sells": 23,
+    "share_of_positive": 0.0705
+   },
+   {
+    "ticker": "PDR",
+    "contrib_vnd": 143769122.0,
+    "resid_shares": 0,
+    "last_close": 20700.0,
+    "buys": 21,
+    "sells": 27,
+    "share_of_positive": 0.0689
+   },
+   {
+    "ticker": "VND",
+    "contrib_vnd": 127346335.0,
+    "resid_shares": 0,
+    "last_close": 12600.0,
+    "buys": 23,
+    "sells": 23,
+    "share_of_positive": 0.061
+   },
+   {
+    "ticker": "SHB",
+    "contrib_vnd": 100516820.0,
+    "resid_shares": 0,
+    "last_close": 10250.0,
+    "buys": 20,
+    "sells": 18,
+    "share_of_positive": 0.0482
+   },
+   {
+    "ticker": "HSG",
+    "contrib_vnd": 86940590.0,
+    "resid_shares": 0,
+    "last_close": 18450.0,
+    "buys": 17,
+    "sells": 26,
+    "share_of_positive": 0.0417
+   }
+  ],
+  "final_nav": 2309571046.0,
+  "seconds": 1914.6
+ },
+ {
+  "label": "VERIFIED",
+  "note": "",
+  "strategy": "mom120_excllimit",
+  "cost": "ssi",
+  "params": {
+   "mode": "mom",
+   "lookback": 120,
+   "skip": 0,
+   "top_n": 50,
+   "n_hold": 20,
+   "weighting": "equal",
+   "max_weight": 0.2,
+   "filter": "none",
+   "excl_limitup": true
+  },
+  "config_hash": "5d15bb6dd69e7849",
+  "cagr": 0.099046,
+  "sharpe": 0.5269,
+  "mdd": -0.512023,
+  "turnover": 2.6847,
+  "touches_oos": false,
+  "beats_market_9.73": true,
+  "beats_funds_15.56": false,
+  "annual_returns": {
+   "2016": 0.131139,
+   "2017": 0.430723,
+   "2018": -0.042071,
+   "2019": -0.07987,
+   "2020": 0.526513,
+   "2021": 0.70207,
+   "2022": -0.435461,
+   "2023": 0.174328,
+   "2024": -0.048357
+  },
+  "cagr_2016_2019": 0.093057,
+  "cagr_2020_2024": 0.101462,
+  "n_trades": 2068,
+  "ticker_contrib_top10": [
+   {
+    "ticker": "NKG",
+    "contrib_vnd": 328413652.0,
+    "resid_shares": 0,
+    "last_close": 14450.0,
+    "buys": 17,
+    "sells": 36,
+    "share_of_positive": 0.1165
+   },
+   {
+    "ticker": "SSI",
+    "contrib_vnd": 235679180.0,
+    "resid_shares": 0,
+    "last_close": 26050.0,
+    "buys": 20,
+    "sells": 36,
+    "share_of_positive": 0.0836
+   },
+   {
+    "ticker": "DGC",
+    "contrib_vnd": 230188158.0,
+    "resid_shares": 0,
+    "last_close": 116600.0,
+    "buys": 18,
+    "sells": 22,
+    "share_of_positive": 0.0817
+   },
+   {
+    "ticker": "DIG",
+    "contrib_vnd": 222336716.0,
+    "resid_shares": 0,
+    "last_close": 18900.0,
+    "buys": 26,
+    "sells": 33,
+    "share_of_positive": 0.0789
+   },
+   {
+    "ticker": "PDR",
+    "contrib_vnd": 204260895.0,
+    "resid_shares": 0,
+    "last_close": 20700.0,
+    "buys": 25,
+    "sells": 31,
+    "share_of_positive": 0.0725
+   },
+   {
+    "ticker": "FRT",
+    "contrib_vnd": 171067440.0,
+    "resid_shares": 600,
+    "last_close": 185600.0,
+    "buys": 11,
+    "sells": 20,
+    "share_of_positive": 0.0607
+   },
+   {
+    "ticker": "VHC",
+    "contrib_vnd": 160090818.0,
+    "resid_shares": 0,
+    "last_close": 70500.0,
+    "buys": 16,
+    "sells": 24,
+    "share_of_positive": 0.0568
+   },
+   {
+    "ticker": "VND",
+    "contrib_vnd": 157115050.0,
+    "resid_shares": 0,
+    "last_close": 12600.0,
+    "buys": 20,
+    "sells": 27,
+    "share_of_positive": 0.0557
+   },
+   {
+    "ticker": "HPG",
+    "contrib_vnd": 133214710.0,
+    "resid_shares": 0,
+    "last_close": 26650.0,
+    "buys": 19,
+    "sells": 27,
+    "share_of_positive": 0.0473
+   },
+   {
+    "ticker": "GVR",
+    "contrib_vnd": 131975502.0,
+    "resid_shares": 0,
+    "last_close": 30350.0,
+    "buys": 16,
+    "sells": 17,
+    "share_of_positive": 0.0468
+   }
+  ],
+  "final_nav": 2338239896.5,
+  "seconds": 1916.0
+ },
+ {
+  "label": "VERIFIED",
+  "note": "",
+  "strategy": "mom_riskadj180_n20",
+  "cost": "ssi",
+  "params": {
+   "mode": "riskadj",
+   "lookback": 180,
+   "skip": 0,
+   "vol_window": 60,
+   "top_n": 50,
+   "n_hold": 20,
+   "weighting": "equal",
+   "max_weight": 0.2,
+   "filter": "none"
+  },
+  "config_hash": "f8ed76838c3ee134",
+  "cagr": 0.093166,
+  "sharpe": 0.5046,
+  "mdd": -0.508392,
+  "turnover": 2.3827,
+  "touches_oos": false,
+  "beats_market_9.73": false,
+  "beats_funds_15.56": false,
+  "annual_returns": {
+   "2016": 0.116587,
+   "2017": 0.42903,
+   "2018": -0.050899,
+   "2019": -0.067303,
+   "2020": 0.446857,
+   "2021": 0.666538,
+   "2022": -0.44472,
+   "2023": 0.193033,
+   "2024": -0.012488
+  },
+  "cagr_2016_2019": 0.09037,
+  "cagr_2020_2024": 0.093768,
+  "n_trades": 2003,
+  "ticker_contrib_top10": [
+   {
+    "ticker": "FRT",
+    "contrib_vnd": 206701112.0,
+    "resid_shares": 600,
+    "last_close": 185600.0,
+    "buys": 9,
+    "sells": 20,
+    "share_of_positive": 0.0918
+   },
+   {
+    "ticker": "NKG",
+    "contrib_vnd": 173961755.0,
+    "resid_shares": 0,
+    "last_close": 14450.0,
+    "buys": 17,
+    "sells": 35,
+    "share_of_positive": 0.0773
+   },
+   {
+    "ticker": "HSG",
+    "contrib_vnd": 163526884.0,
+    "resid_shares": 0,
+    "last_close": 18450.0,
+    "buys": 18,
+    "sells": 29,
+    "share_of_positive": 0.0726
+   },
+   {
+    "ticker": "DGC",
+    "contrib_vnd": 158478378.0,
+    "resid_shares": 0,
+    "last_close": 116600.0,
+    "buys": 19,
+    "sells": 21,
+    "share_of_positive": 0.0704
+   },
+   {
+    "ticker": "SSI",
+    "contrib_vnd": 153116175.0,
+    "resid_shares": 0,
+    "last_close": 26050.0,
+    "buys": 26,
+    "sells": 33,
+    "share_of_positive": 0.068
+   },
+   {
+    "ticker": "PDR",
+    "contrib_vnd": 138838205.0,
+    "resid_shares": 0,
+    "last_close": 20700.0,
+    "buys": 32,
+    "sells": 33,
+    "share_of_positive": 0.0617
+   },
+   {
+    "ticker": "GVR",
+    "contrib_vnd": 136563895.0,
+    "resid_shares": 0,
+    "last_close": 30350.0,
+    "buys": 13,
+    "sells": 17,
+    "share_of_positive": 0.0607
+   },
+   {
+    "ticker": "VND",
+    "contrib_vnd": 133150685.0,
+    "resid_shares": 0,
+    "last_close": 12600.0,
+    "buys": 25,
+    "sells": 29,
+    "share_of_positive": 0.0591
+   },
+   {
+    "ticker": "DCM",
+    "contrib_vnd": 103921710.0,
+    "resid_shares": 2900,
+    "last_close": 35600.0,
+    "buys": 31,
+    "sells": 28,
+    "share_of_positive": 0.0462
+   },
+   {
+    "ticker": "HPG",
+    "contrib_vnd": 100906360.0,
+    "resid_shares": 0,
+    "last_close": 26650.0,
+    "buys": 18,
+    "sells": 27,
+    "share_of_positive": 0.0448
+   }
+  ],
+  "final_nav": 2228101889.5,
+  "seconds": 1957.2
+ },
+ {
+  "label": "VERIFIED",
+  "note": "cost sensitivity",
+  "strategy": "mom120_excllimit",
+  "cost": "tcbs",
+  "params": {
+   "mode": "mom",
+   "lookback": 120,
+   "skip": 0,
+   "top_n": 50,
+   "n_hold": 20,
+   "weighting": "equal",
+   "max_weight": 0.2,
+   "filter": "none",
+   "excl_limitup": true
+  },
+  "config_hash": "516baf8df927adb6",
+  "cagr": 0.105935,
+  "sharpe": 0.554,
+  "mdd": -0.507891,
+  "turnover": 2.6906,
+  "touches_oos": false,
+  "beats_market_9.73": true,
+  "beats_funds_15.56": false,
+  "annual_returns": {
+   "2016": 0.136274,
+   "2017": 0.440176,
+   "2018": -0.035464,
+   "2019": -0.074297,
+   "2020": 0.535811,
+   "2021": 0.714488,
+   "2022": -0.43221,
+   "2023": 0.183231,
+   "2024": -0.043071
+  },
+  "cagr_2016_2019": 0.099656,
+  "cagr_2020_2024": 0.108562,
+  "n_trades": 2095,
+  "ticker_contrib_top10": [
+   {
+    "ticker": "NKG",
+    "contrib_vnd": 340829546.0,
+    "resid_shares": 0,
+    "last_close": 14450.0,
+    "buys": 18,
+    "sells": 36,
+    "share_of_positive": 0.1146
+   },
+   {
+    "ticker": "SSI",
+    "contrib_vnd": 246791072.0,
+    "resid_shares": 0,
+    "last_close": 26050.0,
+    "buys": 22,
+    "sells": 35,
+    "share_of_positive": 0.083
+   },
+   {
+    "ticker": "DIG",
+    "contrib_vnd": 235971986.0,
+    "resid_shares": 0,
+    "last_close": 18900.0,
+    "buys": 27,
+    "sells": 31,
+    "share_of_positive": 0.0793
+   },
+   {
+    "ticker": "DGC",
+    "contrib_vnd": 232879013.0,
+    "resid_shares": 0,
+    "last_close": 116600.0,
+    "buys": 19,
+    "sells": 27,
+    "share_of_positive": 0.0783
+   },
+   {
+    "ticker": "PDR",
+    "contrib_vnd": 213486809.0,
+    "resid_shares": 0,
+    "last_close": 20700.0,
+    "buys": 26,
+    "sells": 30,
+    "share_of_positive": 0.0718
+   },
+   {
+    "ticker": "FRT",
+    "contrib_vnd": 183607560.0,
+    "resid_shares": 600,
+    "last_close": 185600.0,
+    "buys": 9,
+    "sells": 20,
+    "share_of_positive": 0.0617
+   },
+   {
+    "ticker": "VHC",
+    "contrib_vnd": 166916048.0,
+    "resid_shares": 0,
+    "last_close": 70500.0,
+    "buys": 17,
+    "sells": 24,
+    "share_of_positive": 0.0561
+   },
+   {
+    "ticker": "VND",
+    "contrib_vnd": 166599530.0,
+    "resid_shares": 0,
+    "last_close": 12600.0,
+    "buys": 22,
+    "sells": 26,
+    "share_of_positive": 0.056
+   },
+   {
+    "ticker": "HPG",
+    "contrib_vnd": 137985361.0,
+    "resid_shares": 0,
+    "last_close": 26650.0,
+    "buys": 20,
+    "sells": 28,
+    "share_of_positive": 0.0464
+   },
+   {
+    "ticker": "GVR",
+    "contrib_vnd": 135959154.0,
+    "resid_shares": 0,
+    "last_close": 30350.0,
+    "buys": 15,
+    "sells": 18,
+    "share_of_positive": 0.0457
+   }
+  ],
+  "final_nav": 2473418618.5999994,
+  "seconds": 2039.5
+ },
+ {
+  "label": "VERIFIED",
+  "note": "cost sensitivity",
+  "strategy": "mom120_excllimit",
+  "cost": "retail",
+  "params": {
+   "mode": "mom",
+   "lookback": 120,
+   "skip": 0,
+   "top_n": 50,
+   "n_hold": 20,
+   "weighting": "equal",
+   "max_weight": 0.2,
+   "filter": "none",
+   "excl_limitup": true
+  },
+  "config_hash": "6e0e62a626cfcf98",
+  "cagr": 0.093462,
+  "sharpe": 0.505,
+  "mdd": -0.513002,
+  "turnover": 2.6803,
+  "touches_oos": false,
+  "beats_market_9.73": false,
+  "beats_funds_15.56": false,
+  "annual_returns": {
+   "2016": 0.124999,
+   "2017": 0.425413,
+   "2018": -0.039973,
+   "2019": -0.085713,
+   "2020": 0.521708,
+   "2021": 0.691944,
+   "2022": -0.440159,
+   "2023": 0.167888,
+   "2024": -0.057348
+  },
+  "cagr_2016_2019": 0.089409,
+  "cagr_2020_2024": 0.094305,
+  "n_trades": 2053,
+  "ticker_contrib_top10": [
+   {
+    "ticker": "NKG",
+    "contrib_vnd": 322333498.0,
+    "resid_shares": 0,
+    "last_close": 14450.0,
+    "buys": 16,
+    "sells": 35,
+    "share_of_positive": 0.1188
+   },
+   {
+    "ticker": "SSI",
+    "contrib_vnd": 227875345.0,
+    "resid_shares": 0,
+    "last_close": 26050.0,
+    "buys": 19,
+    "sells": 34,
+    "share_of_positive": 0.084
+   },
+   {
+    "ticker": "DGC",
+    "contrib_vnd": 217361998.0,
+    "resid_shares": 0,
+    "last_close": 116600.0,
+    "buys": 17,
+    "sells": 23,
+    "share_of_positive": 0.0801
+   },
+   {
+    "ticker": "DIG",
+    "contrib_vnd": 216185674.0,
+    "resid_shares": 0,
+    "last_close": 18900.0,
+    "buys": 26,
+    "sells": 33,
+    "share_of_positive": 0.0797
+   },
+   {
+    "ticker": "PDR",
+    "contrib_vnd": 200209098.0,
+    "resid_shares": 0,
+    "last_close": 20700.0,
+    "buys": 25,
+    "sells": 29,
+    "share_of_positive": 0.0738
+   },
+   {
+    "ticker": "FRT",
+    "contrib_vnd": 169363410.0,
+    "resid_shares": 600,
+    "last_close": 185600.0,
+    "buys": 10,
+    "sells": 18,
+    "share_of_positive": 0.0624
+   },
+   {
+    "ticker": "VND",
+    "contrib_vnd": 155554302.0,
+    "resid_shares": 0,
+    "last_close": 12600.0,
+    "buys": 20,
+    "sells": 26,
+    "share_of_positive": 0.0574
+   },
+   {
+    "ticker": "VHC",
+    "contrib_vnd": 154271960.0,
+    "resid_shares": 0,
+    "last_close": 70500.0,
+    "buys": 17,
+    "sells": 24,
+    "share_of_positive": 0.0569
+   },
+   {
+    "ticker": "HPG",
+    "contrib_vnd": 128898785.0,
+    "resid_shares": 0,
+    "last_close": 26650.0,
+    "buys": 19,
+    "sells": 29,
+    "share_of_positive": 0.0475
+   },
+   {
+    "ticker": "GVR",
+    "contrib_vnd": 126065050.0,
+    "resid_shares": 0,
+    "last_close": 30350.0,
+    "buys": 15,
+    "sells": 19,
+    "share_of_positive": 0.0465
+   }
+  ],
+  "final_nav": 2233535375.5,
+  "seconds": 5076.2
+ }
+]

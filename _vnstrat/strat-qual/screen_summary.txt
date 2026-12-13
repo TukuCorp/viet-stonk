@@ -1,0 +1,19 @@
+variants=91 tickers=52 dates=2015-01-05..2024-12-31
+exchanges={'HNX': 3, 'HOSE': 49}
+delist_rows=0
+bab126_score2_n10: CAGR 15.27% Sharpe 0.729 MDD -48.1% TO 3.11 | 16-19 11.6% 20-24 17.9%
+bab126_score_n10: CAGR 13.87% Sharpe 0.684 MDD -48.9% TO 2.79 | 16-19 9.5% 20-24 17.2%
+bab126_score_n6_b20: CAGR 13.47% Sharpe 0.642 MDD -51.2% TO 2.56 | 16-19 4.8% 20-24 20.6%
+wfrog26_n6_b20: CAGR 13.38% Sharpe 0.601 MDD -54.2% TO 2.50 | 16-19 11.9% 20-24 14.4%
+bab126_score_cumsma_n10: CAGR 13.16% Sharpe 0.647 MDD -45.3% TO 2.93 | 16-19 4.5% 20-24 20.3%
+bab126_score_n8_b20: CAGR 12.83% Sharpe 0.638 MDD -45.5% TO 2.80 | 16-19 4.3% 20-24 19.9%
+bab126_invvol_n10: CAGR 12.61% Sharpe 0.655 MDD -51.5% TO 2.57 | 16-19 7.9% 20-24 16.2%
+bab84_score_n10: CAGR 11.91% Sharpe 0.613 MDD -48.0% TO 3.15 | 16-19 6.5% 20-24 16.0%
+bab126_invvol_cumsma_n10: CAGR 11.85% Sharpe 0.616 MDD -53.7% TO 2.73 | 16-19 4.5% 20-24 17.8%
+bab126_invvol_n6_b20: CAGR 11.77% Sharpe 0.597 MDD -50.5% TO 2.36 | 16-19 3.1% 20-24 19.0%
+wfrog26_n6_score: CAGR 11.61% Sharpe 0.538 MDD -55.4% TO 3.39 | 16-19 10.7% 20-24 12.1%
+wfrog26_n8_score: CAGR 11.50% Sharpe 0.546 MDD -56.5% TO 3.55 | 16-19 8.4% 20-24 13.7%
+BOTTOM:
+frog252_trend_n10: CAGR -3.07% Sharpe -0.003 MDD -65.2%
+frog126_n10: CAGR -3.39% Sharpe -0.007 MDD -71.5%
+frog252_trend_n6_b20: CAGR -5.44% Sharpe -0.080 MDD -72.2%

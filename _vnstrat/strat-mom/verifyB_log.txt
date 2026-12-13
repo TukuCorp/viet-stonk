@@ -1,0 +1,1 @@
+﻿mom120_excllimit             cost=ssi    CAGR    9.90% Sharpe  0.53 MDD  -51.2% TO 2.68 hash=5d15bb6dd69e7849 (1916s)

@@ -1,0 +1,1 @@
+﻿mom_riskadj180_n20           cost=ssi    CAGR    9.32% Sharpe  0.50 MDD  -50.8% TO 2.38 hash=f8ed76838c3ee134 (1957s)

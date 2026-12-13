@@ -1,0 +1,177 @@
+﻿mom_L60_s0                                 CAGR   -0.45% Sh  0.12 MDD  -70.9% TO 4.88 worst  -68.5%
+mom_L60_s5                                 CAGR   -3.79% Sh -0.01 MDD  -77.0% TO 5.00 worst  -74.3%
+mom_L60_s10                                CAGR   -1.38% Sh  0.08 MDD  -74.4% TO 5.15 worst  -71.1%
+mom_L60_s21                                CAGR   -3.36% Sh  0.01 MDD  -74.2% TO 4.97 worst  -71.3%
+mom_L120_s0                                CAGR    3.80% Sh  0.27 MDD  -64.3% TO 3.44 worst  -61.4%
+mom_L120_s5                                CAGR    1.49% Sh  0.19 MDD  -67.1% TO 3.54 worst  -65.3%
+mom_L120_s10                               CAGR    0.85% Sh  0.17 MDD  -63.8% TO 3.75 worst  -61.3%
+mom_L120_s21                               CAGR   -1.94% Sh  0.06 MDD  -64.4% TO 3.38 worst  -62.2%
+mom_L180_s0                                CAGR    2.29% Sh  0.22 MDD  -65.7% TO 3.04 worst  -62.5%
+mom_L180_s5                                CAGR    1.44% Sh  0.19 MDD  -66.6% TO 3.04 worst  -63.9%
+mom_L180_s10                               CAGR    1.93% Sh  0.21 MDD  -63.8% TO 3.01 worst  -60.6%
+mom_L180_s21                               CAGR    0.58% Sh  0.16 MDD  -64.5% TO 3.20 worst  -61.5%
+mom_L252_s0                                CAGR    2.15% Sh  0.21 MDD  -68.5% TO 2.90 worst  -65.4%
+mom_L252_s5                                CAGR   -1.60% Sh  0.07 MDD  -69.2% TO 2.91 worst  -65.6%
+mom_L252_s10                               CAGR   -2.53% Sh  0.04 MDD  -71.2% TO 2.78 worst  -66.4%
+mom_L252_s21                               CAGR   -4.72% Sh -0.05 MDD  -71.7% TO 2.97 worst  -67.3%
+riskadj_L120_s10                           CAGR   -1.66% Sh  0.07 MDD  -66.0% TO 3.91 worst  -62.1%
+riskadj_L180_s10                           CAGR    1.65% Sh  0.20 MDD  -67.0% TO 3.20 worst  -62.0%
+riskadj_L252_s10                           CAGR   -2.97% Sh  0.02 MDD  -73.3% TO 3.02 worst  -63.5%
+riskadj_L120_s5                            CAGR    0.11% Sh  0.14 MDD  -66.2% TO 3.71 worst  -60.3%
+riskadj_L180_s21                           CAGR   -1.57% Sh  0.08 MDD  -67.2% TO 3.50 worst  -62.9%
+sortino_L120_s10                           CAGR   -0.51% Sh  0.12 MDD  -64.6% TO 3.95 worst  -58.7%
+sortino_L252_s10                           CAGR   -1.38% Sh  0.08 MDD  -71.3% TO 3.14 worst  -63.2%
+ir_L120_s10                                CAGR   -2.46% Sh  0.04 MDD  -64.7% TO 3.46 worst  -61.6%
+ir_L180_s10                                CAGR   -1.13% Sh  0.09 MDD  -64.2% TO 2.80 worst  -59.7%
+high252                                    CAGR   -0.25% Sh  0.11 MDD  -67.3% TO 3.77 worst  -62.1%
+high252_ma200                              CAGR   -1.02% Sh  0.08 MDD  -65.0% TO 4.39 worst  -61.3%
+high252_both                               CAGR   -3.94% Sh -0.05 MDD  -66.0% TO 4.41 worst  -59.0%
+high126                                    CAGR   -4.14% Sh -0.05 MDD  -67.4% TO 4.86 worst  -65.2%
+high126_ma200                              CAGR   -2.95% Sh -0.00 MDD  -65.0% TO 4.92 worst  -60.8%
+donchian55_prior                           CAGR   -4.53% Sh -0.08 MDD  -70.3% TO 6.44 worst  -66.4%
+donchian126_prior_ma                       CAGR   -2.90% Sh  0.00 MDD  -65.9% TO 4.94 worst  -60.8%
+mom120s10_n5                               CAGR   -1.02% Sh  0.11 MDD  -67.2% TO 5.39 worst  -65.0%
+mom120s10_n8                               CAGR   -1.28% Sh  0.09 MDD  -70.1% TO 4.16 worst  -67.7%
+mom120s10_n12                              CAGR    2.24% Sh  0.22 MDD  -61.7% TO 3.28 worst  -57.8%
+mom120s10_n15                              CAGR    2.09% Sh  0.21 MDD  -62.9% TO 2.78 worst  -58.3%
+mom120s10_n20                              CAGR    1.82% Sh  0.20 MDD  -62.8% TO 2.24 worst  -57.0%
+mom120s10_n8_invvol                        CAGR   -3.51% Sh  0.01 MDD  -72.4% TO 4.66 worst  -70.9%
+mom120s10_n15_invvol                       CAGR   -1.12% Sh  0.08 MDD  -64.4% TO 3.37 worst  -60.5%
+mom120s10_n10_invvol                       CAGR   -1.25% Sh  0.09 MDD  -65.9% TO 4.25 worst  -63.9%
+mom120s10_n10_score_c20                    CAGR   -1.68% Sh  0.08 MDD  -66.2% TO 4.43 worst  -64.1%
+mom120s10_n8_score_c15                     CAGR   -1.58% Sh  0.08 MDD  -69.6% TO 4.42 worst  -67.3%
+mom120s10_n8_score_c25                     CAGR   -3.37% Sh  0.02 MDD  -68.9% TO 4.74 worst  -66.8%
+mom120s10_n5_score_c25                     CAGR   -2.81% Sh  0.05 MDD  -66.7% TO 5.44 worst  -64.9%
+hyst_mom120s10_n8_b20                      CAGR   -0.43% Sh  0.12 MDD  -65.3% TO 1.71 worst  -58.0%
+hyst_mom120s10_n8_b20_mompos               CAGR   -2.50% Sh  0.04 MDD  -57.9% TO 2.96 worst  -49.3%
+hyst_mom120s10_n8_b20_ma200                CAGR   -2.81% Sh  0.02 MDD  -62.5% TO 2.88 worst  -58.2%
+hyst_mom180s10_n8_b20_both                 CAGR   -1.54% Sh  0.07 MDD  -59.7% TO 2.61 worst  -50.6%
+hyst_mom120s21_n10_b20                     CAGR   -3.46% Sh -0.00 MDD  -63.7% TO 1.68 worst  -59.6%
+hyst_mom120s10_n10_b30                     CAGR   -0.19% Sh  0.11 MDD  -68.3% TO 0.61 worst  -60.3%
+hyst_mom120s10_n8_b15_ma                   CAGR   -2.47% Sh  0.04 MDD  -59.8% TO 3.08 worst  -58.4%
+mom120s10_ma200                            CAGR   -2.22% Sh  0.04 MDD  -61.2% TO 3.95 worst  -58.0%
+mom120s10_mompos                           CAGR    0.86% Sh  0.16 MDD  -61.4% TO 4.16 worst  -47.7%
+mom120s10_both                             CAGR   -0.74% Sh  0.10 MDD  -61.6% TO 3.89 worst  -51.0%
+mom180s10_both                             CAGR   -0.68% Sh  0.10 MDD  -59.5% TO 3.54 worst  -53.1%
+mom120s10_weekly                           CAGR   -0.26% Sh  0.13 MDD  -66.6% TO 7.32 worst  -64.7%
+riskadj120_weekly                          CAGR   -1.61% Sh  0.08 MDD  -66.6% TO 7.98 worst  -62.7%
+high252_weekly_ma                          CAGR   -1.28% Sh  0.07 MDD  -62.8% TO 10.35 worst  -56.4%
+hyst_weekly_mom120_n8_b20_ma               CAGR   -0.04% Sh  0.13 MDD  -58.6% TO 4.83 worst  -56.7%
+mom120s10_top20                            CAGR    1.05% Sh  0.18 MDD  -69.8% TO 3.25 worst  -64.9%
+mom120s10_top50                            CAGR    4.35% Sh  0.30 MDD  -57.1% TO 4.04 worst  -52.3%
+mom120s10_top20_ma                         CAGR   -2.60% Sh  0.02 MDD  -63.2% TO 3.64 worst  -60.1%
+riskadj180_top20_ma                        CAGR   -0.66% Sh  0.10 MDD  -62.8% TO 3.39 worst  -60.8%
+riskadj180_top50                           CAGR    7.38% Sh  0.41 MDD  -53.5% TO 3.25 worst  -41.9%
+blend60_120_252_n10                        CAGR   -3.35% Sh  0.01 MDD  -71.4% TO 3.78 worst  -68.6%
+blend60_120_252_n20_top50                  CAGR    9.80% Sh  0.52 MDD  -55.1% TO 2.61 worst  -44.2%
+blend60_120_252_n15_top50_invvol           CAGR    6.75% Sh  0.40 MDD  -54.9% TO 3.98 worst  -47.1%
+blend_risk_lowvol_n20_top50                CAGR    4.87% Sh  0.33 MDD  -56.9% TO 2.95 worst  -41.3%
+blend_risk_n10_top30                       CAGR   -1.86% Sh  0.06 MDD  -64.4% TO 3.18 worst  -60.0%
+blend_ma200_n10                            CAGR   -3.74% Sh -0.02 MDD  -62.3% TO 3.94 worst  -60.9%
+maratio200_n10                             CAGR    0.70% Sh  0.16 MDD  -65.6% TO 3.59 worst  -61.4%
+maratio200_n20_top50                       CAGR    8.80% Sh  0.48 MDD  -53.3% TO 2.50 worst  -44.1%
+maratio100_n15_top50                       CAGR    8.48% Sh  0.46 MDD  -56.6% TO 4.30 worst  -51.5%
+broadtrend_n30_top50_ma200                 CAGR    6.82% Sh  0.40 MDD  -50.1% TO 3.67 worst  -47.2%
+broadtrend_n30_top50_both                  CAGR    7.76% Sh  0.44 MDD  -49.0% TO 3.73 worst  -43.4%
+broadtrend_n25_top50_ma100                 CAGR    4.44% Sh  0.31 MDD  -60.9% TO 4.45 worst  -59.4%
+mom252s0_n20_top50                         CAGR    8.76% Sh  0.48 MDD  -54.1% TO 2.00 worst  -46.6%
+mom252s0_n20_top50_ma200                   CAGR   10.34% Sh  0.54 MDD  -50.4% TO 3.57 worst  -48.2%
+mom180s10_n20_top50_invvol                 CAGR    3.88% Sh  0.28 MDD  -54.7% TO 2.70 worst  -45.8%
+mom120s10_ma50fast                         CAGR   -4.88% Sh -0.07 MDD  -74.4% TO 5.80 worst  -72.6%
+mom120s10_ma100                            CAGR   -4.67% Sh -0.06 MDD  -70.7% TO 4.69 worst  -69.3%
+mom120s10_fastmom60exit                    CAGR   -0.67% Sh  0.10 MDD  -65.8% TO 4.82 worst  -64.1%
+mom180s10_ma100_dd70                       CAGR   -2.45% Sh  0.03 MDD  -71.2% TO 4.35 worst  -64.6%
+riskadj180_top50_ma100                     CAGR    3.53% Sh  0.27 MDD  -63.3% TO 4.77 worst  -56.3%
+riskadj180_top50_dd70                      CAGR    5.38% Sh  0.34 MDD  -54.4% TO 3.75 worst  -46.0%
+riskadj180_top50_irpos                     CAGR    4.59% Sh  0.31 MDD  -53.6% TO 3.11 worst  -41.9%
+high252_n20_top50_ma200                    CAGR    8.70% Sh  0.48 MDD  -50.2% TO 3.90 worst  -46.8%
+high252_n15_score                          CAGR    1.91% Sh  0.20 MDD  -63.2% TO 2.77 worst  -59.8%
+mom120s10_quarterly                        CAGR    1.68% Sh  0.20 MDD  -60.7% TO 2.06 worst  -56.9%
+riskadj180_quarterly_top50                 CAGR    8.52% Sh  0.45 MDD  -55.9% TO 1.88 worst  -50.7%
+blend_quarterly_n15                        CAGR    8.53% Sh  0.46 MDD  -56.0% TO 1.75 worst  -49.4%
+mom120s10_bimonthly_hyst                   CAGR   -4.90% Sh -0.07 MDD  -65.1% TO 2.56 worst  -61.8%
+hyst_broad_n20_b40_top50                   CAGR    2.66% Sh  0.23 MDD  -62.3% TO 4.07 worst  -59.5%
+broadscore_n30_top50_score                 CAGR    7.43% Sh  0.42 MDD  -55.7% TO 3.26 worst  -46.1%
+riskadj180_top50_score_c15                 CAGR    7.34% Sh  0.40 MDD  -54.0% TO 3.49 worst  -42.1%
+mom120s10_top15_n8                         CAGR   -2.80% Sh  0.04 MDD  -76.1% TO 3.47 worst  -69.5%
+mom120s0_top50_n20                         CAGR   10.85% Sh  0.56 MDD  -49.3% TO 2.49 worst  -43.4%
+mom90s0_top50_n20                          CAGR    8.47% Sh  0.47 MDD  -58.0% TO 3.19 worst  -45.4%
+mom150s0_top50_n20                         CAGR    9.07% Sh  0.49 MDD  -53.6% TO 2.42 worst  -46.6%
+mom180s0_top50_n20                         CAGR    9.02% Sh  0.48 MDD  -53.8% TO 2.28 worst  -45.5%
+mom120s0_top50_n25                         CAGR    9.57% Sh  0.52 MDD  -51.0% TO 2.16 worst  -46.1%
+mom120s0_top50_n30                         CAGR    8.90% Sh  0.50 MDD  -52.5% TO 1.74 worst  -45.7%
+mom120s0_top50_n20_ma200                   CAGR    9.21% Sh  0.49 MDD  -51.5% TO 3.63 worst  -46.5%
+mom120s0_top50_n20_invvol                  CAGR    8.57% Sh  0.48 MDD  -51.2% TO 3.18 worst  -42.1%
+mom120s0_top50_n20_adtv                    CAGR    1.49% Sh  0.19 MDD  -63.2% TO 3.18 worst  -59.9%
+mom120s0_top50_n20_sqrtadtv                CAGR    5.67% Sh  0.35 MDD  -56.8% TO 2.86 worst  -52.8%
+mom120s0_top50_n20_score                   CAGR    9.85% Sh  0.50 MDD  -53.9% TO 3.55 worst  -49.6%
+mom180s0_top50_n20_adtv                    CAGR   -0.23% Sh  0.12 MDD  -65.0% TO 3.01 worst  -63.5%
+mom252s0_top50_n20_adtv                    CAGR    3.26% Sh  0.26 MDD  -65.1% TO 2.79 worst  -60.0%
+blend_n25_top50_adtv                       CAGR    0.50% Sh  0.15 MDD  -64.0% TO 2.78 worst  -60.8%
+blend_n20_top50_sqrtadtv                   CAGR    3.32% Sh  0.26 MDD  -58.1% TO 3.00 worst  -54.5%
+blend_n20_top50_ma200                      CAGR   10.45% Sh  0.54 MDD  -51.1% TO 3.60 worst  -47.2%
+blend_n20_top50_both252                    CAGR   10.27% Sh  0.54 MDD  -49.1% TO 3.68 worst  -43.8%
+blend_quarterly_n20_top50                  CAGR    7.51% Sh  0.43 MDD  -56.1% TO 1.50 worst  -45.4%
+mom120s0_quarterly_n20_top50               CAGR    8.93% Sh  0.49 MDD  -51.5% TO 1.51 worst  -46.5%
+riskadj180s0_top50_n20                     CAGR   10.71% Sh  0.55 MDD  -51.2% TO 2.40 worst  -44.0%
+riskadj252s0_top50_n20                     CAGR    8.89% Sh  0.49 MDD  -53.2% TO 2.12 worst  -45.0%
+riskadj120s0_top50_n20_adtv                CAGR    0.63% Sh  0.15 MDD  -62.7% TO 3.29 worst  -59.9%
+maratio200_n25_top50_adtv                  CAGR   -0.46% Sh  0.11 MDD  -63.6% TO 2.63 worst  -60.8%
+high252_n25_top50_ma200_adtv               CAGR    2.10% Sh  0.21 MDD  -58.6% TO 4.13 worst  -57.4%
+hyst_mom120s0_n20_b35_top50                CAGR    6.88% Sh  0.41 MDD  -53.6% TO 1.04 worst  -49.5%
+hyst_blend_n20_b35_top50                   CAGR    6.47% Sh  0.39 MDD  -56.1% TO 0.83 worst  -49.5%
+hyst_mom120s0_n20_b35_ma200                CAGR    8.51% Sh  0.47 MDD  -49.0% TO 3.06 worst  -47.1%
+all50_riskadj_score_c10                    CAGR    9.53% Sh  0.50 MDD  -53.8% TO 3.17 worst  -45.4%
+all50_blend_score_c10                      CAGR    8.05% Sh  0.46 MDD  -55.6% TO 1.38 worst  -47.1%
+mom120s0_n20_ma200_fixed                   CAGR    8.03% Sh  0.47 MDD  -51.0% TO 2.37 worst  -34.1%
+blend_n20_ma200_fixed                      CAGR    9.20% Sh  0.53 MDD  -51.8% TO 2.33 worst  -35.1%
+mom252s0_n20_ma200_fixed                   CAGR    9.31% Sh  0.54 MDD  -51.0% TO 2.31 worst  -36.3%
+maratio200_n20_fixed                       CAGR    8.01% Sh  0.47 MDD  -50.1% TO 2.32 worst  -35.5%
+high252_n20_ma200_fixed                    CAGR    7.54% Sh  0.47 MDD  -51.4% TO 2.64 worst  -34.6%
+mom120s0_both_fixed                        CAGR    9.13% Sh  0.53 MDD  -47.8% TO 2.22 worst  -31.3%
+mom375s0_n20_top50                         CAGR    3.32% Sh  0.26 MDD  -59.1% TO 1.47 worst  -51.5%
+mom375s21_n20_top50                        CAGR   -0.14% Sh  0.11 MDD  -64.7% TO 1.57 worst  -57.7%
+mom500s0_n20_top50                         CAGR    2.93% Sh  0.24 MDD  -63.5% TO 1.38 worst  -55.6%
+sortino180s0_n20_top50                     CAGR   10.70% Sh  0.55 MDD  -50.2% TO 2.42 worst  -43.9%
+ir180s0_n20_top50                          CAGR    6.09% Sh  0.37 MDD  -53.4% TO 2.08 worst  -45.4%
+blendrisk_s0_n20_top50                     CAGR    8.16% Sh  0.46 MDD  -52.5% TO 2.40 worst  -43.5%
+highmom_n20_top50                          CAGR    9.29% Sh  0.51 MDD  -51.0% TO 2.50 worst  -43.0%
+highmom_n20_top50_ma200                    CAGR    8.00% Sh  0.45 MDD  -52.8% TO 3.83 worst  -48.1%
+mom120s0_n20_volexcl70                     CAGR    5.48% Sh  0.37 MDD  -55.9% TO 2.91 worst  -33.2%
+mom120s0_n20_dd50                          CAGR   10.30% Sh  0.54 MDD  -48.8% TO 2.46 worst  -41.7%
+mom120s0_n20_excllimit                     CAGR   11.98% Sh  0.60 MDD  -51.1% TO 2.59 worst  -39.3%
+blend_n20_excllimit_ma200fixed             CAGR   10.08% Sh  0.57 MDD  -51.4% TO 2.42 worst  -29.5%
+mom120s0_both_fixed_excllimit              CAGR   10.68% Sh  0.61 MDD  -46.8% TO 2.28 worst  -27.0%
+mom120s0_ma200_fixed_excllimit             CAGR    9.54% Sh  0.54 MDD  -50.3% TO 2.43 worst  -30.0%
+mom150s0_both_fixed                        CAGR    8.45% Sh  0.50 MDD  -49.4% TO 2.12 worst  -33.1%
+mom180s0_both_fixed                        CAGR    7.95% Sh  0.48 MDD  -46.3% TO 2.11 worst  -32.1%
+mom120s5_both_fixed                        CAGR    9.28% Sh  0.54 MDD  -48.2% TO 2.22 worst  -26.4%
+mom120s0_both_fixed_n15                    CAGR    9.59% Sh  0.52 MDD  -52.8% TO 2.75 worst  -39.3%
+mom120s0_both_fixed_n25                    CAGR    9.40% Sh  0.57 MDD  -42.6% TO 1.80 worst  -27.9%
+blend_both_fixed                           CAGR    9.71% Sh  0.56 MDD  -49.5% TO 2.29 worst  -25.0%
+high252_both_fixed                         CAGR    7.01% Sh  0.46 MDD  -50.7% TO 2.51 worst  -25.5%
+mom120s0_both_fixed_invvol                 CAGR    8.04% Sh  0.49 MDD  -49.2% TO 2.76 worst  -27.5%
+mom120s0_both_fixed_score                  CAGR    8.86% Sh  0.50 MDD  -45.8% TO 2.80 worst  -38.5%
+mom120s0_both_fixed_dd50                   CAGR    9.33% Sh  0.54 MDD  -47.7% TO 2.19 worst  -31.3%
+mom120s0_both_fixed_hyst20                 CAGR    8.31% Sh  0.50 MDD  -47.7% TO 1.80 worst  -32.2%
+mom120s0_ma150_fixed                       CAGR    7.39% Sh  0.45 MDD  -49.8% TO 2.57 worst  -36.7%
+c2like_mom20_n20_top50_invvol              CAGR    5.50% Sh  0.36 MDD  -61.9% TO 7.55 worst  -47.0%
+
+wrote C:\Users\tukum\Downloads\viet-stonk\_vnstrat\strat-mom\screen_results.tsv rows=158
+                          name     cagr  sharpe       mdd  turnover  worst_year
+        mom120s0_n20_excllimit 0.119789  0.6004 -0.511292    2.5851   -0.392973
+            mom120s0_top50_n20 0.108548  0.5559 -0.493383    2.4850   -0.433595
+        riskadj180s0_top50_n20 0.107060  0.5532 -0.511737    2.3961   -0.439555
+        sortino180s0_n20_top50 0.106979  0.5534 -0.502157    2.4239   -0.439044
+ mom120s0_both_fixed_excllimit 0.106795  0.6051 -0.467963    2.2821   -0.269983
+         blend_n20_top50_ma200 0.104502  0.5376 -0.510776    3.6045   -0.472468
+      mom252s0_n20_top50_ma200 0.103425  0.5375 -0.504246    3.5682   -0.482250
+             mom120s0_n20_dd50 0.103023  0.5398 -0.488030    2.4572   -0.416722
+       blend_n20_top50_both252 0.102650  0.5377 -0.490791    3.6814   -0.438151
+blend_n20_excllimit_ma200fixed 0.100821  0.5701 -0.514324    2.4239   -0.294916
+      mom120s0_top50_n20_score 0.098522  0.4975 -0.539067    3.5520   -0.495639
+     blend60_120_252_n20_top50 0.098025  0.5159 -0.550637    2.6073   -0.442461
+              blend_both_fixed 0.097123  0.5634 -0.494830    2.2877   -0.249541
+       mom120s0_both_fixed_n15 0.095864  0.5201 -0.528472    2.7537   -0.393167
+            mom120s0_top50_n25 0.095666  0.5152 -0.509920    2.1593   -0.460665
+beats funds: 0  beats market: 12
