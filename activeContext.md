@@ -212,3 +212,46 @@ Brief: `vnstrat-brief-strat-regime.md`. Output: `vnstrat-strat-regime.md`. Scrat
   2. `rev_midmom126_buf` (`strat-rev`, ADTV rank 15–50 mid-cap + 126d mom, `n=15, buf=25`): **14.30% `ssi`** (Sharpe 0.730, MDD −55.1%, turnover 1.70, `8121c6a0ec3a883f`)
   3. `regime_tier_mom126` (`strat-regime`) / `combo_compmom_tier` (`strat-combo`, MA100/MA50 tiered throttle): **11.44% / 11.01% `ssi`** (**12.29% / 11.99% `tcbs`**, MDD **−39.5% / −37.8%**)
 - **Next step:** Backfill `adj_factors` for all 50+ tickers before re-testing top candidates and running G0.
+
+
+## 2026-12-24 — Agentic hill-climb to beat market and funds (PLAN, awaiting owner go-ahead)
+
+**Goal:** an agent loop that proposes, tests and keeps or rejects strategy changes until one beats E1VFVN30, VNINDEX and the fund blend net of VN frictions, on data that would really have been available at the time.
+**Why now:** the 2026-12-13 leads cannot be trusted. Climbing on the current store would optimise three faults.
+**Out of scope:** live orders, any 2025-26 strategy run before Phase 5, third-party money.
+
+### Diagnosis (2026-12-24, read-only, data <= 2024-12-31, no strategy run, no trials.tsv row)
+Equal-weight, monthly, no costs, 2016-2024. Scripts: `_vnq_necro/climb-diag/` (gitignored).
+
+| Universe | Unadjusted prices | Adjusted prices |
+|---|---:|---:|
+| Current 50 names (picked in 2026) | 8.5% | **21.4%** (Sharpe 1.02) |
+| Real top 50 by traded value each month | -4.7% | **6.0%** (Sharpe 0.36) |
+
+1. **Hindsight universe (+15.4pp/yr).** `LIQUID_50` in `scripts/backfill_2016_2026.py` is a 2026 list. On average only 17 of the real monthly top 50 were on it in 2016, and 32-35 in 2018-2024. Result holds with moves clipped to 7%; zero moves above 15.5% inside the real top 50.
+2. **Missing price adjustments.** 5 of 56 tickers have factors. VNDirect `adClose` is already in `data/raw/vndirect`, unused.
+3. **Simulator never applies splits to held shares.** `engine.py` compares the same-day `adj_factor`, which is always 1.0 in a PIT view (checked on VNM, VCB, VIC, SSI ex-dates). Backfilling factors alone does not fix NAV.
+4. **Trial count understated.** Root `trials.tsv` has 19 rows; the lanes ran 24 more exact runs and 538 screens. DSR must count all of them.
+
+Fixing only (2), as `vnstrat-report.md` section 4 advises, would push most strategies past 15.56% for the wrong reason.
+
+### Plan
+- [ ] **Phase 1 — honest base** (red tests first)
+  - [ ] Engine: apply ex-date events to held shares and pending orders; reference price for band locks adjusted on ex-date
+  - [ ] `vndirect` parser: emit `adj_factors` from `adClose/close` steps
+  - [ ] Universe: every HOSE/HNX name that ever ranked near the monthly top 100, delisted included (302 found so far); `delistings` filled; explicit exit rule for a held name that stops trading
+  - [ ] Benchmarks: repair E1VFVN30 2017 gap and DCDS/DCDE Jan 2020 spike
+  - [ ] Idle cash: deposit-rate accrual as an explicit, sourced setting (default off until sourced)
+  - [ ] Trial speed: C2 took about 380 s; get it under 30 s with an identical NAV
+- [ ] **Phase 2 — re-baseline** C1-C3 and the four 12-13 leads through `trials.run()`. **Owner checkpoint.**
+- [ ] **Phase 3 — frozen judge** the proposer cannot edit (hash-checked)
+  - [ ] Climb on 2016-2021; confirm on 2022-2024, at most 3 looks. Earlier lanes already saw 2022-2024, so this is a weak check and is reported as such
+  - [ ] Score: excess return over the best of ETF and fund blend, averaged across years, less drawdown and turnover penalties
+  - [ ] Must also beat 95% of same-turnover random portfolios, survive neighbouring parameters, and pass DSR on the full trial count
+- [ ] **Phase 4 — agent loop:** hypothesis -> one code change -> judge -> keep or revert -> post-mortem feeds the next idea
+  - [ ] Pilot 3 iterations, then at most 60 per run; stop after 15 with no gain
+  - [ ] Control arm: same budget with random proposals, to show whether the agent adds anything
+- [ ] **Phase 5 — proof:** freeze one champion, one pre-registered 2025-26 run, then forward paper trading against the ETF and funds. Forward results decide, because the models may already know VN market history.
+
+**Builder:** OpenCode `opencode-go/deepseek-v4.1-flash`; Claude writes the red tests, reviews and verifies.
+**Checks:** `python -m pytest -q`, `lint-imports`, `ruff check src tests`; buy-and-hold through a real split keeps NAV continuous; rebuilt universe reproduces the 6.0% figure above.
