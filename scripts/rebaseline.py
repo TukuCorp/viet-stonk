@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import sys
 import time
 from datetime import date
 from pathlib import Path
@@ -12,6 +13,7 @@ from vnq.strategies import STRATEGIES
 from vnq.trials import TrialConfig, run
 
 LANES = {"qual": "qual_bab", "rev": "rev_midmom126_buf", "regime": "regime_tier_mom126", "combo": "combo_compmom_tier"}
+CLASS_NAMES = {"regime_tier_mom126": "regime_gate_mom"}  # that lane renamed instances when it registered them
 
 
 def leads() -> dict[str, dict]:
@@ -22,11 +24,12 @@ def leads() -> dict[str, dict]:
         spec = importlib.util.spec_from_file_location(f"lane_{lane}", folder / "strategies.py")
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        classes = [c for c in vars(module).values() if isinstance(c, type) and getattr(c, "name", None) == name]
+        classes = [c for c in vars(module).values() if isinstance(c, type) and getattr(c, "name", None) == CLASS_NAMES.get(name, name)]
         if not classes:
             print("no class for", name, [getattr(c, "name", None) for c in vars(module).values() if isinstance(c, type)])
             continue
         STRATEGIES[name] = classes[0]()
+        STRATEGIES[name].name = name
         rows = [r.split("\t") for r in (folder / "trials.tsv").read_text("utf-8").splitlines()]
         head = rows[0]
         row = next(dict(zip(head, r, strict=True)) for r in rows[1:] if r[head.index("strategy")] == name and "ssi" in r)
@@ -34,12 +37,14 @@ def leads() -> dict[str, dict]:
     return out
 
 
-def main() -> None:
+def main(only: list[str]) -> None:
     end = date(2024, 12, 31)
     store = Store(Path("data/honest"))
     factory = panel_market_factory(store, end)
     todo = {"c1_etf_trend": {}, "c2_mom_lowvol": {"top_n": 50, "n_hold": 20}, "c3_quality_value": {}, **leads()}
     for name, params in todo.items():
+        if only and name not in only:
+            continue
         start = time.time()
         try:
             r = run(TrialConfig(name, params, date(2016, 1, 1), end, "ssi"), store, market_factory=factory)
@@ -50,4 +55,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

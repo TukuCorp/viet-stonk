@@ -157,7 +157,7 @@ def test_panel_market_matches_market(tmp_path) -> None:
             start = days[max(0, i - 25)]
             pd.testing.assert_frame_equal(slow.bars(tickers, start, days[i]), fast.bars(tickers, start, days[i]), check_dtype=False)
             pd.testing.assert_frame_equal(slow.returns(tickers, start, days[i]), fast.returns(tickers, start, days[i]), check_dtype=False)
-            assert slow.universe(days[i], 3) == fast.universe(days[i], 3)
+            assert all(slow.universe(days[i], n) == fast.universe(days[i], n) for n in (0, 1, 3, 10))
             for name in ("VNINDEX", "AAA"):
                 pd.testing.assert_series_equal(slow.series(name, start, days[i]), fast.series(name, start, days[i]), check_dtype=False)
 

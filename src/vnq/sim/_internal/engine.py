@@ -141,8 +141,8 @@ def _bars_by_ticker(market, tickers: Sequence[str], day: date) -> dict[str, dict
     out: dict[str, dict[str, Any]] = {}
     if bars is None or len(bars) == 0:
         return out
-    for _, row in bars.iterrows():
-        out[str(row["ticker"])] = row.to_dict()
+    for row in bars.to_dict("records"):
+        out[str(row["ticker"])] = row
     return out
 
 
@@ -223,13 +223,13 @@ def _window_bars(
     previous: dict[str, dict[str, Any]] = {}
     # Market.bars is sorted by (date, ticker), so the last row < day per
     # ticker is its previous bar from today's PIT view.
-    for _, row in frame.iterrows():
+    for row in frame.to_dict("records"):
         ticker = str(row["ticker"])
         row_date = _as_date(row["date"])
         if row_date == day:
-            today[ticker] = row.to_dict()
+            today[ticker] = row
         elif row_date < day:
-            previous[ticker] = row.to_dict()
+            previous[ticker] = row
     return today, previous
 
 
@@ -304,7 +304,9 @@ def simulate(
 
         market_factory = Market
 
-    calendar = _trading_days(store, start, end)
+    # A panel factory already holds every bar date; other markets re-read the store.
+    panel_days = getattr(market_factory, "trading_days", None)
+    calendar = panel_days(start, end) if panel_days else _trading_days(store, start, end)
     if not calendar:
         raise ValueError(f"no trading days between {start} and {end}")
     rebalance_days = _rebalance_dates(calendar, str(getattr(strategy, "rebalance", "")))

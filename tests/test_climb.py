@@ -46,22 +46,21 @@ def test_guard_allows_ordinary_strategy() -> None:
     assert violations(PICK % "False") == []
 
 
-@pytest.fixture(scope="module")
-def store(tmp_path_factory) -> Store:
+def _make_store(root, edge: float) -> Store:
     # 30 stocks with persistent drifts: following winners must beat chasing losers.
     rng = np.random.default_rng(1)
     days = [d.date() for d in pd.bdate_range("2015-07-01", WINDOW[1])]
     rows = []
     for k in range(32):
         ticker = {30: "E1VFVN30", 31: "VNINDEX"}.get(k, f"S{k:02d}")
-        drift = 0.0003 if k >= 30 else (k - 15) * 0.0001
+        drift = 0.0003 if k >= 30 else (k - 15) * edge
         close = 20_000 * np.cumprod(1 + drift + rng.normal(0, 0.008, len(days)))
         rows += [{
             "date": d, "ticker": ticker, "open": c, "high": c * 1.005, "low": c * 0.995, "close": c,
             "volume": 5e6, "value_vnd": c * 5e6, "exchange": "HOSE", "source": "vndirect",
             "known_at": datetime(d.year, d.month, d.day, 15, tzinfo=ICT), "fetched_at": FETCHED,
         } for d, c in zip(days, close, strict=True)]
-    out = Store(tmp_path_factory.mktemp("climb"))
+    out = Store(root)
     out.ingest("bars_daily", pd.DataFrame(rows))
     navs = [{
         "fund": f, "nav_date": d, "nav": 10_000 * 1.0002 ** i,
@@ -69,6 +68,11 @@ def store(tmp_path_factory) -> Store:
     } for f in ("VEOF", "DCDS", "VESAF") for i, d in enumerate(days)]
     out.ingest("fund_nav", pd.DataFrame(navs))
     return out
+
+
+@pytest.fixture(scope="module")
+def store(tmp_path_factory) -> Store:
+    return _make_store(tmp_path_factory.mktemp("climb"), 0.0001)
 
 
 def test_judge_prefers_real_edge_and_logs_every_run(store, tmp_path) -> None:
@@ -97,6 +101,24 @@ def test_confirm_looks_are_spent_before_loading(store, tmp_path) -> None:
             climb.confirm_judge(store, tmp_path / "t.tsv", looks, "test")
     with pytest.raises(climb.Rejected, match="already used"):
         climb.confirm_judge(store, tmp_path / "t.tsv", looks, "test")
+
+
+def test_gate_passes_a_strong_edge_and_fails_its_mirror(tmp_path) -> None:
+    # Strong on purpose: 18 months against 562 earlier trials needs a Sharpe near 4.
+    judge = climb.Judge(_make_store(tmp_path / "data", 0.0004), WINDOW, tmp_path / "trials.tsv")
+    good = judge.gate(PICK % "False", n=100, top_n=30)
+    assert good["passed"] and good["random_pct"] >= 0.95 and good["dsr"] >= 0.95
+    assert good["neighbours_ok"] == 1.0 and len(good["neighbours"]) == 4
+    bad = judge.gate(PICK % "True", n=100, top_n=30)
+    assert not bad["passed"] and bad["neighbours"] == []  # fails early, no runs wasted on neighbours
+
+
+def test_trial_count_has_unlogged_screens_and_ignores_reruns(store, tmp_path) -> None:
+    log = tmp_path / "trials.tsv"
+    judge = climb.Judge(store, WINDOW, log)
+    for source in ("False", "False", "True"):
+        judge.run(PICK % source)
+    assert climb.trial_count(log) == climb.UNLOGGED_TRIALS + 2
 
 
 def test_neighbours_move_one_number_at_a_time() -> None:
