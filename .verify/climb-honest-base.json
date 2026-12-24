@@ -1,0 +1,41 @@
+{
+  "task": "climb honest base, judge and loop",
+  "claims": [
+    {
+      "id": "corporate-actions",
+      "claim": "the simulator applies splits, cash dividends and delistings to held shares",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_corporate_actions.py",
+      "fails_on_base": true,
+      "base_fail_pattern": "\\d+ failed"
+    },
+    {
+      "id": "suite-green",
+      "claim": "the full test suite passes",
+      "run": "python -m pytest -q",
+      "timeout": 1500
+    },
+    {
+      "id": "imports",
+      "claim": "import rules hold",
+      "run": "PYTHONUTF8=1 lint-imports",
+      "expect_output": "8 kept, 0 broken"
+    },
+    {
+      "id": "ruff",
+      "claim": "lint is clean",
+      "run": "ruff check src tests scripts/climb.py scripts/rebaseline.py scripts/finish_honest_store.py scripts/backfill_universe.py climb/seed.py"
+    },
+    {
+      "id": "honest-store",
+      "claim": "equal weight in the real top 50 earns about 5-6% a year on data/honest",
+      "run": "python -X utf8 scripts/finish_honest_store.py",
+      "expect_output": "equal-weight real top 50: 5\\.\\d+%"
+    },
+    {
+      "id": "trials-append-only",
+      "claim": "trials.tsv was only appended to, with no 2025+ rows",
+      "run": "bash .verify/checks/trials_append_only.sh",
+      "expect_output": "added_rows=1[0-9]"
+    }
+  ]
+}

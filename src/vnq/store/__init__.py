@@ -87,6 +87,21 @@ class View:
             end=end,
         )
 
+    def read_all(self, table: TableName) -> pd.DataFrame:
+        """Every stored version knowable at t (no natural-key dedup).
+
+        Used by panel_market_factory to detect restated natural keys before
+        building a single-pass snapshot; ordinary reads must use `read`.
+        """
+        if table not in TABLES:
+            raise ValueError(f"unknown table {table!r}: expected one of {TABLES}")
+        return duck.query_read(
+            self._store.root / "tables" / table,
+            table,
+            self.t,
+            all_versions=True,
+        )
+
 
 class Store:
     """DuckDB-over-Parquet store: immutable raw payloads + normalized PIT tables."""

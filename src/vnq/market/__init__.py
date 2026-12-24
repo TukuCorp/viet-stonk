@@ -13,6 +13,7 @@ from datetime import date, timedelta
 import pandas as pd
 
 from vnq.market._internal import adjust as _adjust
+from vnq.market._internal import panel as _panel
 from vnq.market._internal import precedence as _precedence
 from vnq.market._internal import universe as _universe
 from vnq.store import View
@@ -159,6 +160,23 @@ class Market:
             lookback_days=lookback_days,
         )
 
+    def delisted(self, on: date) -> set[str]:
+        """Tickers with a known delisting effective on or before `on`."""
+        df = self.view.read("delistings")
+        if (
+            df is None
+            or len(df) == 0
+            or "ticker" not in df.columns
+            or "effective_date" not in df.columns
+        ):
+            return set()
+        eff_dates = _adjust._to_dates(df["effective_date"])
+        return {
+            str(ticker).upper()
+            for ticker, eff in zip(df["ticker"], eff_dates, strict=False)
+            if eff <= on
+        }
+
     def series(self, name: str, start: date, end: date) -> pd.Series:
         """Daily series by date for E1VFVN30 (adjusted), VNINDEX (E1VFVN30 proxy
         fallback when index rows are absent, DEC-017), or a fund code in fund_nav."""
@@ -185,3 +203,25 @@ class Market:
         values = self._ticker_series(key, start, end, adjusted=True)
         values.name = key
         return values
+
+
+def panel_market_factory(store, end: date):
+    """Load a PIT panel snapshot once at `end` 15:00 ICT and return `view -> Market`."""
+    data = _panel.PanelData(store, end)
+    end_ts = pd.Timestamp(data.end_t)
+
+    def factory(view):
+        try:
+            requested = pd.Timestamp(view.t)
+            if requested.tzinfo is not None:
+                requested = requested.tz_convert("UTC")
+        except Exception as exc:
+            raise ValueError(f"invalid view timestamp {getattr(view, 't', None)!r}") from exc
+        if requested > end_ts.tz_convert("UTC"):
+            raise ValueError(
+                f"view at {view.t.isoformat()} is later than panel end "
+                f"{data.end_t.isoformat()}"
+            )
+        return _panel.PanelMarket(data, view)
+
+    return factory

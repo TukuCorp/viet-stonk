@@ -233,3 +233,23 @@ def test_vndirect_parse_golden_thousand_vnd_scaled() -> None:
     assert vca["known_at"] == pd.Timestamp("2025-10-31 15:00", tz=ICT)
     payload = json.loads(raw.content)
     assert len(bars) == len(payload["data"])
+
+
+def test_vndirect_parse_golden_split_event_from_adclose() -> None:
+    # MWG went ex a ~2:1 stock dividend on 2017-05-22 (raw 181.5 -> 91.2).
+    src = get_source("vndirect")
+    raw = golden_raw("vndirect", "mwg_2017-05_split.json", {"ticker": "MWG", "floor": "HOSE"})
+    parsed = assert_common(src.parse(raw), ["bars_daily", "adj_factors"])
+    events = parsed["adj_factors"]
+    assert len(events) == 1, "rounding noise in adClose must not create events"
+    event = events.iloc[0]
+    assert (event["ticker"], event["ex_date"]) == ("MWG", date(2017, 5, 22))
+    assert event["adj_factor"] == pytest.approx(0.4959, abs=2e-4)
+    assert event["known_at"] == pd.Timestamp("2017-05-22 09:00", tz=ICT)
+
+
+def test_vndirect_whole_market_day_payload_has_no_events() -> None:
+    src = get_source("vndirect")
+    raw = golden_raw("vndirect", "2025-10-31_hose.json", {"date": "2025-10-31", "floor": "HOSE"})
+    events = src.parse(raw).get("adj_factors")
+    assert events is None or len(events) == 0

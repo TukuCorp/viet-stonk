@@ -64,6 +64,7 @@ def query_read(
     tickers: list[str] | None = None,
     start: date | None = None,
     end: date | None = None,
+    all_versions: bool = False,
 ) -> pd.DataFrame:
     files = sorted(table_dir.glob("*.parquet")) if table_dir.is_dir() else []
     if not files:
@@ -95,18 +96,24 @@ def query_read(
             partition_cols = [c for c in cols if c not in _AUDIT_COLUMNS]
         partition = ", ".join(partition_cols) if partition_cols else "known_at"
 
-        sql = f"""
-            WITH ranked AS (
-                SELECT *,
-                       ROW_NUMBER() OVER (
-                           PARTITION BY {partition}
-                           ORDER BY known_at DESC, fetched_at DESC
-                       ) AS _rn
-                FROM read_parquet('{glob}', union_by_name=true)
+        if all_versions:
+            sql = f"""
+                SELECT * FROM read_parquet('{glob}', union_by_name=true)
                 WHERE {" AND ".join(filters)}
-            )
-            SELECT * EXCLUDE (_rn) FROM ranked WHERE _rn = 1
-        """
+            """
+        else:
+            sql = f"""
+                WITH ranked AS (
+                    SELECT *,
+                           ROW_NUMBER() OVER (
+                               PARTITION BY {partition}
+                               ORDER BY known_at DESC, fetched_at DESC
+                           ) AS _rn
+                    FROM read_parquet('{glob}', union_by_name=true)
+                    WHERE {" AND ".join(filters)}
+                )
+                SELECT * EXCLUDE (_rn) FROM ranked WHERE _rn = 1
+            """
         df = con.execute(sql, params).fetchdf()
     finally:
         pass  # cached connection stays open; queries are fully parameterized
