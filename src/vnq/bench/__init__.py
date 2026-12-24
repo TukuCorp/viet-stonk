@@ -58,6 +58,33 @@ def _as_date(value) -> date:
     return pd.Timestamp(value).date()
 
 
+def _drop_reverting_misprints(series: pd.Series) -> pd.Series:
+    """Drop NAV prints that jump > 15% and revert to within 5% of the
+    pre-jump level within 3 observations; all prints in between go too."""
+    if len(series) < 3:
+        return series
+    values = series.to_numpy(dtype=float)
+    keep = np.ones(len(values), dtype=bool)
+    last_kept = 0
+    i = 1
+    while i < len(values):
+        pre = values[last_kept]
+        if pre > 0 and abs(values[i] / pre - 1.0) > 0.15:
+            revert = None
+            for j in range(i + 1, min(len(values), i + 4)):
+                if abs(values[j] / pre - 1.0) <= 0.05:
+                    revert = j
+                    break
+            if revert is not None:
+                keep[i:revert] = False
+                last_kept = revert
+                i = revert + 1
+                continue
+        last_kept = i
+        i += 1
+    return series.iloc[keep]
+
+
 def _clean_series(series) -> pd.Series:
     if series is None or len(series) == 0:
         return pd.Series(dtype=float, index=pd.Index([], name="date"))
@@ -65,7 +92,7 @@ def _clean_series(series) -> pd.Series:
     dates = [_as_date(d) for d in series.index]
     out = pd.Series(values.to_numpy(dtype=float), index=pd.Index(dates, name="date"))
     out = out[~out.index.duplicated(keep="last")].sort_index()
-    return out.dropna()
+    return _drop_reverting_misprints(out.dropna())
 
 
 def _active_funds(day: date, include_dcde: bool) -> list[str]:

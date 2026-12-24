@@ -17,8 +17,12 @@ Only `vnq.trials.run` may call `simulate`. The engine:
 
 Orders that cannot fill (no bar on the fill day, locked limit, zero
 participation allowance, unaffordable lots) are dropped, not queued; the
-next rebalance recomputes targets from the then-current book. Split-like
-`adj_factor` jumps scale held shares so marked value stays continuous.
+next rebalance recomputes targets from the then-current book. Corporate
+actions are read from today's PIT market view as the event factor between a
+ticker's previous bar and today's bar (`f = adj(prev) / adj(today)`): splits
+and stock dividends (`f < 0.90` or `f > 1`) rescale held shares and pending
+orders, cash dividends (`0.90 <= f < 1`) credit taxed cash. Known delistings
+close held shares at last close less `DELISTING_HAIRCUT`.
 """
 
 from collections.abc import Mapping
@@ -42,6 +46,9 @@ from vnq.sim._internal.frictions import (
 ICT = timezone(timedelta(hours=7), "ICT")
 _DIVIDEND_COLUMNS = ("cash_dividend", "dividend_per_share", "div_vnd", "dividend")
 _WEEK_TOL = 1e-9
+# Assumption: a forced delisting exit recovers only half of the last close;
+# there is no liquid market after delisting, so the rest is a real loss.
+DELISTING_HAIRCUT = 0.5
 
 
 @dataclass(frozen=True)
@@ -203,6 +210,73 @@ def _metrics(nav: pd.Series, trades: pd.DataFrame, initial_cash: float) -> tuple
     return cagr, sharpe, mdd, turnover
 
 
+def _window_bars(
+    market, tickers: Sequence[str], start: date, day: date
+) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+    """(today's bars, previous bars) for `tickers` from one PIT market call."""
+    if not tickers:
+        return {}, {}
+    frame = market.bars(list(tickers), start, day)
+    if frame is None or len(frame) == 0:
+        return {}, {}
+    today: dict[str, dict[str, Any]] = {}
+    previous: dict[str, dict[str, Any]] = {}
+    # Market.bars is sorted by (date, ticker), so the last row < day per
+    # ticker is its previous bar from today's PIT view.
+    for _, row in frame.iterrows():
+        ticker = str(row["ticker"])
+        row_date = _as_date(row["date"])
+        if row_date == day:
+            today[ticker] = row.to_dict()
+        elif row_date < day:
+            previous[ticker] = row.to_dict()
+    return today, previous
+
+
+def _event_factors(
+    tickers: Sequence[str], bars_today: dict[str, dict[str, Any]],
+    prev_rows: dict[str, dict[str, Any]], last_bar_date: dict[str, date], day: date,
+) -> tuple[dict[str, float], dict[str, float]]:
+    """PIT event factor f = adj(previous bar) / adj(today's bar) per ticker,
+    plus the previous bar's close for dividend and band-reference math."""
+    factors: dict[str, float] = {}
+    prev_closes: dict[str, float] = {}
+    for ticker in tickers:
+        if ticker not in bars_today:
+            continue
+        adj_today = bars_today[ticker].get("adj_factor")
+        if adj_today is None or pd.isna(adj_today):
+            continue
+        try:
+            adj_today = float(adj_today)
+        except (TypeError, ValueError):
+            continue
+        if adj_today <= 0:
+            continue
+        prev_date = last_bar_date.get(ticker)
+        if prev_date is None or prev_date >= day:
+            continue
+        prow = prev_rows.get(ticker)
+        if prow is None or _as_date(prow.get("date")) != prev_date:
+            continue
+        adj_prev = prow.get("adj_factor")
+        if adj_prev is None or pd.isna(adj_prev):
+            continue
+        try:
+            adj_prev = float(adj_prev)
+        except (TypeError, ValueError):
+            continue
+        if adj_prev <= 0:
+            continue
+        factor = adj_prev / adj_today
+        if factor > 0:
+            factors[ticker] = factor
+        close_prev = prow.get("close")
+        if close_prev is not None and pd.notna(close_prev) and float(close_prev) > 0:
+            prev_closes[ticker] = float(close_prev)
+    return factors, prev_closes
+
+
 def simulate(
     strategy,
     params: Mapping[str, Any],
@@ -238,7 +312,7 @@ def simulate(
 
     cash = float(initial_cash)
     positions: dict[str, int] = {}
-    last_adj: dict[str, float] = {}
+    last_bar_date: dict[str, date] = {}
     last_close: dict[str, float] = {}
     pending: dict[date, list[dict[str, Any]]] = {}
     trade_rows: list[dict[str, Any]] = []
@@ -248,26 +322,101 @@ def simulate(
     for idx, day in enumerate(calendar):
         market_today = market_factory(store.as_of(_ict_close(day)))
         orders_today = pending.pop(day, [])
-        tickers_today = sorted({*positions, *(o["ticker"] for o in orders_today)})
-        bars_today = _bars_by_ticker(market_today, tickers_today, day)
+        pending_tickers = {o["ticker"] for orders in pending.values() for o in orders}
+        tickers_today = sorted(
+            {*positions, *(o["ticker"] for o in orders_today), *pending_tickers}
+        )
+        prev_dates = [
+            last_bar_date[ticker]
+            for ticker in tickers_today
+            if last_bar_date.get(ticker) is not None and last_bar_date[ticker] < day
+        ]
+        window_start = min(prev_dates) if prev_dates else day
+        bars_today, prev_rows = _window_bars(market_today, tickers_today, window_start, day)
         for ticker, row in bars_today.items():
             if row.get("close") is not None and float(row["close"]) > 0:
                 last_close[ticker] = float(row["close"])
 
-        # Split-like adj_factor jumps scale shares held before today's fills.
+        factors, prev_closes = _event_factors(
+            tickers_today, bars_today, prev_rows, last_bar_date, day
+        )
+        for ticker in bars_today:
+            last_bar_date[ticker] = day
+
+        # Corporate actions: split-like steps rescale shares held before
+        # today's fills; small steps are taxed cash dividends.
+        event_dividend_cash = 0.0
         for ticker in list(positions):
-            if positions[ticker] == 0 or ticker not in bars_today:
+            shares = positions.get(ticker, 0)
+            if shares <= 0:
                 continue
-            adj = bars_today[ticker].get("adj_factor")
-            if adj is None or pd.isna(adj):
+            factor = factors.get(ticker)
+            if factor is None:
                 continue
-            adj = float(adj)
-            if adj <= 0:
+            if factor < 0.90 or factor > 1.0:
+                positions[ticker] = int(round(shares / factor))
+                if positions[ticker] <= 0:
+                    positions.pop(ticker, None)
+            elif 0.90 <= factor < 1.0:
+                prev_close = prev_closes.get(ticker)
+                if prev_close:
+                    # Assumption: every 0.90 <= f < 1 step is a cash dividend;
+                    # the source does not separate cash from stock dividends.
+                    event_dividend_cash += net_cash_dividend(
+                        shares * prev_close * (1.0 - factor), cost_model
+                    )
+
+        for ticker, factor in factors.items():
+            if not (factor < 0.90 or factor > 1.0):
                 continue
-            prev = last_adj.get(ticker)
-            if prev is not None and prev > 0 and abs(adj / prev - 1.0) > 1e-12:
-                positions[ticker] = int(round(positions[ticker] * adj / prev))
-            last_adj[ticker] = adj
+            for order in orders_today:
+                if order["ticker"] == ticker:
+                    order["shares"] = round_lot(order["shares"] / factor)
+            for orders in pending.values():
+                for order in orders:
+                    if order["ticker"] == ticker:
+                        order["shares"] = round_lot(order["shares"] / factor)
+
+        # Delistings: close held names at last close less the haircut and
+        # drop any orders for the delisted ticker.
+        delisted: set[str] = set()
+        delisted_fn = getattr(market_today, "delisted", None)
+        if callable(delisted_fn):
+            delisted = {str(t).upper() for t in delisted_fn(day)}
+        if delisted:
+            orders_today = [o for o in orders_today if o["ticker"] not in delisted]
+            for fill_day in list(pending):
+                kept = [o for o in pending[fill_day] if o["ticker"] not in delisted]
+                if kept:
+                    pending[fill_day] = kept
+                else:
+                    pending.pop(fill_day, None)
+            for ticker in sorted(delisted):
+                shares = positions.pop(ticker, 0)
+                if shares <= 0:
+                    continue
+                last = last_close.get(ticker)
+                if last is None or last <= 0:
+                    continue
+                # Assumption: the delisting exit recovers (1 - DELISTING_HAIRCUT)
+                # of the last close; the haircut is booked as the trade cost.
+                haircut = shares * last * DELISTING_HAIRCUT
+                exec_price = last * (1.0 - DELISTING_HAIRCUT)
+                cash += shares * last - haircut
+                trade_rows.append(
+                    {
+                        "date": day,
+                        "signal_date": day,
+                        "ticker": ticker,
+                        "side": "sell",
+                        "shares": shares,
+                        "price": last,
+                        "exec_price": exec_price,
+                        "notional": shares * exec_price,
+                        "cost": haircut,
+                    }
+                )
+
         dividend_basis = dict(positions)
 
         # Fills: sells before buys, tickers alphabetical for determinism.
@@ -281,8 +430,11 @@ def simulate(
             close = float(bar["close"])
             if close <= 0:
                 continue
-            ref = _prev_close(market_today, ticker, calendar, idx)
+            ref = prev_closes.get(ticker)
+            if ref is None:
+                ref = _prev_close(market_today, ticker, calendar, idx)
             if ref is not None:
+                ref = ref * factors.get(ticker, 1.0)
                 locked = is_locked_limit(
                     float(bar.get("open", close)), float(bar.get("high", close)),
                     float(bar.get("low", close)), close, ref,
@@ -334,6 +486,7 @@ def simulate(
             )
 
         # Cash dividends on shares held into today (pre-fill basis).
+        cash += event_dividend_cash
         for ticker, shares in dividend_basis.items():
             if shares <= 0 or ticker not in bars_today:
                 continue
@@ -359,9 +512,10 @@ def simulate(
             weights = _validate_weights(
                 strategy.target_weights(market_at_t, day, params)
             )
-            signal_bars = _bars_by_ticker(
-                market_at_t, sorted({*positions, *weights}), day
-            )
+            signal_tickers = sorted({*positions, *weights})
+            signal_bars = _bars_by_ticker(market_at_t, signal_tickers, day)
+            for ticker in signal_bars:
+                last_bar_date[ticker] = day
             fill_day = settlement_date(day, calendar)
             if fill_day is None or fill_day > end:
                 continue

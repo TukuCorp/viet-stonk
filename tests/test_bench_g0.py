@@ -647,3 +647,24 @@ def test_blend_mixed_daily_and_weekly_no_double_counting():
     assert len(b) == 5
     # Equal-weight blend of two funds that each gained +4.0% must be ~1.04 (not inflated ~1.055).
     assert abs(float(b.iloc[-1]) - 1.04) < 0.002
+
+
+def test_blend_ignores_reverting_nav_misprint():
+    # Real case: DCDS printed 41030.9, 51858.3, 52429.6, 40870.3 around 2020-01-04.
+    dates = [date(2020, 1, 2) + timedelta(days=i) for i in range(5)]
+    levels = [41030.9, 51858.3, 52429.6, 40870.3, 40467.6]
+    rets = {
+        "VEOF": [0, 0.0, 0.0, 0.0, 0.0],
+        "DCDS": [0] + [b / a - 1 for a, b in zip(levels, levels[1:], strict=False)],
+        "VESAF": [0, 0.0, 0.0, 0.0, 0.0],
+    }
+    nav = bench.blend(_blend_market(dates, rets), dates[0], dates[-1], include_dcde=False)
+    assert nav.pct_change().abs().max() < 0.01
+    assert nav.iloc[-1] == pytest.approx(1.0 + (40467.6 / 41030.9 - 1.0) / 3, abs=2e-4)
+
+
+def test_blend_keeps_real_crash_that_does_not_revert():
+    dates = [date(2020, 3, 2) + timedelta(days=i) for i in range(6)]
+    rets = {"VEOF": [0, -0.2, 0.0, 0.01, 0.0, 0.0], "DCDS": [0, 0, 0, 0, 0, 0], "VESAF": [0, 0, 0, 0, 0, 0]}
+    nav = bench.blend(_blend_market(dates, rets), dates[0], dates[-1], include_dcde=False)
+    assert nav.iloc[1] == pytest.approx(1.0 - 0.2 / 3)

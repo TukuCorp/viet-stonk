@@ -214,7 +214,7 @@ Brief: `vnstrat-brief-strat-regime.md`. Output: `vnstrat-strat-regime.md`. Scrat
 - **Next step:** Backfill `adj_factors` for all 50+ tickers before re-testing top candidates and running G0.
 
 
-## 2026-12-24 — Agentic hill-climb to beat market and funds (PLAN, awaiting owner go-ahead)
+## 2026-12-24 — Agentic hill-climb to beat market and funds (approved "Proceed all"; PAUSED 2026-12-24 to save quota)
 
 **Goal:** an agent loop that proposes, tests and keeps or rejects strategy changes until one beats E1VFVN30, VNINDEX and the fund blend net of VN frictions, on data that would really have been available at the time.
 **Why now:** the 2026-12-13 leads cannot be trusted. Climbing on the current store would optimise three faults.
@@ -237,21 +237,61 @@ Fixing only (2), as `vnstrat-report.md` section 4 advises, would push most strat
 
 ### Plan
 - [ ] **Phase 1 — honest base** (red tests first)
-  - [ ] Engine: apply ex-date events to held shares and pending orders; reference price for band locks adjusted on ex-date
-  - [ ] `vndirect` parser: emit `adj_factors` from `adClose/close` steps
-  - [ ] Universe: every HOSE/HNX name that ever ranked near the monthly top 100, delisted included (302 found so far); `delistings` filled; explicit exit rule for a held name that stops trading
-  - [ ] Benchmarks: repair E1VFVN30 2017 gap and DCDS/DCDE Jan 2020 spike
-  - [ ] Idle cash: deposit-rate accrual as an explicit, sourced setting (default off until sourced)
-  - [ ] Trial speed: C2 took about 380 s; get it under 30 s with an identical NAV
-- [ ] **Phase 2 — re-baseline** C1-C3 and the four 12-13 leads through `trials.run()`. **Owner checkpoint.**
+  - [x] Engine: apply ex-date events to held shares and pending orders; reference price for band locks adjusted on ex-date
+  - [x] `vndirect` parser: emit `adj_factors` from `adClose/close` steps
+  - [x] Universe: every HOSE/HNX name that ever ranked near the monthly top 100, delisted included (302 found so far); `delistings` filled; explicit exit rule for a held name that stops trading
+  - [x] Benchmarks: repair E1VFVN30 2017 gap and DCDS/DCDE Jan 2020 spike
+  - [ ] (left off, no source yet) Idle cash: deposit-rate accrual as an explicit, sourced setting (default off until sourced)
+  - [ ] (missed: 89-244 s per 9-year run) Trial speed: C2 took about 380 s; get it under 30 s with an identical NAV
+- [ ] (6 of 7 done; `regime_tier_mom126` left) **Phase 2 — re-baseline** C1-C3 and the four 12-13 leads through `trials.run()`. **Owner checkpoint.**
 - [ ] **Phase 3 — frozen judge** the proposer cannot edit (hash-checked)
-  - [ ] Climb on 2016-2021; confirm on 2022-2024, at most 3 looks. Earlier lanes already saw 2022-2024, so this is a weak check and is reported as such
-  - [ ] Score: excess return over the best of ETF and fund blend, averaged across years, less drawdown and turnover penalties
-  - [ ] Must also beat 95% of same-turnover random portfolios, survive neighbouring parameters, and pass DSR on the full trial count
+  - [x] (0 looks used) Climb on 2016-2021; confirm on 2022-2024, at most 3 looks. Earlier lanes already saw 2022-2024, so this is a weak check and is reported as such
+  - [x] Score: excess return over the best of ETF and fund blend, averaged across years, less drawdown and turnover penalties
+  - [ ] (random percentile and neighbours exist in `vnq.climb` but the loop does not call them; DSR not wired) Must also beat 95% of same-turnover random portfolios, survive neighbouring parameters, and pass DSR on the full trial count
 - [ ] **Phase 4 — agent loop:** hypothesis -> one code change -> judge -> keep or revert -> post-mortem feeds the next idea
-  - [ ] Pilot 3 iterations, then at most 60 per run; stop after 15 with no gain
-  - [ ] Control arm: same budget with random proposals, to show whether the agent adds anything
+  - [ ] (agent pilot 1 of 3 judged, stopped by the pause) Pilot 3 iterations, then at most 60 per run; stop after 15 with no gain
+  - [ ] (random pilot 3 of 3 done) Control arm: same budget with random proposals, to show whether the agent adds anything
 - [ ] **Phase 5 — proof:** freeze one champion, one pre-registered 2025-26 run, then forward paper trading against the ETF and funds. Forward results decide, because the models may already know VN market history.
 
 **Builder:** OpenCode `opencode-go/deepseek-v4.1-flash`; Claude writes the red tests, reviews and verifies.
 **Checks:** `python -m pytest -q`, `lint-imports`, `ruff check src tests`; buy-and-hold through a real split keeps NAV continuous; rebuilt universe reproduces the 6.0% figure above.
+
+### Status at pause (2026-12-24)
+Nothing is proven yet. No 2025-26 strategy run was made and no confirm look was spent.
+
+**Clean store** `data/honest/` (gitignored, this machine only): 951 tickers through 2024, delisted names included. Equal weight in the real top 50 gives 5.45% a year; E1VFVN30 gives 10.72% on complete VNDirect prices.
+
+**Re-baseline, 2016-2024, ssi costs, clean store**
+
+| Strategy | Before | Clean data | Drawdown |
+|---|---:|---:|---:|
+| c1_etf_trend | 8.14% | 5.04% | -37.1% |
+| c2_mom_lowvol | 4.79% | 8.74% | -53.7% |
+| c3_quality_value | 5.20% | 9.34% | -54.6% |
+| combo_compmom_tier | 11.01% | 5.54% | -49.7% |
+| rev_midmom126_buf | 14.30% | 0.82% | -63.8% |
+| qual_bab | 10.5-14.7% | -9.33% | -81.2% |
+
+None beats the ETF. `qual_bab` loses on names the 2026 list left out (ROS, HKB, TTF, CDO, HID, DST), so do not rely on `vnstrat-report.md`.
+
+**Pilot, climb window 2016-2021** (hurdle: fund blend, 20.9% a year)
+
+| Candidate | Score | CAGR | Drawdown |
+|---|---:|---:|---:|
+| Seed | -0.027 | 20.0% | -44.2% |
+| Agent #1: inverse-volatility weights | +0.010 | 22.1% | -39.4% |
+| Random #2 (best of 3) | +0.007 | 22.6% | -41.8% |
+
+Too few tries to say the agent beats random changes. Both are in-sample.
+
+**Also found**
+- The 2026-12-06 G0 verdict on C2 is void: 25 of its 50 names had almost no bars for Feb 2025 to Oct 2026 (3000-row cap in the old backfill).
+- The CafeF E1VFVN30 series has long gaps in 2017-2018 and some fake dates. `data/honest` uses VNDirect.
+- DSR must also count the 24 exact runs and 538 screens from the 2026-12-13 lanes.
+- The first three agent tries were lost to a Windows temp-folder crash in `scripts/climb.py`; fixed, and their rows were dropped from the ledger.
+
+### Resume here
+1. If `data/honest` is missing: `python scripts/backfill_universe.py --root data/honest --codes <json list>` (about 90 minutes), then `python scripts/finish_honest_store.py`.
+2. Re-run `regime_tier_mom126`: it is `regime_gate_mom` with the parameters in `_vnstrat/strat-regime/make_report.py:124`; `scripts/rebaseline.py` looks it up by the wrong name.
+3. Wire the random percentile, neighbour and DSR gates into `scripts/climb.py`.
+4. `python scripts/climb.py agent --iterations 2` finishes the pilot; then up to 60 per arm. Both arms continue from `climb/<arm>/ledger.jsonl`. Do not edit `src/vnq` during a run.
