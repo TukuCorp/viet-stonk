@@ -14,7 +14,7 @@ import pandas as pd
 from vnq.market._internal.precedence import normalize_exchange
 
 INDEX_TICKERS = {"VNINDEX"}
-_UNIVERSE_EXCHANGES = {"HOSE", "HNX"}
+UNIVERSE_EXCHANGES = {"HOSE", "HNX"}
 
 
 def _to_dates(values) -> list[date]:
@@ -47,7 +47,7 @@ def rank_universe(
         return []
     if "exchange" in df.columns:
         exchanges = df["exchange"].map(normalize_exchange)
-        df = df[exchanges.isin(_UNIVERSE_EXCHANGES)]
+        df = df[exchanges.isin(UNIVERSE_EXCHANGES)]
     df = df[~df["ticker"].astype(str).str.upper().isin(INDEX_TICKERS)]
     if len(df) == 0:
         return []

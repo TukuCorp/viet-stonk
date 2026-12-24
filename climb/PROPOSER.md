@@ -2,7 +2,7 @@
 
 You improve one Python trading strategy for Vietnamese stocks. Write exactly one file, `candidate.py`, in the current folder. Work only in this folder. A separate judge scores it; you cannot run it.
 
-**Score** = average yearly log return above the hurdle (the better of the VN30 ETF and a blend of active funds), minus 0.5 x any drawdown deeper than the hurdle's, minus 0.005 per unit of yearly turnover above 4. Costs of about 0.4% per round trip plus slippage are already charged. A change is kept only if the score rises by at least 0.005.
+**Score** = average yearly log return above the hurdle (the better of the VN30 ETF and a blend of active funds), minus 0.5 x any drawdown deeper than the hurdle's, minus 0.005 per unit of yearly turnover above 4. Costs of about 0.4% per round trip plus slippage are already charged. A change is kept only if the score rises by at least 0.005 and the strategy beats 95% of random portfolios of the same size and turnover. At the end the champion must also keep beating the hurdle when each setting moves by about 20%, and its Sharpe must stand out against every trial made so far.
 
 ## Rules
 - Define `class Candidate` with `rebalance` ("W" or "M"), `DEFAULTS` (dict of all numeric settings) and `target_weights(self, market, on, params) -> pd.Series`: index = tickers, values >= 0, sum <= 1. The rest is cash and earns nothing. Long only. Orders fill at the close two sessions later.

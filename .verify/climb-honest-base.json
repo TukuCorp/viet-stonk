@@ -35,7 +35,13 @@
       "id": "trials-append-only",
       "claim": "trials.tsv was only appended to, with no 2025+ rows",
       "run": "bash .verify/checks/trials_append_only.sh",
-      "expect_output": "added_rows=1[0-9]"
+      "expect_output": "added_rows=\\d+"
+    },
+    {
+      "id": "masterplan-private",
+      "claim": "the public masterplan files contain no email address and show the vision as an unapproved draft",
+      "run": "python -X utf8 .verify/checks/masterplan_public.py",
+      "expect_output": "^emails=0 draft=True$"
     }
   ]
 }

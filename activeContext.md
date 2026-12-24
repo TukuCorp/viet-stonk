@@ -106,7 +106,7 @@ Live-probe notes (2026-12-06): Fmarket monthly windows return single shifted row
 
 Brief: `vnq-brief-backfill-g0.md`. Output: `vnq-backfill-g0.md`. Owner-authorized (DEC-007) one-shot OOS on default C1/C2 only — each candidate's OOS run exactly once via `vnq g0`, no tuning/re-runs. `trials.tsv` append-only.
 
-- [ ] Probe live endpoints (fmarket wide vs monthly, vietstock wide range, cafef) — **done**: fmarket monthly = 1 shifted row; wide truncated at 2025-10-31 for to=2026-12-06 but to=2027-06-30 reaches 2026-12-04 (union of wide windows); vietstock PageSize=3000 returns full 2016–2026 in 1 req/ticker (2726 rows VNM), E1VFVN30 null on vietstock demo → cafef monthly; cafef PageSize cap 30 → monthly slices.
+- [x] Probe live endpoints (fmarket wide vs monthly, vietstock wide range, cafef) — **done**: fmarket monthly = 1 shifted row; wide truncated at 2025-10-31 for to=2026-12-06 but to=2027-06-30 reaches 2026-12-04 (union of wide windows); vietstock PageSize=3000 returns full 2016–2026 in 1 req/ticker (2726 rows VNM), E1VFVN30 null on vietstock demo → cafef monthly; cafef PageSize cap 30 → monthly slices.
 - [x] Write `scripts/backfill_2016_2026.py` (297 lines, ruff-clean, `Store`+`sources`+`archive`, no direct `duckdb`) and run it: P0 archive (35d, CLI-equivalent) + wide-window fmarket union (5 funds) + vietstock whitelist (BVH/SSI/VCB/VIC/VNM only) + vndirect `code:` wide for all 50 + E1VFVN30/VNINDEX + delisted (ROS/BCG/TCD/AMD) into `data/`; spot-checks logged (`data/backfill_spotcheck.json`): bars 161,075 rows/56 tickers to 2026-12-04, adj 68 rows/5 tickers, fund NAVs full to 2026-12-03, news 61. Pure optimizations applied (DuckDB conn/DESCRIBE cache, Market memoization, engine Market reuse): reads 82ms→28ms, suite 73s→15s, 154 passed / 8 contracts kept.
 - [x] P3 IS trials 2016–2024 via `vnq trial`: C1 `{}` × (ssi, tcbs, retail); C2 `{"top_n":50,"n_hold":20}` × (ssi, tcbs, retail). C2 ssi timed at 378s after optimization. Results in `vnq-backfill-g0.md` §3.
 - [x] `OOS_END=2026-12-04`; `vnq g0` ONCE each for C1/C2 (ssi, seed 0, random-n 1000) → `reports/g0-c1.md`, `reports/g0-c2.md`. **Both FAIL (exit 1)**, 6/9 criteria each; DSR 0.198/0.129, PBO 0 (proxy). No re-runs.
@@ -242,15 +242,15 @@ Fixing only (2), as `vnstrat-report.md` section 4 advises, would push most strat
   - [x] Universe: every HOSE/HNX name that ever ranked near the monthly top 100, delisted included (302 found so far); `delistings` filled; explicit exit rule for a held name that stops trading
   - [x] Benchmarks: repair E1VFVN30 2017 gap and DCDS/DCDE Jan 2020 spike
   - [ ] (left off, no source yet) Idle cash: deposit-rate accrual as an explicit, sourced setting (default off until sourced)
-  - [ ] (missed: 89-244 s per 9-year run) Trial speed: C2 took about 380 s; get it under 30 s with an identical NAV
-- [ ] (6 of 7 done; `regime_tier_mom126` left) **Phase 2 — re-baseline** C1-C3 and the four 12-13 leads through `trials.run()`. **Owner checkpoint.**
-- [ ] **Phase 3 — frozen judge** the proposer cannot edit (hash-checked)
+  - [x] (30 s for a 9-year run, logged metrics identical to every digit) Trial speed: C2 took about 380 s; get it under 30 s with an identical NAV
+- [x] (7 of 7; none beats the ETF) **Phase 2 — re-baseline** C1-C3 and the four 12-13 leads through `trials.run()`. **Owner checkpoint.**
+- [x] **Phase 3 — frozen judge** the proposer cannot edit (hash-checked)
   - [x] (0 looks used) Climb on 2016-2021; confirm on 2022-2024, at most 3 looks. Earlier lanes already saw 2022-2024, so this is a weak check and is reported as such
   - [x] Score: excess return over the best of ETF and fund blend, averaged across years, less drawdown and turnover penalties
-  - [ ] (random percentile and neighbours exist in `vnq.climb` but the loop does not call them; DSR not wired) Must also beat 95% of same-turnover random portfolios, survive neighbouring parameters, and pass DSR on the full trial count
-- [ ] **Phase 4 — agent loop:** hypothesis -> one code change -> judge -> keep or revert -> post-mortem feeds the next idea
-  - [ ] (agent pilot 1 of 3 judged, stopped by the pause) Pilot 3 iterations, then at most 60 per run; stop after 15 with no gain
-  - [ ] (random pilot 3 of 3 done) Control arm: same budget with random proposals, to show whether the agent adds anything
+  - [x] (random check runs on every would-be champion; `climb.py <arm> --gate` runs all three) Must also beat 95% of same-turnover random portfolios, survive neighbouring parameters, and pass DSR on the full trial count
+- [x] (finished; nothing proven) **Phase 4 — agent loop:** hypothesis -> one code change -> judge -> keep or revert -> post-mortem feeds the next idea
+  - [x] (stopped at try 52: 15 with no gain) Pilot 3 iterations, then at most 60 per run; stop after 15 with no gain
+  - [x] (stopped at try 22: 15 with no gain; it can only move the seed's numbers, not add signals) Control arm: same budget with random proposals, to show whether the agent adds anything
 - [ ] **Phase 5 — proof:** freeze one champion, one pre-registered 2025-26 run, then forward paper trading against the ETF and funds. Forward results decide, because the models may already know VN market history.
 
 **Builder:** OpenCode `opencode-go/deepseek-v4.1-flash`; Claude writes the red tests, reviews and verifies.
@@ -269,6 +269,7 @@ Nothing is proven yet. No 2025-26 strategy run was made and no confirm look was 
 | c2_mom_lowvol | 4.79% | 8.74% | -53.7% |
 | c3_quality_value | 5.20% | 9.34% | -54.6% |
 | combo_compmom_tier | 11.01% | 5.54% | -49.7% |
+| regime_tier_mom126 | 11.44% | 3.14% | -52.0% |
 | rev_midmom126_buf | 14.30% | 0.82% | -63.8% |
 | qual_bab | 10.5-14.7% | -9.33% | -81.2% |
 
@@ -290,8 +291,46 @@ Too few tries to say the agent beats random changes. Both are in-sample.
 - DSR must also count the 24 exact runs and 538 screens from the 2026-12-13 lanes.
 - The first three agent tries were lost to a Windows temp-folder crash in `scripts/climb.py`; fixed, and their rows were dropped from the ledger.
 
+### Resumed 2026-12-24
+**Gates, thresholds fixed before the full run:** beat 95% of random portfolios, deflated Sharpe at least 0.95 counting 562 trials the log never saw, and 75% of neighbouring settings still above the hurdle. With about 600 trials over six years, the deflated Sharpe gate needs a yearly Sharpe near 2.
+
+| Pilot champion | Beats random | Deflated Sharpe | Verdict |
+|---|---:|---:|---|
+| Agent #1 | 93.3% | 0.43 | fail |
+| Random #2 | 92.6% | 0.35 | fail |
+
+Agent #2 (breadth gate, +0.003) and #3 (market-residual momentum, -0.011) were reverted.
+
+### Result of the full climb (2026-12-24)
+**No strategy is proven.** Both champions fail the deflated Sharpe gate, so neither got a confirm look (0 of 3 used) and Phase 5 has not started. All figures are in-sample, 2016-2021, ssi costs.
+
+| | Agent #37 | Random #7 | Fund blend | Gate |
+|---|---:|---:|---:|---:|
+| Tries | 52 | 22 | | |
+| Score | +0.120 | +0.061 | 0 | > 0 |
+| CAGR | 36.3% | 28.5% | 20.9% | |
+| Drawdown | -32.5% | -32.7% | -40.4% | |
+| Sharpe | 1.80 | 1.45 | | |
+| Beats random portfolios | 100% | 96.5% | | 95% |
+| Deflated Sharpe | **0.86** | **0.63** | | 0.95 |
+| Neighbouring settings | not run | not run | | 75% |
+
+- Agent #37: fresh 52-week highs, rising traded value, cost-basis overhang, low volatility, inverse-volatility sizing, softer index-trend gate; 13 settings. Above the fund blend in each of the six years.
+- After 22 tries each, the kept score was +0.089 for the agent and +0.061 for random. One run per arm, so this is a hint, not proof.
+- More tries raise the trial count and so the Sharpe a champion needs. The models may also remember this market's history.
+
 ### Resume here
-1. If `data/honest` is missing: `python scripts/backfill_universe.py --root data/honest --codes <json list>` (about 90 minutes), then `python scripts/finish_honest_store.py`.
-2. Re-run `regime_tier_mom126`: it is `regime_gate_mom` with the parameters in `_vnstrat/strat-regime/make_report.py:124`; `scripts/rebaseline.py` looks it up by the wrong name.
-3. Wire the random percentile, neighbour and DSR gates into `scripts/climb.py`.
-4. `python scripts/climb.py agent --iterations 2` finishes the pilot; then up to 60 per arm. Both arms continue from `climb/<arm>/ledger.jsonl`. Do not edit `src/vnq` during a run.
+1. Owner decided 2026-12-24: paper trade agent #37, frozen and labelled unproven. Not started. First move paper trading to `data/honest` and let it load a champion by file hash. Do not loosen a gate or spend a confirm look on a failed champion.
+2. If `data/honest` is missing: `python scripts/backfill_universe.py --root data/honest --codes <json list>` (about 90 minutes), then `python scripts/finish_honest_store.py`.
+
+## 2026-12-24 Masterplan
+- [x] Owner answered seven direction questions; they are on the page
+- [x] `reports/masterplan.html` and `reports/masterplan.state.json` rendered and checked on phone and desktop sizes
+- [ ] Owner approves the vision text (shown as a draft until then)
+
+**Direction:** a trusted yes or no for the owner's own money. Paper trade agent #37 for 12 months. Behind the ETF after costs: stop and hold the ETF. Ahead: a review for small real money. Search again only with new kinds of data. Publish paper results, never current holdings.
+
+**Found while writing it**
+- All three weekly archive runs ended in a source error, and the script then skips the Drive upload. Only a smoke-test zip was ever uploaded.
+- `vnq live submit --live` does not call the G2 readiness check; the arm switch, approvals and risk caps still apply.
+- The climb guard lets `pd.io.common.os` through, so it is not a sandbox.

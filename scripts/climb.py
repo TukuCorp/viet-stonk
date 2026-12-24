@@ -4,7 +4,10 @@ Two arms share the judge, the acceptance rule and the budget:
   agent   an OpenCode model writes a new candidate.py from the champion and history
   random  the seed's numbers are mutated at random (shows whether the agent adds anything)
 
-State lives in climb/<arm>/: ledger.jsonl, champion.py, champion.json.
+A better score only counts if it also beats 95% of random portfolios. `--gate` puts
+the current champion through every proof (random, deflated Sharpe, neighbours) and stops.
+
+State lives in climb/<arm>/: ledger.jsonl, champion.py, gate.json.
 """
 
 import argparse
@@ -83,6 +86,7 @@ def main() -> int:
     parser.add_argument("--root", default="data/honest")
     parser.add_argument("--model", default="opencode-go/deepseek-v4.1-flash")
     parser.add_argument("--timeout", type=int, default=600)
+    parser.add_argument("--gate", action="store_true", help="prove the champion instead of climbing")
     args = parser.parse_args()
 
     state = HERE / args.arm
@@ -100,6 +104,13 @@ def main() -> int:
             fh.write(json.dumps(row) + "\n")
         s = score or {}
         print(f"{args.arm} #{i} {result} score={s.get('score')} cagr={s.get('cagr')} mdd={s.get('mdd')} {idea[:110]} {error[:160]}", flush=True)
+
+    if args.gate:
+        kept = [r for r in rows if r["result"] == "kept"][-1]
+        verdict = judge.gate((state / "champion.py").read_text("utf-8"), kept.get("params"))
+        (state / "gate.json").write_text(json.dumps({"i": kept["i"], **verdict}, indent=1), encoding="utf-8")
+        print(json.dumps(verdict, indent=1))
+        return 0 if verdict["passed"] else 1
 
     if not rows:
         score, _ = judge.run(seed)
@@ -124,7 +135,9 @@ def main() -> int:
                 params = propose_random(base, np.random.default_rng([7, i]))
             if climb.judge_fingerprint() != fingerprint:
                 raise SystemExit("the judge changed during the run: stopping")
-            score, _ = judge.run(source, params)
+            score, result = judge.run(source, params)
+            better = score.score >= kept["score"]["score"] + climb.MIN_GAIN
+            beats = judge.random_percentile(result) if better else None
         except SystemExit:
             raise
         except Exception as exc:  # a bad candidate is a result, not a crash
@@ -132,11 +145,13 @@ def main() -> int:
             continue
         finally:
             (state / "candidates" / f"{i:03d}.py").write_text(source, encoding="utf-8")
-        better = score.score >= kept["score"]["score"] + climb.MIN_GAIN
+        note = ""
+        if better and beats < climb.MIN_RANDOM_PCT:
+            better, note = False, f"score rose but beats only {beats:.0%} of random portfolios"
         if better:
             (state / "champion.py").write_text(source, encoding="utf-8")
         idea = idea_of(source) if args.arm == "agent" else json.dumps(params)
-        record(i, "kept" if better else "reverted", idea, score.as_dict(), params=params, seconds=time.time() - start)
+        record(i, "kept" if better else "reverted", idea, score.as_dict(), error=note, params=params, seconds=time.time() - start)
     return 0
 
 

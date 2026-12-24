@@ -1,0 +1,1671 @@
+{
+  "schema": "masterplan/state@1",
+  "run_count": 2,
+  "runs": [
+    {
+      "run": 1,
+      "at": "2026-12-24T10:11:24Z",
+      "head_sha": "abc3757"
+    },
+    {
+      "run": 2,
+      "at": "2026-12-24T11:50:01Z",
+      "head_sha": "abc3757"
+    }
+  ],
+  "scan": {
+    "project_name": "viet-stonk",
+    "scanned_at": "2026-12-24T11:50:01Z",
+    "total_files": 1011,
+    "code_files": 402,
+    "git": {
+      "is_git": true,
+      "has_commits": true,
+      "head_sha": "abc3757",
+      "branch": "climb/honest-base",
+      "commit_count": 30,
+      "recent_commits": [
+        {
+          "sha": "abc3757",
+          "date": "2026-12-24",
+          "subject": "feat(vnq): honest data base, frozen judge and strategy hill-climb (paused)"
+        },
+        {
+          "sha": "4179392",
+          "date": "2026-12-24",
+          "subject": "auto backup 2026-12-24_05:02"
+        },
+        {
+          "sha": "90df90b",
+          "date": "2026-12-14",
+          "subject": "auto backup 2026-12-14_05:01"
+        },
+        {
+          "sha": "584039a",
+          "date": "2026-12-12",
+          "subject": "merge(vnq): backtest report, report honesty fixes and README (necro/bt)"
+        },
+        {
+          "sha": "61076c0",
+          "date": "2026-12-12",
+          "subject": "docs: document the vnq package, CLI and backtest report in README"
+        },
+        {
+          "sha": "c504b7d",
+          "date": "2026-12-12",
+          "subject": "docs: record backtest report results in activeContext"
+        },
+        {
+          "sha": "28b34e9",
+          "date": "2026-12-12",
+          "subject": "docs: add in-sample backtest report outputs for 2016-2024"
+        },
+        {
+          "sha": "bbd87ff",
+          "date": "2026-12-12",
+          "subject": "chore(trials): log 2016-2024 in-sample backtest report runs"
+        },
+        {
+          "sha": "7d98431",
+          "date": "2026-12-12",
+          "subject": "fix(vnq): make report risk cadence-neutral and flag short histories"
+        },
+        {
+          "sha": "c1f3b46",
+          "date": "2026-12-11",
+          "subject": "merge(vnq): visual backtest report renderer (necro/bt-viz)"
+        },
+        {
+          "sha": "e158910",
+          "date": "2026-12-11",
+          "subject": "feat(vnq): visual backtest report page (btviz)"
+        },
+        {
+          "sha": "787dd5a",
+          "date": "2026-12-11",
+          "subject": "merge(vnq): backtest report data pipeline (necro/bt-data)"
+        }
+      ],
+      "churn": {
+        "activeContext.md": 9,
+        "pyproject.toml": 4,
+        "trials.tsv": 4,
+        "src/vnq/cli.py": 3,
+        "src/vnq/bench/__init__.py": 2,
+        "src/vnq/market/__init__.py": 2,
+        "src/vnq/sim/_internal/engine.py": 2,
+        "src/vnq/sources/vndirect.py": 2,
+        "src/vnq/store/__init__.py": 2,
+        "src/vnq/store/_internal/duck.py": 2,
+        "tests/test_bench_g0.py": 2,
+        "tests/test_sources_p1.py": 2,
+        "README.md": 2,
+        "src/vnq/report/collect.py": 2,
+        "src/vnq/report/html.py": 2,
+        "src/vnq/agents/c3_quality_value.py": 2,
+        "src/vnq/strategies/__init__.py": 2,
+        ".gitignore": 2,
+        ".verify/checks/trials_append_only.sh": 1,
+        ".verify/climb-honest-base.json": 1,
+        "climb-brief-p1.md": 1,
+        "climb-p1.md": 1,
+        "climb/PROPOSER.md": 1,
+        "climb/agent/candidates/001.py": 1,
+        "climb/agent/champion.py": 1,
+        "climb/agent/ledger.jsonl": 1,
+        "climb/random/candidates/001.py": 1,
+        "climb/random/candidates/002.py": 1,
+        "climb/random/candidates/003.py": 1,
+        "climb/random/champion.py": 1,
+        "climb/random/ledger.jsonl": 1,
+        "climb/seed.py": 1,
+        "scripts/backfill_universe.py": 1,
+        "scripts/climb.py": 1,
+        "scripts/finish_honest_store.py": 1,
+        "scripts/rebaseline.py": 1,
+        "src/vnq/climb/__init__.py": 1,
+        "src/vnq/climb/_guard.py": 1,
+        "src/vnq/market/_internal/panel.py": 1,
+        "tests/golden/vndirect/mwg_2017-05_split.json": 1,
+        "tests/test_climb.py": 1,
+        "tests/test_corporate_actions.py": 1,
+        "_vnstrat/audit_splits.py": 1,
+        "_vnstrat/check_vndirect_raw.py": 1,
+        "_vnstrat/strat-combo/PLAN.md": 1,
+        "_vnstrat/strat-combo/audit.py": 1,
+        "_vnstrat/strat-combo/audit_detail.json": 1,
+        "_vnstrat/strat-combo/audit_summary.tsv": 1,
+        "_vnstrat/strat-combo/final_check.py": 1,
+        "_vnstrat/strat-combo/make_tables.py": 1,
+        "_vnstrat/strat-combo/merge_trials.py": 1,
+        "_vnstrat/strat-combo/nav_combo_compmom_tier_retail.csv": 1,
+        "_vnstrat/strat-combo/nav_combo_compmom_tier_ssi.csv": 1,
+        "_vnstrat/strat-combo/nav_combo_compmom_tier_tcbs.csv": 1,
+        "_vnstrat/strat-combo/nav_combo_coresat_dyn_nosplit_ssi.csv": 1,
+        "_vnstrat/strat-combo/nav_combo_funnel_mom126_nosplit_dd50_ssi.csv": 1,
+        "_vnstrat/strat-combo/probe.py": 1,
+        "_vnstrat/strat-combo/probe.txt": 1,
+        "_vnstrat/strat-combo/probe2.py": 1,
+        "_vnstrat/strat-combo/probe3.py": 1,
+        "_vnstrat/strat-combo/probe4.py": 1,
+        "_vnstrat/strat-combo/run_cost.py": 1,
+        "_vnstrat/strat-combo/screen.py": 1,
+        "_vnstrat/strat-combo/screen_log.txt": 1,
+        "_vnstrat/strat-combo/screen_log2.txt": 1,
+        "_vnstrat/strat-combo/screen_log3.txt": 1,
+        "_vnstrat/strat-combo/screen_results.tsv": 1,
+        "_vnstrat/strat-combo/smoke.py": 1,
+        "_vnstrat/strat-combo/smoke_log.txt": 1,
+        "_vnstrat/strat-combo/strategies.py": 1,
+        "_vnstrat/strat-combo/tables_screen.md.txt": 1,
+        "_vnstrat/strat-combo/trades_combo_compmom_tier_retail.csv": 1,
+        "_vnstrat/strat-combo/trades_combo_compmom_tier_ssi.csv": 1,
+        "_vnstrat/strat-combo/trades_combo_compmom_tier_tcbs.csv": 1,
+        "_vnstrat/strat-combo/trades_combo_coresat_dyn_nosplit_ssi.csv": 1,
+        "_vnstrat/strat-combo/trades_combo_funnel_mom126_nosplit_dd50_ssi.csv": 1,
+        "_vnstrat/strat-combo/trials.tsv": 1,
+        "_vnstrat/strat-combo/trials_compmom.tsv": 1,
+        "_vnstrat/strat-combo/trials_compmom_retail.tsv": 1,
+        "_vnstrat/strat-combo/trials_compmom_tcbs.tsv": 1,
+        "_vnstrat/strat-combo/trials_coresat.tsv": 1,
+        "_vnstrat/strat-combo/trials_funnel.tsv": 1,
+        "_vnstrat/strat-combo/verify.py": 1,
+        "_vnstrat/strat-combo/verify_compmom.json": 1,
+        "_vnstrat/strat-combo/verify_compmom_log.txt": 1,
+        "_vnstrat/strat-combo/verify_compmom_retail_log.txt": 1,
+        "_vnstrat/strat-combo/verify_compmom_tcbs_log.txt": 1,
+        "_vnstrat/strat-combo/verify_coresat.json": 1,
+        "_vnstrat/strat-combo/verify_coresat_log.txt": 1,
+        "_vnstrat/strat-combo/verify_funnel.json": 1,
+        "_vnstrat/strat-combo/verify_funnel_log.txt": 1,
+        "_vnstrat/strat-mom/PLAN.md": 1,
+        "_vnstrat/strat-mom/audit.json": 1,
+        "_vnstrat/strat-mom/make_tables.py": 1,
+        "_vnstrat/strat-mom/probe.py": 1,
+        "_vnstrat/strat-mom/probe2.py": 1,
+        "_vnstrat/strat-mom/probe2.txt": 1,
+        "_vnstrat/strat-mom/probe3.py": 1,
+        "_vnstrat/strat-mom/probe4.py": 1,
+        "_vnstrat/strat-mom/probe5.py": 1,
+        "_vnstrat/strat-mom/probe6.py": 1,
+        "_vnstrat/strat-mom/probe7.py": 1,
+        "_vnstrat/strat-mom/probe8.py": 1,
+        "_vnstrat/strat-mom/screen.py": 1,
+        "_vnstrat/strat-mom/screen_log.txt": 1,
+        "_vnstrat/strat-mom/screen_results.tsv": 1,
+        "_vnstrat/strat-mom/strategies.py": 1,
+        "_vnstrat/strat-mom/trials.tsv": 1,
+        "_vnstrat/strat-mom/verify.py": 1,
+        "_vnstrat/strat-mom/verifyA_log.txt": 1,
+        "_vnstrat/strat-mom/verifyB_log.txt": 1,
+        "_vnstrat/strat-mom/verifyCOST_log.txt": 1,
+        "_vnstrat/strat-mom/verifyC_log.txt": 1,
+        "_vnstrat/strat-mom/verifyNEIGH_log.txt": 1,
+        "_vnstrat/strat-qual/PLAN.md": 1,
+        "_vnstrat/strat-qual/audit.py": 1,
+        "_vnstrat/strat-qual/audit_bab_n8_ssi.txt": 1,
+        "_vnstrat/strat-qual/audit_bab_score2_ssi.txt": 1,
+        "_vnstrat/strat-qual/audit_bab_score_ssi.txt": 1,
+        "_vnstrat/strat-qual/audit_capture_ssi.txt": 1
+      },
+      "fix_counts": {
+        "src/vnq/report/collect.py": 1,
+        "src/vnq/report/html.py": 1,
+        "tests/test_report_honesty.py": 1
+      }
+    },
+    "modules": [
+      {
+        "id": "_vnbeat",
+        "file_count": 83,
+        "loc": 73461,
+        "sample_files": [
+          "_vnbeat/agents/build.py",
+          "_vnbeat/agents/check.py",
+          "_vnbeat/agents/grab.py",
+          "_vnbeat/agents/links.py",
+          "_vnbeat/agents/urls.py"
+        ]
+      },
+      {
+        "id": "_vnlessons",
+        "file_count": 39,
+        "loc": 18707,
+        "sample_files": [
+          "_vnlessons/build_data.py",
+          "_vnlessons/build_lessons.py",
+          "_vnlessons/charts.js",
+          "_vnlessons/check.py",
+          "_vnlessons/credit_fetch.py"
+        ]
+      },
+      {
+        "id": "src/vnq",
+        "file_count": 66,
+        "loc": 11817,
+        "sample_files": [
+          "src/vnq/__init__.py",
+          "src/vnq/agents/__init__.py",
+          "src/vnq/agents/_types.py",
+          "src/vnq/agents/c3_quality_value.py",
+          "src/vnq/agents/c4_ablation.py"
+        ]
+      },
+      {
+        "id": "_vnstrat",
+        "file_count": 56,
+        "loc": 7885,
+        "sample_files": [
+          "_vnstrat/audit_splits.py",
+          "_vnstrat/check_vndirect_raw.py",
+          "_vnstrat/strat-combo/audit.py",
+          "_vnstrat/strat-combo/final_check.py",
+          "_vnstrat/strat-combo/make_tables.py"
+        ]
+      },
+      {
+        "id": "climb",
+        "file_count": 77,
+        "loc": 7880,
+        "sample_files": [
+          "climb/agent/candidates/001.py",
+          "climb/agent/candidates/002.py",
+          "climb/agent/candidates/003.py",
+          "climb/agent/candidates/004.py",
+          "climb/agent/candidates/005.py"
+        ]
+      },
+      {
+        "id": "tests",
+        "file_count": 24,
+        "loc": 5672,
+        "sample_files": [
+          "tests/golden/ssc_filings/list.html",
+          "tests/golden/vinacapital/veof.html",
+          "tests/golden/vinacapital/vesaf.html",
+          "tests/golden/vinacapital/vmeef.html",
+          "tests/test_agents.py"
+        ]
+      },
+      {
+        "id": "_vnalpha",
+        "file_count": 20,
+        "loc": 4898,
+        "sample_files": [
+          "_vnalpha/build_artifact.py",
+          "_vnalpha/catalyst-bench.html",
+          "_vnalpha/check.py",
+          "_vnalpha/check_dates.py",
+          "_vnalpha/check_tables.py"
+        ]
+      },
+      {
+        "id": ".lavish",
+        "file_count": 4,
+        "loc": 2879,
+        "sample_files": [
+          ".lavish/2026-11-27-vietnam-agent-alpha.html",
+          ".lavish/2026-11-28-vietnam-lessons.html",
+          ".lavish/2026-11-29-vietnam-beat-funds-blueprint.html",
+          ".lavish/2026-12-08-vnq-runbook-arch-compare.html"
+        ]
+      },
+      {
+        "id": "scripts",
+        "file_count": 9,
+        "loc": 1228,
+        "sample_files": [
+          "scripts/backfill_2016_2026.py",
+          "scripts/backfill_universe.py",
+          "scripts/climb.py",
+          "scripts/finish_honest_store.py",
+          "scripts/rebaseline.py"
+        ]
+      },
+      {
+        "id": "reports",
+        "file_count": 1,
+        "loc": 575,
+        "sample_files": [
+          "reports/backtest.html"
+        ]
+      },
+      {
+        "id": "_vnopt",
+        "file_count": 12,
+        "loc": 523,
+        "sample_files": [
+          "_vnopt/append_s04_part1.py",
+          "_vnopt/append_s04_part2.py",
+          "_vnopt/build_manifest.py",
+          "_vnopt/build_pilot.py",
+          "_vnopt/build_s01.py"
+        ]
+      },
+      {
+        "id": "_vnact",
+        "file_count": 6,
+        "loc": 459,
+        "sample_files": [
+          "_vnact/calc.py",
+          "_vnact/check_report.py",
+          "_vnact/fetch_verify.py",
+          "_vnact/run_trials.ps1",
+          "_vnact/run_trials.py"
+        ]
+      },
+      {
+        "id": "docs",
+        "file_count": 1,
+        "loc": 345,
+        "sample_files": [
+          "docs/index.html"
+        ]
+      },
+      {
+        "id": "research",
+        "file_count": 1,
+        "loc": 248,
+        "sample_files": [
+          "research/vnq-overview.html"
+        ]
+      },
+      {
+        "id": "transcripts",
+        "file_count": 2,
+        "loc": 91,
+        "sample_files": [
+          "transcripts/clean_srt.py",
+          "transcripts/make_md.py"
+        ]
+      },
+      {
+        "id": ".verify",
+        "file_count": 1,
+        "loc": 6,
+        "sample_files": [
+          ".verify/checks/trials_append_only.sh"
+        ]
+      }
+    ],
+    "edges": [],
+    "hotspots": [
+      {
+        "path": "_vnbeat/funds/cache/c598bd4b573f2313.html",
+        "loc": 57721,
+        "churn": 0,
+        "fixes": 0,
+        "score": 577,
+        "copies": 1,
+        "flagged": true
+      },
+      {
+        "path": "_vnlessons/raw/vne-ssi-2027.html",
+        "loc": 7039,
+        "churn": 0,
+        "fixes": 0,
+        "score": 70,
+        "copies": 1,
+        "flagged": true
+      },
+      {
+        "path": "_vnbeat/funds/cache/52ce1fc19f660c9c.html",
+        "loc": 4168,
+        "churn": 0,
+        "fixes": 0,
+        "score": 41,
+        "copies": 1,
+        "flagged": true
+      },
+      {
+        "path": "_vnalpha/catalyst-bench.html",
+        "loc": 2898,
+        "churn": 0,
+        "fixes": 0,
+        "score": 28,
+        "copies": 1,
+        "flagged": true
+      },
+      {
+        "path": "_vnlessons/raw/vietnambiz-margin.html",
+        "loc": 2396,
+        "churn": 0,
+        "fixes": 0,
+        "score": 23,
+        "copies": 1,
+        "flagged": true
+      },
+      {
+        "path": "_vnbeat/funds/cache/7da07baf3812f33b.html",
+        "loc": 2003,
+        "churn": 0,
+        "fixes": 0,
+        "score": 20,
+        "copies": 1,
+        "flagged": true
+      },
+      {
+        "path": "_vnlessons/raw/bsc-q4-2026.html",
+        "loc": 1985,
+        "churn": 0,
+        "fixes": 0,
+        "score": 19,
+        "copies": 1,
+        "flagged": true
+      },
+      {
+        "path": "_vnlessons/raw/smoney-margin.html",
+        "loc": 1975,
+        "churn": 0,
+        "fixes": 0,
+        "score": 19,
+        "copies": 1,
+        "flagged": true
+      },
+      {
+        "path": "_vnlessons/raw/cafef-2024-scoreboard.html",
+        "loc": 1938,
+        "churn": 0,
+        "fixes": 0,
+        "score": 19,
+        "copies": 1,
+        "flagged": true
+      },
+      {
+        "path": "src/vnq/report/html.py",
+        "loc": 525,
+        "churn": 2,
+        "fixes": 1,
+        "score": 16,
+        "copies": 1,
+        "flagged": true
+      }
+    ],
+    "flagged_hotspots": 33,
+    "active_context": {
+      "exists": true,
+      "open_tasks": [
+        {
+          "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::**phase 1 — honest base** (red tests first)",
+          "label": "**Phase 1 — honest base** (red tests first)",
+          "section": "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)"
+        },
+        {
+          "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::(left off, no source yet) idle cash: deposit-rate accrual as an explicit, sourced setting (default off until sourced)",
+          "label": "(left off, no source yet) Idle cash: deposit-rate accrual as an explicit, sourced setting (default off until sourced)",
+          "section": "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)"
+        },
+        {
+          "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::**phase 5 — proof:** freeze one champion, one pre-registered 2025-26 run, then forward paper trading against the etf and funds. forward results decide, because the models may already know vn market history.",
+          "label": "**Phase 5 — proof:** freeze one champion, one pre-registered 2025-26 run, then forward paper trading against the ETF and funds. Forward results decide, because the models may already know VN market history.",
+          "section": "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)"
+        },
+        {
+          "key": "2026-12-24 masterplan::owner approves the vision text (shown as a draft until then)",
+          "label": "Owner approves the vision text (shown as a draft until then)",
+          "section": "2026-12-24 Masterplan"
+        }
+      ],
+      "done_tasks": [
+        {
+          "key": "2026-12-06 — execute `vnq` phases p0, p1, p2 via `/necro` (`opencode/tinsel-alpha-free`)::**wave 1 — p0 (`vnq-p0`):**",
+          "label": "**Wave 1 — P0 (`vnq-p0`):**",
+          "section": "2026-12-06 — Execute `vnq` Phases P0, P1, P2 via `/necro` (`opencode/tinsel-alpha-free`)"
+        },
+        {
+          "key": "2026-12-06 — execute `vnq` phases p0, p1, p2 via `/necro` (`opencode/tinsel-alpha-free`)::**wave 2 — p1 (`vnq-p1`) & p2 (`vnq-p2`) in parallel:**",
+          "label": "**Wave 2 — P1 (`vnq-p1`) & P2 (`vnq-p2`) in parallel:**",
+          "section": "2026-12-06 — Execute `vnq` Phases P0, P1, P2 via `/necro` (`opencode/tinsel-alpha-free`)"
+        },
+        {
+          "key": "2026-12-06 — execute `vnq` phases p0, p1, p2 via `/necro` (`opencode/tinsel-alpha-free`)::**verification:** run `pytest` and `lint-imports` across the integrated `src/vnq/` package and record results below.",
+          "label": "**Verification:** Run `pytest` and `lint-imports` across the integrated `src/vnq/` package and record results below.",
+          "section": "2026-12-06 — Execute `vnq` Phases P0, P1, P2 via `/necro` (`opencode/tinsel-alpha-free`)"
+        },
+        {
+          "key": "2026-12-06 — `vnq-p0` (wave 1: skeleton, pit store, p0 sources, archive, cli)::`pyproject.toml` (src layout, console script `vnq`), import-linter contracts, `claude.md` (dec-007), `.gitignore` (`data/`, `_vnq_necro/`)",
+          "label": "`pyproject.toml` (src layout, console script `vnq`), import-linter contracts, `CLAUDE.md` (DEC-007), `.gitignore` (`data/`, `_vnq_necro/`)",
+          "section": "2026-12-06 — `vnq-p0` (Wave 1: skeleton, PIT store, P0 sources, archive, CLI)"
+        },
+        {
+          "key": "2026-12-06 — `vnq-p0` (wave 1: skeleton, pit store, p0 sources, archive, cli)::tests first (red): `tests/test_repo_rules.py`, `test_store.py`, `test_sources_p0.py`, `test_archive.py` + golden fixtures; confirm failures",
+          "label": "Tests first (red): `tests/test_repo_rules.py`, `test_store.py`, `test_sources_p0.py`, `test_archive.py` + golden fixtures; confirm failures",
+          "section": "2026-12-06 — `vnq-p0` (Wave 1: skeleton, PIT store, P0 sources, archive, CLI)"
+        },
+        {
+          "key": "2026-12-06 — `vnq-p0` (wave 1: skeleton, pit store, p0 sources, archive, cli)::`src/vnq/store/` (`store`, `view`, `tables`, `rawref`, duckdb only in `_internal/`)",
+          "label": "`src/vnq/store/` (`Store`, `View`, `TABLES`, `RawRef`, DuckDB only in `_internal/`)",
+          "section": "2026-12-06 — `vnq-p0` (Wave 1: skeleton, PIT store, P0 sources, archive, CLI)"
+        },
+        {
+          "key": "2026-12-06 — `vnq-p0` (wave 1: skeleton, pit store, p0 sources, archive, cli)::`src/vnq/sources/` (pure `plan`/`parse`, `_http.py` seam, 5 p0 sources) + golden fixtures",
+          "label": "`src/vnq/sources/` (pure `plan`/`parse`, `_http.py` seam, 5 P0 sources) + golden fixtures",
+          "section": "2026-12-06 — `vnq-p0` (Wave 1: skeleton, PIT store, P0 sources, archive, CLI)"
+        },
+        {
+          "key": "2026-12-06 — `vnq-p0` (wave 1: skeleton, pit store, p0 sources, archive, cli)::`src/vnq/archive.py`, `src/vnq/cli.py`, `scripts/register_p0_task.ps1` (written, not executed)",
+          "label": "`src/vnq/archive.py`, `src/vnq/cli.py`, `scripts/register_p0_task.ps1` (written, not executed)",
+          "section": "2026-12-06 — `vnq-p0` (Wave 1: skeleton, PIT store, P0 sources, archive, CLI)"
+        },
+        {
+          "key": "2026-12-06 — `vnq-p0` (wave 1: skeleton, pit store, p0 sources, archive, cli)::prove import-linter catches a scratch violation, then clean `lint-imports` exits 0",
+          "label": "Prove import-linter catches a scratch violation, then clean `lint-imports` exits 0",
+          "section": "2026-12-06 — `vnq-p0` (Wave 1: skeleton, PIT store, P0 sources, archive, CLI)"
+        },
+        {
+          "key": "2026-12-06 — `vnq-p0` (wave 1: skeleton, pit store, p0 sources, archive, cli)::green `pytest`; write `vnq-p0.md`; last action `hc send t163 ...`",
+          "label": "Green `pytest`; write `vnq-p0.md`; last action `hc send t163 ...`",
+          "section": "2026-12-06 — `vnq-p0` (Wave 1: skeleton, PIT store, P0 sources, archive, CLI)"
+        },
+        {
+          "key": "2026-12-06 — execute `vnq` phases p3 & p4 via `/necro` (`opencode/tinsel-alpha-free`) + `agy` review/audit/verify::write disjoint briefs `vnq-brief-p3.md` and `vnq-brief-p4.md` (preserving dec-007 oos discipline: synthetic/in-sample fixtures on `tmp_path` only).",
+          "label": "Write disjoint briefs `vnq-brief-p3.md` and `vnq-brief-p4.md` (preserving DEC-007 OOS discipline: synthetic/in-sample fixtures on `tmp_path` only).",
+          "section": "2026-12-06 — Execute `vnq` Phases P3 & P4 via `/necro` (`opencode/tinsel-alpha-free`) + `agy` Review/Audit/Verify"
+        },
+        {
+          "key": "2026-12-06 — execute `vnq` phases p3 & p4 via `/necro` (`opencode/tinsel-alpha-free`) + `agy` review/audit/verify::run parallel `/necro` lanes (`vnq-p3` and `vnq-p4`) on `opencode/tinsel-alpha-free` via `_vnq_necro/launch_tinsel.py`.",
+          "label": "Run parallel `/necro` lanes (`vnq-p3` and `vnq-p4`) on `opencode/tinsel-alpha-free` via `_vnq_necro/launch_tinsel.py`.",
+          "section": "2026-12-06 — Execute `vnq` Phases P3 & P4 via `/necro` (`opencode/tinsel-alpha-free`) + `agy` Review/Audit/Verify"
+        },
+        {
+          "key": "2026-12-06 — execute `vnq` phases p3 & p4 via `/necro` (`opencode/tinsel-alpha-free`) + `agy` review/audit/verify::clean up necro terminals and run integrated verification (`pytest`, `lint-imports`, `ruff`, cli smoke checks).",
+          "label": "Clean up necro terminals and run integrated verification (`pytest`, `lint-imports`, `ruff`, CLI smoke checks).",
+          "section": "2026-12-06 — Execute `vnq` Phases P3 & P4 via `/necro` (`opencode/tinsel-alpha-free`) + `agy` Review/Audit/Verify"
+        },
+        {
+          "key": "2026-12-06 — execute `vnq` phases p3 & p4 via `/necro` (`opencode/tinsel-alpha-free`) + `agy` review/audit/verify::perform `agy` review/audit/verify across p0–p4 (invariants i1/i2/i3, import-linter privacy contracts, oos discipline, g0 criteria, file-size cap) and fix any real defects.",
+          "label": "Perform `agy` review/audit/verify across P0–P4 (invariants I1/I2/I3, import-linter privacy contracts, OOS discipline, G0 criteria, file-size cap) and fix any real defects.",
+          "section": "2026-12-06 — Execute `vnq` Phases P3 & P4 via `/necro` (`opencode/tinsel-alpha-free`) + `agy` Review/Audit/Verify"
+        },
+        {
+          "key": "2026-12-06 — execute `vnq` phases p3 & p4 via `/necro` (`opencode/tinsel-alpha-free`) + `agy` review/audit/verify::record final audit results below and check `quota-axi`.",
+          "label": "Record final audit results below and check `quota-axi`.",
+          "section": "2026-12-06 — Execute `vnq` Phases P3 & P4 via `/necro` (`opencode/tinsel-alpha-free`) + `agy` Review/Audit/Verify"
+        },
+        {
+          "key": "2026-12-06 — full send to g0: live sources, drive/scheduler, backfill, real is + one-shot oos g0 verdict::record `agy` quota baseline (`gemini_weekly`: 92%, `gemini_5h`: 78%) and write wave 1 briefs (`vnq-brief-sources-fix.md`, `vnq-brief-ops-drive.md`).",
+          "label": "Record `agy` quota baseline (`gemini_weekly`: 92%, `gemini_5h`: 78%) and write Wave 1 briefs (`vnq-brief-sources-fix.md`, `vnq-brief-ops-drive.md`).",
+          "section": "2026-12-06 — Full Send to G0: Live Sources, Drive/Scheduler, Backfill, Real IS + One-Shot OOS G0 Verdict"
+        },
+        {
+          "key": "2026-12-06 — full send to g0: live sources, drive/scheduler, backfill, real is + one-shot oos g0 verdict::**wave 1 (parallel `/necro` on `opencode/tinsel-alpha-free`):**",
+          "label": "**Wave 1 (parallel `/necro` on `opencode/tinsel-alpha-free`):**",
+          "section": "2026-12-06 — Full Send to G0: Live Sources, Drive/Scheduler, Backfill, Real IS + One-Shot OOS G0 Verdict"
+        },
+        {
+          "key": "2026-12-06 — full send to g0: live sources, drive/scheduler, backfill, real is + one-shot oos g0 verdict::**wave 2 (`vnq-backfill-g0` on `opencode/tinsel-alpha-free`):**",
+          "label": "**Wave 2 (`vnq-backfill-g0` on `opencode/tinsel-alpha-free`):**",
+          "section": "2026-12-06 — Full Send to G0: Live Sources, Drive/Scheduler, Backfill, Real IS + One-Shot OOS G0 Verdict"
+        },
+        {
+          "key": "2026-12-06 — full send to g0: live sources, drive/scheduler, backfill, real is + one-shot oos g0 verdict::**`agy` review / audit / verify:** verify tests, `lint-imports`, `ruff`, `trials.tsv`, g0 reports, task scheduler, and `agy` quota (≥ 87% weekly).",
+          "label": "**`agy` Review / Audit / Verify:** verify tests, `lint-imports`, `ruff`, `trials.tsv`, G0 reports, Task Scheduler, and `agy` quota (≥ 87% weekly).",
+          "section": "2026-12-06 — Full Send to G0: Live Sources, Drive/Scheduler, Backfill, Real IS + One-Shot OOS G0 Verdict"
+        },
+        {
+          "key": "2026-12-06 — full send to g0: live sources, drive/scheduler, backfill, real is + one-shot oos g0 verdict::commit & push `src/vnq/`, `tests/`, `pyproject.toml`, `claude.md`, `scripts/`, `trials.tsv`, `reports/g0-*.md`, `activecontext.md`, `.gitignore` to `origin/main`.",
+          "label": "Commit & push `src/vnq/`, `tests/`, `pyproject.toml`, `CLAUDE.md`, `scripts/`, `trials.tsv`, `reports/g0-*.md`, `activeContext.md`, `.gitignore` to `origin/main`.",
+          "section": "2026-12-06 — Full Send to G0: Live Sources, Drive/Scheduler, Backfill, Real IS + One-Shot OOS G0 Verdict"
+        },
+        {
+          "key": "2026-12-06 — `vnq-backfill-g0` (live backfill + is trials + one-shot oos g0)::probe live endpoints (fmarket wide vs monthly, vietstock wide range, cafef) — **done**: fmarket monthly = 1 shifted row; wide truncated at 2025-10-31 for to=2026-12-06 but to=2027-06-30 reaches 2026-12-04 (union of wide windows); vietstock pagesize=3000 returns full 2016–2026 in 1 req/ticker (2726 rows vnm), e1vfvn30 null on vietstock demo → cafef monthly; cafef pagesize cap 30 → monthly slices.",
+          "label": "Probe live endpoints (fmarket wide vs monthly, vietstock wide range, cafef) — **done**: fmarket monthly = 1 shifted row; wide truncated at 2025-10-31 for to=2026-12-06 but to=2027-06-30 reaches 2026-12-04 (union of wide windows); vietstock PageSize=3000 returns full 2016–2026 in 1 req/ticker (2726 rows VNM), E1VFVN30 null on vietstock demo → cafef monthly; cafef PageSize cap 30 → monthly slices.",
+          "section": "2026-12-06 — `vnq-backfill-g0` (live backfill + IS trials + one-shot OOS G0)"
+        },
+        {
+          "key": "2026-12-06 — `vnq-backfill-g0` (live backfill + is trials + one-shot oos g0)::write `scripts/backfill_2016_2026.py` (297 lines, ruff-clean, `store`+`sources`+`archive`, no direct `duckdb`) and run it: p0 archive (35d, cli-equivalent) + wide-window fmarket union (5 funds) + vietstock whitelist (bvh/ssi/vcb/vic/vnm only) + vndirect `code:` wide for all 50 + e1vfvn30/vnindex + delisted (ros/bcg/tcd/amd) into `data/`; spot-checks logged (`data/backfill_spotcheck.json`): bars 161,075 rows/56 tickers to 2026-12-04, adj 68 rows/5 tickers, fund navs full to 2026-12-03, news 61. pure optimizations applied (duckdb conn/describe cache, market memoization, engine market reuse): reads 82ms→28ms, suite 73s→15s, 154 passed / 8 contracts kept.",
+          "label": "Write `scripts/backfill_2016_2026.py` (297 lines, ruff-clean, `Store`+`sources`+`archive`, no direct `duckdb`) and run it: P0 archive (35d, CLI-equivalent) + wide-window fmarket union (5 funds) + vietstock whitelist (BVH/SSI/VCB/VIC/VNM only) + vndirect `code:` wide for all 50 + E1VFVN30/VNINDEX + delisted (ROS/BCG/TCD/AMD) into `data/`; spot-checks logged (`data/backfill_spotcheck.json`): bars 161,075 rows/56 tickers to 2026-12-04, adj 68 rows/5 tickers, fund NAVs full to 2026-12-03, news 61. Pure optimizations applied (DuckDB conn/DESCRIBE cache, Market memoization, engine Market reuse): reads 82ms→28ms, suite 73s→15s, 154 passed / 8 contracts kept.",
+          "section": "2026-12-06 — `vnq-backfill-g0` (live backfill + IS trials + one-shot OOS G0)"
+        },
+        {
+          "key": "2026-12-06 — `vnq-backfill-g0` (live backfill + is trials + one-shot oos g0)::p3 is trials 2016–2024 via `vnq trial`: c1 `{}` × (ssi, tcbs, retail); c2 `{\"top_n\":50,\"n_hold\":20}` × (ssi, tcbs, retail). c2 ssi timed at 378s after optimization. results in `vnq-backfill-g0.md` §3.",
+          "label": "P3 IS trials 2016–2024 via `vnq trial`: C1 `{}` × (ssi, tcbs, retail); C2 `{\"top_n\":50,\"n_hold\":20}` × (ssi, tcbs, retail). C2 ssi timed at 378s after optimization. Results in `vnq-backfill-g0.md` §3.",
+          "section": "2026-12-06 — `vnq-backfill-g0` (live backfill + IS trials + one-shot OOS G0)"
+        },
+        {
+          "key": "2026-12-06 — `vnq-backfill-g0` (live backfill + is trials + one-shot oos g0)::`oos_end=2026-12-04`; `vnq g0` once each for c1/c2 (ssi, seed 0, random-n 1000) → `reports/g0-c1.md`, `reports/g0-c2.md`. **both fail (exit 1)**, 6/9 criteria each; dsr 0.198/0.129, pbo 0 (proxy). no re-runs.",
+          "label": "`OOS_END=2026-12-04`; `vnq g0` ONCE each for C1/C2 (ssi, seed 0, random-n 1000) → `reports/g0-c1.md`, `reports/g0-c2.md`. **Both FAIL (exit 1)**, 6/9 criteria each; DSR 0.198/0.129, PBO 0 (proxy). No re-runs.",
+          "section": "2026-12-06 — `vnq-backfill-g0` (live backfill + IS trials + one-shot OOS G0)"
+        },
+        {
+          "key": "2026-12-06 — `vnq-backfill-g0` (live backfill + is trials + one-shot oos g0)::verify: `python -m pytest -q` → 154 passed exit 0; `lint-imports` → 8 kept exit 0; `ruff check src tests` → clean exit 0. `trials.tsv` = header + 10 rows (exactly 2 `touches_oos=true`). wrote `vnq-backfill-g0.md`; last action `hc send t163 ...`.",
+          "label": "Verify: `python -m pytest -q` → 154 passed exit 0; `lint-imports` → 8 kept exit 0; `ruff check src tests` → clean exit 0. `trials.tsv` = header + 10 rows (exactly 2 `touches_oos=True`). Wrote `vnq-backfill-g0.md`; last action `hc send t163 ...`.",
+          "section": "2026-12-06 — `vnq-backfill-g0` (live backfill + IS trials + one-shot OOS G0)"
+        },
+        {
+          "key": "2026-12-08 — build p5–p7 via `/necro --code --goal` (`opencode/tinsel-alpha-free`) + `agy` integration & audit::cut branch `necro/p57` from `main` and acquire 3 `treehouse` worktrees (`necro/p57-p5`, `necro/p57-p6`, `necro/p57-p7`).",
+          "label": "Cut branch `necro/p57` from `main` and acquire 3 `treehouse` worktrees (`necro/p57-p5`, `necro/p57-p6`, `necro/p57-p7`).",
+          "section": "2026-12-08 — Build P5–P7 via `/necro --code --goal` (`opencode/tinsel-alpha-free`) + `agy` Integration & Audit"
+        },
+        {
+          "key": "2026-12-08 — build p5–p7 via `/necro --code --goal` (`opencode/tinsel-alpha-free`) + `agy` integration & audit::write disjoint code-lane briefs (`p57-brief-p5.md`, `p57-brief-p6.md`, `p57-brief-p7.md`) and launch all 3 `/goal` lanes on `opencode/tinsel-alpha-free` with stall watcher.",
+          "label": "Write disjoint code-lane briefs (`p57-brief-p5.md`, `p57-brief-p6.md`, `p57-brief-p7.md`) and launch all 3 `/goal` lanes on `opencode/tinsel-alpha-free` with stall watcher.",
+          "section": "2026-12-08 — Build P5–P7 via `/necro --code --goal` (`opencode/tinsel-alpha-free`) + `agy` Integration & Audit"
+        },
+        {
+          "key": "2026-12-08 — build p5–p7 via `/necro --code --goal` (`opencode/tinsel-alpha-free`) + `agy` integration & audit::review diffs, merge `necro/p57-p5`, `necro/p57-p6`, `necro/p57-p7` one by one into `necro/p57`, running `pytest` + `lint-imports` + `ruff` after each merge.",
+          "label": "Review diffs, merge `necro/p57-p5`, `necro/p57-p6`, `necro/p57-p7` one by one into `necro/p57`, running `pytest` + `lint-imports` + `ruff` after each merge.",
+          "section": "2026-12-08 — Build P5–P7 via `/necro --code --goal` (`opencode/tinsel-alpha-free`) + `agy` Integration & Audit"
+        },
+        {
+          "key": "2026-12-08 — build p5–p7 via `/necro --code --goal` (`opencode/tinsel-alpha-free`) + `agy` integration & audit::wire shared files (`pyproject.toml` import-linter layers, `src/vnq/cli.py` subcommands `agents`/`paper`/`approve`/`live`, and `strategies` registration of `c3qualityvalue`).",
+          "label": "Wire shared files (`pyproject.toml` import-linter layers, `src/vnq/cli.py` subcommands `agents`/`paper`/`approve`/`live`, and `STRATEGIES` registration of `C3QualityValue`).",
+          "section": "2026-12-08 — Build P5–P7 via `/necro --code --goal` (`opencode/tinsel-alpha-free`) + `agy` Integration & Audit"
+        },
+        {
+          "key": "2026-12-08 — build p5–p7 via `/necro --code --goal` (`opencode/tinsel-alpha-free`) + `agy` integration & audit::run `agy` fresh-eyed audit/verification (invariants i1–i3, circular 121 approval/kill-switch safety, oos discipline dec-007, 1,000-line cap, `shot.py` on approve-list html ui), clean up lanes & worktrees, check `quota-axi`, and record results below.",
+          "label": "Run `agy` fresh-eyed audit/verification (invariants I1–I3, Circular 121 approval/kill-switch safety, OOS discipline DEC-007, 1,000-line cap, `shot.py` on approve-list HTML UI), clean up lanes & worktrees, check `quota-axi`, and record results below.",
+          "section": "2026-12-08 — Build P5–P7 via `/necro --code --goal` (`opencode/tinsel-alpha-free`) + `agy` Integration & Audit"
+        },
+        {
+          "key": "2026-12-08 — `vnact-verify` (independent audit of `vnopt-sample.tsv`, 25 rows)::re-opened each cited url (max 2 fetches/searches per row: python fetch with pdf extraction first, then `webfetch`/`websearch`/targeted re-read only where blocked) and checked `annual_cost` + `evidence_metric` numbers and the original `label`.",
+          "label": "Re-opened each cited URL (max 2 fetches/searches per row: Python fetch with PDF extraction first, then `webfetch`/`websearch`/targeted re-read only where blocked) and checked `annual_cost` + `evidence_metric` numbers and the original `label`.",
+          "section": "2026-12-08 — `vnact-verify` (independent audit of `vnopt-sample.tsv`, 25 rows)"
+        },
+        {
+          "key": "2026-12-08 — `vnact-verify` (independent audit of `vnopt-sample.tsv`, 25 rows)::wrote `vnact-verify.md`: scorecard confirmed 18, downgrade_label 2, correction_needed 1, unreachable 4 (of 25); full 25-row table (`id`, `original_label`, `verified_status`, `checked_url`, `finding`); top corrections for the pursue/hybrid rows.",
+          "label": "Wrote `vnact-verify.md`: scorecard CONFIRMED 18, DOWNGRADE_LABEL 2, CORRECTION_NEEDED 1, UNREACHABLE 4 (of 25); full 25-row table (`id`, `original_label`, `verified_status`, `checked_url`, `finding`); top corrections for the PURSUE/HYBRID rows.",
+          "section": "2026-12-08 — `vnact-verify` (independent audit of `vnopt-sample.tsv`, 25 rows)"
+        },
+        {
+          "key": "2026-12-08 — `vnact-verify` (independent audit of `vnopt-sample.tsv`, 25 rows)::verified with `_vnact/check_report.py`: 25 table rows in sample order, labels/urls match tsv, counts sum to 25, utf-8 clean.",
+          "label": "Verified with `_vnact/check_report.py`: 25 table rows in sample order, labels/URLs match TSV, counts sum to 25, UTF-8 clean.",
+          "section": "2026-12-08 — `vnact-verify` (independent audit of `vnopt-sample.tsv`, 25 rows)"
+        },
+        {
+          "key": "2026-12-11 — backtest pipeline + visual artifact (`/necro --code --goal`, `opencode-go/muse-ember-1.1-free`)::lanes `btdata` (collect + cli) and `btviz` (renderer), contract in `bt-contract.md`",
+          "label": "Lanes `btdata` (collect + CLI) and `btviz` (renderer), contract in `bt-contract.md`",
+          "section": "2026-12-11 — Backtest pipeline + visual artifact (`/necro --code --goal`, `opencode-go/muse-ember-1.1-free`)"
+        },
+        {
+          "key": "2026-12-11 — backtest pipeline + visual artifact (`/necro --code --goal`, `opencode-go/muse-ember-1.1-free`)::merge into `necro/bt`, pytest / lint-imports / ruff",
+          "label": "Merge into `necro/bt`, pytest / lint-imports / ruff",
+          "section": "2026-12-11 — Backtest pipeline + visual artifact (`/necro --code --goal`, `opencode-go/muse-ember-1.1-free`)"
+        },
+        {
+          "key": "2026-12-11 — backtest pipeline + visual artifact (`/necro --code --goal`, `opencode-go/muse-ember-1.1-free`)::real in-sample run in main checkout, phone screenshot check",
+          "label": "Real in-sample run in main checkout, phone screenshot check",
+          "section": "2026-12-11 — Backtest pipeline + visual artifact (`/necro --code --goal`, `opencode-go/muse-ember-1.1-free`)"
+        },
+        {
+          "key": "2026-12-11 — backtest pipeline + visual artifact (`/necro --code --goal`, `opencode-go/muse-ember-1.1-free`)::publish artifact",
+          "label": "Publish artifact",
+          "section": "2026-12-11 — Backtest pipeline + visual artifact (`/necro --code --goal`, `opencode-go/muse-ember-1.1-free`)"
+        },
+        {
+          "key": "2026-12-13 — `vnstrat-strat-regime` (market-regime / breadth / vol-targeting & defensive rotation)::probe data pit view <=2024-12-31 (54 tickers incl vnindex/e1vfvn30, 2015 warmup, adj only 5 tickers)",
+          "label": "Probe data PIT view <=2024-12-31 (54 tickers incl VNINDEX/E1VFVN30, 2015 warmup, adj only 5 tickers)",
+          "section": "2026-12-13 — `vnstrat-strat-regime` (Market-Regime / Breadth / Vol-Targeting & Defensive Rotation)"
+        },
+        {
+          "key": "2026-12-13 — `vnstrat-strat-regime` (market-regime / breadth / vol-targeting & defensive rotation)::stage 1: `_vnstrat/strat-regime/screen.py` — 112 variants (4 rounds, obs-basis feature fix) -> `screen_results.tsv`; best screened 15.08%, 0 beat funds 15.56%",
+          "label": "Stage 1: `_vnstrat/strat-regime/screen.py` — 112 variants (4 rounds, obs-basis feature fix) -> `screen_results.tsv`; best SCREENED 15.08%, 0 beat funds 15.56%",
+          "section": "2026-12-13 — `vnstrat-strat-regime` (Market-Regime / Breadth / Vol-Targeting & Defensive Rotation)"
+        },
+        {
+          "key": "2026-12-13 — `vnstrat-strat-regime` (market-regime / breadth / vol-targeting & defensive rotation)::stage 2: `_vnstrat/strat-regime/strategies.py` (3 distinct, market-only) + `verify.py` exact `vnq.trials.run()` ssi (+tcbs/retail best) -> `trials.tsv` (5 rows, all touches_oos=false)",
+          "label": "Stage 2: `_vnstrat/strat-regime/strategies.py` (3 distinct, Market-only) + `verify.py` exact `vnq.trials.run()` ssi (+tcbs/retail best) -> `trials.tsv` (5 rows, all touches_oos=False)",
+          "section": "2026-12-13 — `vnstrat-strat-regime` (Market-Regime / Breadth / Vol-Targeting & Defensive Rotation)"
+        },
+        {
+          "key": "2026-12-13 — `vnstrat-strat-regime` (market-regime / breadth / vol-targeting & defensive rotation)::robustness: annual 2016-2024 (2018/2020/2022), sub-period split, concentration audit (`audit.py`), parameter neighborhood (`neighborhood.py`, screened), touches_oos check (`check_final.py`)",
+          "label": "Robustness: annual 2016-2024 (2018/2020/2022), sub-period split, concentration audit (`audit.py`), parameter neighborhood (`neighborhood.py`, SCREENED), touches_oos check (`check_final.py`)",
+          "section": "2026-12-13 — `vnstrat-strat-regime` (Market-Regime / Breadth / Vol-Targeting & Defensive Rotation)"
+        },
+        {
+          "key": "2026-12-13 — `vnstrat-strat-regime` (market-regime / breadth / vol-targeting & defensive rotation)::write `vnstrat-strat-regime.md`, verify vs trials.tsv, git status clean for src/tests/root trials.tsv, then `hc send t1qn ...`",
+          "label": "Write `vnstrat-strat-regime.md`, verify vs trials.tsv, git status clean for src/tests/root trials.tsv, then `hc send t1qn ...`",
+          "section": "2026-12-13 — `vnstrat-strat-regime` (Market-Regime / Breadth / Vol-Targeting & Defensive Rotation)"
+        },
+        {
+          "key": "2026-12-13 — 5-lane strategy research (`/necro --goal`, `opencode-go/muse-ember-1.1-free`)::write 5 disjoint briefs (`vnstrat-brief-strat-{mom,regime,rev,qual,combo}.md`) covering momentum/breakouts, regime/breadth/vol-targeting, reversal/pullbacks/liquidity-flow, quality/bab/frog-in-the-pan, and multi-factor/core-satellite composites.",
+          "label": "Write 5 disjoint briefs (`vnstrat-brief-strat-{mom,regime,rev,qual,combo}.md`) covering momentum/breakouts, regime/breadth/vol-targeting, reversal/pullbacks/liquidity-flow, quality/BAB/frog-in-the-pan, and multi-factor/core-satellite composites.",
+          "section": "2026-12-13 — 5-Lane Strategy Research (`/necro --goal`, `opencode-go/muse-ember-1.1-free`)"
+        },
+        {
+          "key": "2026-12-13 — 5-lane strategy research (`/necro --goal`, `opencode-go/muse-ember-1.1-free`)::execute all 5 opencode `/goal` lanes on `opencode-go/muse-ember-1.1-free` in 2 ram-safe waves (wave 1: `strat-mom`, `strat-regime`, `strat-qual`; wave 2: `strat-rev`, `strat-combo` after wave 1 freed windows commit memory).",
+          "label": "Execute all 5 OpenCode `/goal` lanes on `opencode-go/muse-ember-1.1-free` in 2 RAM-safe waves (Wave 1: `strat-mom`, `strat-regime`, `strat-qual`; Wave 2: `strat-rev`, `strat-combo` after Wave 1 freed Windows commit memory).",
+          "section": "2026-12-13 — 5-Lane Strategy Research (`/necro --goal`, `opencode-go/muse-ember-1.1-free`)"
+        },
+        {
+          "key": "2026-12-13 — 5-lane strategy research (`/necro --goal`, `opencode-go/muse-ember-1.1-free`)::verify all 24 exact `vnq.trials.run()` rows (`_vnstrat/verify_all.py`, 100% `touches_oos=false`) and audit data faults (`_vnstrat/audit_splits.py`).",
+          "label": "Verify all 24 exact `vnq.trials.run()` rows (`_vnstrat/verify_all.py`, 100% `touches_oos=False`) and audit data faults (`_vnstrat/audit_splits.py`).",
+          "section": "2026-12-13 — 5-Lane Strategy Research (`/necro --goal`, `opencode-go/muse-ember-1.1-free`)"
+        },
+        {
+          "key": "2026-12-13 — 5-lane strategy research (`/necro --goal`, `opencode-go/muse-ember-1.1-free`)::clean up all necro lanes & watchers, write synthesized report `vnstrat-report.md`, and verify `agy` quota (≥ 94% weekly).",
+          "label": "Clean up all necro lanes & watchers, write synthesized report `vnstrat-report.md`, and verify `agy` quota (≥ 94% weekly).",
+          "section": "2026-12-13 — 5-Lane Strategy Research (`/necro --goal`, `opencode-go/muse-ember-1.1-free`)"
+        },
+        {
+          "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::engine: apply ex-date events to held shares and pending orders; reference price for band locks adjusted on ex-date",
+          "label": "Engine: apply ex-date events to held shares and pending orders; reference price for band locks adjusted on ex-date",
+          "section": "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)"
+        },
+        {
+          "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::`vndirect` parser: emit `adj_factors` from `adclose/close` steps",
+          "label": "`vndirect` parser: emit `adj_factors` from `adClose/close` steps",
+          "section": "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)"
+        },
+        {
+          "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::universe: every hose/hnx name that ever ranked near the monthly top 100, delisted included (302 found so far); `delistings` filled; explicit exit rule for a held name that stops trading",
+          "label": "Universe: every HOSE/HNX name that ever ranked near the monthly top 100, delisted included (302 found so far); `delistings` filled; explicit exit rule for a held name that stops trading",
+          "section": "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)"
+        },
+        {
+          "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::benchmarks: repair e1vfvn30 2017 gap and dcds/dcde jan 2020 spike",
+          "label": "Benchmarks: repair E1VFVN30 2017 gap and DCDS/DCDE Jan 2020 spike",
+          "section": "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)"
+        },
+        {
+          "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::(30 s for a 9-year run, logged metrics identical to every digit) trial speed: c2 took about 380 s; get it under 30 s with an identical nav",
+          "label": "(30 s for a 9-year run, logged metrics identical to every digit) Trial speed: C2 took about 380 s; get it under 30 s with an identical NAV",
+          "section": "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)"
+        },
+        {
+          "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::(7 of 7; none beats the etf) **phase 2 — re-baseline** c1-c3 and the four 12-13 leads through `trials.run()`. **owner checkpoint.**",
+          "label": "(7 of 7; none beats the ETF) **Phase 2 — re-baseline** C1-C3 and the four 12-13 leads through `trials.run()`. **Owner checkpoint.**",
+          "section": "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)"
+        },
+        {
+          "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::**phase 3 — frozen judge** the proposer cannot edit (hash-checked)",
+          "label": "**Phase 3 — frozen judge** the proposer cannot edit (hash-checked)",
+          "section": "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)"
+        },
+        {
+          "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::(0 looks used) climb on 2016-2021; confirm on 2022-2024, at most 3 looks. earlier lanes already saw 2022-2024, so this is a weak check and is reported as such",
+          "label": "(0 looks used) Climb on 2016-2021; confirm on 2022-2024, at most 3 looks. Earlier lanes already saw 2022-2024, so this is a weak check and is reported as such",
+          "section": "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)"
+        },
+        {
+          "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::score: excess return over the best of etf and fund blend, averaged across years, less drawdown and turnover penalties",
+          "label": "Score: excess return over the best of ETF and fund blend, averaged across years, less drawdown and turnover penalties",
+          "section": "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)"
+        },
+        {
+          "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::(random check runs on every would-be champion; `climb.py <arm> --gate` runs all three) must also beat 95% of same-turnover random portfolios, survive neighbouring parameters, and pass dsr on the full trial count",
+          "label": "(random check runs on every would-be champion; `climb.py <arm> --gate` runs all three) Must also beat 95% of same-turnover random portfolios, survive neighbouring parameters, and pass DSR on the full trial count",
+          "section": "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)"
+        },
+        {
+          "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::(finished; nothing proven) **phase 4 — agent loop:** hypothesis -> one code change -> judge -> keep or revert -> post-mortem feeds the next idea",
+          "label": "(finished; nothing proven) **Phase 4 — agent loop:** hypothesis -> one code change -> judge -> keep or revert -> post-mortem feeds the next idea",
+          "section": "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)"
+        },
+        {
+          "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::(stopped at try 52: 15 with no gain) pilot 3 iterations, then at most 60 per run; stop after 15 with no gain",
+          "label": "(stopped at try 52: 15 with no gain) Pilot 3 iterations, then at most 60 per run; stop after 15 with no gain",
+          "section": "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)"
+        },
+        {
+          "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::(stopped at try 22: 15 with no gain; it can only move the seed's numbers, not add signals) control arm: same budget with random proposals, to show whether the agent adds anything",
+          "label": "(stopped at try 22: 15 with no gain; it can only move the seed's numbers, not add signals) Control arm: same budget with random proposals, to show whether the agent adds anything",
+          "section": "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)"
+        },
+        {
+          "key": "2026-12-24 masterplan::owner answered seven direction questions; they are on the page",
+          "label": "Owner answered seven direction questions; they are on the page",
+          "section": "2026-12-24 Masterplan"
+        },
+        {
+          "key": "2026-12-24 masterplan::`reports/masterplan.html` and `reports/masterplan.state.json` rendered and checked on phone and desktop sizes",
+          "label": "`reports/masterplan.html` and `reports/masterplan.state.json` rendered and checked on phone and desktop sizes",
+          "section": "2026-12-24 Masterplan"
+        }
+      ],
+      "sections": [
+        "2026-12-06 — Execute `vnq` Phases P0, P1, P2 via `/necro` (`opencode/tinsel-alpha-free`)",
+        "2026-12-06 — `vnq-p0` (Wave 1: skeleton, PIT store, P0 sources, archive, CLI)",
+        "2026-12-06 — Execute `vnq` Phases P3 & P4 via `/necro` (`opencode/tinsel-alpha-free`) + `agy` Review/Audit/Verify",
+        "2026-12-06 — Full Send to G0: Live Sources, Drive/Scheduler, Backfill, Real IS + One-Shot OOS G0 Verdict",
+        "2026-12-06 — `vnq-backfill-g0` (live backfill + IS trials + one-shot OOS G0)",
+        "2026-12-08 — Build P5–P7 via `/necro --code --goal` (`opencode/tinsel-alpha-free`) + `agy` Integration & Audit",
+        "2026-12-08 — `vnact-verify` (independent audit of `vnopt-sample.tsv`, 25 rows)",
+        "2026-12-11 — Backtest pipeline + visual artifact (`/necro --code --goal`, `opencode-go/muse-ember-1.1-free`)",
+        "2026-12-13 — `vnstrat-strat-regime` (Market-Regime / Breadth / Vol-Targeting & Defensive Rotation)",
+        "2026-12-13 — 5-Lane Strategy Research (`/necro --goal`, `opencode-go/muse-ember-1.1-free`)",
+        "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)",
+        "2026-12-24 Masterplan"
+      ]
+    },
+    "lessons": {
+      "exists": false,
+      "items": []
+    },
+    "vision": {
+      "status": "missing",
+      "source_file": null,
+      "approved_date": null,
+      "identity": "",
+      "principles": [],
+      "non_goals": [],
+      "accept_when": [],
+      "resist_when": []
+    },
+    "skills": [],
+    "docs": {
+      "research": [
+        {
+          "path": "research/2026-12-04_vn-agentic-beat-funds.md",
+          "title": "2026 12 04 vn agentic beat funds",
+          "kind": "research"
+        },
+        {
+          "path": "research/2026-12-05_vn-quant-system-brainstorm.md",
+          "title": "2026 12 05 vn quant system brainstorm",
+          "kind": "research"
+        },
+        {
+          "path": "research/2026-12-05_vnq-module-design.md",
+          "title": "2026 12 05 vnq module design",
+          "kind": "research"
+        },
+        {
+          "path": "research/2026-12-08_vnq-options-forward.md",
+          "title": "2026 12 08 vnq options forward",
+          "kind": "research"
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "reports/backtest.html",
+          "title": "backtest",
+          "kind": "report"
+        },
+        {
+          "path": "reports/g0-c1.md",
+          "title": "g0-c1",
+          "kind": "report"
+        },
+        {
+          "path": "reports/g0-c2.md",
+          "title": "g0-c2",
+          "kind": "report"
+        },
+        {
+          "path": "reports/verify-20261224-0815.md",
+          "title": "verify-20261224-0815",
+          "kind": "report"
+        },
+        {
+          "path": "reports/verify-20261224-0820.md",
+          "title": "verify-20261224-0820",
+          "kind": "report"
+        }
+      ],
+      "adrs": [],
+      "readme_urls": []
+    },
+    "workflow": [
+      {
+        "label": "Rules & Setup",
+        "detail": "AGENTS.md / CLAUDE.md"
+      },
+      {
+        "label": "Python Pipeline",
+        "detail": "pyproject.toml"
+      },
+      {
+        "label": "Test Suite",
+        "detail": "tests/"
+      }
+    ],
+    "floorplan_hint": null,
+    "changed_modules": {}
+  },
+  "narrative": {
+    "project_summary": "vnq tests Vietnamese stock strategies on data as it was known at the time, then says whether any deserves real money. So far none does. The best agent-written one failed the luck check and goes to paper trading next.",
+    "module_summaries": {
+      "src/vnq": "The product: data store, market view, simulator, trial log, G0 gate, climb judge, paper trading, broker and report. Eight import rules keep the layers apart.",
+      "climb": "The strategy search: proposer rules, every candidate file, ledgers and gate results for the agent and random arms. Both final champions fail the gate.",
+      "tests": "306 tests, including recorded source fixtures, universe parity checks and the climb gate. All passed on 2026-12-24.",
+      "scripts": "Data backfill, the honest-store check, the climb runner and the weekly archive and paper jobs.",
+      "_vnbeat": "Old probe: research on beating Vietnamese funds with agents. Reference only; the package may not import it.",
+      "_vnstrat": "Old probe: early strategy tests and split audits. Its results predate the clean data.",
+      "_vnlessons": "Old probe: builds the Vietnam lessons page.",
+      "_vnalpha": "Old probe: builds the agent-alpha and catalyst pages.",
+      "_vnopt": "Old probe: scripts behind the options research.",
+      "_vnact": "Old probe: trial runner and report checks.",
+      ".lavish": "Published HTML pages from the research phase.",
+      "transcripts": "Turns subtitle files into readable notes.",
+      ".verify": "Repeatable checks for finished work, such as \"the trial log only grows\".",
+      "docs": "The public GitHub Pages site. It still shows the old P0-P4 plan.",
+      "reports": "Gate verdicts, backtest report and this page. The backtest numbers come from the old data.",
+      "research": "Decisions, module design and the options study that shaped the project."
+    },
+    "research_notes": [
+      {
+        "title": "Quant system decisions (DEC-001 to 018)",
+        "url": "../research/2026-12-05_vn-quant-system-brainstorm.md",
+        "takeaway": "Own account only, no language model in the signal path for P0-P4, and a no-go you can trust counts as success."
+      },
+      {
+        "title": "Options forward",
+        "url": "../research/2026-12-08_vnq-options-forward.md",
+        "takeaway": "Recommends 70-80% in a low-cost VN30 ETF with a 20-30% satellite, or stopping the build."
+      },
+      {
+        "title": "Agents against Vietnamese funds",
+        "url": "../research/2026-12-04_vn-agentic-beat-funds.md",
+        "takeaway": "Buildable and cheap to test. No reliable evidence yet that language-model agents add return."
+      }
+    ],
+    "vision_draft": {
+      "identity": "vnq gives one person a trustworthy yes or no: does any Vietnamese stock strategy deserve my own money instead of the VN30 ETF? A no I can trust counts as success.",
+      "principles": [
+        "The VN30 ETF is the default. A strategy has to earn its place against it, after costs.",
+        "Test only on what was known at the time, including shares that later delisted.",
+        "Count every try. The more we search, the higher the bar.",
+        "Gates are set before the result and never loosened after it.",
+        "New data decides. Old data can reject a strategy but cannot prove one.",
+        "A person approves every order."
+      ],
+      "non_goals": [
+        "Managing money or giving advice for anyone else.",
+        "Trading without a person approving each order.",
+        "Publishing current holdings.",
+        "Paid data, futures or warrants."
+      ],
+      "accept_when": [
+        "A change aligns when it makes a verdict harder to fool.",
+        "A change aligns when it brings a new, dated kind of data into the search.",
+        "A change aligns when it moves the frozen paper run toward its 12-month answer.",
+        "After 12 paper months ahead of the ETF, a review for small real money aligns, even if the old-data check still fails."
+      ],
+      "resist_when": [
+        "A change should be resisted when it puts real money behind a strategy that has not passed, however small the amount.",
+        "A change should be resisted when it runs more tries on 2016-2021 prices alone.",
+        "A change should be resisted when it edits the frozen strategy during the paper year.",
+        "A change should be resisted when it continues strategy work after 12 paper months behind the ETF."
+      ]
+    },
+    "improvements": [
+      {
+        "title": "Make the clean store the only default",
+        "first": true,
+        "strength": "Strong",
+        "files": [
+          "src/vnq/cli.py",
+          "scripts/run_p6_weekly.ps1",
+          "scripts/run_p0_archive.ps1"
+        ],
+        "problem": "Commands and weekly jobs still read the old store in data/. A paper run started today would use the prices we already rejected.",
+        "solution": "One setting names the store. Point it at data/honest, update that store weekly, and refuse a store without the clean-data marker.",
+        "enforcement": "test",
+        "enforcement_detail": "A test fails if any command defaults to a store without the marker.",
+        "before": [
+          "cli.py: 6 separate defaults",
+          "run_p6_weekly.ps1",
+          "run_p0_archive.ps1"
+        ],
+        "after": {
+          "module": "Store location",
+          "internals": [
+            "path",
+            "clean-data marker",
+            "weekly update"
+          ]
+        }
+      },
+      {
+        "title": "Let paper trading run a frozen champion",
+        "strength": "Strong",
+        "files": [
+          "src/vnq/paper/proposals.py",
+          "src/vnq/strategies/__init__.py",
+          "climb/agent/champion.py"
+        ],
+        "problem": "Paper proposals accept only built-in strategies, so try 37 cannot be paper traded. Nothing records which exact version ran.",
+        "solution": "Load a champion by file hash, label it unproven, and stop if the file changes. Track it weekly against the ETF.",
+        "enforcement": "test",
+        "enforcement_detail": "A test edits one byte of the champion and expects the paper run to refuse it."
+      },
+      {
+        "title": "Count tries one way",
+        "strength": "Strong",
+        "files": [
+          "src/vnq/g0.py",
+          "src/vnq/climb/__init__.py"
+        ],
+        "problem": "The G0 gate counts log rows. The climb judge counts distinct settings plus 562 unlogged tries. The same strategy can face two different bars.",
+        "solution": "Move the climb count into the trial log module and use it in both places.",
+        "enforcement": "architecture",
+        "enforcement_detail": "Both gates import one count function; neither computes its own.",
+        "before": [
+          "g0.py: rows in the log",
+          "climb: distinct settings + 562"
+        ],
+        "after": {
+          "module": "vnq.trials count",
+          "internals": [
+            "distinct settings",
+            "unlogged tries"
+          ]
+        }
+      },
+      {
+        "title": "Republish the results on clean data",
+        "strength": "Worth exploring",
+        "files": [
+          "README.md",
+          "reports/backtest.html",
+          "docs/index.html"
+        ],
+        "problem": "The README, backtest report and public site still show old-data returns or the old plan. A reader would think some strategies looked better than they do.",
+        "solution": "Rebuild the report from the clean store through 2024 and replace the public page with the current verdict.",
+        "enforcement": "test",
+        "enforcement_detail": "The report prints its store name, and a test rejects the old one."
+      }
+    ],
+    "flows": [
+      {
+        "title": "How does a strategy idea become a verdict?",
+        "steps": [
+          {
+            "label": "Agent writes one candidate",
+            "file": "climb/PROPOSER.md"
+          },
+          {
+            "label": "Guard checks its imports",
+            "file": "src/vnq/climb/_guard.py"
+          },
+          {
+            "label": "Judge scores it on 2016-2021",
+            "file": "src/vnq/climb/__init__.py"
+          },
+          {
+            "label": "Run is logged before results return",
+            "file": "src/vnq/trials.py"
+          },
+          {
+            "label": "Winner must beat random portfolios",
+            "file": "scripts/climb.py"
+          },
+          {
+            "label": "Gate checks luck and nearby settings",
+            "file": "climb/agent/gate.json"
+          }
+        ]
+      },
+      {
+        "title": "How does an approved order reach a broker?",
+        "steps": [
+          {
+            "label": "Strategy proposes orders",
+            "file": "src/vnq/paper/proposals.py"
+          },
+          {
+            "label": "You approve each line",
+            "file": "src/vnq/paper/approve.py"
+          },
+          {
+            "label": "Approval hash is checked",
+            "file": "src/vnq/cli.py"
+          },
+          {
+            "label": "Risk caps and kill switch",
+            "file": "src/vnq/broker/risk.py"
+          },
+          {
+            "label": "Dry run unless armed",
+            "file": "src/vnq/broker/executor.py"
+          }
+        ]
+      }
+    ],
+    "health": [
+      {
+        "title": "Weekly job has never uploaded a backup",
+        "severity": "high",
+        "file": "scripts/run_p0_archive.ps1:77",
+        "problem": "All three weekly runs (7, 14 and 21 December) hit a source error, and any source error skips the upload. Only a test file was ever uploaded.",
+        "fix": "Upload the zip whenever one was written, then report the source failures."
+      },
+      {
+        "title": "Live orders skip the readiness check",
+        "severity": "high",
+        "file": "src/vnq/cli.py:401",
+        "problem": "The live submit command never calls the check for paper months and legal sign-off. The arm switch, approvals and risk caps still apply.",
+        "fix": "Refuse live submission unless the readiness report passes."
+      },
+      {
+        "title": "Approval page accepts posts from other sites",
+        "severity": "medium",
+        "file": "src/vnq/paper/approve.py:300",
+        "problem": "While the page is running, another site open in the browser could post an approval. There is no token or origin check.",
+        "fix": "Add a per-run token and check the Origin and Host headers."
+      },
+      {
+        "title": "Candidate guard can be bypassed",
+        "severity": "medium",
+        "file": "src/vnq/climb/__init__.py:70",
+        "problem": "Model-written code runs in-process. The guard passed a test line that reaches the operating system through pandas.",
+        "fix": "Run candidates in a separate, restricted process."
+      },
+      {
+        "title": "Work email in public files",
+        "severity": "low",
+        "file": "scripts/run_p0_archive.ps1:4",
+        "problem": "The address appears in four tracked files and in commit history.",
+        "fix": "Move it to an environment variable and use a dummy address in tests."
+      }
+    ],
+    "recent_work": [
+      {
+        "what": "Finished the strategy search.",
+        "why": "52 agent tries and 22 random tries. Agent try 37 beat every random portfolio but scored 0.86 on the luck check, which needs 0.95.",
+        "files": [
+          "climb/agent/gate.json",
+          "climb/random/gate.json"
+        ]
+      },
+      {
+        "what": "Added three proofs to the judge.",
+        "why": "A high score alone no longer counts. A winner must beat random portfolios, survive the luck check and hold up at nearby settings.",
+        "files": [
+          "src/vnq/climb/__init__.py",
+          "tests/test_climb.py"
+        ]
+      },
+      {
+        "what": "Rebuilt the price data.",
+        "why": "The old store picked shares with hindsight, which added about 15 points a year. On clean data none of the seven old strategies beats the ETF.",
+        "files": [
+          "scripts/finish_honest_store.py",
+          "scripts/rebaseline.py"
+        ]
+      },
+      {
+        "what": "Made simulations about three times faster.",
+        "why": "One full run fell from 101 to 30 seconds with identical logged metrics.",
+        "files": [
+          "src/vnq/market/_internal/panel.py",
+          "src/vnq/sim/_internal/engine.py"
+        ]
+      }
+    ],
+    "agent_archived": [],
+    "health_checked": "2026-12-24"
+  },
+  "user_answers": [
+    {
+      "id": "next",
+      "topic": "Next step",
+      "question": "What happens to the agent's best strategy (try 37), which failed the luck check?",
+      "answer": "Paper trade it, frozen and labelled unproven.",
+      "status": "confirmed",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "purpose",
+      "topic": "Purpose",
+      "question": "In a year, what is this project for?",
+      "answer": "A trusted yes or no on whether any strategy deserves my own money.",
+      "status": "confirmed",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "stop",
+      "topic": "Stop rule",
+      "question": "What result stops strategy work?",
+      "answer": "12 paper months behind the VN30 ETF after costs. Then hold the ETF.",
+      "status": "confirmed",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "small-money",
+      "topic": "Small money",
+      "question": "May a near miss trade a small real amount next to the paper run?",
+      "answer": "No. No real money until it passes.",
+      "status": "confirmed",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "paper-win",
+      "topic": "Paper win",
+      "question": "What does 12 paper months ahead of the ETF earn, if the old-data check still fails?",
+      "answer": "A review for small real money. I decide; nothing is automatic.",
+      "status": "confirmed",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "more-climbing",
+      "topic": "More climbing",
+      "question": "May agents keep searching during the paper year?",
+      "answer": "Only with new kinds of data, such as dated earnings or filings. All tries are counted.",
+      "status": "confirmed",
+      "date": "2026-12-24"
+    },
+    {
+      "id": "public-record",
+      "topic": "Public record",
+      "question": "Are paper results published?",
+      "answer": "Results against the ETF only. Current holdings stay private.",
+      "status": "confirmed",
+      "date": "2026-12-24"
+    }
+  ],
+  "done_since_last": [
+    {
+      "key": "2026-12-06 — `vnq-backfill-g0` (live backfill + is trials + one-shot oos g0)::probe live endpoints (fmarket wide vs monthly, vietstock wide range, cafef) — **done**: fmarket monthly = 1 shifted row; wide truncated at 2025-10-31 for to=2026-12-06 but to=2027-06-30 reaches 2026-12-04 (union of wide windows); vietstock pagesize=3000 returns full 2016–2026 in 1 req/ticker (2726 rows vnm), e1vfvn30 null on vietstock demo → cafef monthly; cafef pagesize cap 30 → monthly slices.",
+      "label": "Probe live endpoints (fmarket wide vs monthly, vietstock wide range, cafef) — **done**: fmarket monthly = 1 shifted row; wide truncated at 2025-10-31 for to=2026-12-06 but to=2027-06-30 reaches 2026-12-04 (union of wide windows); vietstock PageSize=3000 returns full 2016–2026 in 1 req/ticker (2726 rows VNM), E1VFVN30 null on vietstock demo → cafef monthly; cafef PageSize cap 30 → monthly slices.",
+      "section": "2026-12-06 — `vnq-backfill-g0` (live backfill + IS trials + one-shot OOS G0)"
+    },
+    {
+      "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::**phase 3 — frozen judge** the proposer cannot edit (hash-checked)",
+      "label": "**Phase 3 — frozen judge** the proposer cannot edit (hash-checked)",
+      "section": "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)"
+    }
+  ],
+  "archived": [
+    {
+      "kind": "task",
+      "key": "2026-12-06 — execute `vnq` phases p0, p1, p2 via `/necro` (`opencode/tinsel-alpha-free`)::**wave 1 — p0 (`vnq-p0`):**",
+      "label": "**Wave 1 — P0 (`vnq-p0`):**",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — execute `vnq` phases p0, p1, p2 via `/necro` (`opencode/tinsel-alpha-free`)::**wave 2 — p1 (`vnq-p1`) & p2 (`vnq-p2`) in parallel:**",
+      "label": "**Wave 2 — P1 (`vnq-p1`) & P2 (`vnq-p2`) in parallel:**",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — execute `vnq` phases p0, p1, p2 via `/necro` (`opencode/tinsel-alpha-free`)::**verification:** run `pytest` and `lint-imports` across the integrated `src/vnq/` package and record results below.",
+      "label": "**Verification:** Run `pytest` and `lint-imports` across the integrated `src/vnq/` package and record results below.",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — `vnq-p0` (wave 1: skeleton, pit store, p0 sources, archive, cli)::`pyproject.toml` (src layout, console script `vnq`), import-linter contracts, `claude.md` (dec-007), `.gitignore` (`data/`, `_vnq_necro/`)",
+      "label": "`pyproject.toml` (src layout, console script `vnq`), import-linter contracts, `CLAUDE.md` (DEC-007), `.gitignore` (`data/`, `_vnq_necro/`)",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — `vnq-p0` (wave 1: skeleton, pit store, p0 sources, archive, cli)::tests first (red): `tests/test_repo_rules.py`, `test_store.py`, `test_sources_p0.py`, `test_archive.py` + golden fixtures; confirm failures",
+      "label": "Tests first (red): `tests/test_repo_rules.py`, `test_store.py`, `test_sources_p0.py`, `test_archive.py` + golden fixtures; confirm failures",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — `vnq-p0` (wave 1: skeleton, pit store, p0 sources, archive, cli)::`src/vnq/store/` (`store`, `view`, `tables`, `rawref`, duckdb only in `_internal/`)",
+      "label": "`src/vnq/store/` (`Store`, `View`, `TABLES`, `RawRef`, DuckDB only in `_internal/`)",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — `vnq-p0` (wave 1: skeleton, pit store, p0 sources, archive, cli)::`src/vnq/sources/` (pure `plan`/`parse`, `_http.py` seam, 5 p0 sources) + golden fixtures",
+      "label": "`src/vnq/sources/` (pure `plan`/`parse`, `_http.py` seam, 5 P0 sources) + golden fixtures",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — `vnq-p0` (wave 1: skeleton, pit store, p0 sources, archive, cli)::`src/vnq/archive.py`, `src/vnq/cli.py`, `scripts/register_p0_task.ps1` (written, not executed)",
+      "label": "`src/vnq/archive.py`, `src/vnq/cli.py`, `scripts/register_p0_task.ps1` (written, not executed)",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — `vnq-p0` (wave 1: skeleton, pit store, p0 sources, archive, cli)::prove import-linter catches a scratch violation, then clean `lint-imports` exits 0",
+      "label": "Prove import-linter catches a scratch violation, then clean `lint-imports` exits 0",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — `vnq-p0` (wave 1: skeleton, pit store, p0 sources, archive, cli)::green `pytest`; write `vnq-p0.md`; last action `hc send t163 ...`",
+      "label": "Green `pytest`; write `vnq-p0.md`; last action `hc send t163 ...`",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — execute `vnq` phases p3 & p4 via `/necro` (`opencode/tinsel-alpha-free`) + `agy` review/audit/verify::write disjoint briefs `vnq-brief-p3.md` and `vnq-brief-p4.md` (preserving dec-007 oos discipline: synthetic/in-sample fixtures on `tmp_path` only).",
+      "label": "Write disjoint briefs `vnq-brief-p3.md` and `vnq-brief-p4.md` (preserving DEC-007 OOS discipline: synthetic/in-sample fixtures on `tmp_path` only).",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — execute `vnq` phases p3 & p4 via `/necro` (`opencode/tinsel-alpha-free`) + `agy` review/audit/verify::run parallel `/necro` lanes (`vnq-p3` and `vnq-p4`) on `opencode/tinsel-alpha-free` via `_vnq_necro/launch_tinsel.py`.",
+      "label": "Run parallel `/necro` lanes (`vnq-p3` and `vnq-p4`) on `opencode/tinsel-alpha-free` via `_vnq_necro/launch_tinsel.py`.",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — execute `vnq` phases p3 & p4 via `/necro` (`opencode/tinsel-alpha-free`) + `agy` review/audit/verify::clean up necro terminals and run integrated verification (`pytest`, `lint-imports`, `ruff`, cli smoke checks).",
+      "label": "Clean up necro terminals and run integrated verification (`pytest`, `lint-imports`, `ruff`, CLI smoke checks).",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — execute `vnq` phases p3 & p4 via `/necro` (`opencode/tinsel-alpha-free`) + `agy` review/audit/verify::perform `agy` review/audit/verify across p0–p4 (invariants i1/i2/i3, import-linter privacy contracts, oos discipline, g0 criteria, file-size cap) and fix any real defects.",
+      "label": "Perform `agy` review/audit/verify across P0–P4 (invariants I1/I2/I3, import-linter privacy contracts, OOS discipline, G0 criteria, file-size cap) and fix any real defects.",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — execute `vnq` phases p3 & p4 via `/necro` (`opencode/tinsel-alpha-free`) + `agy` review/audit/verify::record final audit results below and check `quota-axi`.",
+      "label": "Record final audit results below and check `quota-axi`.",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — full send to g0: live sources, drive/scheduler, backfill, real is + one-shot oos g0 verdict::record `agy` quota baseline (`gemini_weekly`: 92%, `gemini_5h`: 78%) and write wave 1 briefs (`vnq-brief-sources-fix.md`, `vnq-brief-ops-drive.md`).",
+      "label": "Record `agy` quota baseline (`gemini_weekly`: 92%, `gemini_5h`: 78%) and write Wave 1 briefs (`vnq-brief-sources-fix.md`, `vnq-brief-ops-drive.md`).",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — full send to g0: live sources, drive/scheduler, backfill, real is + one-shot oos g0 verdict::**wave 1 (parallel `/necro` on `opencode/tinsel-alpha-free`):**",
+      "label": "**Wave 1 (parallel `/necro` on `opencode/tinsel-alpha-free`):**",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — full send to g0: live sources, drive/scheduler, backfill, real is + one-shot oos g0 verdict::**wave 2 (`vnq-backfill-g0` on `opencode/tinsel-alpha-free`):**",
+      "label": "**Wave 2 (`vnq-backfill-g0` on `opencode/tinsel-alpha-free`):**",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — full send to g0: live sources, drive/scheduler, backfill, real is + one-shot oos g0 verdict::**`agy` review / audit / verify:** verify tests, `lint-imports`, `ruff`, `trials.tsv`, g0 reports, task scheduler, and `agy` quota (≥ 87% weekly).",
+      "label": "**`agy` Review / Audit / Verify:** verify tests, `lint-imports`, `ruff`, `trials.tsv`, G0 reports, Task Scheduler, and `agy` quota (≥ 87% weekly).",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — full send to g0: live sources, drive/scheduler, backfill, real is + one-shot oos g0 verdict::commit & push `src/vnq/`, `tests/`, `pyproject.toml`, `claude.md`, `scripts/`, `trials.tsv`, `reports/g0-*.md`, `activecontext.md`, `.gitignore` to `origin/main`.",
+      "label": "Commit & push `src/vnq/`, `tests/`, `pyproject.toml`, `CLAUDE.md`, `scripts/`, `trials.tsv`, `reports/g0-*.md`, `activeContext.md`, `.gitignore` to `origin/main`.",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — `vnq-backfill-g0` (live backfill + is trials + one-shot oos g0)::write `scripts/backfill_2016_2026.py` (297 lines, ruff-clean, `store`+`sources`+`archive`, no direct `duckdb`) and run it: p0 archive (35d, cli-equivalent) + wide-window fmarket union (5 funds) + vietstock whitelist (bvh/ssi/vcb/vic/vnm only) + vndirect `code:` wide for all 50 + e1vfvn30/vnindex + delisted (ros/bcg/tcd/amd) into `data/`; spot-checks logged (`data/backfill_spotcheck.json`): bars 161,075 rows/56 tickers to 2026-12-04, adj 68 rows/5 tickers, fund navs full to 2026-12-03, news 61. pure optimizations applied (duckdb conn/describe cache, market memoization, engine market reuse): reads 82ms→28ms, suite 73s→15s, 154 passed / 8 contracts kept.",
+      "label": "Write `scripts/backfill_2016_2026.py` (297 lines, ruff-clean, `Store`+`sources`+`archive`, no direct `duckdb`) and run it: P0 archive (35d, CLI-equivalent) + wide-window fmarket union (5 funds) + vietstock whitelist (BVH/SSI/VCB/VIC/VNM only) + vndirect `code:` wide for all 50 + E1VFVN30/VNINDEX + delisted (ROS/BCG/TCD/AMD) into `data/`; spot-checks logged (`data/backfill_spotcheck.json`): bars 161,075 rows/56 tickers to 2026-12-04, adj 68 rows/5 tickers, fund NAVs full to 2026-12-03, news 61. Pure optimizations applied (DuckDB conn/DESCRIBE cache, Market memoization, engine Market reuse): reads 82ms→28ms, suite 73s→15s, 154 passed / 8 contracts kept.",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — `vnq-backfill-g0` (live backfill + is trials + one-shot oos g0)::p3 is trials 2016–2024 via `vnq trial`: c1 `{}` × (ssi, tcbs, retail); c2 `{\"top_n\":50,\"n_hold\":20}` × (ssi, tcbs, retail). c2 ssi timed at 378s after optimization. results in `vnq-backfill-g0.md` §3.",
+      "label": "P3 IS trials 2016–2024 via `vnq trial`: C1 `{}` × (ssi, tcbs, retail); C2 `{\"top_n\":50,\"n_hold\":20}` × (ssi, tcbs, retail). C2 ssi timed at 378s after optimization. Results in `vnq-backfill-g0.md` §3.",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — `vnq-backfill-g0` (live backfill + is trials + one-shot oos g0)::`oos_end=2026-12-04`; `vnq g0` once each for c1/c2 (ssi, seed 0, random-n 1000) → `reports/g0-c1.md`, `reports/g0-c2.md`. **both fail (exit 1)**, 6/9 criteria each; dsr 0.198/0.129, pbo 0 (proxy). no re-runs.",
+      "label": "`OOS_END=2026-12-04`; `vnq g0` ONCE each for C1/C2 (ssi, seed 0, random-n 1000) → `reports/g0-c1.md`, `reports/g0-c2.md`. **Both FAIL (exit 1)**, 6/9 criteria each; DSR 0.198/0.129, PBO 0 (proxy). No re-runs.",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — `vnq-backfill-g0` (live backfill + is trials + one-shot oos g0)::verify: `python -m pytest -q` → 154 passed exit 0; `lint-imports` → 8 kept exit 0; `ruff check src tests` → clean exit 0. `trials.tsv` = header + 10 rows (exactly 2 `touches_oos=true`). wrote `vnq-backfill-g0.md`; last action `hc send t163 ...`.",
+      "label": "Verify: `python -m pytest -q` → 154 passed exit 0; `lint-imports` → 8 kept exit 0; `ruff check src tests` → clean exit 0. `trials.tsv` = header + 10 rows (exactly 2 `touches_oos=True`). Wrote `vnq-backfill-g0.md`; last action `hc send t163 ...`.",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-08 — build p5–p7 via `/necro --code --goal` (`opencode/tinsel-alpha-free`) + `agy` integration & audit::cut branch `necro/p57` from `main` and acquire 3 `treehouse` worktrees (`necro/p57-p5`, `necro/p57-p6`, `necro/p57-p7`).",
+      "label": "Cut branch `necro/p57` from `main` and acquire 3 `treehouse` worktrees (`necro/p57-p5`, `necro/p57-p6`, `necro/p57-p7`).",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-08 — build p5–p7 via `/necro --code --goal` (`opencode/tinsel-alpha-free`) + `agy` integration & audit::write disjoint code-lane briefs (`p57-brief-p5.md`, `p57-brief-p6.md`, `p57-brief-p7.md`) and launch all 3 `/goal` lanes on `opencode/tinsel-alpha-free` with stall watcher.",
+      "label": "Write disjoint code-lane briefs (`p57-brief-p5.md`, `p57-brief-p6.md`, `p57-brief-p7.md`) and launch all 3 `/goal` lanes on `opencode/tinsel-alpha-free` with stall watcher.",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-08 — build p5–p7 via `/necro --code --goal` (`opencode/tinsel-alpha-free`) + `agy` integration & audit::review diffs, merge `necro/p57-p5`, `necro/p57-p6`, `necro/p57-p7` one by one into `necro/p57`, running `pytest` + `lint-imports` + `ruff` after each merge.",
+      "label": "Review diffs, merge `necro/p57-p5`, `necro/p57-p6`, `necro/p57-p7` one by one into `necro/p57`, running `pytest` + `lint-imports` + `ruff` after each merge.",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-08 — build p5–p7 via `/necro --code --goal` (`opencode/tinsel-alpha-free`) + `agy` integration & audit::wire shared files (`pyproject.toml` import-linter layers, `src/vnq/cli.py` subcommands `agents`/`paper`/`approve`/`live`, and `strategies` registration of `c3qualityvalue`).",
+      "label": "Wire shared files (`pyproject.toml` import-linter layers, `src/vnq/cli.py` subcommands `agents`/`paper`/`approve`/`live`, and `STRATEGIES` registration of `C3QualityValue`).",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-08 — build p5–p7 via `/necro --code --goal` (`opencode/tinsel-alpha-free`) + `agy` integration & audit::run `agy` fresh-eyed audit/verification (invariants i1–i3, circular 121 approval/kill-switch safety, oos discipline dec-007, 1,000-line cap, `shot.py` on approve-list html ui), clean up lanes & worktrees, check `quota-axi`, and record results below.",
+      "label": "Run `agy` fresh-eyed audit/verification (invariants I1–I3, Circular 121 approval/kill-switch safety, OOS discipline DEC-007, 1,000-line cap, `shot.py` on approve-list HTML UI), clean up lanes & worktrees, check `quota-axi`, and record results below.",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-08 — `vnact-verify` (independent audit of `vnopt-sample.tsv`, 25 rows)::re-opened each cited url (max 2 fetches/searches per row: python fetch with pdf extraction first, then `webfetch`/`websearch`/targeted re-read only where blocked) and checked `annual_cost` + `evidence_metric` numbers and the original `label`.",
+      "label": "Re-opened each cited URL (max 2 fetches/searches per row: Python fetch with PDF extraction first, then `webfetch`/`websearch`/targeted re-read only where blocked) and checked `annual_cost` + `evidence_metric` numbers and the original `label`.",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-08 — `vnact-verify` (independent audit of `vnopt-sample.tsv`, 25 rows)::wrote `vnact-verify.md`: scorecard confirmed 18, downgrade_label 2, correction_needed 1, unreachable 4 (of 25); full 25-row table (`id`, `original_label`, `verified_status`, `checked_url`, `finding`); top corrections for the pursue/hybrid rows.",
+      "label": "Wrote `vnact-verify.md`: scorecard CONFIRMED 18, DOWNGRADE_LABEL 2, CORRECTION_NEEDED 1, UNREACHABLE 4 (of 25); full 25-row table (`id`, `original_label`, `verified_status`, `checked_url`, `finding`); top corrections for the PURSUE/HYBRID rows.",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-08 — `vnact-verify` (independent audit of `vnopt-sample.tsv`, 25 rows)::verified with `_vnact/check_report.py`: 25 table rows in sample order, labels/urls match tsv, counts sum to 25, utf-8 clean.",
+      "label": "Verified with `_vnact/check_report.py`: 25 table rows in sample order, labels/URLs match TSV, counts sum to 25, UTF-8 clean.",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-11 — backtest pipeline + visual artifact (`/necro --code --goal`, `opencode-go/muse-ember-1.1-free`)::lanes `btdata` (collect + cli) and `btviz` (renderer), contract in `bt-contract.md`",
+      "label": "Lanes `btdata` (collect + CLI) and `btviz` (renderer), contract in `bt-contract.md`",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-11 — backtest pipeline + visual artifact (`/necro --code --goal`, `opencode-go/muse-ember-1.1-free`)::merge into `necro/bt`, pytest / lint-imports / ruff",
+      "label": "Merge into `necro/bt`, pytest / lint-imports / ruff",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-11 — backtest pipeline + visual artifact (`/necro --code --goal`, `opencode-go/muse-ember-1.1-free`)::real in-sample run in main checkout, phone screenshot check",
+      "label": "Real in-sample run in main checkout, phone screenshot check",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-11 — backtest pipeline + visual artifact (`/necro --code --goal`, `opencode-go/muse-ember-1.1-free`)::publish artifact",
+      "label": "Publish artifact",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-13 — `vnstrat-strat-regime` (market-regime / breadth / vol-targeting & defensive rotation)::probe data pit view <=2024-12-31 (54 tickers incl vnindex/e1vfvn30, 2015 warmup, adj only 5 tickers)",
+      "label": "Probe data PIT view <=2024-12-31 (54 tickers incl VNINDEX/E1VFVN30, 2015 warmup, adj only 5 tickers)",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-13 — `vnstrat-strat-regime` (market-regime / breadth / vol-targeting & defensive rotation)::stage 1: `_vnstrat/strat-regime/screen.py` — 112 variants (4 rounds, obs-basis feature fix) -> `screen_results.tsv`; best screened 15.08%, 0 beat funds 15.56%",
+      "label": "Stage 1: `_vnstrat/strat-regime/screen.py` — 112 variants (4 rounds, obs-basis feature fix) -> `screen_results.tsv`; best SCREENED 15.08%, 0 beat funds 15.56%",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-13 — `vnstrat-strat-regime` (market-regime / breadth / vol-targeting & defensive rotation)::stage 2: `_vnstrat/strat-regime/strategies.py` (3 distinct, market-only) + `verify.py` exact `vnq.trials.run()` ssi (+tcbs/retail best) -> `trials.tsv` (5 rows, all touches_oos=false)",
+      "label": "Stage 2: `_vnstrat/strat-regime/strategies.py` (3 distinct, Market-only) + `verify.py` exact `vnq.trials.run()` ssi (+tcbs/retail best) -> `trials.tsv` (5 rows, all touches_oos=False)",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-13 — `vnstrat-strat-regime` (market-regime / breadth / vol-targeting & defensive rotation)::robustness: annual 2016-2024 (2018/2020/2022), sub-period split, concentration audit (`audit.py`), parameter neighborhood (`neighborhood.py`, screened), touches_oos check (`check_final.py`)",
+      "label": "Robustness: annual 2016-2024 (2018/2020/2022), sub-period split, concentration audit (`audit.py`), parameter neighborhood (`neighborhood.py`, SCREENED), touches_oos check (`check_final.py`)",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-13 — `vnstrat-strat-regime` (market-regime / breadth / vol-targeting & defensive rotation)::write `vnstrat-strat-regime.md`, verify vs trials.tsv, git status clean for src/tests/root trials.tsv, then `hc send t1qn ...`",
+      "label": "Write `vnstrat-strat-regime.md`, verify vs trials.tsv, git status clean for src/tests/root trials.tsv, then `hc send t1qn ...`",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-13 — 5-lane strategy research (`/necro --goal`, `opencode-go/muse-ember-1.1-free`)::write 5 disjoint briefs (`vnstrat-brief-strat-{mom,regime,rev,qual,combo}.md`) covering momentum/breakouts, regime/breadth/vol-targeting, reversal/pullbacks/liquidity-flow, quality/bab/frog-in-the-pan, and multi-factor/core-satellite composites.",
+      "label": "Write 5 disjoint briefs (`vnstrat-brief-strat-{mom,regime,rev,qual,combo}.md`) covering momentum/breakouts, regime/breadth/vol-targeting, reversal/pullbacks/liquidity-flow, quality/BAB/frog-in-the-pan, and multi-factor/core-satellite composites.",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-13 — 5-lane strategy research (`/necro --goal`, `opencode-go/muse-ember-1.1-free`)::execute all 5 opencode `/goal` lanes on `opencode-go/muse-ember-1.1-free` in 2 ram-safe waves (wave 1: `strat-mom`, `strat-regime`, `strat-qual`; wave 2: `strat-rev`, `strat-combo` after wave 1 freed windows commit memory).",
+      "label": "Execute all 5 OpenCode `/goal` lanes on `opencode-go/muse-ember-1.1-free` in 2 RAM-safe waves (Wave 1: `strat-mom`, `strat-regime`, `strat-qual`; Wave 2: `strat-rev`, `strat-combo` after Wave 1 freed Windows commit memory).",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-13 — 5-lane strategy research (`/necro --goal`, `opencode-go/muse-ember-1.1-free`)::verify all 24 exact `vnq.trials.run()` rows (`_vnstrat/verify_all.py`, 100% `touches_oos=false`) and audit data faults (`_vnstrat/audit_splits.py`).",
+      "label": "Verify all 24 exact `vnq.trials.run()` rows (`_vnstrat/verify_all.py`, 100% `touches_oos=False`) and audit data faults (`_vnstrat/audit_splits.py`).",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-13 — 5-lane strategy research (`/necro --goal`, `opencode-go/muse-ember-1.1-free`)::clean up all necro lanes & watchers, write synthesized report `vnstrat-report.md`, and verify `agy` quota (≥ 94% weekly).",
+      "label": "Clean up all necro lanes & watchers, write synthesized report `vnstrat-report.md`, and verify `agy` quota (≥ 94% weekly).",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::engine: apply ex-date events to held shares and pending orders; reference price for band locks adjusted on ex-date",
+      "label": "Engine: apply ex-date events to held shares and pending orders; reference price for band locks adjusted on ex-date",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::`vndirect` parser: emit `adj_factors` from `adclose/close` steps",
+      "label": "`vndirect` parser: emit `adj_factors` from `adClose/close` steps",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::universe: every hose/hnx name that ever ranked near the monthly top 100, delisted included (302 found so far); `delistings` filled; explicit exit rule for a held name that stops trading",
+      "label": "Universe: every HOSE/HNX name that ever ranked near the monthly top 100, delisted included (302 found so far); `delistings` filled; explicit exit rule for a held name that stops trading",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::benchmarks: repair e1vfvn30 2017 gap and dcds/dcde jan 2020 spike",
+      "label": "Benchmarks: repair E1VFVN30 2017 gap and DCDS/DCDE Jan 2020 spike",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::(30 s for a 9-year run, logged metrics identical to every digit) trial speed: c2 took about 380 s; get it under 30 s with an identical nav",
+      "label": "(30 s for a 9-year run, logged metrics identical to every digit) Trial speed: C2 took about 380 s; get it under 30 s with an identical NAV",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::(7 of 7; none beats the etf) **phase 2 — re-baseline** c1-c3 and the four 12-13 leads through `trials.run()`. **owner checkpoint.**",
+      "label": "(7 of 7; none beats the ETF) **Phase 2 — re-baseline** C1-C3 and the four 12-13 leads through `trials.run()`. **Owner checkpoint.**",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::(0 looks used) climb on 2016-2021; confirm on 2022-2024, at most 3 looks. earlier lanes already saw 2022-2024, so this is a weak check and is reported as such",
+      "label": "(0 looks used) Climb on 2016-2021; confirm on 2022-2024, at most 3 looks. Earlier lanes already saw 2022-2024, so this is a weak check and is reported as such",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::score: excess return over the best of etf and fund blend, averaged across years, less drawdown and turnover penalties",
+      "label": "Score: excess return over the best of ETF and fund blend, averaged across years, less drawdown and turnover penalties",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::(random check runs on every would-be champion; `climb.py <arm> --gate` runs all three) must also beat 95% of same-turnover random portfolios, survive neighbouring parameters, and pass dsr on the full trial count",
+      "label": "(random check runs on every would-be champion; `climb.py <arm> --gate` runs all three) Must also beat 95% of same-turnover random portfolios, survive neighbouring parameters, and pass DSR on the full trial count",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::(stopped at try 52: 15 with no gain) pilot 3 iterations, then at most 60 per run; stop after 15 with no gain",
+      "label": "(stopped at try 52: 15 with no gain) Pilot 3 iterations, then at most 60 per run; stop after 15 with no gain",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::(stopped at try 22: 15 with no gain; it can only move the seed's numbers, not add signals) control arm: same budget with random proposals, to show whether the agent adds anything",
+      "label": "(stopped at try 22: 15 with no gain; it can only move the seed's numbers, not add signals) Control arm: same budget with random proposals, to show whether the agent adds anything",
+      "reason": "Completed before first scan",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::**phase 4 — agent loop:** hypothesis -> one code change -> judge -> keep or revert -> post-mortem feeds the next idea",
+      "label": "**Phase 4 — agent loop:** hypothesis -> one code change -> judge -> keep or revert -> post-mortem feeds the next idea",
+      "reason": "Removed from activeContext.md",
+      "date": "2026-12-24"
+    }
+  ],
+  "delta": {
+    "is_first_run": false,
+    "prev_sha": "abc3757",
+    "head_sha": "abc3757",
+    "added_modules": [],
+    "removed_modules": [],
+    "done_since_last": 2,
+    "resurrected": 0,
+    "archived_total": 57
+  }
+}

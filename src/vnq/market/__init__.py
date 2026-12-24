@@ -224,4 +224,5 @@ def panel_market_factory(store, end: date):
             )
         return _panel.PanelMarket(data, view)
 
+    factory.trading_days = data.trading_days
     return factory

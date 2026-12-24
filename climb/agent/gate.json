@@ -1,0 +1,28 @@
+{
+ "i": 37,
+ "score": {
+  "name": "climb_7900a027e817",
+  "score": 0.11967,
+  "cagr": 0.36276,
+  "sharpe": 1.804,
+  "mdd": -0.3253,
+  "turnover": 2.86,
+  "hurdle": "fund_blend",
+  "hurdle_cagr": 0.20882,
+  "hurdle_mdd": -0.4035,
+  "yearly_excess": {
+   "2016": 0.0212,
+   "2017": 0.2537,
+   "2018": 0.0514,
+   "2019": 0.0466,
+   "2020": 0.0984,
+   "2021": 0.2467
+  }
+ },
+ "trials": 653,
+ "random_pct": 1.0,
+ "dsr": 0.8605439688888937,
+ "neighbours": [],
+ "neighbours_ok": null,
+ "passed": false
+}

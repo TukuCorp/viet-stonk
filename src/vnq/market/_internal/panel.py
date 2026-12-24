@@ -109,7 +109,7 @@ def _dedup_latest(df: pd.DataFrame, table: str) -> pd.DataFrame:
 class _Ticker:
     __slots__ = (
         "dates", "dates_obj", "known", "rank", "open", "high", "low", "close",
-        "volume", "value", "exchange", "band", "has_dup",
+        "volume", "value", "exchange", "band", "listed", "has_dup",
     )
 
     def __init__(self, **kwargs):
@@ -200,6 +200,7 @@ class PanelData:
         ranks = ranks[order]
         exchange = exchange[order]
         band = band[order]
+        listed = np.isin(exchange.astype(str), sorted(_universe.UNIVERSE_EXCHANGES))
         columns = {name: values[order] for name, values in columns.items()}
         n = len(ticker_keys)
         if n == 0:
@@ -223,6 +224,7 @@ class PanelData:
                 value=columns["value"][a:b],
                 exchange=exchange[a:b],
                 band=band[a:b],
+                listed=listed[a:b],
                 has_dup=has_dup,
             )
 
@@ -272,6 +274,17 @@ class PanelData:
         self.del_known = known
 
 
+    def trading_days(self, start: date, end: date) -> list[date]:
+        """Distinct bar dates in [start, end] visible at `end` 15:00 ICT."""
+        t_ns = pd.Timestamp(datetime.combine(end, time(15, 0), tzinfo=ICT)).tz_convert("UTC").value
+        low, high = _date_ord(start), _date_ord(end)
+        found: set[int] = set()
+        for series in self.tickers.values():
+            days = series.dates[series.known <= t_ns]
+            found.update(days[(days >= low) & (days <= high)].tolist())
+        return [date.fromordinal(day) for day in sorted(found)]
+
+
 class PanelMarket:
     """Fast Market over a `PanelData` snapshot, PIT-filtered at `view.t`."""
 
@@ -302,6 +315,22 @@ class PanelMarket:
         idx = np.searchsorted(ex, bar_ords, side="right")
         return suffix[idx]
 
+    def _visible(self, series: _Ticker, start_ord: int, end_ord: int) -> np.ndarray:
+        """Row numbers in [start, end] known at t, best source per date."""
+        i0 = int(np.searchsorted(series.dates, start_ord, side="left"))
+        i1 = int(np.searchsorted(series.dates, end_ord, side="right"))
+        idx = np.arange(i0, i1)
+        visible = series.known[i0:i1] <= self._t_ns
+        if not visible.all():
+            idx = idx[visible]
+        if series.has_dup and idx.size > 1:
+            d = series.dates[idx]
+            if np.any(d[1:] == d[:-1]):
+                idx_sorted = idx[np.lexsort((idx, series.rank[idx]))]
+                _, first = np.unique(series.dates[idx_sorted], return_index=True)
+                idx = idx_sorted[first]
+        return idx
+
     def _build_bars(self, ticker_list: list[str], start_ord: int, end_ord: int) -> pd.DataFrame:
         chunks: dict[str, list[np.ndarray]] = {
             name: [] for name in (
@@ -315,25 +344,9 @@ class PanelMarket:
             series = self._data.tickers.get(ticker)
             if series is None:
                 continue
-            i0 = int(np.searchsorted(series.dates, start_ord, side="left"))
-            i1 = int(np.searchsorted(series.dates, end_ord, side="right"))
-            if i0 >= i1:
-                continue
-            idx = np.arange(i0, i1)
-            visible = series.known[i0:i1] <= self._t_ns
-            if not visible.all():
-                idx = idx[visible]
+            idx = self._visible(series, start_ord, end_ord)
             if idx.size == 0:
                 continue
-            if series.has_dup and idx.size > 1:
-                d = series.dates[idx]
-                if np.any(d[1:] == d[:-1]):
-                    ranks = series.rank[idx]
-                    order = np.lexsort((idx, ranks))
-                    idx_sorted = idx[order]
-                    d_sorted = series.dates[idx_sorted]
-                    _, first = np.unique(d_sorted, return_index=True)
-                    idx = idx_sorted[first]
             bar_ords = series.dates[idx]
             chunks["date"].append(series.dates_obj[idx])
             chunks["ticker"].append(np.full(idx.size, ticker, dtype=object))
@@ -412,11 +425,20 @@ class PanelMarket:
         cache_key = (on, top_n, lookback_days)
         if cache_key in self._universe_cache:
             return list(self._universe_cache[cache_key])
-        start = on - timedelta(days=lookback_days)
-        panel = self.bars(list(self._data.tickers), start, on)
-        result = _universe.rank_universe(
-            panel, self._delistings_view(), on, top_n, lookback_days=lookback_days
-        )
+        # Same rules as universe.rank_universe, on the arrays instead of a frame.
+        first = _date_ord(on - timedelta(days=lookback_days)) + 1
+        last = _date_ord(on)
+        skip = self.delisted(on) | _universe.INDEX_TICKERS
+        adtv: list[tuple[float, str]] = []
+        for ticker, series in self._data.tickers.items():
+            if ticker in skip:
+                continue
+            idx = self._visible(series, first, last)
+            value = series.value[idx][series.listed[idx]]
+            value = value[value > 0]
+            if value.size:
+                adtv.append((-float(value.mean()), ticker))
+        result = [ticker for _, ticker in sorted(adtv)[: max(int(top_n or 0), 0)]]
         self._universe_cache[cache_key] = result
         return list(result)
 

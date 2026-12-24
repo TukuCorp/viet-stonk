@@ -22,6 +22,7 @@ import pandas as pd
 from vnq import bench, trials
 from vnq.climb._guard import violations
 from vnq.costs import COSTS
+from vnq.g0 import deflated_sharpe
 from vnq.market import panel_market_factory
 from vnq.store import Store
 from vnq.strategies import STRATEGIES
@@ -32,6 +33,11 @@ CONFIRM = (date(2022, 1, 1), date(2024, 12, 31))
 MAX_CONFIRM_LOOKS = 3
 MIN_GAIN = 0.005
 FREE_TURNOVER = 4.0
+# 24 exact runs and 538 screens from the 2026-12-13 lanes that trials.tsv never saw.
+UNLOGGED_TRIALS = 562
+MIN_RANDOM_PCT = 0.95
+MIN_DSR = 0.95
+MIN_NEIGHBOURS_OK = 0.75  # share of neighbouring settings that must still beat the hurdle
 
 
 class Rejected(ValueError):
@@ -166,6 +172,38 @@ class Judge:
         ours = float(result.nav.iloc[-1] / result.nav.iloc[0])
         return float((growth < ours).mean())
 
+    def deflated_sharpe(self, result: trials.TrialResult) -> float:
+        """Chance the Sharpe is real, given every configuration tried so far."""
+        daily = result.nav.pct_change().dropna()
+        return deflated_sharpe(
+            result.sharpe / math.sqrt(252), trial_count(self.trials_path), len(daily),
+            skew=float(daily.skew()), kurt=float(daily.kurt()) + 3.0,
+        )
+
+    def gate(self, source: str, params: Mapping[str, Any] | None = None, *, n: int = 1000, top_n: int = 100) -> dict[str, Any]:
+        """Every proof a champion needs before a confirm look. Neighbours cost a
+        run each, so they are only tried once the cheap checks pass."""
+        score, result = self.run(source, params)
+        out: dict[str, Any] = {
+            "score": score.as_dict(), "trials": trial_count(self.trials_path),
+            "random_pct": self.random_percentile(result, n=n, top_n=top_n),
+            "dsr": self.deflated_sharpe(result), "neighbours": [], "neighbours_ok": None, "passed": False,
+        }
+        if score.score <= 0 or out["random_pct"] < MIN_RANDOM_PCT or out["dsr"] < MIN_DSR:
+            return out
+        base = {**load_candidate(source).DEFAULTS, **(params or {})}
+        for change in neighbours(base):
+            near, _ = self.run(source, {**base, **change})
+            out["neighbours"].append({"change": change, "score": near.score})
+        out["neighbours_ok"] = float(np.mean([row["score"] > 0 for row in out["neighbours"]])) if out["neighbours"] else 1.0
+        out["passed"] = out["neighbours_ok"] >= MIN_NEIGHBOURS_OK
+        return out
+
+
+def trial_count(trials_path: Path) -> int:
+    """Distinct configurations ever tried, including those the log never saw."""
+    return UNLOGGED_TRIALS + int(trials.history(trials_path)["config_hash"].nunique())
+
 
 def confirm_judge(store: Store, trials_path: Path, looks_path: Path, reason: str) -> Judge:
     """A judge on the confirm window. Spends one of the three looks, on disk, first."""
@@ -201,6 +239,7 @@ def judge_fingerprint(root: Path = Path("src/vnq")) -> str:
 
 
 __all__ = [
-    "CLIMB", "CONFIRM", "MAX_CONFIRM_LOOKS", "MIN_GAIN", "Judge", "Rejected", "Score",
-    "confirm_judge", "judge_fingerprint", "load_candidate", "neighbours",
+    "CLIMB", "CONFIRM", "MAX_CONFIRM_LOOKS", "MIN_DSR", "MIN_GAIN", "MIN_NEIGHBOURS_OK", "MIN_RANDOM_PCT",
+    "UNLOGGED_TRIALS", "Judge", "Rejected", "Score", "confirm_judge", "judge_fingerprint",
+    "load_candidate", "neighbours", "trial_count",
 ]
