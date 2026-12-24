@@ -326,7 +326,7 @@ Agent #2 (breadth gate, +0.003) and #3 (market-residual momentum, -0.011) were r
 ## 2026-12-24 Masterplan
 - [x] Owner answered seven direction questions; they are on the page
 - [x] `reports/masterplan.html` and `reports/masterplan.state.json` rendered and checked on phone and desktop sizes
-- [ ] Owner approves the vision text (shown as a draft until then)
+- [x] Owner approved the vision text (2026-12-24)
 
 **Direction:** a trusted yes or no for the owner's own money. Paper trade agent #37 for 12 months. Behind the ETF after costs: stop and hold the ETF. Ahead: a review for small real money. Search again only with new kinds of data. Publish paper results, never current holdings.
 
@@ -334,3 +334,11 @@ Agent #2 (breadth gate, +0.003) and #3 (market-residual momentum, -0.011) were r
 - All three weekly archive runs ended in a source error, and the script then skips the Drive upload. Only a smoke-test zip was ever uploaded.
 - `vnq live submit --live` does not call the G2 readiness check; the arm switch, approvals and risk caps still apply.
 - The climb guard lets `pd.io.common.os` through, so it is not a sandbox.
+
+### Resume here (paused by the owner 2026-12-24)
+No improvement has been started. Suggested order:
+1. Make the clean store the only default: `src/vnq/cli.py`, `scripts/run_p6_weekly.ps1` and `scripts/run_p0_archive.ps1` still use the old `data/`.
+2. Let paper trading load agent #37 by file hash, then start the 12-month run.
+3. Upload the weekly backup even when one source fails (`scripts/run_p0_archive.ps1:77`).
+4. Make `vnq live submit --live` refuse unless the readiness check passes.
+The rest is in `reports/masterplan.html`.
