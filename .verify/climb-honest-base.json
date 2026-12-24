@@ -39,9 +39,9 @@
     },
     {
       "id": "masterplan-private",
-      "claim": "the public masterplan files contain no email address and show the vision as an unapproved draft",
+      "claim": "the public masterplan files contain no email address and show the vision as approved by the owner",
       "run": "python -X utf8 .verify/checks/masterplan_public.py",
-      "expect_output": "^emails=0 draft=True$"
+      "expect_output": "^emails=0 approved=True$"
     }
   ]
 }

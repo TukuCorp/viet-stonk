@@ -1,6 +1,6 @@
 {
   "schema": "masterplan/state@1",
-  "run_count": 2,
+  "run_count": 3,
   "runs": [
     {
       "run": 1,
@@ -11,20 +11,30 @@
       "run": 2,
       "at": "2026-12-24T11:50:01Z",
       "head_sha": "abc3757"
+    },
+    {
+      "run": 3,
+      "at": "2026-12-24T11:59:06Z",
+      "head_sha": "dd0f40b"
     }
   ],
   "scan": {
     "project_name": "viet-stonk",
-    "scanned_at": "2026-12-24T11:50:01Z",
-    "total_files": 1011,
-    "code_files": 402,
+    "scanned_at": "2026-12-24T11:59:06Z",
+    "total_files": 1014,
+    "code_files": 404,
     "git": {
       "is_git": true,
       "has_commits": true,
-      "head_sha": "abc3757",
+      "head_sha": "dd0f40b",
       "branch": "climb/honest-base",
-      "commit_count": 30,
+      "commit_count": 31,
       "recent_commits": [
+        {
+          "sha": "dd0f40b",
+          "date": "2026-12-24",
+          "subject": "feat(vnq): finish strategy climb, add proof gates and masterplan"
+        },
         {
           "sha": "abc3757",
           "date": "2026-12-24",
@@ -79,21 +89,28 @@
           "sha": "e158910",
           "date": "2026-12-11",
           "subject": "feat(vnq): visual backtest report page (btviz)"
-        },
-        {
-          "sha": "787dd5a",
-          "date": "2026-12-11",
-          "subject": "merge(vnq): backtest report data pipeline (necro/bt-data)"
         }
       ],
       "churn": {
-        "activeContext.md": 9,
+        "activeContext.md": 10,
+        "trials.tsv": 5,
         "pyproject.toml": 4,
-        "trials.tsv": 4,
+        "src/vnq/market/__init__.py": 3,
+        "src/vnq/sim/_internal/engine.py": 3,
         "src/vnq/cli.py": 3,
+        ".verify/climb-honest-base.json": 2,
+        "climb/PROPOSER.md": 2,
+        "climb/agent/champion.py": 2,
+        "climb/agent/ledger.jsonl": 2,
+        "climb/random/ledger.jsonl": 2,
+        "scripts/climb.py": 2,
+        "scripts/rebaseline.py": 2,
+        "src/vnq/climb/__init__.py": 2,
+        "src/vnq/market/_internal/panel.py": 2,
+        "src/vnq/market/_internal/universe.py": 2,
+        "tests/test_climb.py": 2,
+        "tests/test_corporate_actions.py": 2,
         "src/vnq/bench/__init__.py": 2,
-        "src/vnq/market/__init__.py": 2,
-        "src/vnq/sim/_internal/engine.py": 2,
         "src/vnq/sources/vndirect.py": 2,
         "src/vnq/store/__init__.py": 2,
         "src/vnq/store/_internal/duck.py": 2,
@@ -105,108 +122,96 @@
         "src/vnq/agents/c3_quality_value.py": 2,
         "src/vnq/strategies/__init__.py": 2,
         ".gitignore": 2,
+        ".verify/checks/masterplan_public.py": 1,
+        "climb/agent/candidates/002.py": 1,
+        "climb/agent/candidates/003.py": 1,
+        "climb/agent/candidates/004.py": 1,
+        "climb/agent/candidates/005.py": 1,
+        "climb/agent/candidates/006.py": 1,
+        "climb/agent/candidates/007.py": 1,
+        "climb/agent/candidates/008.py": 1,
+        "climb/agent/candidates/009.py": 1,
+        "climb/agent/candidates/010.py": 1,
+        "climb/agent/candidates/011.py": 1,
+        "climb/agent/candidates/012.py": 1,
+        "climb/agent/candidates/013.py": 1,
+        "climb/agent/candidates/014.py": 1,
+        "climb/agent/candidates/015.py": 1,
+        "climb/agent/candidates/016.py": 1,
+        "climb/agent/candidates/017.py": 1,
+        "climb/agent/candidates/018.py": 1,
+        "climb/agent/candidates/019.py": 1,
+        "climb/agent/candidates/020.py": 1,
+        "climb/agent/candidates/021.py": 1,
+        "climb/agent/candidates/022.py": 1,
+        "climb/agent/candidates/023.py": 1,
+        "climb/agent/candidates/024.py": 1,
+        "climb/agent/candidates/025.py": 1,
+        "climb/agent/candidates/026.py": 1,
+        "climb/agent/candidates/027.py": 1,
+        "climb/agent/candidates/028.py": 1,
+        "climb/agent/candidates/029.py": 1,
+        "climb/agent/candidates/030.py": 1,
+        "climb/agent/candidates/031.py": 1,
+        "climb/agent/candidates/032.py": 1,
+        "climb/agent/candidates/033.py": 1,
+        "climb/agent/candidates/034.py": 1,
+        "climb/agent/candidates/035.py": 1,
+        "climb/agent/candidates/036.py": 1,
+        "climb/agent/candidates/037.py": 1,
+        "climb/agent/candidates/038.py": 1,
+        "climb/agent/candidates/039.py": 1,
+        "climb/agent/candidates/040.py": 1,
+        "climb/agent/candidates/041.py": 1,
+        "climb/agent/candidates/042.py": 1,
+        "climb/agent/candidates/043.py": 1,
+        "climb/agent/candidates/044.py": 1,
+        "climb/agent/candidates/045.py": 1,
+        "climb/agent/candidates/046.py": 1,
+        "climb/agent/candidates/047.py": 1,
+        "climb/agent/candidates/048.py": 1,
+        "climb/agent/candidates/049.py": 1,
+        "climb/agent/candidates/050.py": 1,
+        "climb/agent/candidates/051.py": 1,
+        "climb/agent/candidates/052.py": 1,
+        "climb/agent/gate.json": 1,
+        "climb/random/candidates/004.py": 1,
+        "climb/random/candidates/005.py": 1,
+        "climb/random/candidates/006.py": 1,
+        "climb/random/candidates/007.py": 1,
+        "climb/random/candidates/008.py": 1,
+        "climb/random/candidates/009.py": 1,
+        "climb/random/candidates/010.py": 1,
+        "climb/random/candidates/011.py": 1,
+        "climb/random/candidates/012.py": 1,
+        "climb/random/candidates/013.py": 1,
+        "climb/random/candidates/014.py": 1,
+        "climb/random/candidates/015.py": 1,
+        "climb/random/candidates/016.py": 1,
+        "climb/random/candidates/017.py": 1,
+        "climb/random/candidates/018.py": 1,
+        "climb/random/candidates/019.py": 1,
+        "climb/random/candidates/020.py": 1,
+        "climb/random/candidates/021.py": 1,
+        "climb/random/candidates/022.py": 1,
+        "climb/random/gate.json": 1,
+        "reports/masterplan.html": 1,
+        "reports/masterplan.state.json": 1,
         ".verify/checks/trials_append_only.sh": 1,
-        ".verify/climb-honest-base.json": 1,
         "climb-brief-p1.md": 1,
         "climb-p1.md": 1,
-        "climb/PROPOSER.md": 1,
         "climb/agent/candidates/001.py": 1,
-        "climb/agent/champion.py": 1,
-        "climb/agent/ledger.jsonl": 1,
         "climb/random/candidates/001.py": 1,
         "climb/random/candidates/002.py": 1,
         "climb/random/candidates/003.py": 1,
         "climb/random/champion.py": 1,
-        "climb/random/ledger.jsonl": 1,
         "climb/seed.py": 1,
         "scripts/backfill_universe.py": 1,
-        "scripts/climb.py": 1,
         "scripts/finish_honest_store.py": 1,
-        "scripts/rebaseline.py": 1,
-        "src/vnq/climb/__init__.py": 1,
         "src/vnq/climb/_guard.py": 1,
-        "src/vnq/market/_internal/panel.py": 1,
         "tests/golden/vndirect/mwg_2017-05_split.json": 1,
-        "tests/test_climb.py": 1,
-        "tests/test_corporate_actions.py": 1,
         "_vnstrat/audit_splits.py": 1,
-        "_vnstrat/check_vndirect_raw.py": 1,
-        "_vnstrat/strat-combo/PLAN.md": 1,
-        "_vnstrat/strat-combo/audit.py": 1,
-        "_vnstrat/strat-combo/audit_detail.json": 1,
-        "_vnstrat/strat-combo/audit_summary.tsv": 1,
-        "_vnstrat/strat-combo/final_check.py": 1,
-        "_vnstrat/strat-combo/make_tables.py": 1,
-        "_vnstrat/strat-combo/merge_trials.py": 1,
-        "_vnstrat/strat-combo/nav_combo_compmom_tier_retail.csv": 1,
-        "_vnstrat/strat-combo/nav_combo_compmom_tier_ssi.csv": 1,
-        "_vnstrat/strat-combo/nav_combo_compmom_tier_tcbs.csv": 1,
-        "_vnstrat/strat-combo/nav_combo_coresat_dyn_nosplit_ssi.csv": 1,
-        "_vnstrat/strat-combo/nav_combo_funnel_mom126_nosplit_dd50_ssi.csv": 1,
-        "_vnstrat/strat-combo/probe.py": 1,
-        "_vnstrat/strat-combo/probe.txt": 1,
-        "_vnstrat/strat-combo/probe2.py": 1,
-        "_vnstrat/strat-combo/probe3.py": 1,
-        "_vnstrat/strat-combo/probe4.py": 1,
-        "_vnstrat/strat-combo/run_cost.py": 1,
-        "_vnstrat/strat-combo/screen.py": 1,
-        "_vnstrat/strat-combo/screen_log.txt": 1,
-        "_vnstrat/strat-combo/screen_log2.txt": 1,
-        "_vnstrat/strat-combo/screen_log3.txt": 1,
-        "_vnstrat/strat-combo/screen_results.tsv": 1,
-        "_vnstrat/strat-combo/smoke.py": 1,
-        "_vnstrat/strat-combo/smoke_log.txt": 1,
-        "_vnstrat/strat-combo/strategies.py": 1,
-        "_vnstrat/strat-combo/tables_screen.md.txt": 1,
-        "_vnstrat/strat-combo/trades_combo_compmom_tier_retail.csv": 1,
-        "_vnstrat/strat-combo/trades_combo_compmom_tier_ssi.csv": 1,
-        "_vnstrat/strat-combo/trades_combo_compmom_tier_tcbs.csv": 1,
-        "_vnstrat/strat-combo/trades_combo_coresat_dyn_nosplit_ssi.csv": 1,
-        "_vnstrat/strat-combo/trades_combo_funnel_mom126_nosplit_dd50_ssi.csv": 1,
-        "_vnstrat/strat-combo/trials.tsv": 1,
-        "_vnstrat/strat-combo/trials_compmom.tsv": 1,
-        "_vnstrat/strat-combo/trials_compmom_retail.tsv": 1,
-        "_vnstrat/strat-combo/trials_compmom_tcbs.tsv": 1,
-        "_vnstrat/strat-combo/trials_coresat.tsv": 1,
-        "_vnstrat/strat-combo/trials_funnel.tsv": 1,
-        "_vnstrat/strat-combo/verify.py": 1,
-        "_vnstrat/strat-combo/verify_compmom.json": 1,
-        "_vnstrat/strat-combo/verify_compmom_log.txt": 1,
-        "_vnstrat/strat-combo/verify_compmom_retail_log.txt": 1,
-        "_vnstrat/strat-combo/verify_compmom_tcbs_log.txt": 1,
-        "_vnstrat/strat-combo/verify_coresat.json": 1,
-        "_vnstrat/strat-combo/verify_coresat_log.txt": 1,
-        "_vnstrat/strat-combo/verify_funnel.json": 1,
-        "_vnstrat/strat-combo/verify_funnel_log.txt": 1,
-        "_vnstrat/strat-mom/PLAN.md": 1,
-        "_vnstrat/strat-mom/audit.json": 1,
-        "_vnstrat/strat-mom/make_tables.py": 1,
-        "_vnstrat/strat-mom/probe.py": 1,
-        "_vnstrat/strat-mom/probe2.py": 1,
-        "_vnstrat/strat-mom/probe2.txt": 1,
-        "_vnstrat/strat-mom/probe3.py": 1,
-        "_vnstrat/strat-mom/probe4.py": 1,
-        "_vnstrat/strat-mom/probe5.py": 1,
-        "_vnstrat/strat-mom/probe6.py": 1,
-        "_vnstrat/strat-mom/probe7.py": 1,
-        "_vnstrat/strat-mom/probe8.py": 1,
-        "_vnstrat/strat-mom/screen.py": 1,
-        "_vnstrat/strat-mom/screen_log.txt": 1,
-        "_vnstrat/strat-mom/screen_results.tsv": 1,
-        "_vnstrat/strat-mom/strategies.py": 1,
-        "_vnstrat/strat-mom/trials.tsv": 1,
-        "_vnstrat/strat-mom/verify.py": 1,
-        "_vnstrat/strat-mom/verifyA_log.txt": 1,
-        "_vnstrat/strat-mom/verifyB_log.txt": 1,
-        "_vnstrat/strat-mom/verifyCOST_log.txt": 1,
-        "_vnstrat/strat-mom/verifyC_log.txt": 1,
-        "_vnstrat/strat-mom/verifyNEIGH_log.txt": 1,
-        "_vnstrat/strat-qual/PLAN.md": 1,
-        "_vnstrat/strat-qual/audit.py": 1,
-        "_vnstrat/strat-qual/audit_bab_n8_ssi.txt": 1,
-        "_vnstrat/strat-qual/audit_bab_score2_ssi.txt": 1,
-        "_vnstrat/strat-qual/audit_bab_score_ssi.txt": 1,
-        "_vnstrat/strat-qual/audit_capture_ssi.txt": 1
+        "_vnstrat/check_vndirect_raw.py": 1
       },
       "fix_counts": {
         "src/vnq/report/collect.py": 1,
@@ -324,10 +329,11 @@
       },
       {
         "id": "reports",
-        "file_count": 1,
-        "loc": 575,
+        "file_count": 2,
+        "loc": 780,
         "sample_files": [
-          "reports/backtest.html"
+          "reports/backtest.html",
+          "reports/masterplan.html"
         ]
       },
       {
@@ -381,9 +387,10 @@
       },
       {
         "id": ".verify",
-        "file_count": 1,
-        "loc": 6,
+        "file_count": 2,
+        "loc": 16,
         "sample_files": [
+          ".verify/checks/masterplan_public.py",
           ".verify/checks/trials_append_only.sh"
         ]
       }
@@ -499,11 +506,6 @@
           "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::**phase 5 — proof:** freeze one champion, one pre-registered 2025-26 run, then forward paper trading against the etf and funds. forward results decide, because the models may already know vn market history.",
           "label": "**Phase 5 — proof:** freeze one champion, one pre-registered 2025-26 run, then forward paper trading against the ETF and funds. Forward results decide, because the models may already know VN market history.",
           "section": "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)"
-        },
-        {
-          "key": "2026-12-24 masterplan::owner approves the vision text (shown as a draft until then)",
-          "label": "Owner approves the vision text (shown as a draft until then)",
-          "section": "2026-12-24 Masterplan"
         }
       ],
       "done_tasks": [
@@ -811,6 +813,11 @@
           "key": "2026-12-24 masterplan::`reports/masterplan.html` and `reports/masterplan.state.json` rendered and checked on phone and desktop sizes",
           "label": "`reports/masterplan.html` and `reports/masterplan.state.json` rendered and checked on phone and desktop sizes",
           "section": "2026-12-24 Masterplan"
+        },
+        {
+          "key": "2026-12-24 masterplan::owner approved the vision text (2026-12-24)",
+          "label": "Owner approved the vision text (2026-12-24)",
+          "section": "2026-12-24 Masterplan"
         }
       ],
       "sections": [
@@ -891,6 +898,11 @@
           "path": "reports/verify-20261224-0820.md",
           "title": "verify-20261224-0820",
           "kind": "report"
+        },
+        {
+          "path": "reports/verify-20261224-1853.md",
+          "title": "verify-20261224-1853",
+          "kind": "report"
         }
       ],
       "adrs": [],
@@ -911,7 +923,15 @@
       }
     ],
     "floorplan_hint": null,
-    "changed_modules": {}
+    "changed_modules": {
+      ".verify": 2,
+      "(root)": 2,
+      "climb": 76,
+      "reports": 2,
+      "scripts": 2,
+      "src/vnq": 5,
+      "tests": 2
+    }
   },
   "narrative": {
     "project_summary": "vnq tests Vietnamese stock strategies on data as it was known at the time, then says whether any deserves real money. So far none does. The best agent-written one failed the luck check and goes to paper trading next.",
@@ -977,7 +997,8 @@
         "A change should be resisted when it runs more tries on 2016-2021 prices alone.",
         "A change should be resisted when it edits the frozen strategy during the paper year.",
         "A change should be resisted when it continues strategy work after 12 paper months behind the ETF."
-      ]
+      ],
+      "approved_date": "2026-12-24"
     },
     "improvements": [
       {
@@ -1245,18 +1266,7 @@
       "date": "2026-12-24"
     }
   ],
-  "done_since_last": [
-    {
-      "key": "2026-12-06 — `vnq-backfill-g0` (live backfill + is trials + one-shot oos g0)::probe live endpoints (fmarket wide vs monthly, vietstock wide range, cafef) — **done**: fmarket monthly = 1 shifted row; wide truncated at 2025-10-31 for to=2026-12-06 but to=2027-06-30 reaches 2026-12-04 (union of wide windows); vietstock pagesize=3000 returns full 2016–2026 in 1 req/ticker (2726 rows vnm), e1vfvn30 null on vietstock demo → cafef monthly; cafef pagesize cap 30 → monthly slices.",
-      "label": "Probe live endpoints (fmarket wide vs monthly, vietstock wide range, cafef) — **done**: fmarket monthly = 1 shifted row; wide truncated at 2025-10-31 for to=2026-12-06 but to=2027-06-30 reaches 2026-12-04 (union of wide windows); vietstock PageSize=3000 returns full 2016–2026 in 1 req/ticker (2726 rows VNM), E1VFVN30 null on vietstock demo → cafef monthly; cafef PageSize cap 30 → monthly slices.",
-      "section": "2026-12-06 — `vnq-backfill-g0` (live backfill + IS trials + one-shot OOS G0)"
-    },
-    {
-      "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::**phase 3 — frozen judge** the proposer cannot edit (hash-checked)",
-      "label": "**Phase 3 — frozen judge** the proposer cannot edit (hash-checked)",
-      "section": "2026-12-24 — Agentic hill-climb to beat market and funds (approved \"Proceed all\"; PAUSED 2026-12-24 to save quota)"
-    }
-  ],
+  "done_since_last": [],
   "archived": [
     {
       "kind": "task",
@@ -1656,16 +1666,37 @@
       "label": "**Phase 4 — agent loop:** hypothesis -> one code change -> judge -> keep or revert -> post-mortem feeds the next idea",
       "reason": "Removed from activeContext.md",
       "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-06 — `vnq-backfill-g0` (live backfill + is trials + one-shot oos g0)::probe live endpoints (fmarket wide vs monthly, vietstock wide range, cafef) — **done**: fmarket monthly = 1 shifted row; wide truncated at 2025-10-31 for to=2026-12-06 but to=2027-06-30 reaches 2026-12-04 (union of wide windows); vietstock pagesize=3000 returns full 2016–2026 in 1 req/ticker (2726 rows vnm), e1vfvn30 null on vietstock demo → cafef monthly; cafef pagesize cap 30 → monthly slices.",
+      "label": "Probe live endpoints (fmarket wide vs monthly, vietstock wide range, cafef) — **done**: fmarket monthly = 1 shifted row; wide truncated at 2025-10-31 for to=2026-12-06 but to=2027-06-30 reaches 2026-12-04 (union of wide windows); vietstock PageSize=3000 returns full 2016–2026 in 1 req/ticker (2726 rows VNM), E1VFVN30 null on vietstock demo → cafef monthly; cafef PageSize cap 30 → monthly slices.",
+      "reason": "Completed before previous run",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-24 — agentic hill-climb to beat market and funds (approved \"proceed all\"; paused 2026-12-24 to save quota)::**phase 3 — frozen judge** the proposer cannot edit (hash-checked)",
+      "label": "**Phase 3 — frozen judge** the proposer cannot edit (hash-checked)",
+      "reason": "Completed before previous run",
+      "date": "2026-12-24"
+    },
+    {
+      "kind": "task",
+      "key": "2026-12-24 masterplan::owner approves the vision text (shown as a draft until then)",
+      "label": "Owner approves the vision text (shown as a draft until then)",
+      "reason": "Removed from activeContext.md",
+      "date": "2026-12-24"
     }
   ],
   "delta": {
     "is_first_run": false,
     "prev_sha": "abc3757",
-    "head_sha": "abc3757",
+    "head_sha": "dd0f40b",
     "added_modules": [],
     "removed_modules": [],
-    "done_since_last": 2,
+    "done_since_last": 0,
     "resurrected": 0,
-    "archived_total": 57
+    "archived_total": 60
   }
 }
