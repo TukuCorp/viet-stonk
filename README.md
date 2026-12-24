@@ -4,17 +4,11 @@ Vietnam stock market research workspace covering catalysts, market microstructur
 
 ## Research tracks
 
-```mermaid
-flowchart TD
-    Root["viet-stonk"]
-    Alpha["vnalpha (catalysts, microstructure, stack)"]
-    Beat["vnbeat (agents, domestic/offshore ETFs, funds, quant)"]
-    Lessons["vnlessons (brokers, credit, houses)"]
-
-    Root --> Alpha
-    Root --> Beat
-    Root --> Lessons
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/architecture-light.svg">
+  <img alt="Architecture diagram" src=".github/assets/architecture-light.svg">
+</picture>
 
 | Track | Briefs | Reports | Working folder |
 |---|---|---|---|
