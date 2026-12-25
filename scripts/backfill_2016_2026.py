@@ -274,7 +274,7 @@ def spot_checks(store):
 
 def main():
     parser = argparse.ArgumentParser(description="Backfill 2016-2026 into the vnq store")
-    parser.add_argument("--root", default="data", help="store root (default: data)")
+    parser.add_argument("--root", required=True, help="store root (this builds the old hindsight store, so there is no default)")
     args = parser.parse_args()
     now = datetime.now(UTC)
     store = Store(Path(args.root))
