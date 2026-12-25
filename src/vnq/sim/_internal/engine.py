@@ -7,8 +7,9 @@ Only `vnq.trials.run` may call `simulate`. The engine:
   built on `store.as_of(T 15:00 ICT)` (I1: nothing knowable later leaks in),
 - sizes orders in 100-share lots from raw prices, fills them at the close
   of T+2 (the daily-bar stand-in for the T+2 afternoon session), skipping
-  fills locked at the price band, capping each order at 10% of ADTV, and
-  charging commission, half-spread slippage, the 0.10% sale tax and — when
+  fills locked at the price band or on a day without volume, capping each order at
+  10% of ADTV and of the fill day's own volume, and charging commission, a fee on
+  buys paid for with that day's sale money, half-spread slippage, the 0.10% sale tax and — when
   bars carry a per-share cash-dividend column — 5% tax on cash dividends,
 - marks a daily NAV and reports CAGR, annualized Sharpe (0% risk-free),
   max drawdown (signed: the worst peak-to-trough fraction, <= 0) and
@@ -420,6 +421,7 @@ def simulate(
                 )
 
         dividend_basis = dict(positions)
+        settled = cash  # sale money from today arrives at T+2; using it earlier costs a fee
 
         # Fills: sells before buys, tickers alphabetical for determinism.
         for order in sorted(
@@ -430,7 +432,8 @@ def simulate(
             if bar is None or bar.get("close") is None:
                 continue
             close = float(bar["close"])
-            if close <= 0:
+            traded = float(bar.get("volume") or 0.0)
+            if close <= 0 or not traded > 0:
                 continue
             ref = prev_closes.get(ticker)
             if ref is None:
@@ -447,9 +450,8 @@ def simulate(
             adtv_vnd, adtv_shares = _adtv(market_today, ticker, calendar, idx)
             hs_bps = half_spread_bps(adtv_vnd)
             desired = order["shares"]
-            if adtv_shares > 0:
-                signed = desired if side == "buy" else -desired
-                desired = abs(cap_participation(signed, adtv_shares))
+            signed = desired if side == "buy" else -desired
+            desired = abs(cap_participation(signed, min(adtv_shares, traded) if adtv_shares > 0 else traded))
             hs_frac = hs_bps / 10_000.0
             if side == "sell":
                 filled = min(desired, positions.get(ticker, 0))
@@ -462,12 +464,17 @@ def simulate(
                 exec_price = close * (1.0 - hs_frac)
             else:
                 unit_cash = close + trade_cost(float(close), "buy", cost_model, hs_bps)
+                if cash > settled:
+                    unit_cash *= 1.0 + cost_model.advance_fee
                 affordable = round_lot(cash / unit_cash) if unit_cash > 0 else 0
                 filled = min(desired, affordable)
                 if filled <= 0:
                     continue
                 notional = filled * close
                 cost_vnd = trade_cost(notional, "buy", cost_model, hs_bps)
+                advanced = max(notional + cost_vnd - settled, 0.0)
+                settled = max(settled - notional - cost_vnd, 0.0)
+                cost_vnd += advanced * cost_model.advance_fee
                 cash -= notional + cost_vnd
                 positions[ticker] = positions.get(ticker, 0) + filled
                 exec_price = close * (1.0 + hs_frac)

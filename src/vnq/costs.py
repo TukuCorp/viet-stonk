@@ -18,6 +18,9 @@ class CostModel:
     sell_comm: float
     sale_tax: float
     div_tax: float
+    # Broker's fee for spending sale money before it settles (T+2). Assumption: about
+    # 0.038% a day at SSI (third-party tables, 2026) over 2 to 4 calendar days.
+    advance_fee: float = 0.0010
 
 
 COSTS: dict[str, CostModel] = {

@@ -360,3 +360,30 @@ Brief: the four readiness fixes, so the owner can start the 12-month paper run w
 ### Resume here
 1. Start when ready: `powershell -File scripts/start_paper_run.ps1 -On YYYY-MM-DD` (today or later). It refreshes prices, freezes the champion and schedules both Monday jobs on `data/honest`.
 2. Until then the registered Monday job still archives into the old `data/`. Its three waiting backups go to Drive on its next run.
+
+## 2026-12-26 Attack the judge (`/coop --full`, branch `coop/judge-attack`)
+Brief: find ways the simulator, costs, universe, prices or paper run could flatter agent #37 or the ETF. Prove each with a failing test, then fix it.
+
+- [x] Two separate hunts, claude and agy; each checked the other's findings
+- [x] Price limits are rounded to the price step. The old exact 7% and 10% test caught 3,949 of 32,305 one-price limit days in 2016-2024
+- [x] No fill on a day without volume; a fill is at most 10% of that day's volume
+- [x] Buying with sale money before it settles costs 0.10% (about 0.038% a day at SSI, from third-party fee tables; not confirmed with SSI)
+- [x] agy review, Verify, merge
+
+**Results:** agy approved the change (9/10) and passed it in Verify. The golden C2 2019 file changed: one buy now pays the fee, 46,656 VND instead of 33,961. With the fee at zero the old file comes back exactly.
+
+**Effect on agent #37, 2016-2021** (`trials.tsv` keeps the old row; the new numbers come from a scratch log):
+
+| Judge | CAGR | Sharpe | Max drawdown | Trades |
+|---|---|---|---|---|
+| Old, as logged | 36.28% | 1.804 | -32.5% | 968 |
+| New | 35.52% | 1.751 | -32.8% | 970 |
+
+**Found and left alone:**
+- The paper run charges the ETF commission but no spread: 0.10-0.20% once. Fixing it would make the test easier for agent #37.
+- Averaging traded value over all sessions in the universe raises agent #37's return (36.18% against 35.83% with the same fixes), so today's rule does not flatter it.
+- Small cash dividends and stock dividends cannot be told apart in this source. Odd lots left by splits stay in the book. Both are small.
+- Foreign room is not modelled. It matters only if the owner trades through a foreign account.
+- HOSE price steps were larger before September 2016, so a few limit days in early 2016 are still missed.
+
+**Clean:** no duplicate split events, an ETF bar for every index day, no trading after a delisting date, and 7 moves beyond the price band on liquid stocks in 1.64 million stock days.

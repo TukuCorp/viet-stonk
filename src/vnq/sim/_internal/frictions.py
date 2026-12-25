@@ -44,10 +44,18 @@ def round_lot(shares: float, lot_size: int = 100) -> int:
     return int(lots) * lot_size
 
 
+def _price_step(price: float, exchange: str) -> int:
+    """Smallest price move in VND. HOSE steps are the ones in force since September 2016."""
+    if exchange != "HOSE":
+        return 100
+    return 10 if price < 10_000 else 50 if price < 50_000 else 100
+
+
 def band_bounds(ref_price: float, exchange: str) -> tuple[float, float]:
     """(floor, ceiling) prices for `exchange` around `ref_price` (CON-001).
 
-    HOSE +/-7%, HNX +/-10%, UPCoM +/-15%, around the previous close.
+    HOSE +/-7%, HNX +/-10%, UPCoM +/-15%, around the previous close, with the floor
+    rounded up and the ceiling rounded down to the price step, as the exchanges do.
     """
     key = str(exchange).strip().upper()
     if key not in _BAND_PCT:
@@ -55,7 +63,16 @@ def band_bounds(ref_price: float, exchange: str) -> tuple[float, float]:
     if ref_price <= 0:
         raise ValueError(f"ref_price must be positive, got {ref_price}")
     pct = _BAND_PCT[key]
-    return ref_price * (1.0 - pct), ref_price * (1.0 + pct)
+    floor, ceiling = ref_price * (1.0 - pct), ref_price * (1.0 + pct)
+    low_step, high_step = _price_step(floor, key), _price_step(ceiling, key)
+    floor = float(math.ceil(floor / low_step - _EPS) * low_step)
+    ceiling = float(math.floor(ceiling / high_step + _EPS) * high_step)
+    # On very cheap names the band is narrower than one step; the exchange then allows one step.
+    if floor >= ref_price:
+        floor = ref_price - low_step
+    if ceiling <= ref_price:
+        ceiling = ref_price + high_step
+    return floor, ceiling
 
 
 def is_locked_limit(

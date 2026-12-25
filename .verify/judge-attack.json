@@ -1,0 +1,47 @@
+{
+  "task": "judge-attack",
+  "claims": [
+    {
+      "id": "price-limits",
+      "claim": "days locked at the real, step-rounded price limit block the fill",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_frictions.py",
+      "fails_on_base": true,
+      "base_fail_pattern": "assert False is True"
+    },
+    {
+      "id": "day-volume",
+      "claim": "no volume on the fill day means no fill, and a fill is at most 10% of that day's volume",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_corporate_actions.py -k needs_volume",
+      "fails_on_base": true,
+      "base_fail_pattern": "assert 9\\d* == 0"
+    },
+    {
+      "id": "advance-fee",
+      "claim": "buying with unsettled sale money costs the advance fee and cash never goes negative",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_corporate_actions.py -k unsettled",
+      "fails_on_base": true,
+      "base_fail_pattern": "advance_fee"
+    },
+    {
+      "id": "simulator",
+      "claim": "golden result, parity and paper run tests still pass",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_trials_sim.py tests/test_strategies_p3.py tests/test_corporate_actions.py tests/test_forward.py"
+    },
+    {
+      "id": "frozen",
+      "claim": "agent #37 and trials.tsv are unchanged",
+      "run": "git diff --exit-code 304df97 -- climb/agent/champion.py trials.tsv"
+    },
+    {
+      "id": "lint",
+      "claim": "ruff passes",
+      "run": "ruff check src tests"
+    },
+    {
+      "id": "layers",
+      "claim": "import contracts hold",
+      "run": "lint-imports",
+      "expect_output": "8 kept, 0 broken"
+    }
+  ]
+}
