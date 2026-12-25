@@ -1,0 +1,40 @@
+{
+  "task": "paper-ready",
+  "claims": [
+    {
+      "id": "champion-pinned",
+      "claim": "agent #37 loads from LF and CRLF copies and a one-byte change is refused",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_paper_run.py -k champion",
+      "fails_on_base": true,
+      "base_fail_pattern": "has no attribute '(load_pinned|CHAMPION_SHA256)'"
+    },
+    {
+      "id": "live-needs-readiness",
+      "claim": "vnq live submit --live is refused before the broker is called unless readiness passes",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_paper_run.py -k live_submit",
+      "fails_on_base": true,
+      "base_fail_pattern": "'NoneType' object has no attribute 'broker'"
+    },
+    {
+      "id": "cli-still-works",
+      "claim": "the existing agent, paper, approve and live commands still behave",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_cli_p57.py tests/test_climb.py"
+    },
+    {
+      "id": "frozen-files",
+      "claim": "the champion and trials.tsv are unchanged since the start commit",
+      "run": "git diff --exit-code da134e3 -- climb/agent/champion.py trials.tsv"
+    },
+    {
+      "id": "lint",
+      "claim": "ruff passes",
+      "run": "ruff check src tests"
+    },
+    {
+      "id": "layers",
+      "claim": "all eight import contracts hold",
+      "run": "lint-imports",
+      "expect_output": "8 kept, 0 broken"
+    }
+  ]
+}

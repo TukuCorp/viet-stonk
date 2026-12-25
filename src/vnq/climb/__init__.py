@@ -37,6 +37,9 @@ FREE_TURNOVER = 4.0
 UNLOGGED_TRIALS = 562
 MIN_RANDOM_PCT = 0.95
 MIN_DSR = 0.95
+# Agent try 37, frozen for the paper run. Hash of the text with LF newlines, as the judge logged it.
+CHAMPION_PATH = Path("climb/agent/champion.py")
+CHAMPION_SHA256 = "7900a027e817ed0970655abffb958a56d8e5e5c7f504bc31fc69da7e31793a90"
 MIN_NEIGHBOURS_OK = 0.75  # share of neighbouring settings that must still beat the hurdle
 
 
@@ -78,6 +81,15 @@ def load_candidate(source: str):
         raise Rejected("Candidate.DEFAULTS must be a dict of parameters")
     candidate.name = "climb_" + hashlib.sha256(source.encode("utf-8")).hexdigest()[:12]
     return candidate
+
+
+def load_pinned(path: Path, sha256: str):
+    """Load a frozen candidate, refusing any change to its text since it was judged."""
+    source = Path(path).read_text(encoding="utf-8")  # newline-normalised, so CRLF checkouts match
+    found = hashlib.sha256(source.encode("utf-8")).hexdigest()
+    if found != sha256:
+        raise Rejected(f"{path} changed: expected sha256 {sha256}, found {found}")
+    return load_candidate(source)
 
 
 @contextmanager
@@ -239,7 +251,7 @@ def judge_fingerprint(root: Path = Path("src/vnq")) -> str:
 
 
 __all__ = [
-    "CLIMB", "CONFIRM", "MAX_CONFIRM_LOOKS", "MIN_DSR", "MIN_GAIN", "MIN_NEIGHBOURS_OK", "MIN_RANDOM_PCT",
+    "CHAMPION_PATH", "CHAMPION_SHA256", "CLIMB", "CONFIRM", "MAX_CONFIRM_LOOKS", "MIN_DSR", "MIN_GAIN", "MIN_NEIGHBOURS_OK", "MIN_RANDOM_PCT",
     "UNLOGGED_TRIALS", "Judge", "Rejected", "Score", "confirm_judge", "judge_fingerprint",
-    "load_candidate", "neighbours", "trial_count",
+    "load_candidate", "load_pinned", "neighbours", "trial_count",
 ]

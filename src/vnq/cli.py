@@ -25,6 +25,7 @@ from vnq.broker import (
     TcbsBroker,
     approval_for,
 )
+from vnq.climb import forward
 from vnq.market import Market
 from vnq.paper import (
     ApproveStore,
@@ -371,22 +372,29 @@ def _build_broker(name: str, env: dict[str, str]):
     raise ValueError(f"unsupported broker {name!r}; expected mock, tcbs, or ssi")
 
 
-def _cmd_live_readiness(args: argparse.Namespace) -> int:
+def _live_ready(args: argparse.Namespace) -> bool:
     lawyer_path = Path(args.lawyer_signoff) if args.lawyer_signoff else None
     report = G2Gate.check_readiness(
         broker_name=args.broker,
         env=os.environ,
         state_dir=Path(args.state_dir),
-        g1_paper_months=args.g1_months,
+        g1_paper_months=forward.paper_months(Path(args.state_dir)),
         lawyer_signoff_path=lawyer_path,
     )
     print(f"G2 readiness ({args.broker}): {'READY' if report.ready else 'BLOCKED'}")
     for name, ok, detail in report.checks:
         print(f"  {name}: {'PASS' if ok else 'FAIL'} ({detail})")
-    return 0 if report.ready else 1
+    return report.ready
+
+
+def _cmd_live_readiness(args: argparse.Namespace) -> int:
+    return 0 if _live_ready(args) else 1
 
 
 def _cmd_live_submit(args: argparse.Namespace) -> int:
+    if args.live and not _live_ready(args):
+        print("error: live submission refused: readiness check is BLOCKED")
+        return 1
     state_dir = Path(args.state_dir)
     audit_dir = Path(args.audit_dir)
     approve = ApproveStore(state_dir)
@@ -540,7 +548,6 @@ def _register_p57_parsers(sub) -> None:
     p_lr = sub_l.add_parser("readiness", help="evaluate G2 pre-live readiness gate")
     p_lr.add_argument("--broker", default="tcbs")
     p_lr.add_argument("--state-dir", default="data/paper")
-    p_lr.add_argument("--g1-months", type=int, default=0)
     p_lr.add_argument("--lawyer-signoff", default=None)
     p_lr.set_defaults(func=_cmd_live_readiness)
 
@@ -549,7 +556,8 @@ def _register_p57_parsers(sub) -> None:
     p_ls.add_argument("--state-dir", default="data/paper")
     p_ls.add_argument("--audit-dir", default="data/live")
     p_ls.add_argument("--date", required=True, type=_date_arg)
-    p_ls.add_argument("--live", action="store_true", help="disable dry-run (needs LIVE_TRADING_ARMED=1)")
+    p_ls.add_argument("--lawyer-signoff", default=None)
+    p_ls.add_argument("--live", action="store_true", help="disable dry-run (needs every readiness check)")
     p_ls.set_defaults(func=_cmd_live_submit)
 
     p_lh = sub_l.add_parser("halt", help="engage file-backed kill switch immediately")
