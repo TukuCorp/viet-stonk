@@ -23,6 +23,7 @@ from vnq.sources.vndirect import VndirectSource
 from vnq.sources.vnexpress_rss import VnexpressRssSource
 
 __all__ = [
+    "ARCHIVE_SOURCES",
     "SOURCES",
     "Raw",
     "RecordedFetcher",
@@ -58,6 +59,12 @@ SOURCES: tuple[Source, ...] = (
     CafefDelistedSource(),
     VndirectSource(),
 )
+
+
+# What the weekly `vnq archive` fetches by default. Share prices come only from
+# `scripts/backfill_universe.py --refresh`: Vietstock and CafeF outrank VNDirect on read
+# and have gaps, and VNDirect's day sweep cannot see splits.
+ARCHIVE_SOURCES: tuple[Source, ...] = SOURCES[:5]
 
 
 def get_source(name: str) -> Source:

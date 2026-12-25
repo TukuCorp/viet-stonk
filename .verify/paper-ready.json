@@ -35,6 +35,16 @@
       "claim": "all eight import contracts hold",
       "run": "lint-imports",
       "expect_output": "8 kept, 0 broken"
+    },
+    {
+      "id": "store-refresh",
+      "claim": "the weekly refresh catches up missed weeks, splits, new names and delistings without back-dating, writes nothing twice, and every default uses data/honest",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_refresh.py"
+    },
+    {
+      "id": "archive-and-sources",
+      "claim": "the archive and source parsers still behave",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_archive.py tests/test_sources_p0.py tests/test_sources_p1.py tests/test_repo_rules.py"
     }
   ]
 }

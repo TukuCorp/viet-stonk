@@ -7,9 +7,9 @@
 
 param(
     [string]$TaskName = "vnq-weekly-archive",
-    [string]$Root = "C:/Users/tukum/Downloads/viet-stonk/data",
-    [string]$BackupDrive = "C:/Users/tukum/Downloads/viet-stonk/data/backups",
-    [string]$LogFile = "C:/Users/tukum/Downloads/viet-stonk/data/logs/p0-archive.log",
+    [string]$Root = "C:/Users/tukum/Downloads/viet-stonk/data/honest",
+    [string]$BackupDrive = "C:/Users/tukum/Downloads/viet-stonk/data/honest/backups",
+    [string]$LogFile = "C:/Users/tukum/Downloads/viet-stonk/data/honest/logs/p0-archive.log",
     [string]$WorkingDirectory = "C:\Users\tukum\Downloads\viet-stonk",
     [string]$DayOfWeek = "Monday",
     [string]$At = "07:00"

@@ -2,7 +2,7 @@
 # Runs `vnq archive` into the PIT store, then uploads the newest
 # vnq-raw-*.zip backup to the `vnq-raw-backups` folder on Google Drive
 # (work account tah@allotropevc.com) via the native gws.exe binary.
-# Output is logged with timestamps to data/logs/p0-archive.log.
+# Output is logged with timestamps to data/honest/logs/p0-archive.log.
 #
 # PowerShell 5.1 note: native-command arguments lose their double quotes
 # and array splatting splits JSON on spaces, so Invoke-Gws passes arguments
@@ -13,9 +13,9 @@
 # and a relative (file-name only) upload path.
 
 param(
-    [string]$Root = "C:/Users/tukum/Downloads/viet-stonk/data",
-    [string]$BackupDrive = "C:/Users/tukum/Downloads/viet-stonk/data/backups",
-    [string]$LogFile = "C:/Users/tukum/Downloads/viet-stonk/data/logs/p0-archive.log",
+    [string]$Root = "C:/Users/tukum/Downloads/viet-stonk/data/honest",
+    [string]$BackupDrive = "C:/Users/tukum/Downloads/viet-stonk/data/honest/backups",
+    [string]$LogFile = "C:/Users/tukum/Downloads/viet-stonk/data/honest/logs/p0-archive.log",
     [string]$GwsExe = "C:\Users\tukum\AppData\Roaming\npm\node_modules\@googleworkspace\cli\bin\gws.exe",
     [string]$DriveFolderName = "vnq-raw-backups",
     [switch]$SkipArchive,

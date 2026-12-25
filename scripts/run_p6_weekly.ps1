@@ -7,13 +7,13 @@
 #    paper state directory for Circular 121 approval.
 # NOTHING is executed at a broker here: a human approves every order
 # line in the approve-list UI (`vnq approve serve`) before any fill.
-# Output is logged with timestamps to data/logs/p6-weekly.log.
+# Output is logged with timestamps to data/honest/logs/p6-weekly.log.
 # Registration lives in scripts/register_p6_task.ps1 (not run by this file).
 
 param(
-    [string]$Root = "C:/Users/tukum/Downloads/viet-stonk/data",
+    [string]$Root = "C:/Users/tukum/Downloads/viet-stonk/data/honest",
     [string]$StateDir = "",
-    [string]$LogFile = "C:/Users/tukum/Downloads/viet-stonk/data/logs/p6-weekly.log",
+    [string]$LogFile = "C:/Users/tukum/Downloads/viet-stonk/data/honest/logs/p6-weekly.log",
     [string]$Strategy = "c1_etf_trend",
     [string]$Cost = "ssi",
     [string]$Params = "{}",

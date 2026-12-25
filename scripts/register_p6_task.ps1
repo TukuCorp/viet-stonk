@@ -10,8 +10,8 @@
 
 param(
     [string]$TaskName = "vnq-weekly-paper",
-    [string]$Root = "C:/Users/tukum/Downloads/viet-stonk/data",
-    [string]$LogFile = "C:/Users/tukum/Downloads/viet-stonk/data/logs/p6-weekly.log",
+    [string]$Root = "C:/Users/tukum/Downloads/viet-stonk/data/honest",
+    [string]$LogFile = "C:/Users/tukum/Downloads/viet-stonk/data/honest/logs/p6-weekly.log",
     [string]$WorkingDirectory = "C:\Users\tukum\Downloads\viet-stonk",
     [string]$DayOfWeek = "Monday",
     [string]$At = "07:30"

@@ -37,10 +37,13 @@ from vnq.paper import (
     render_approve_html,
 )
 from vnq.report.collect import collect as _collect_report
-from vnq.sources import SOURCES, get_source
+from vnq.sources import ARCHIVE_SOURCES, get_source
 from vnq.store import Store
 
 ICT = timezone(timedelta(hours=7), "ICT")
+
+
+DEFAULT_ROOT = "data/honest"  # the clean store: names as listed at the time, delisted ones kept
 
 
 def _backup_raw(root: Path, dest: Path, now: datetime) -> Path:
@@ -62,7 +65,7 @@ def _cmd_archive(args: argparse.Namespace) -> int:
             print(f"error: {exc}")
             return 2
     else:
-        sources = list(SOURCES)
+        sources = list(ARCHIVE_SOURCES)
 
     if args.dry_run:
         since_date = now.date() - timedelta(days=archive.DEFAULT_SINCE_DAYS)
@@ -498,7 +501,7 @@ def _register_p57_parsers(sub) -> None:
     p_agents = sub.add_parser("agents", help="P5 agent layer (macro brief, IS multi-seed research)")
     sub_a = p_agents.add_subparsers(dest="agents_cmd", required=True)
     p_am = sub_a.add_parser("macro", help="build PIT macro brief for a date")
-    p_am.add_argument("--root", default="data")
+    p_am.add_argument("--root", default=DEFAULT_ROOT)
     p_am.add_argument("--date", required=True, type=_date_arg)
     p_am.add_argument("--lookback", type=int, default=30)
     p_am.set_defaults(func=_cmd_agents_macro)
@@ -509,15 +512,15 @@ def _register_p57_parsers(sub) -> None:
     p_ar.add_argument("--end", required=True, type=_date_arg)
     p_ar.add_argument("--grid", required=True, type=_grid_arg)
     p_ar.add_argument("--cost", default="ssi")
-    p_ar.add_argument("--root", default="data")
+    p_ar.add_argument("--root", default=DEFAULT_ROOT)
     p_ar.add_argument("--trials-path", default="trials.tsv")
     p_ar.set_defaults(func=_cmd_agents_research)
 
     p_paper = sub.add_parser("paper", help="P6 paper ledger & proposal generator")
     sub_p = p_paper.add_subparsers(dest="paper_cmd", required=True)
     p_pp = sub_p.add_parser("propose", help="generate board-lot proposals + approve-list HTML")
-    p_pp.add_argument("--root", default="data")
-    p_pp.add_argument("--state-dir", default="data/paper")
+    p_pp.add_argument("--root", default=DEFAULT_ROOT)
+    p_pp.add_argument("--state-dir", default=f"{DEFAULT_ROOT}/paper")
     p_pp.add_argument("--strategy", default="c1_etf_trend")
     p_pp.add_argument("--cost", default="ssi")
     p_pp.add_argument("--params", default="{}", type=_params_arg)
@@ -525,19 +528,19 @@ def _register_p57_parsers(sub) -> None:
     p_pp.set_defaults(func=_cmd_paper_propose)
 
     p_ph = sub_p.add_parser("health", help="check G1 paper kill/demote health rules")
-    p_ph.add_argument("--state-dir", default="data/paper")
+    p_ph.add_argument("--state-dir", default=f"{DEFAULT_ROOT}/paper")
     p_ph.add_argument("--backtest-worst-mdd", type=float, default=-0.25)
     p_ph.set_defaults(func=_cmd_paper_health)
 
     p_app = sub.add_parser("approve", help="P6 Circular 121 human approve-list")
     sub_ap = p_app.add_subparsers(dest="approve_cmd", required=True)
     p_apl = sub_ap.add_parser("list", help="list proposed orders and approval statuses")
-    p_apl.add_argument("--state-dir", default="data/paper")
+    p_apl.add_argument("--state-dir", default=f"{DEFAULT_ROOT}/paper")
     p_apl.add_argument("--date", required=True, type=_date_arg)
     p_apl.set_defaults(func=_cmd_approve_list)
 
     p_aps = sub_ap.add_parser("serve", help="serve local 127.0.0.1 approve-list HTML UI")
-    p_aps.add_argument("--state-dir", default="data/paper")
+    p_aps.add_argument("--state-dir", default=f"{DEFAULT_ROOT}/paper")
     p_aps.add_argument("--date", required=True, type=_date_arg)
     p_aps.add_argument("--host", default="127.0.0.1")
     p_aps.add_argument("--port", type=int, default=8765)
@@ -547,31 +550,31 @@ def _register_p57_parsers(sub) -> None:
     sub_l = p_live.add_subparsers(dest="live_cmd", required=True)
     p_lr = sub_l.add_parser("readiness", help="evaluate G2 pre-live readiness gate")
     p_lr.add_argument("--broker", default="tcbs")
-    p_lr.add_argument("--state-dir", default="data/paper")
+    p_lr.add_argument("--state-dir", default=f"{DEFAULT_ROOT}/paper")
     p_lr.add_argument("--lawyer-signoff", default=None)
     p_lr.set_defaults(func=_cmd_live_readiness)
 
     p_ls = sub_l.add_parser("submit", help="submit Circular-121 approved batch (dry-run default)")
     p_ls.add_argument("--broker", default="mock")
-    p_ls.add_argument("--state-dir", default="data/paper")
-    p_ls.add_argument("--audit-dir", default="data/live")
+    p_ls.add_argument("--state-dir", default=f"{DEFAULT_ROOT}/paper")
+    p_ls.add_argument("--audit-dir", default=f"{DEFAULT_ROOT}/live")
     p_ls.add_argument("--date", required=True, type=_date_arg)
     p_ls.add_argument("--lawyer-signoff", default=None)
     p_ls.add_argument("--live", action="store_true", help="disable dry-run (needs every readiness check)")
     p_ls.set_defaults(func=_cmd_live_submit)
 
     p_lh = sub_l.add_parser("halt", help="engage file-backed kill switch immediately")
-    p_lh.add_argument("--state-dir", default="data/paper")
+    p_lh.add_argument("--state-dir", default=f"{DEFAULT_ROOT}/paper")
     p_lh.add_argument("--reason", required=True)
     p_lh.set_defaults(func=_cmd_live_halt)
 
 
-def main(argv: list[str] | None = None) -> int:
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="vnq", description="vnq point-in-time VN quant system")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_archive = sub.add_parser("archive", help="fetch all sources into the store (weekly job)")
-    p_archive.add_argument("--root", default="data", help="store root directory (default: data)")
+    p_archive = sub.add_parser("archive", help="fetch fund NAVs, news and filings into the store (weekly job)")
+    p_archive.add_argument("--root", default=DEFAULT_ROOT, help=f"store root directory (default: {DEFAULT_ROOT})")
     p_archive.add_argument("--sources", default=None, help="comma-separated source names")
     p_archive.add_argument("--dry-run", action="store_true", help="print planned requests only")
     p_archive.add_argument("--backup-drive", default=None, help="optional directory for raw zip")
@@ -583,7 +586,7 @@ def main(argv: list[str] | None = None) -> int:
     p_trial.add_argument("--end", required=True, type=_date_arg, help="window end YYYY-MM-DD")
     p_trial.add_argument("--cost", default="ssi", help="cost preset (default: ssi)")
     p_trial.add_argument("--params", default="{}", type=_params_arg, help="strategy params JSON")
-    p_trial.add_argument("--root", default="data", help="store root directory (default: data)")
+    p_trial.add_argument("--root", default=DEFAULT_ROOT, help=f"store root directory (default: {DEFAULT_ROOT})")
     p_trial.add_argument("--trials-path", default="trials.tsv", help="append-only trial log")
     p_trial.set_defaults(func=_cmd_trial)
 
@@ -595,7 +598,7 @@ def main(argv: list[str] | None = None) -> int:
     p_g0.add_argument("--oos-end", required=True, type=_date_arg)
     p_g0.add_argument("--cost", default="ssi")
     p_g0.add_argument("--params", default="{}", type=_params_arg)
-    p_g0.add_argument("--root", default="data")
+    p_g0.add_argument("--root", default=DEFAULT_ROOT)
     p_g0.add_argument("--trials-path", default="trials.tsv")
     p_g0.add_argument("--report", default=None)
     p_g0.add_argument("--random-n", type=int, default=1000)
@@ -612,7 +615,7 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="re-render from a saved report JSON instead of running trials",
     )
-    p_report.add_argument("--root", default="data", help="store root directory (default: data)")
+    p_report.add_argument("--root", default=DEFAULT_ROOT, help=f"store root directory (default: {DEFAULT_ROOT})")
     p_report.add_argument("--trials-path", default="trials.tsv", help="append-only trial log")
     p_report.add_argument("--reports-dir", default="reports", help="directory holding g0-*.md")
     p_report.add_argument("--start", type=_date_arg, default=date(2016, 1, 1))
@@ -621,8 +624,11 @@ def main(argv: list[str] | None = None) -> int:
     p_report.set_defaults(func=_cmd_report)
 
     _register_p57_parsers(sub)
+    return parser
 
-    args = parser.parse_args(argv)
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
     return int(args.func(args))
 
 

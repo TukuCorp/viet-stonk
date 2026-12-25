@@ -14,6 +14,8 @@ double count). Delistings are derived for tickers whose last bar is more than
 30 calendar days before the newest bar in the whole fetch: effective_date is
 the next calendar day after the last bar, known_at that day 09:00 ICT. Rows
 with known_at > fetched_at are dropped before ingest.
+
+`--refresh` is the weekly update of a store built this way (see run_refresh).
 """
 
 import argparse
@@ -23,9 +25,10 @@ from dataclasses import replace
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
-from vnq.sources import live_fetch
+from vnq.sources import get_source, live_fetch
 from vnq.sources.vndirect import URL, VndirectSource
 from vnq.sources._types import Raw, Request
 from vnq.store import Store
@@ -287,13 +290,124 @@ def run_backfill(
     return {"counts": counts, "failures": failures, "newest": newest}
 
 
+def _latest_session(now: datetime, fetch) -> list[dict]:
+    """Every HOSE/HNX row of the newest session with data (looks back at most 15 days)."""
+    today = now.astimezone(ICT).date()
+    for back in range(15):
+        day = today - timedelta(days=back)
+        rows: list[dict] = []
+        for floor in ("HOSE", "HNX"):
+            query = f"date:{day.isoformat()}~floor:{floor}"
+            rows += _payload_rows(fetch(Request(
+                source="vndirect", url=URL, params={"sort": "code:asc", "size": "3000", "q": query}, meta={"floor": floor}
+            )))
+        if rows:
+            return rows
+    raise RuntimeError(f"VNDirect has no HOSE/HNX session in the 15 days to {today}")
+
+
+def _changed(new: pd.DataFrame, stored: pd.DataFrame, keys: list[str], values: list[str], tol: float) -> pd.DataFrame:
+    """Rows of `new` that are not stored yet, or whose values moved by more than `tol` (relative)."""
+    if not len(new) or not len(stored):
+        return new
+    old = new[keys].merge(stored[keys + values].drop_duplicates(keys), on=keys, how="left")
+    same = np.isclose(new[values].to_numpy(float), old[values].to_numpy(float), rtol=tol, atol=0.0).all(axis=1)
+    return new[~same]
+
+
+def run_refresh(root: Path, workers: int = 3, now: datetime | None = None) -> dict:
+    """Bring a backfilled store up to date: new sessions, splits, new names, delistings, VN-Index.
+
+    Listed names are fetched together from 60 days back, or from before the newest stored
+    session if that is older, so missed weeks leave no hole. Names the store has never seen
+    get their full history. A name silent for more than 30 days is recorded as delisted from
+    the day we see it, never back-dated, so weeks already replayed do not change.
+    """
+    now = now or datetime.now(timezone.utc)
+    today = now.astimezone(ICT).date()
+    store = Store(Path(root))
+    view = store.as_of(now)
+    bars, gone = view.read("bars_daily"), set()
+    if not len(bars):
+        raise ValueError(f"{root} has no bars yet: run the full backfill first")
+    if len(delisted := view.read("delistings")):
+        gone = set(delisted["ticker"])
+    shares = bars[bars["source"] == "vndirect"]
+    start = min(today - timedelta(days=60), max(shares["date"]) - timedelta(days=OVERLAP_DAYS))
+
+    listed = {str(r["code"]).upper() for r in _latest_session(now, live_fetch) if r.get("type", "STOCK") == "STOCK"}
+    known = sorted(set(shares["ticker"]) - (gone - listed))
+    size = max(1, min(30, 2500 // len(pd.bdate_range(start, today))))
+    vndirect = VndirectSource()
+    # One job is all or nothing: a new name with half its history would never be completed.
+    jobs = [(vndirect, known[i:i + size], [build_request(",".join(known[i:i + size]), start, today)])
+            for i in range(0, len(known), size)]
+    jobs += [(vndirect, [code], [build_request(code, *span) for span in date_ranges(date(2015, 1, 1), today)])
+             for code in sorted(listed - set(shares["ticker"]))]
+    index = [r for r in get_source("cafef").plan(start, now) if r.meta["ticker"] == "VNINDEX"]
+    jobs.append((get_source("cafef"), [], index))
+
+    def run_job(job):
+        source, _, requests = job
+        raws = [replace(live_fetch(r), fetched_at=now) for r in requests]
+        if source is vndirect and any(len(_payload_rows(raw)) >= 3000 for raw in raws):
+            raise CappedReplyError("reply hit the 3000-row cap, so it is truncated")
+        return raws, [source.parse(raw) for raw in raws]
+
+    parts: dict[str, list[pd.DataFrame]] = {"bars_daily": [], "adj_factors": []}
+    failures: list[str] = []
+    fetched: set[str] = set()
+    with ThreadPoolExecutor(max_workers=max(1, int(workers))) as pool:
+        futures = {pool.submit(run_job, job): job for job in jobs}
+        for future in as_completed(futures):
+            source, codes, _ = futures[future]
+            try:
+                raws, tables = future.result()
+            except Exception as exc:  # one failed job must not stop the others
+                failures.append(f"{source.name} {','.join(codes[:3])}: {type(exc).__name__}: {exc}")
+                continue
+            fetched |= set(codes)
+            for raw in raws:
+                store.put_raw(raw)
+            for table in tables:
+                for name, rows in table.items():
+                    parts[name].append(rows)
+
+    counts = {}
+    values = {"bars_daily": ["open", "high", "low", "close", "volume", "value_vnd"], "adj_factors": ["adj_factor"]}
+    for table, tol in (("bars_daily", 1e-9), ("adj_factors", 0.005)):  # a factor wobbles with adClose rounding
+        rows = [p for p in parts[table] if len(p)]
+        fresh = _dedup(_pit_ok(pd.concat(rows, ignore_index=True)), table) if rows else pd.DataFrame()
+        fresh = _changed(fresh, bars if table == "bars_daily" else view.read(table), DEDUP_KEYS[table], values[table], tol)
+        counts[table] = store.ingest(table, fresh) if len(fresh) else 0
+
+    shares = view.read("bars_daily")
+    shares = shares[shares["source"] == "vndirect"].sort_values("date", kind="stable")
+    last = shares.drop_duplicates("ticker", keep="last").set_index("ticker")
+    newest = max(last["date"])
+    quiet = [t for t in sorted(fetched - gone) if t in last.index and (newest - last.at[t, "date"]).days > DELIST_GAP_DAYS]
+    counts["delistings"] = store.ingest("delistings", pd.DataFrame([
+        {"ticker": t, "effective_date": newest, "exchange": last.at[t, "exchange"], "source": "vndirect",
+         "known_at": now, "fetched_at": now} for t in quiet
+    ])) if quiet else 0
+
+    print(f"refresh: {counts} newest_session={newest} failures={len(failures)}")
+    for failure in failures:
+        print(f"FAIL {failure}")
+    return {"counts": counts, "failures": failures, "newest": newest}
+
+
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description="Backfill universe bars/events from VNDirect")
-    parser.add_argument("--root", default="data", help="store root (default: data)")
-    parser.add_argument("--codes", required=True, help="JSON list of ticker codes, or a .json file holding one")
+    parser.add_argument("--root", default="data/honest", help="store root (default: data/honest)")
+    what = parser.add_mutually_exclusive_group(required=True)
+    what.add_argument("--refresh", action="store_true", help="weekly update of an existing store")
+    what.add_argument("--codes", help="JSON list of ticker codes, or a .json file holding one")
     parser.add_argument("--since", default="2015-01-01", help="first date (default: 2015-01-01)")
     parser.add_argument("--workers", type=int, default=3, help="fetch workers (default: 3)")
     args = parser.parse_args(argv)
+    if args.refresh:
+        return args
     try:
         codes = json.loads(Path(args.codes).read_text("utf-8") if args.codes.endswith(".json") else args.codes)
     except json.JSONDecodeError as exc:
@@ -310,6 +424,8 @@ def parse_args(argv=None):
 
 def main(argv=None) -> int:
     args = parse_args(argv)
+    if args.refresh:
+        return 1 if run_refresh(Path(args.root), args.workers)["failures"] else 0
     result = run_backfill(
         root=Path(args.root),
         codes=args.codes,
