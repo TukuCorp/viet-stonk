@@ -128,6 +128,22 @@ def test_traded_through_band_is_not_locked() -> None:
     )
 
 
+@pytest.mark.parametrize(("ref", "price", "exchange", "side", "locked"), [
+    (8_750.0, 8_140.0, "HOSE", "sell", True),  # exact floor 8,137.5, real floor 8,140 (a real 2019 day)
+    (8_750.0, 8_150.0, "HOSE", "sell", False),
+    (8_750.0, 9_360.0, "HOSE", "buy", True),  # exact ceiling 9,362.5
+    (15_300.0, 16_350.0, "HOSE", "buy", True),  # 50 VND steps from 10,000
+    (15_300.0, 16_300.0, "HOSE", "buy", False),
+    (52_300.0, 55_900.0, "HOSE", "buy", True),  # 100 VND steps from 50,000
+    (8_700.0, 9_500.0, "HNX", "buy", True),  # 100 VND steps at any price
+    (8_700.0, 7_900.0, "HNX", "sell", True),
+    (900.0, 900.0, "HNX", "buy", False),  # 10% is less than one step: the band is one step wide
+    (900.0, 1_000.0, "HNX", "buy", True),
+])
+def test_limits_are_rounded_to_the_price_step(ref, price, exchange, side, locked) -> None:
+    assert is_locked_limit(price, price, price, price, ref, exchange, side) is locked
+
+
 def test_locked_limit_rejects_bad_side() -> None:
     with pytest.raises(ValueError, match="side"):
         is_locked_limit(1.0, 1.0, 1.0, 1.0, 1.0, "HOSE", "hold")  # type: ignore[arg-type]

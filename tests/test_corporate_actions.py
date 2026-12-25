@@ -115,6 +115,31 @@ def test_ex_date_band_reference_is_adjusted(tmp_path, monkeypatch, fill_close, s
     assert int((res.trades["side"] == "sell").sum()) == sells
 
 
+@pytest.mark.parametrize(("volume", "filled"), [(0.0, 0), (20_000.0, 2_000)])
+def test_a_fill_needs_volume_on_the_day_itself(tmp_path, monkeypatch, volume, filled) -> None:
+    days = _weekdays(date(2019, 1, 2), 10)
+    bars = [_bar(d, "AAA", 100_000.0) for d in days]
+    bars[2]["volume"] = volume  # the buy signalled on day 0 fills here
+    res = _run(tmp_path, monkeypatch, _store(tmp_path, bars), {1: {"AAA": 0.9}}, days[0], days[-1])
+    assert int(res.trades["shares"].sum()) == filled
+
+
+def test_buying_with_unsettled_sale_money_costs_the_advance_fee(tmp_path, monkeypatch) -> None:
+    days = _weekdays(date(2019, 1, 21), 20)
+    bars = [_bar(d, t, 100_000.0) for d in days for t in ("AAA", "BBB")]
+    res = _run(tmp_path, monkeypatch, _store(tmp_path, bars), {1: {"AAA": 0.9}, 2: {"BBB": 1.0}}, days[0], days[-1])
+    first, sale, second = res.trades.to_dict("records")
+    assert [first["side"], sale["side"], second["side"]] == ["buy", "sell", "buy"]
+    paid = {id(t): t["shares"] * t["price"] for t in (first, second)}
+    plain = first["cost"] / paid[id(first)]  # commission and spread only: paid from settled cash
+    assert plain == pytest.approx(COSTS["ssi"].buy_comm + 0.0005)
+    settled = 1_000_000_000.0 - paid[id(first)] - first["cost"]
+    advanced = paid[id(second)] * (1 + plain) - settled
+    assert second["cost"] - paid[id(second)] * plain == pytest.approx(advanced * COSTS["ssi"].advance_fee)
+    cash = settled + sale["shares"] * sale["price"] - sale["cost"] - paid[id(second)] - second["cost"]
+    assert 0 <= cash < 100 * 100_000 * 1.01, "the fee must be affordable, with less than one lot left over"
+
+
 def test_delisted_holding_is_written_down_and_closed(tmp_path, monkeypatch) -> None:
     days = _weekdays(date(2019, 1, 2), 20)
     bars = [_bar(d, "BBB", 10_000.0) for d in days] + [_bar(d, "AAA", 100_000.0) for d in days[:10]]
