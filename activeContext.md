@@ -368,7 +368,9 @@ Brief: find ways the simulator, costs, universe, prices or paper run could flatt
 - [x] Price limits are rounded to the price step. The old exact 7% and 10% test caught 3,949 of 32,305 one-price limit days in 2016-2024
 - [x] No fill on a day without volume; a fill is at most 10% of that day's volume
 - [x] Buying with sale money before it settles costs 0.10% (about 0.038% a day at SSI, from third-party fee tables; not confirmed with SSI)
-- [ ] agy review, Verify, merge
+- [x] agy review, Verify, merge
+
+**Results:** agy approved the change (9/10) and passed it in Verify. The golden C2 2019 file changed: one buy now pays the fee, 46,656 VND instead of 33,961. With the fee at zero the old file comes back exactly.
 
 **Effect on agent #37, 2016-2021** (`trials.tsv` keeps the old row; the new numbers come from a scratch log):
 
