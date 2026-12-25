@@ -351,7 +351,9 @@ Brief: the four readiness fixes, so the owner can start the 12-month paper run w
 - [x] The weekly backup uploads even when a source fails, holds only new files, and retries a failed upload
 - [x] `vnq live submit --live` refuses unless the readiness check passes; paper months are counted, not typed in
 - [x] Dry run on 2021 dates, twice, with identical results
-- [ ] agy review, fixes, Verify, merge
+- [x] agy review, fixes, Verify, merge
+
+**Results:** 330 tests pass, 8 import contracts kept, ruff clean. agy approved the change in review round 2 (9/10) and passed it in Verify (10/10). Agent #37 and `trials.tsv` are unchanged. The Drive upload was tested with a stub client only, and the new Monday jobs exist only once the start command has run.
 
 **Design choice:** each weekly step replays the run from its first day. Stepping a separate ledger would have needed a second copy of the split, dividend and fill rules, and the champion forgets what it holds between processes. A missed week loses nothing. If a data source later restates prices, the step says by how much an earlier week moved and leaves the old row alone.
 
