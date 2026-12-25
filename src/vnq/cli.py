@@ -3,7 +3,7 @@
 import argparse
 import json
 import os
-import shutil
+import zipfile
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 
@@ -46,13 +46,29 @@ ICT = timezone(timedelta(hours=7), "ICT")
 DEFAULT_ROOT = "data/honest"  # the clean store: names as listed at the time, delisted ones kept
 
 
-def _backup_raw(root: Path, dest: Path, now: datetime) -> Path:
+def _backup_raw(root: Path, dest: Path, now: datetime) -> Path | None:
+    """Zip the raw files added since the newest backup in `dest`; None when there are none.
+
+    A backup is named after the moment its scan began, so a file written while it was being
+    zipped falls into the next one. The zip gets its final name only once it is complete.
+    """
     raw_dir = root / "raw"
-    dest.mkdir(parents=True, exist_ok=True)
-    archive_base = dest / f"vnq-raw-{now:%Y%m%d-%H%M%S}"
     if not raw_dir.is_dir():
         raise FileNotFoundError(f"nothing to back up: {raw_dir} does not exist")
-    return Path(shutil.make_archive(str(archive_base), "zip", root_dir=raw_dir))
+    dest.mkdir(parents=True, exist_ok=True)
+    stamp = "vnq-raw-%Y%m%d-%H%M%S.zip"
+    done = [datetime.strptime(p.name, stamp).replace(tzinfo=timezone.utc).timestamp() for p in dest.glob("vnq-raw-????????-??????.zip")]
+    since = max(done, default=0.0)
+    files = [p for p in sorted(raw_dir.rglob("*")) if p.is_file() and p.stat().st_mtime >= since]
+    if not files:
+        return None
+    path = dest / f"{now.astimezone(timezone.utc):{stamp}}"
+    part = path.with_suffix(".zip.tmp")
+    with zipfile.ZipFile(part, "w", zipfile.ZIP_DEFLATED) as archive_zip:
+        for file in files:
+            archive_zip.write(file, file.relative_to(raw_dir).as_posix())
+    os.replace(part, path)
+    return path
 
 
 def _cmd_archive(args: argparse.Namespace) -> int:
@@ -85,8 +101,8 @@ def _cmd_archive(args: argparse.Namespace) -> int:
     print(f"total: {report.total_rows} row(s), {len(report.failures)} failure(s)")
 
     if args.backup_drive:
-        backup_path = _backup_raw(store.root, Path(args.backup_drive), now)
-        print(f"backup written: {backup_path}")
+        backup_path = _backup_raw(store.root, Path(args.backup_drive), datetime.now(timezone.utc))
+        print(f"backup written: {backup_path}" if backup_path else "backup: no new raw files")
 
     return 1 if report.failures else 0
 
@@ -309,8 +325,46 @@ def _cmd_paper_propose(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_paper_start(args: argparse.Namespace) -> int:
+    try:
+        run = forward.start(Path(args.state_dir), Store(Path(args.root)), args.on, dry_run=args.dry_run)
+    except ValueError as exc:  # climb.Rejected and forward.Refused
+        print(f"error: {exc}")
+        return 1
+    print(f"paper run {'(dry) ' if args.dry_run else ''}frozen: {run['champion']}, {run['start']} to {run['end']}, "
+          f"label={run['label']}. No order reaches a broker.")
+    return 0
+
+
+def _cmd_paper_step(args: argparse.Namespace) -> int:
+    on = args.on or datetime.now(ICT).date()
+    try:
+        row = forward.step(Path(args.state_dir), Store(Path(args.root)), on)
+    except ValueError as exc:
+        print(f"error: {exc}")
+        return 1
+    if row is None:
+        print(f"paper step {on}: no new session to record")
+        return 0
+    print(f"paper step {row['as_of']}: strategy={row['strategy']:.2f} etf={row['etf']:.2f} "
+          f"worst drawdown={row['drawdown']:.2%} (both start at 100)")
+    if row["restated"] >= 0.01:
+        print(f"note: restated prices moved an earlier recorded week by up to {row['restated']:.2f} points")
+    return 0
+
+
 def _cmd_paper_health(args: argparse.Namespace) -> int:
-    ledger = PaperLedger(Path(args.state_dir))
+    state_dir = Path(args.state_dir)
+    alerts = forward.health(state_dir, args.backtest_worst_mdd)
+    if alerts is not None:
+        print(f"paper run health: {'ALERT' if alerts else 'OK'} weeks={len(forward.weekly_rows(state_dir))}")
+        for alert in alerts:
+            print(f"  ALERT: {alert}")
+        return 1 if alerts else 0
+    if not (state_dir / "nav.jsonl").is_file():
+        print(f"error: nothing to check in {state_dir}: no paper run and no ledger")
+        return 1
+    ledger = PaperLedger(state_dir)
     report = check_g1_health(ledger, backtest_worst_mdd=args.backtest_worst_mdd)
     print(
         f"G1 health: {'OK' if report.healthy else 'ALERT'} "
@@ -526,6 +580,18 @@ def _register_p57_parsers(sub) -> None:
     p_pp.add_argument("--params", default="{}", type=_params_arg)
     p_pp.add_argument("--date", required=True, type=_date_arg)
     p_pp.set_defaults(func=_cmd_paper_propose)
+
+    p_ps = sub_p.add_parser("start", help="freeze the champion for a 12-month paper run against the ETF")
+    p_ps.add_argument("--on", required=True, type=_date_arg, help="first day, YYYY-MM-DD, today or later")
+    p_ps.add_argument("--dry-run", action="store_true", help="rehearse on dates up to 2024-12-31")
+    p_ps.set_defaults(func=_cmd_paper_start)
+
+    p_pt = sub_p.add_parser("step", help="record the paper run up to the newest session (weekly job)")
+    p_pt.add_argument("--on", type=_date_arg, default=None, help="as-of date (default: today)")
+    p_pt.set_defaults(func=_cmd_paper_step)
+    for p in (p_ps, p_pt):
+        p.add_argument("--root", default=DEFAULT_ROOT)
+        p.add_argument("--state-dir", default=f"{DEFAULT_ROOT}/paper")
 
     p_ph = sub_p.add_parser("health", help="check G1 paper kill/demote health rules")
     p_ph.add_argument("--state-dir", default=f"{DEFAULT_ROOT}/paper")

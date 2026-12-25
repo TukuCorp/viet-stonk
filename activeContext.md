@@ -335,10 +335,26 @@ Agent #2 (breadth gate, +0.003) and #3 (market-residual momentum, -0.011) were r
 - `vnq live submit --live` does not call the G2 readiness check; the arm switch, approvals and risk caps still apply.
 - The climb guard lets `pd.io.common.os` through, so it is not a sandbox.
 
-### Resume here (paused by the owner 2026-12-24)
-No improvement has been started. Suggested order:
+### Paused by the owner 2026-12-24 (items 1 to 4 done 2026-12-26, see below)
 1. Make the clean store the only default: `src/vnq/cli.py`, `scripts/run_p6_weekly.ps1` and `scripts/run_p0_archive.ps1` still use the old `data/`.
 2. Let paper trading load agent #37 by file hash, then start the 12-month run.
 3. Upload the weekly backup even when one source fails (`scripts/run_p0_archive.ps1:77`).
 4. Make `vnq live submit --live` refuse unless the readiness check passes.
 The rest is in `reports/masterplan.html`.
+
+## 2026-12-26 Ready for the paper run (`/coop --full`, branch `coop/paper-ready`)
+Brief: the four readiness fixes, so the owner can start the 12-month paper run with one command. The run itself is not started.
+
+- [x] `data/honest` is the only default store, with a weekly `--refresh` for prices, splits, new names and delistings
+- [x] The paper run loads agent #37 by file hash and refuses a changed file
+- [x] `vnq paper start` and `vnq paper step`: a weekly replay by the simulator that judged it, index numbers only
+- [x] The weekly backup uploads even when a source fails, holds only new files, and retries a failed upload
+- [x] `vnq live submit --live` refuses unless the readiness check passes; paper months are counted, not typed in
+- [x] Dry run on 2021 dates, twice, with identical results
+- [ ] agy review, fixes, Verify, merge
+
+**Design choice:** each weekly step replays the run from its first day. Stepping a separate ledger would have needed a second copy of the split, dividend and fill rules, and the champion forgets what it holds between processes. A missed week loses nothing. If a data source later restates prices, the step says by how much an earlier week moved and leaves the old row alone.
+
+### Resume here
+1. Start when ready: `powershell -File scripts/start_paper_run.ps1 -On YYYY-MM-DD` (today or later). It refreshes prices, freezes the champion and schedules both Monday jobs on `data/honest`.
+2. Until then the registered Monday job still archives into the old `data/`. Its three waiting backups go to Drive on its next run.

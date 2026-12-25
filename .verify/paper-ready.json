@@ -45,6 +45,23 @@
       "id": "archive-and-sources",
       "claim": "the archive and source parsers still behave",
       "run": "PYTHONPATH=src python -m pytest -q tests/test_archive.py tests/test_sources_p0.py tests/test_sources_p1.py tests/test_repo_rules.py"
+    },
+    {
+      "id": "paper-run",
+      "claim": "weekly steps in separate processes equal one replay, survive missed weeks, print no holdings, and refuse back-dating, swaps and stale prices",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_forward.py"
+    },
+    {
+      "id": "backup-uploads-on-failure",
+      "claim": "the weekly backup uploads when a source fails and still exits non-zero (stub Drive client)",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_weekly_scripts.py -k when_a_source_fails",
+      "fails_on_base": true,
+      "base_fail_pattern": "assert \\[\\]"
+    },
+    {
+      "id": "weekly-jobs",
+      "claim": "failed uploads are retried, backups are incremental, and one command starts the run and schedules both jobs (stubs)",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_weekly_scripts.py"
     }
   ]
 }

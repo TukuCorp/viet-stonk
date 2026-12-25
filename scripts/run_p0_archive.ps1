@@ -1,7 +1,8 @@
 # Weekly P0 archiver + Google Drive raw backup (DEC-010, Q-002).
-# Runs `vnq archive` into the PIT store, then uploads the newest
-# vnq-raw-*.zip backup to the `vnq-raw-backups` folder on Google Drive
-# (work account tah@allotropevc.com) via the native gws.exe binary.
+# Runs `vnq archive` into the PIT store, then uploads every vnq-raw-*.zip
+# that has no .uploaded marker yet to the `vnq-raw-backups` folder on Google
+# Drive via the native gws.exe binary. A failed source is still
+# reported through the exit code, but never stops the backup.
 # Output is logged with timestamps to data/honest/logs/p0-archive.log.
 #
 # PowerShell 5.1 note: native-command arguments lose their double quotes
@@ -65,41 +66,26 @@ if (-not (Test-Path $GwsExe)) { throw "gws.exe not found at $GwsExe" }
 Write-Log "run_p0_archive started: root=$Root backupDrive=$BackupDrive skipArchive=$SkipArchive skipUpload=$SkipUpload"
 
 # --- 1. Run the weekly archive -------------------------------------------
-$archiveStart = Get-Date
+$archiveCode = 0
 if (-not $SkipArchive) {
     $vnq = Get-Command vnq -ErrorAction SilentlyContinue
     if (-not $vnq) { throw "vnq not found on PATH; cannot run archive" }
     Write-Log "Running: vnq archive --root $Root --backup-drive $BackupDrive"
+    $ErrorActionPreference = "Continue"  # PowerShell 5.1 turns any stderr line into a fatal error under Stop
     $output = & $vnq.Source archive --root $Root --backup-drive $BackupDrive 2>&1
-    $code = $LASTEXITCODE
+    $archiveCode = $LASTEXITCODE
+    $ErrorActionPreference = "Stop"
     foreach ($line in $output) { Write-Log "$line" }
-    if ($code -ne 0) {
-        Write-Log "ERROR: vnq archive failed with exit code $code; upload skipped."
-        exit $code
+    if ($archiveCode -ne 0) {
+        Write-Log "ERROR: vnq archive failed with exit code $archiveCode; uploading what it saved."
     }
-    Write-Log "vnq archive completed successfully."
-} else {
-    Write-Log "SkipArchive set: uploading newest existing backup only."
 }
 
-# --- 2. Find the newest raw backup zip ------------------------------------
-$zip = Get-ChildItem -Path $BackupDrive -Filter "vnq-raw-*.zip" -File |
-    Sort-Object LastWriteTime -Descending |
-    Select-Object -First 1
-if (-not $zip) {
-    Write-Log "ERROR: no vnq-raw-*.zip found in $BackupDrive; nothing to upload."
-    exit 1
-}
-if (-not $SkipArchive -and $zip.LastWriteTime -lt $archiveStart.AddMinutes(-1)) {
-    Write-Log "ERROR: newest backup $($zip.Name) predates this run (started $archiveStart); archive may not have produced a new zip."
-    exit 1
-}
-Write-Log "Backup zip: $($zip.FullName) ($($zip.Length) bytes, modified $($zip.LastWriteTime))"
-
-if ($SkipUpload) {
-    Write-Log "SkipUpload set: done after archive."
-    exit 0
-}
+# --- 2. Find the backups that are not on Drive yet --------------------------
+$zips = @(Get-ChildItem -Path $BackupDrive -Filter "vnq-raw-*.zip" -File |
+    Where-Object { $_.Extension -eq ".zip" -and -not (Test-Path "$($_.FullName).uploaded") } | Sort-Object Name)
+Write-Log "Backups waiting for upload: $($zips.Count)"
+if ($SkipUpload -or $zips.Count -eq 0) { exit $archiveCode }
 
 # --- 3. Find or create the Drive folder -----------------------------------
 $query = "name = '$DriveFolderName' and mimeType = 'application/vnd.google-apps.folder' and trashed = false"
@@ -120,12 +106,16 @@ if ($folders -and $folders.Count -gt 0) {
     Write-Log "Created Drive folder '$DriveFolderName' ($folderId)."
 }
 
-# --- 4. Upload the zip (gws requires the file inside the cwd) -------------
-$uploadBody = @{ name = $zip.Name; parents = @($folderId) } | ConvertTo-Json -Compress
-# ProcessStartInfo.WorkingDirectory sets the child cwd (Push-Location alone
-# does not), so gws sees the zip inside its current directory as required.
-$uploadJson = Invoke-Gws @("drive", "files", "create", "--json", $uploadBody, "--upload", $zip.Name, "--upload-content-type", "application/zip") -WorkingDirectory $BackupDrive
-Write-Log "Drive upload output: $uploadJson"
-$driveFileId = ($uploadJson | ConvertFrom-Json).id
-Write-Log "Uploaded $($zip.Name) to Drive folder $folderId as file id $driveFileId."
-Write-Log "run_p0_archive finished successfully."
+# --- 4. Upload (gws requires the file inside the cwd) ----------------------
+foreach ($zip in $zips) {
+    $uploadBody = @{ name = $zip.Name; parents = @($folderId) } | ConvertTo-Json -Compress
+    # ProcessStartInfo.WorkingDirectory sets the child cwd (Push-Location alone
+    # does not), so gws sees the zip inside its current directory as required.
+    $uploadJson = Invoke-Gws @("drive", "files", "create", "--json", $uploadBody, "--upload", $zip.Name, "--upload-content-type", "application/zip") -WorkingDirectory $BackupDrive
+    $driveFileId = ($uploadJson | ConvertFrom-Json).id
+    if (-not $driveFileId) { throw "Upload of $($zip.Name) returned no id: $uploadJson" }
+    Set-Content -Path "$($zip.FullName).uploaded" -Value $driveFileId
+    Write-Log "Uploaded $($zip.Name) ($($zip.Length) bytes) as file id $driveFileId."
+}
+Write-Log "run_p0_archive finished with archive exit code $archiveCode."
+exit $archiveCode

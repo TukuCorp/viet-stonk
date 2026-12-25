@@ -1,12 +1,8 @@
 # Registers the weekly P6 paper-trading cycle in Windows Task Scheduler.
 # The task runs scripts/run_p6_weekly.ps1 (Monday 07:30 ICT),
-# which refreshes the PIT store with `vnq archive` and generates the
-# week's paper proposals + human approve list with `vnq paper propose`.
+# which refreshes prices and records one week of the paper run.
 # "Run ASAP after missed start" is StartWhenAvailable.
 # Registration is user-level (Interactive, Limited) — no elevation needed.
-# NOTE: this file only registers the task when run explicitly; the
-# weekly runner and this registrar were parse-checked, not executed,
-# when the P6 lane landed (see p57-p6.md notes).
 
 param(
     [string]$TaskName = "vnq-weekly-paper",
@@ -34,7 +30,7 @@ Register-ScheduledTask `
     -Trigger $trigger `
     -Settings $settings `
     -Principal $principal `
-    -Description "vnq P6 weekly paper cycle (scripts/run_p6_weekly.ps1): vnq archive refreshes the PIT store, vnq paper propose generates board-lot proposals and the approve list for human approval (Circular 121) before any execution." `
+    -Description "vnq P6 weekly paper cycle (scripts/run_p6_weekly.ps1): refreshes prices and records one week of the paper run. Sends no orders." `
     -Force | Out-Null
 
 Write-Host "Registered task '$TaskName': weekly $DayOfWeek at $At, StartWhenAvailable, running: powershell.exe $actionArg"

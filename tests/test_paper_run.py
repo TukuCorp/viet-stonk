@@ -32,6 +32,11 @@ def test_champion_changed_by_one_byte_is_refused(tmp_path) -> None:
         climb.load_pinned(changed, climb.CHAMPION_SHA256)
 
 
+def test_missing_champion_is_a_refusal_not_a_crash(tmp_path) -> None:
+    with pytest.raises(climb.Rejected, match="cannot read"):
+        climb.load_pinned(tmp_path / "gone.py", climb.CHAMPION_SHA256)
+
+
 def _approved_batch(state_dir: Path, on: date) -> None:
     order = ProposedOrder(
         order_id="20190628-E1VFVN30-BUY-100", trade_date=on, ticker="E1VFVN30", side="BUY",
