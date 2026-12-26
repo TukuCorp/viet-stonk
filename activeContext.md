@@ -406,7 +406,8 @@ Brief: one command starts a fair weekly paper contest between language models, a
 - [x] `scripts/start_arena.ps1`: refresh, freeze, one job for weekday evenings (each model is asked once a week)
 - [x] One live question per model on made-up prices: all three answered within the rules
 - [x] Review by a fresh Claude reviewer (agy's five-hour quota was empty): 11 findings, 10 fixed
-- [ ] Verify, merge
+- [x] Verify by agy: PASS 10/10. Full suite: 376 passed, 3 skipped (the live model tests are off by default)
+- [x] Merged into main
 
 **Not started and not scheduled.** Start: `powershell -File scripts/start_arena.ps1 -On <a Monday, today or later>`.
 
