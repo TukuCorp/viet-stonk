@@ -1,0 +1,33 @@
+{
+  "task": "Slop audit, faster checks, CI",
+  "claims": [
+    {
+      "id": "agents-tests",
+      "claim": "the research run, the macro brief and the C3 strategy still pass their tests after the cuts",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_agents.py tests/test_cli_p57.py",
+      "expect_output": "14 passed"
+    },
+    {
+      "id": "ledger-broker-market",
+      "claim": "ledger, broker and market tests pass",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_broker.py tests/test_paper.py tests/test_market.py tests/test_repo_rules.py",
+      "expect_output": "84 passed"
+    },
+    {
+      "id": "frozen-files",
+      "claim": "agent #37, the paper run, the simulator, the costs and trials.tsv are unchanged since 5e277d7",
+      "run": "git diff --exit-code 5e277d7 -- climb trials.tsv src/vnq/climb src/vnq/sim src/vnq/costs.py src/vnq/strategies src/vnq/trials.py src/vnq/cli.py scripts"
+    },
+    {
+      "id": "nothing-left-behind",
+      "claim": "no code mentions the removed modules",
+      "run": "! grep -rnE 'CriticPanel|generate_postmortem|run_c4_ablation|propose_candidates|FactorProposal' src scripts climb tests README.md --include=*.py --include=*.md"
+    },
+    {
+      "id": "lint",
+      "claim": "ruff and the layer rules pass",
+      "run": "ruff check src tests && lint-imports",
+      "expect_output": "8 kept, 0 broken"
+    }
+  ]
+}

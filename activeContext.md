@@ -414,3 +414,24 @@ Brief: one command starts a fair weekly paper contest between language models, a
 **How long before it means anything** (random baskets of 10 out of the 60 most traded names, 2016-2021 prices, 16% a year away from the ETF): with four model entries, an edge of 20 points a year takes about 330 weeks to show, and 10 points about 1,300. What shows sooner: missed answers, cost of trading, and the gap between the two entries of the same model.
 
 **Known limits:** the equal-weight basket holds 30 names, not 60, because 100-share lots would leave 12.5% of 60 names idle (7% with 30). Models see prices and, once the archive has them, headlines.
+
+## 2026-12-26 Clean-up and checks on GitHub
+
+Brief: less code, fewer tests that cannot fail, faster checks, and one GitHub workflow that needs no market data.
+
+- [x] Listed code no command or script reaches: 1,390 lines, 419 after the cut. What stays is the broker's safety code, the paper ledger's fills, and test doubles
+- [x] Removed the critic panel, the post-mortem, the C4 ablation, factor proposals and their tests
+- [x] `.github/workflows/checks.yml`: ruff, `lint-imports` and the full suite on every push, read-only, no secrets
+- [x] The first GitHub runs found two real faults, now fixed: `pandas` 3 breaks `vnq` (no trading days found), so it is capped below 3; ruff's default rules change between versions, so the ones in use are written down
+
+| | Before | After |
+|---|---|---|
+| Lines in `src` (.py) | 12,467 | 11,440 |
+| Lines in `tests` (.py) | 6,455 | 6,170 |
+| Tests (passed + skipped) | 379 | 370 |
+
+**Speed:** the suite takes 75 seconds on GitHub and nearly 6 minutes on this machine. Git calls are about 5% of the local time and price reads about 24%, so no test was changed or dropped for speed.
+
+**For Tung to tidy (nothing moved):** 88 research briefs and lane reports sit in the root folder: `bt-*` 3, `climb-*` 2, `p57-*` 6, `vnact-*` 6, `vnagent-*` 10, `vnalpha-*` 6, `vnbeat-*` 10, `vnlessons-*` 6, `vnopt-*` 14, `vnq-*` 16, `vnstrat-*` 9.
+
+**Known limit:** `vnq paper propose` reads a paper book that no command fills, so it always proposes from an empty one.
