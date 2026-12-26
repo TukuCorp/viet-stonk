@@ -152,11 +152,6 @@ class PaperLedger:
     def unfillable_count(self) -> int:
         return sum(1 for i in self._incidents if str(i.get("kind", "")).startswith("unfillable"))
 
-    @property
-    def data_incident_count(self) -> int:
-        return sum(1 for i in self._incidents
-                   if str(i.get("kind", "")).startswith("data") and not i.get("resolved", False))
-
     # -- incidents ---------------------------------------------------------------
 
     def record_incident(self, kind: str, detail: str = "", *, ticker: str = "",
@@ -169,14 +164,6 @@ class PaperLedger:
         self._incidents.append(row)
         self._append_jsonl("incidents.jsonl", row)
         return row
-
-    def log_incident(self, *args: Any, **kwargs: Any) -> dict[str, Any]:
-        """Alias for :meth:`record_incident`."""
-        return self.record_incident(*args, **kwargs)
-
-    def add_data_incident(self, detail: str = "") -> dict[str, Any]:
-        """Record an unresolved data incident (e.g. missing bars)."""
-        return self.record_incident("data_incident", detail)
 
     def _refuse(self, kind: str, message: str, order: ProposedOrder) -> None:
         self.record_incident(kind, message, ticker=order.ticker, order_id=order.order_id)

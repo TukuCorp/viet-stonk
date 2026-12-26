@@ -51,13 +51,6 @@ def _date_ord(value) -> int:
     return _as_date(value).toordinal()
 
 
-def _ord_to_dates(ordinals: np.ndarray) -> np.ndarray:
-    out = np.empty(len(ordinals), dtype=object)
-    for i, ordinal in enumerate(ordinals):
-        out[i] = date.fromordinal(int(ordinal))
-    return out
-
-
 def _datetime_to_ns(series: pd.Series) -> np.ndarray:
     ts = pd.to_datetime(series, utc=True)
     return ts.astype("int64").to_numpy(dtype=np.int64)
@@ -375,17 +368,6 @@ class PanelMarket:
         values = panel["close"] * panel["adj_factor"] if adjusted else panel["close"]
         series = pd.Series(values.to_numpy(dtype=float), index=pd.Index(panel["date"], name="date"))
         return series.sort_index()
-
-    def _delistings_view(self) -> pd.DataFrame:
-        mask = self._data.del_known <= self._t_ns
-        if not mask.any():
-            return pd.DataFrame(columns=["ticker", "effective_date"])
-        return pd.DataFrame(
-            {
-                "ticker": self._data.del_ticker[mask],
-                "effective_date": _ord_to_dates(self._data.del_eff[mask]),
-            }
-        )
 
     # -- public API ----------------------------------------------------------
 

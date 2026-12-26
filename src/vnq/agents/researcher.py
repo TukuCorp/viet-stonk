@@ -16,7 +16,7 @@ from datetime import date
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from vnq.agents._types import FactorProposal, SeedRunSummary
+from vnq.agents._types import SeedRunSummary
 
 if TYPE_CHECKING:  # pragma: no cover - typing only, never executed at runtime
     from vnq.store import Store
@@ -41,7 +41,7 @@ def registered_strategy(strategy_obj: Any):
     """Temporarily register a strategy object under its ``.name`` in STRATEGIES.
 
     ``vnq.trials.run`` only accepts names present in the registry. When the
-    researcher/ablation is handed a live strategy object that is not (yet)
+    researcher is handed a live strategy object that is not (yet)
     the registered instance, this context manager swaps it in for the run
     and restores the previous registry entry afterwards, even on failure.
     """
@@ -174,56 +174,3 @@ def run_multi_seed(
     ]
 
 
-def propose_candidates(
-    summaries: Sequence[SeedRunSummary], *, top_n: int = 3, min_sharpe: float | None = None
-) -> list[FactorProposal]:
-    """Convert the top ranked IS summaries into structured factor proposals."""
-    if top_n < 1:
-        raise ValueError(f"top_n must be >= 1, got {top_n}")
-    ordered = sorted(
-        summaries,
-        key=lambda s: (s.rank if s.rank else 10**9, -float(s.sharpe), -float(s.cagr)),
-    )
-    if min_sharpe is not None:
-        ordered = [s for s in ordered if float(s.sharpe) >= float(min_sharpe)]
-    proposals: list[FactorProposal] = []
-    for summary in ordered[:top_n]:
-        evidence = {
-            "cagr": float(summary.cagr),
-            "sharpe": float(summary.sharpe),
-            "mdd": float(summary.mdd),
-            "turnover": float(summary.turnover),
-            "cagr_min": float(summary.cagr_min),
-            "cagr_median": float(summary.cagr_median),
-            "cagr_max": float(summary.cagr_max),
-            "sharpe_std": float(summary.sharpe_std),
-            "mdd_worst": float(summary.mdd_worst),
-        }
-        start_txt = summary.start.isoformat() if summary.start else "?"
-        end_txt = summary.end.isoformat() if summary.end else "?"
-        hypothesis = (
-            f"Top-ranked {summary.strategy} configuration (rank {summary.rank}) with "
-            f"params {dict(summary.params)} sustains Sharpe {summary.sharpe:.2f} and "
-            f"CAGR {summary.cagr:.1%} at worst drawdown {summary.mdd:.1%} over "
-            f"{start_txt}..{end_txt}; promote to the critic panel before any forward test."
-        )
-        proposals.append(
-            FactorProposal(
-                strategy=summary.strategy,
-                params=dict(summary.params),
-                hypothesis=hypothesis,
-                rationale=(
-                    f"rank {summary.rank}; sharpe={summary.sharpe:.2f}; "
-                    f"cagr={summary.cagr:.1%}; mdd={summary.mdd:.1%}; "
-                    f"batch cagr median={summary.cagr_median:.1%}, "
-                    f"sharpe spread={summary.sharpe_std:.2f}"
-                ),
-                evidence=evidence,
-                config_hash=summary.config_hash,
-                rank=summary.rank,
-                start=summary.start,
-                end=summary.end,
-                cost=summary.cost,
-            )
-        )
-    return proposals

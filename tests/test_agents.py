@@ -1,35 +1,16 @@
-"""P5 agent-layer tests: researcher, macro, critic panel, post-mortem, C3/C4.
+"""Agent-layer tests: research runs, macro brief and the C3 strategy, all on synthetic 2019 data."""
 
-All backtests are synthetic in-sample (2019, end < 2025-01-01) on ``tmp_path``
-stores with ``tmp_path`` trials logs only (DEC-007). No test makes a live
-LLM or network call: critics are the deterministic/scripted adapters.
-"""
-
-import json
 import statistics
-from dataclasses import FrozenInstanceError
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pandas as pd
 import pytest
 
-from vnq.agents import (
-    C3QualityValue,
-    CriticPanel,
-    DeterministicCritic,
-    ScriptedCritic,
-    build_macro_brief,
-    format_postmortem_md,
-    generate_postmortem,
-    propose_candidates,
-    run_c4_ablation,
-    run_multi_seed,
-)
-from vnq.agents._types import CriticVote, FactorProposal, MacroBrief
+from vnq.agents import build_macro_brief, run_multi_seed
 from vnq.market import Market
 from vnq.store import Store
-from vnq.strategies import STRATEGIES, C1EtfTrend
+from vnq.strategies import C1EtfTrend, C3QualityValue
 
 ICT = timezone(timedelta(hours=7), "ICT")
 FETCHED = datetime(2026, 12, 1, 9, tzinfo=ICT)
@@ -73,36 +54,6 @@ def _rise_then_fall(n_rise: int = 30, n_fall: int = 20) -> list[float]:
     prices = [10_000.0 * (1.005**i) for i in range(n_rise)]
     prices += [prices[-1] * (0.995**i) for i in range(1, n_fall + 1)]
     return prices
-
-
-def _proposal(evidence=None, strategy: str = "c2_mom_lowvol") -> FactorProposal:
-    return FactorProposal(
-        strategy=strategy,
-        params={"n_hold": 20},
-        hypothesis="steady compounders beat the blend",
-        evidence=dict(evidence or {"sharpe": 1.2, "cagr": 0.15, "mdd": -0.10, "turnover": 0.8}),
-    )
-
-
-def _macro(regime: str = "neutral") -> MacroBrief:
-    return MacroBrief(as_of=datetime(2019, 2, 28, 15, tzinfo=ICT), regime=regime)
-
-
-# ---------------------------------------------------------------------------
-# Types
-# ---------------------------------------------------------------------------
-
-
-def test_critic_vote_validation_and_frozen() -> None:
-    vote = CriticVote(voter="a", verdict="approve", confidence=0.9, reasons=("strong",))
-    with pytest.raises(FrozenInstanceError):
-        vote.confidence = 0.1  # type: ignore[misc]
-    with pytest.raises(ValueError, match="verdict"):
-        CriticVote(voter="a", verdict="maybe", confidence=0.5, reasons=())
-    with pytest.raises(ValueError, match="confidence"):
-        CriticVote(voter="a", verdict="approve", confidence=1.5, reasons=())
-    with pytest.raises(ValueError, match="regime"):
-        MacroBrief(as_of=datetime(2019, 2, 28, tzinfo=ICT), regime="wild")
 
 
 # ---------------------------------------------------------------------------
@@ -149,13 +100,6 @@ def test_run_multi_seed_runs_trials_and_ranks(tmp_path: Path) -> None:
             statistics.stdev(sharpes) if len(sharpes) > 1 else 0.0
         )
         assert summary.config_hash
-
-    proposals = propose_candidates(summaries, top_n=2)
-    assert len(proposals) == 2
-    assert proposals[0].params == summaries[0].params
-    assert proposals[0].evidence["sharpe"] == pytest.approx(summaries[0].sharpe)
-    assert proposals[0].strategy == "c1_etf_trend"
-    assert proposals[0].hypothesis
 
 
 def test_run_multi_seed_accepts_dict_grid(tmp_path: Path) -> None:
@@ -279,153 +223,6 @@ def test_build_macro_brief_risk_off_on_falling_index() -> None:
 
 
 # ---------------------------------------------------------------------------
-# Critic panel
-# ---------------------------------------------------------------------------
-
-
-def test_deterministic_critic_rules() -> None:
-    critic = DeterministicCritic()
-    strong = critic.vote(_proposal(), _macro(), {})
-    assert strong.verdict == "approve"
-    assert strong.confidence > 0.5
-    weak = critic.vote(
-        _proposal({"sharpe": -1.0, "cagr": -0.2, "mdd": -0.5, "turnover": 4.0}), _macro(), {}
-    )
-    assert weak.verdict == "reject"
-    unknown = critic.vote(
-        FactorProposal(strategy="x", params={}, evidence={}), _macro("risk_off"), {}
-    )
-    assert unknown.verdict == "abstain"
-
-
-def test_critic_panel_consensus_and_veto() -> None:
-    proposal, macro = _proposal(), _macro()
-    panel = CriticPanel(
-        [
-            ScriptedCritic("a", verdict="approve", confidence=0.9),
-            ScriptedCritic("b", verdict="approve", confidence=0.7),
-            ScriptedCritic("c", verdict="reject", confidence=0.6),
-        ]
-    )
-    decision = panel.decide(proposal, macro, {})
-    assert decision.consensus is True
-    assert decision.majority_verdict == "approve"
-    assert decision.agreement_rate == pytest.approx(2 / 3)
-    assert decision.high_confidence_reject_veto is False
-
-    veto_panel = CriticPanel(
-        [
-            ScriptedCritic("a", verdict="approve", confidence=0.9),
-            ScriptedCritic("b", verdict="approve", confidence=0.9),
-            ScriptedCritic("c", verdict="reject", confidence=0.85),
-        ]
-    )
-    vetoed = veto_panel.decide(proposal, macro, {})
-    assert vetoed.majority_verdict == "approve"
-    assert vetoed.high_confidence_reject_veto is True
-    assert vetoed.consensus is False
-
-    abstain_panel = CriticPanel(
-        [
-            ScriptedCritic("a", verdict="approve", confidence=0.9),
-            ScriptedCritic("b", verdict="abstain", confidence=0.5),
-            ScriptedCritic("c", verdict="abstain", confidence=0.5),
-        ]
-    )
-    assert abstain_panel.decide(proposal, macro, {}).consensus is False
-
-
-def test_critic_panel_jsonl_logging_and_martingale_alert(tmp_path: Path) -> None:
-    log_path = tmp_path / "critic_log.jsonl"
-    voters = [ScriptedCritic(name, verdict="approve", confidence=0.9) for name in ("a", "b", "c")]
-    panel = CriticPanel(voters, log_path=log_path)
-    proposal, macro = _proposal(), _macro()
-
-    first = panel.decide(proposal, macro, {})
-    assert first.martingale_alert is False
-    lines_after_first = log_path.read_text(encoding="utf-8").splitlines()
-    assert len(lines_after_first) == 1
-    record = json.loads(lines_after_first[0])
-    assert record["consensus"] is True
-    assert record["agreement_rate"] == pytest.approx(1.0)
-    assert [v["voter"] for v in record["votes"]] == ["a", "b", "c"]
-
-    decision = first
-    for _ in range(4):
-        decision = panel.decide(proposal, macro, {})
-    assert decision.martingale_alert is True, "5 unanimous decisions must trigger the alert"
-    assert decision.rolling_agreement_rate == pytest.approx(1.0)
-    assert decision.n_decisions == 5
-
-    lines = log_path.read_text(encoding="utf-8").splitlines()
-    assert len(lines) == 5
-    assert lines[0] == lines_after_first[0], "append-only log must not rewrite earlier rows"
-
-    # A fresh panel on the same log continues the rolling history.
-    fresh = CriticPanel(
-        [ScriptedCritic(name, verdict="approve", confidence=0.9) for name in ("a", "b", "c")],
-        log_path=log_path,
-    )
-    continued = fresh.decide(proposal, macro, {})
-    assert continued.n_decisions == 6
-    assert continued.martingale_alert is True
-
-
-# ---------------------------------------------------------------------------
-# Post-mortem
-# ---------------------------------------------------------------------------
-
-
-def test_generate_postmortem_and_markdown() -> None:
-    dates = pd.bdate_range("2019-01-02", periods=6)
-    nav = pd.Series([100.0, 110.0, 120.0, 90.0, 95.0, 130.0], index=dates)
-    bench = pd.Series([100.0, 101.0, 102.0, 103.0, 104.0, 105.0], index=dates)
-    trades = pd.DataFrame(
-        {
-            "notional": [1_000.0, 2_000.0],
-            "cost": [1.5, 2.5],
-        }
-    )
-    report = generate_postmortem(
-        "c2_mom_lowvol", nav, bench, trades, period_label="2019-Q1 synthetic"
-    )
-    assert report.strategy == "c2_mom_lowvol"
-    assert report.dd_start == dates[2].date()
-    assert report.dd_trough == dates[3].date()
-    assert report.dd_depth == pytest.approx(90.0 / 120.0 - 1.0)
-    assert report.total_return == pytest.approx(0.30)
-    assert report.benchmark_return == pytest.approx(0.05)
-    assert report.active_return == pytest.approx(0.25)
-    active_daily = nav.pct_change().dropna() - bench.pct_change().dropna()
-    assert report.tracking_error == pytest.approx(
-        float(active_daily.std(ddof=1)) * (252.0**0.5)
-    )
-    assert report.n_trades == 2
-    assert report.total_cost == pytest.approx(4.0)
-    assert report.cost_drag == pytest.approx(4.0 / float(nav.mean()))
-    assert report.turnover > 0
-    assert report.action_items
-
-    md = format_postmortem_md(report)
-    assert "c2_mom_lowvol" in md
-    assert "2019-Q1 synthetic" in md
-    assert dates[2].date().isoformat() in md
-    assert dates[3].date().isoformat() in md
-    assert "Action items" in md
-
-
-def test_generate_postmortem_without_trades() -> None:
-    dates = pd.bdate_range("2019-01-02", periods=3)
-    nav = pd.Series([100.0, 101.0, 102.0], index=dates)
-    bench = pd.Series([100.0, 100.5, 101.0], index=dates)
-    report = generate_postmortem("cash", nav, bench, None)
-    assert report.turnover == 0.0
-    assert report.total_cost == 0.0
-    assert report.n_trades == 0
-    assert report.dd_depth == 0.0
-
-
-# ---------------------------------------------------------------------------
 # C3 quality/value composite
 # ---------------------------------------------------------------------------
 
@@ -528,85 +325,3 @@ def test_c3_empty_universe_returns_cash_and_validates_params() -> None:
         C3QualityValue().target_weights(market, date(2019, 2, 28), {"max_weight": 0.0})
     assert C3QualityValue().name == "c3_quality_value"
     assert C3QualityValue().rebalance == "M"
-
-
-# ---------------------------------------------------------------------------
-# C4 ablation
-# ---------------------------------------------------------------------------
-
-
-def test_run_c4_ablation_dec007_guard(tmp_path: Path) -> None:
-    store = Store(tmp_path / "data")
-    with pytest.raises(ValueError, match="DEC-007"):
-        run_c4_ablation(
-            "c1_etf_trend",
-            lambda market, on, weights: weights,
-            START,
-            date(2025, 2, 1),
-            store,
-            tmp_path / "trials.tsv",
-        )
-    assert not (tmp_path / "trials.tsv").exists()
-
-
-def test_run_c4_ablation_deltas_on_synthetic_is_data(tmp_path: Path) -> None:
-    store = Store(tmp_path / "data")
-    _ingest_bars(store, {"E1VFVN30": _rise_then_fall()})
-    end = _business_days(START, 50)[-1]
-    trials_path = tmp_path / "trials.tsv"
-
-    # Overlay scales invested weight to cash: overlay must avoid the fall.
-    result = run_c4_ablation(
-        "c1_etf_trend",
-        lambda market, on: 0.0,
-        START,
-        end,
-        store,
-        trials_path,
-        params={"ticker": "E1VFVN30", "ma_window": 10},
-    )
-    lines = trials_path.read_text(encoding="utf-8").splitlines()
-    assert len(lines) == 3, "header + baseline + overlay trials"
-    assert result.baseline_strategy == "c1_etf_trend"
-    assert result.overlay_cagr == pytest.approx(0.0)
-    assert result.overlay_mdd == pytest.approx(0.0)
-    assert result.delta_cagr == pytest.approx(result.overlay_cagr - result.baseline_cagr)
-    assert result.delta_sharpe == pytest.approx(result.overlay_sharpe - result.baseline_sharpe)
-    assert result.delta_mdd == pytest.approx(result.overlay_mdd - result.baseline_mdd)
-    assert result.delta_mdd >= 0.0
-    assert result.n_windows == 1
-    assert result.delta_cagr_spread == 0.0
-
-
-def test_run_c4_ablation_weight_overlay_and_strategy_object(tmp_path: Path) -> None:
-    store = Store(tmp_path / "data")
-    _ingest_bars(store, {"E1VFVN30": _rise_then_fall(20, 10)})
-    end = _business_days(START, 30)[-1]
-    original = STRATEGIES["c1_etf_trend"]
-    result = run_c4_ablation(
-        C1EtfTrend(),
-        lambda market, on, weights: weights * 0.5,
-        START,
-        end,
-        store,
-        tmp_path / "trials.tsv",
-        params={"ticker": "E1VFVN30", "ma_window": 5},
-    )
-    assert STRATEGIES["c1_etf_trend"] is original, "temporary registration must be restored"
-    assert result.overlay_strategy.endswith("overlay")
-    assert result.baseline_config_hash != result.overlay_config_hash
-    assert result.delta_turnover == pytest.approx(
-        result.overlay_turnover - result.baseline_turnover
-    )
-
-    # Weights-only overlay form: overlay_fn(weights) -> weights.
-    weights_only = run_c4_ablation(
-        "c1_etf_trend",
-        lambda weights: weights * 0.5,
-        START,
-        end,
-        store,
-        tmp_path / "trials2.tsv",
-        params={"ticker": "E1VFVN30", "ma_window": 5},
-    )
-    assert weights_only.overlay_turnover < weights_only.baseline_turnover

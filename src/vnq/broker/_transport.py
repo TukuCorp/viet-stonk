@@ -123,12 +123,6 @@ class RecordedTransport:
     def recorded(self) -> list[RecordedRequest]:
         return self.requests
 
-    def add_response(self, status: int, body: bytes) -> None:
-        self._queue.append((status, body))
-
-    enqueue = add_response
-    push = add_response
-
     def request(
         self,
         method: str,
