@@ -387,3 +387,11 @@ Brief: find ways the simulator, costs, universe, prices or paper run could flatt
 - HOSE price steps were larger before September 2016, so a few limit days in early 2016 are still missed.
 
 **Clean:** no duplicate split events, an ETF bar for every index day, no trading after a delisting date, and 7 moves beyond the price band on liquid stocks in 1.64 million stock days.
+
+## 2026-12-26 Study HKUDS/AI-Trader
+
+- [x] Read the bot, the exchange, the paper and the authors' own run logs (nothing installed or run)
+- [x] agy tried to prove each finding wrong; one number was (GPT-5 hourly, 7.80% became 7.41%)
+- [x] agy review (9/10), Verify (10/10), merge
+
+**Results:** `research/2026-12-26_ai-trader-study.md`, one page. No strategy was run.
