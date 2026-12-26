@@ -25,7 +25,7 @@ from vnq.broker import (
     TcbsBroker,
     approval_for,
 )
-from vnq.climb import forward
+from vnq.climb import arena, forward
 from vnq.market import Market
 from vnq.paper import (
     ApproveStore,
@@ -376,6 +376,34 @@ def _cmd_paper_health(args: argparse.Namespace) -> int:
     return 0 if report.healthy else 1
 
 
+def _cmd_arena_start(args: argparse.Namespace) -> int:
+    try:
+        run = arena.start(Path(args.state_dir), Store(Path(args.root)), args.on)
+    except ValueError as exc:  # climb.Rejected and forward.Refused
+        print(f"error: {exc}")
+        return 1
+    print(f"arena frozen: {len(run['models'])} model entries, agent #37, ETF and equal weight from {run['start']}. "
+          "No order reaches a broker.")
+    return 0
+
+
+def _cmd_arena_step(args: argparse.Namespace) -> int:
+    try:
+        row = arena.step(Path(args.state_dir), Store(Path(args.root)))
+    except ValueError as exc:
+        print(f"error: {exc}")
+        return 1
+    if row is None:
+        print("arena step: the contest has not started yet")
+        return 0
+    print(f"arena {row['as_of']}, week {row['weeks']}. Everyone started at 100.")
+    print(f"{'entrant':<18}{'index':>8}{'worst fall':>12}{'weeks without a usable answer':>32}")
+    for name, value in sorted(row["index"].items(), key=lambda item: -item[1]):
+        print(f"{name:<18}{value:>8.2f}{row['worst'][name]:>12.1%}{row['missed'].get(name, '-'):>32}")
+    print("The order means little for years: an edge of 20 points a year takes about 330 weeks to show.")
+    return 0
+
+
 def _cmd_approve_list(args: argparse.Namespace) -> int:
     approve = ApproveStore(Path(args.state_dir))
     orders = approve.load_batch(args.date)
@@ -597,6 +625,17 @@ def _register_p57_parsers(sub) -> None:
     p_ph.add_argument("--state-dir", default=f"{DEFAULT_ROOT}/paper")
     p_ph.add_argument("--backtest-worst-mdd", type=float, default=-0.25)
     p_ph.set_defaults(func=_cmd_paper_health)
+
+    p_arena = sub.add_parser("arena", help="weekly paper contest between language models, agent #37 and the ETF")
+    sub_ar = p_arena.add_subparsers(dest="arena_cmd", required=True)
+    p_as = sub_ar.add_parser("start", help="freeze the entrants and the rules")
+    p_as.add_argument("--on", required=True, type=_date_arg, help="first Monday, YYYY-MM-DD, today or later")
+    p_as.set_defaults(func=_cmd_arena_start)
+    p_at = sub_ar.add_parser("step", help="ask for this week's weights if due, then score everyone")
+    p_at.set_defaults(func=_cmd_arena_step)
+    for p in (p_as, p_at):
+        p.add_argument("--root", default=DEFAULT_ROOT)
+        p.add_argument("--state-dir", default=f"{DEFAULT_ROOT}/arena")
 
     p_app = sub.add_parser("approve", help="P6 Circular 121 human approve-list")
     sub_ap = p_app.add_subparsers(dest="approve_cmd", required=True)
