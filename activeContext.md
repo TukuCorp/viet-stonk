@@ -395,3 +395,21 @@ Brief: find ways the simulator, costs, universe, prices or paper run could flatt
 - [x] agy review (9/10), Verify (10/10), merge
 
 **Results:** `research/2026-12-26_ai-trader-study.md`, one page. No strategy was run.
+
+## 2026-12-26 A forward-only agent arena
+
+Brief: one command starts a fair weekly paper contest between language models, agent #37, the VN30 ETF and an equal-weight basket. It never scores anyone on the past.
+
+- [x] Plan, critique by agy (5 findings, 4 fixed, 1 partly)
+- [x] `vnq arena start | step`, scored by the paper run's simulator and costs
+- [x] Model caller with no tools, no project files and no API keys except the OpenCode Go login
+- [x] `scripts/start_arena.ps1`: refresh, freeze, one job for weekday evenings (each model is asked once a week)
+- [x] One live question per model on made-up prices: all three answered within the rules
+- [x] Review by a fresh Claude reviewer (agy's five-hour quota was empty): 11 findings, 10 fixed
+- [ ] Verify, merge
+
+**Not started and not scheduled.** Start: `powershell -File scripts/start_arena.ps1 -On <a Monday, today or later>`.
+
+**How long before it means anything** (random baskets of 10 out of the 60 most traded names, 2016-2021 prices, 16% a year away from the ETF): with four model entries, an edge of 20 points a year takes about 330 weeks to show, and 10 points about 1,300. What shows sooner: missed answers, cost of trading, and the gap between the two entries of the same model.
+
+**Known limits:** the equal-weight basket holds 30 names, not 60, because 100-share lots would leave 12.5% of 60 names idle (7% with 30). Models see prices and, once the archive has them, headlines.

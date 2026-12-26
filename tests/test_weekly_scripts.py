@@ -98,14 +98,15 @@ def test_only_backups_not_yet_on_drive_are_uploaded(jobs) -> None:
 
 
 @windows_only
-def test_paper_job_refreshes_then_steps_even_if_the_refresh_has_a_failure(jobs) -> None:
+@pytest.mark.parametrize(("script", "step"), [("run_p6_weekly.ps1", "paper step"), ("run_arena_weekly.ps1", "arena step")])
+def test_weekly_job_refreshes_then_steps_even_if_the_refresh_has_a_failure(jobs, script, step) -> None:
     args = ("-Root", f"'{jobs.root / 'store'}'", "-LogFile", f"'{jobs.root / 'p6.log'}'")
-    assert jobs.run("run_p6_weekly.ps1", *args).returncode == 0
+    assert jobs.run(script, *args).returncode == 0
     order = [c.split()[0] for c in jobs.log.read_text("utf-8-sig").splitlines()]
     assert order == ["python", "vnq"]
-    assert "--refresh" in jobs.calls("python")[0] and "paper step" in jobs.calls("vnq")[0]
+    assert "--refresh" in jobs.calls("python")[0] and step in jobs.calls("vnq")[0]
     jobs.stub("python", 1)
-    assert jobs.run("run_p6_weekly.ps1", *args).returncode == 1
+    assert jobs.run(script, *args).returncode == 1
     assert len(jobs.calls("vnq")) == 1
 
 
@@ -125,6 +126,24 @@ def test_one_command_starts_the_run_and_a_dry_run_schedules_nothing(jobs) -> Non
     jobs.stub("vnq", 1)  # a refused start must not schedule anything
     assert jobs.run("start_paper_run.ps1", "-On", "2031-01-06", *root).returncode == 1
     assert jobs.calls("register") == []
+
+
+@windows_only
+def test_one_command_starts_the_arena_and_a_refused_start_schedules_nothing(jobs) -> None:
+    args = ("-On", "2031-01-06", "-Root", f"'{jobs.root / 'store'}'")
+    assert jobs.run("start_arena.ps1", *args).returncode == 1, "opencode and claude are not installed here"
+    jobs.stub("opencode", 0)
+    jobs.stub("claude", 0)
+    done = jobs.run("start_arena.ps1", *args)
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert "--refresh" in jobs.calls("python")[0] and "arena start --on 2031-01-06" in jobs.calls("vnq")[0]
+    job, trigger = ([c for c in jobs.calls("register") if key in c] for key in ("vnq-weekly-arena", "-At 18:00"))
+    assert len(job) == len(trigger) == 1
+    assert "-Delay" in jobs.calls("register")[0], "a caught-up arena job must let the paper job go first"
+    for broken in ("vnq", "python"):
+        jobs.stub(broken, 1)
+        assert jobs.run("start_arena.ps1", *args).returncode == 1
+        assert jobs.calls("register") == []
 
 
 @windows_only

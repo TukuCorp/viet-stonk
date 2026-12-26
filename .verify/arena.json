@@ -1,0 +1,44 @@
+{
+  "task": "Forward-only agent arena",
+  "claims": [
+    {
+      "id": "arena-tests",
+      "claim": "vnq arena start and step: recorded answers are scored by the paper-run judge; bad, missing, late and edited answers keep last week's weights and are counted; no date before the start; the input holds nothing later than the decision day; no holdings on screen",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_arena.py",
+      "expect_output": "passed"
+    },
+    {
+      "id": "one-command",
+      "claim": "scripts/start_arena.ps1 refreshes, starts and registers one job; a refused start schedules nothing",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_weekly_scripts.py",
+      "expect_output": "passed"
+    },
+    {
+      "id": "paper-run-unchanged",
+      "claim": "the paper run still passes its tests",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_forward.py",
+      "expect_output": "passed"
+    },
+    {
+      "id": "frozen-files",
+      "claim": "agent #37, the paper run and trials.tsv are byte-for-byte unchanged since 3a03f6e",
+      "run": "git diff --exit-code 3a03f6e -- climb/agent/champion.py src/vnq/climb/forward.py trials.tsv src/vnq/sim scripts/start_paper_run.ps1 scripts/run_p6_weekly.ps1"
+    },
+    {
+      "id": "nothing-started",
+      "claim": "no arena was started and nothing was scheduled",
+      "run": "test ! -e data/honest/arena && ! schtasks //query //tn vnq-weekly-arena"
+    },
+    {
+      "id": "state-not-in-git",
+      "claim": "the arena's folder is ignored by git",
+      "run": "git check-ignore data/honest/arena/decisions.jsonl"
+    },
+    {
+      "id": "lint",
+      "claim": "ruff and the layer rules pass",
+      "run": "ruff check src tests && lint-imports",
+      "expect_output": "8 kept, 0 broken"
+    }
+  ]
+}

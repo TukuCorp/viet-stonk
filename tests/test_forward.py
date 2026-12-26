@@ -5,12 +5,11 @@ import re
 import shutil
 import subprocess
 import sys
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
 import pytest
+from made_up_market import ICT, random_walks
 
 from vnq import cli, climb
 from vnq.climb import forward
@@ -18,34 +17,14 @@ from vnq.store import Store
 from vnq.trials import history
 
 REPO = Path(__file__).parents[1]
-ICT = timezone(timedelta(hours=7), "ICT")
 FETCHED = datetime(2026, 12, 1, 9, tzinfo=ICT)
-SPLIT = date(2017, 2, 15)
 DRIVER = "import sys; from vnq.cli import main; sys.exit(main(sys.argv[1:]))"
 
 
 @pytest.fixture(scope="module")
 def market(tmp_path_factory) -> Store:
-    """32 random walks; S00 also splits 2:1, so the replay crosses a corporate action."""
-    days = [d.date() for d in pd.bdate_range("2015-07-01", "2017-06-30")]
-    rng, rows = np.random.default_rng(7), []
-    for k in range(32):
-        ticker = {30: "E1VFVN30", 31: "VNINDEX"}.get(k, f"S{k:02d}")
-        close = 20_000 * np.cumprod(1 + 0.0004 + rng.normal(0, 0.01, len(days)))
-        if ticker == "S00":
-            close = close / [2 if d >= SPLIT else 1 for d in days]
-        rows += [{
-            "date": d, "ticker": ticker, "open": c, "high": c * 1.005, "low": c * 0.995, "close": c, "volume": 5e6,
-            "value_vnd": c * 5e6, "exchange": "HOSE", "source": "cafef" if ticker == "VNINDEX" else "vndirect",
-            "known_at": datetime(d.year, d.month, d.day, 15, tzinfo=ICT), "fetched_at": FETCHED,
-        } for d, c in zip(days, close, strict=True)]
-    store = Store(tmp_path_factory.mktemp("market"))
-    store.ingest("bars_daily", pd.DataFrame(rows))
-    store.ingest("adj_factors", pd.DataFrame([{
-        "ticker": "S00", "ex_date": SPLIT, "adj_factor": 0.5, "source": "vndirect",
-        "known_at": datetime(2017, 2, 15, 9, tzinfo=ICT), "fetched_at": FETCHED,
-    }]))
-    return store
+    """S00 also splits 2:1, so the replay crosses a corporate action."""
+    return random_walks(tmp_path_factory.mktemp("market"), "2015-07-01", "2017-06-30", FETCHED, split=date(2017, 2, 15))
 
 
 def _paper(store: Store, state: Path, *argv: str) -> int:
