@@ -10,7 +10,7 @@ requires-python = ">=3.11"
 dependencies = [
     "duckdb",
     "httpx",
-    "pandas",
+    "pandas<3",  # 3 stores microseconds; vnq.market reads nanoseconds and would find no trading days
     "pyarrow",
 ]
 
