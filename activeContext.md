@@ -480,3 +480,22 @@ Goal: close the open masterplan items that should be in place before the paper y
 **Reviewed** in a fresh context (Claude Sonnet; the DeepSeek review hung and was stopped): one small point, fixed. The printed split now says it adds up daily returns without compounding.
 
 **Left open:** the candidate guard. pandas offers too many ways to the operating system for a list of banned names to hold, so candidates need their own restricted process before any new search.
+
+## 2026-12-30 Candidates run in their own locked process
+
+Goal: close the hole that blocks any new strategy search. Model-written code ran inside the judge, where a list of banned words was the only thing between it and the full price store. Unattended; stop near 30% of the weekly Claude quota.
+
+- [x] Ten lines that pass the text check and reach files, programs, the network, a secret or the price store: all ten worked before the change
+- [x] Each candidate runs in its own Python process: files, programs, network and new imports are refused for good before its code runs
+- [x] It may ask for five market reads and send back weights. Only JSON comes back, never a pickle
+- [x] A candidate that does not answer within 120 seconds is stopped
+- [x] Agent #37 goes through the same door; its file is unchanged
+- [x] Checks, merge into main, push
+
+**Results:** all ten lines are now refused. Agent #37 gives identical weights in all 54 months compared on real prices (June 2017 to December 2021, weights only, no simulation), at about the same speed. All 76 earlier candidates that pass the text check still load. `trials.tsv` is unchanged.
+
+**What the lock is not:** it is Python's own audit hook, not a Windows sandbox. It stops code that strays or cheats. It does not stop someone who corrupts memory through numpy.
+
+**New for candidates:** `DEFAULTS` may hold only numbers, text, true/false or None. scipy cannot be used, so `Series.corr(method="spearman")` fails; `DataFrame.corr(method="spearman")` works.
+
+**Review:** a fresh Claude Sonnet reviewer checked correctness only: five small findings, all fixed. A separate review that would try to break out was stopped by the model's safety filter and was not done.

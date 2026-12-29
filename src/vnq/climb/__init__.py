@@ -1,9 +1,10 @@
 """vnq.climb: the frozen judge for proposed strategies.
 
 A proposer writes one Python file with a `Candidate` class. The judge guards it,
-simulates it once through `vnq.trials.run` (so it is always logged) and scores it
-against the harder of the VN30 ETF and the fund blend. Proposers see the climb
-window only. The confirm window has a hard budget of looks, kept on disk.
+runs it in a locked process of its own (`_locked.py`), simulates it once through
+`vnq.trials.run` (so it is always logged) and scores it against the harder of the
+VN30 ETF and the fund blend. Proposers see the climb window only. The confirm
+window has a hard budget of looks, kept on disk.
 """
 
 import hashlib
@@ -21,6 +22,7 @@ import pandas as pd
 
 from vnq import bench, trials
 from vnq.climb._guard import violations
+from vnq.climb._process import LockedCandidate, Rejected
 from vnq.costs import COSTS
 from vnq.g0 import deflated_sharpe
 from vnq.market import panel_market_factory
@@ -41,10 +43,6 @@ CHAMPION_SHA256 = "7900a027e817ed0970655abffb958a56d8e5e5c7f504bc31fc69da7e31793
 MIN_NEIGHBOURS_OK = 0.75  # share of neighbouring settings that must still beat the hurdle
 
 
-class Rejected(ValueError):
-    """The candidate broke a rule; nothing was simulated."""
-
-
 @dataclass(frozen=True)
 class Score:
     name: str
@@ -63,21 +61,16 @@ class Score:
 
 
 def load_candidate(source: str):
-    """Guard and instantiate the `Candidate` in `source`; its name is its content hash."""
+    """Guard `source` and start its `Candidate` in a locked process; its name is its content hash."""
     broken = violations(source)
     if broken:
         raise Rejected("; ".join(broken[:8]))
-    namespace: dict[str, Any] = {"__name__": "climb_candidate"}
-    exec(compile(source, "<candidate>", "exec"), namespace)  # noqa: S102 - guarded above
-    cls = namespace.get("Candidate")
-    if cls is None:
-        raise Rejected("no class named Candidate")
-    candidate = cls()
-    if getattr(candidate, "rebalance", None) not in ("W", "M"):
+    name = "climb_" + hashlib.sha256(source.encode("utf-8")).hexdigest()[:12]
+    candidate = LockedCandidate(source, name)
+    if candidate.rebalance not in ("W", "M"):
         raise Rejected("Candidate.rebalance must be 'W' or 'M'")
-    if not isinstance(getattr(candidate, "DEFAULTS", None), dict):
+    if not isinstance(candidate.DEFAULTS, dict):
         raise Rejected("Candidate.DEFAULTS must be a dict of parameters")
-    candidate.name = "climb_" + hashlib.sha256(source.encode("utf-8")).hexdigest()[:12]
     return candidate
 
 

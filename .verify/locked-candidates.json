@@ -1,0 +1,43 @@
+{
+ "task": "candidates run in their own locked process",
+ "claims": [
+  {
+   "id": "locked",
+   "claim": "a line the text check misses cannot read, write, start programs, use the network or reach the store",
+   "run": "PYTHONPATH=src python -m pytest tests/test_locked.py -q -k still_gets_nowhere",
+   "fails_on_base": true,
+   "base_fail_pattern": "DID NOT RAISE"
+  },
+  {
+   "id": "timeout",
+   "claim": "a candidate that never answers is stopped, and its process ends with it",
+   "run": "PYTHONPATH=src python -m pytest tests/test_locked.py -q -k \"never_answers or ends_with\"",
+   "fails_on_base": true,
+   "base_fail_pattern": "_process|has no attribute 'process'"
+  },
+  {
+   "id": "same-weights",
+   "claim": "agent #37 gives the same weights as in-process, and ordinary pandas work is not blocked",
+   "run": "PYTHONPATH=src python -m pytest tests/test_locked.py -q -k \"champion or ordinary\"",
+   "expect_output": "2 passed"
+  },
+  {
+   "id": "frozen-things",
+   "claim": "trials.tsv and agent #37 are unchanged",
+   "run": "git diff --exit-code main -- trials.tsv climb/agent/champion.py"
+  },
+  {
+   "id": "suite",
+   "claim": "the full suite passes",
+   "run": "PYTHONPATH=src python -m pytest -q",
+   "expect_output": "403 passed",
+   "timeout": 1200
+  },
+  {
+   "id": "lint",
+   "claim": "ruff and the import contracts pass",
+   "run": "ruff check src tests && lint-imports",
+   "expect_output": "8 kept, 0 broken"
+  }
+ ]
+}
