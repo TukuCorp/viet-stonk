@@ -1,0 +1,62 @@
+{
+ "task": "exposure split, dated filings, stale feeds, approval token",
+ "claims": [
+  {
+   "id": "exposure",
+   "claim": "a run's return is split into known bets, with known answers on a made-up market",
+   "run": "PYTHONPATH=src python -m pytest tests/test_exposure.py -q",
+   "expect_output": "5 passed"
+  },
+  {
+   "id": "step-records-split",
+   "claim": "each weekly paper step records and prints the split without naming a holding",
+   "run": "PYTHONPATH=src python -m pytest tests/test_forward.py -q -k where_the_return_came_from",
+   "fails_on_base": true,
+   "base_fail_pattern": "KeyError: 'exposure'"
+  },
+  {
+   "id": "filings",
+   "claim": "dated filings reach the store and are not visible before they were published",
+   "run": "PYTHONPATH=src python -m pytest tests/test_filings.py -q",
+   "fails_on_base": true,
+   "base_fail_pattern": "unknown source 'vndirect_filings'"
+  },
+  {
+   "id": "frozen-feed",
+   "claim": "a source whose newest row is over two weeks old is a failure",
+   "run": "PYTHONPATH=src python -m pytest tests/test_archive.py -q",
+   "fails_on_base": true,
+   "base_fail_pattern": "Extra items in the right set:|'dragon'"
+  },
+  {
+   "id": "approval-token",
+   "claim": "the approval page refuses decisions posted by another site",
+   "run": "PYTHONPATH=src python -m pytest tests/test_paper.py -q -k another_site",
+   "fails_on_base": true,
+   "base_fail_pattern": "NoneType|assert 303 == 403"
+  },
+  {
+   "id": "email",
+   "claim": "the work email domain is in no tracked file except the checks file",
+   "run": "! git grep -n 'allotropevc' -- ':!.verify'"
+  },
+  {
+   "id": "frozen-things",
+   "claim": "trials.tsv and agent #37 are unchanged",
+   "run": "git diff --exit-code main -- trials.tsv climb/agent/champion.py"
+  },
+  {
+   "id": "suite",
+   "claim": "the full suite passes",
+   "run": "PYTHONPATH=src python -m pytest -q",
+   "expect_output": "383 passed",
+   "timeout": 900
+  },
+  {
+   "id": "lint",
+   "claim": "ruff and the import contracts pass",
+   "run": "ruff check src tests && lint-imports",
+   "expect_output": "8 kept, 0 broken"
+  }
+ ]
+}

@@ -42,7 +42,7 @@ def make_order(**kw):
     return OrderRequest(**base)
 
 
-def approval_for(order, approver="tah@allotropevc.com"):
+def approval_for(order, approver="approver@example.com"):
     return ApprovalProof(
         order_id=order.order_id,
         approver=approver,

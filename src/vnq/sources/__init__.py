@@ -20,6 +20,7 @@ from vnq.sources.ssc_filings import SscFilingsSource
 from vnq.sources.vietstock import VietstockSource
 from vnq.sources.vinacapital import VinacapitalSource
 from vnq.sources.vndirect import VndirectSource
+from vnq.sources.vndirect_filings import VndirectFilingsSource
 from vnq.sources.vnexpress_rss import VnexpressRssSource
 
 __all__ = [
@@ -52,8 +53,9 @@ class Source(Protocol):
 SOURCES: tuple[Source, ...] = (
     FmarketSource(),
     VinacapitalSource(),
-    DragonSource(),
     VnexpressRssSource(),
+    VndirectFilingsSource(),
+    DragonSource(),
     VietstockSource(),
     CafefSource(),
     CafefDelistedSource(),
@@ -65,7 +67,8 @@ SOURCES: tuple[Source, ...] = (
 # What the weekly `vnq archive` fetches by default. Share prices come only from
 # `scripts/backfill_universe.py --refresh`: Vietstock and CafeF outrank VNDirect on read
 # and have gaps, and VNDirect's day sweep cannot see splits.
-# The SSC portal is left out while its address has no DNS record: a job that always fails hides real failures.
+# Left out because a job that always fails hides real failures: the SSC portal (no DNS record)
+# and Dragon (its feed froze on 25 March 2026; Fmarket covers its main funds).
 ARCHIVE_SOURCES: tuple[Source, ...] = SOURCES[:4]
 
 

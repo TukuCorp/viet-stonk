@@ -16,6 +16,7 @@ from typing import Any
 import pandas as pd
 
 from vnq import climb, trials
+from vnq.climb import exposure
 from vnq.costs import COSTS
 from vnq.market import panel_market_factory
 from vnq.store import Store
@@ -116,6 +117,7 @@ def step(state_dir: Path, store: Store, on: date) -> dict[str, Any] | None:
         "as_of": last.isoformat(), "recorded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "strategy": round(float(nav.iloc[-1]), 4), "etf": round(float(etf.iloc[-1]), 4),
         "drawdown": round(float((nav / nav.cummax() - 1).min()), 4), "restated": round(max(moved, default=0.0), 4),
+        "exposure": exposure.split(nav, market, int(run["params"]["top_n"])),
     }
     with (state_dir / "weekly.jsonl").open("a", encoding="utf-8") as log:
         log.write(json.dumps(row) + "\n")

@@ -128,7 +128,7 @@ def test_failed_batch_is_reported_and_never_read_as_a_delisting(refreshed, tmp_p
 
 def test_weekly_archive_does_not_fetch_share_prices() -> None:
     # Shares come only from the refresh: CafeF and Vietstock outrank VNDirect and have gaps.
-    assert {s.name for s in ARCHIVE_SOURCES} == {"fmarket", "vinacapital", "dragon", "vnexpress_rss"}
+    assert {s.name for s in ARCHIVE_SOURCES} == {"fmarket", "vinacapital", "vnexpress_rss", "vndirect_filings"}
 
 
 def test_every_default_points_at_the_clean_store() -> None:

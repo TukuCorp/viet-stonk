@@ -13,6 +13,7 @@ from vnq.store import Store
 ROOT = Path(__file__).resolve().parents[1]
 ICT = timezone(timedelta(hours=7), "ICT")
 NOW = datetime(2026, 12, 6, 12, 0, tzinfo=ICT)
+FRESH = datetime(2026, 4, 9, 9, 0, tzinfo=ICT)  # 14 days after the Dragon sample's NAVs were published
 
 
 class FailingSource:
@@ -36,7 +37,8 @@ def test_archive_end_to_end_with_failing_source(tmp_path: Path) -> None:
     sources = [get_source("dragon"), FailingSource(), get_source("vnexpress_rss")]
     report = archive.run(store, sources, NOW, fetch=fetch, since=date(2026, 12, 1))
 
-    assert set(report.failures) == {"failing_source"}
+    assert set(report.failures) == {"failing_source", "dragon"}
+    assert "newest row is from 2026-03-26" in report.failures["dragon"], "the feed froze in March"
     assert "boom-parse" in report.failures["failing_source"]
     assert report.rows_per_source["dragon"] >= 3
     assert report.rows_per_source["vnexpress_rss"] >= 2
@@ -110,7 +112,7 @@ def _guessed(published: set[str]):
 
 
 def test_a_guessed_file_that_was_never_published_is_not_a_failure(tmp_path: Path) -> None:
-    report = archive.run(Store(tmp_path / "data"), [GuessedFiles()], NOW, fetch=_guessed({"there"}))
+    report = archive.run(Store(tmp_path / "data"), [GuessedFiles()], FRESH, fetch=_guessed({"there"}))
     assert report.ok and report.rows_per_source["guessed"] >= 3
 
 

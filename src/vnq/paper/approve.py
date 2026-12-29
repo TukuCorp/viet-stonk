@@ -7,9 +7,12 @@ status) — lines are never rewritten. ``render_approve_html`` (in
 ``_html``, re-exported here) builds a self-contained approve list, and
 ``serve_approve_ui`` serves it on 127.0.0.1 via the stdlib
 ``http.server``: ``GET /`` renders, ``POST /decide`` records a decision.
+Any web page open in the same browser can post to 127.0.0.1, so a decision counts only
+with the token printed into the served page, and only a localhost Host header is answered.
 """
 
 import json
+import secrets
 from collections.abc import Sequence
 from datetime import date, datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -265,8 +268,16 @@ def create_approve_server(
             f"approve UI binds 127.0.0.1 only (localhost); got host={host!r}"
         )
     store = ApproveStore(Path(state_dir))
+    token = secrets.token_urlsafe(32)
 
     class Handler(BaseHTTPRequestHandler):
+        def _local_host(self) -> bool:
+            """False (and answered 403) when the browser was sent here under another site's name."""
+            if self.headers.get("Host", "").rsplit(":", 1)[0] in ("127.0.0.1", "localhost"):
+                return True
+            self._send(403, "open this page as http://127.0.0.1")
+            return False
+
         def log_message(self, format: str, *args: Any) -> None:  # noqa: A002 - stdlib name
             pass
 
@@ -276,12 +287,15 @@ def create_approve_server(
             self.send_response(code)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(payload)))
+            self.send_header("X-Frame-Options", "DENY")  # no hidden frame to click through
             for key, value in (extra or {}).items():
                 self.send_header(key, value)
             self.end_headers()
             self.wfile.write(payload)
 
         def do_GET(self) -> None:
+            if not self._local_host():
+                return
             path = urlsplit(self.path).path
             if path == "/healthz":
                 self._send(200, "ok")
@@ -294,10 +308,13 @@ def create_approve_server(
                 store.latest_decisions(batch_date),
                 batch_date=batch_date,
                 ledger_nav_vnd=_ledger_nav_vnd(store.state_dir),
+                token=token,
             )
             self._send(200, page, content_type="text/html; charset=utf-8")
 
         def do_POST(self) -> None:
+            if not self._local_host():
+                return
             if urlsplit(self.path).path != "/decide":
                 self._send(404, "not found")
                 return
@@ -312,6 +329,9 @@ def create_approve_server(
                 values = form.get(name)
                 return values[0] if values else default
 
+            if not secrets.compare_digest(first("token").encode(), token.encode()):
+                self._send(403, "reload the approve page and decide again")
+                return
             status = first("status").strip()
             if status not in _DECISIONS:
                 self._send(400, f"status must be one of {_DECISIONS}")

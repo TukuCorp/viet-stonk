@@ -6,6 +6,7 @@ no wall-clock market data and no backtest window is touched.
 
 import http.client
 import json
+import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode
@@ -372,6 +373,10 @@ def test_render_approve_html_responsive_self_contained_and_complete() -> None:
     assert "20,000,000" in html  # NAV summary
 
 
+def _token(page: str) -> str:
+    return re.search(r'name="token" value="([^"]{20,})"', page).group(1)
+
+
 def test_serve_approve_ui_get_and_post_decide(tmp_path: Path) -> None:
     state = tmp_path / "paper"
     store = ApproveStore(state)
@@ -383,7 +388,7 @@ def test_serve_approve_ui_get_and_post_decide(tmp_path: Path) -> None:
         conn.request("GET", "/")
         resp = conn.getresponse()
         body = resp.read().decode("utf-8")
-        assert resp.status == 200
+        assert resp.status == 200 and resp.getheader("X-Frame-Options") == "DENY"
         assert '<meta name="viewport"' in body
         assert TICKER in body
 
@@ -395,6 +400,7 @@ def test_serve_approve_ui_get_and_post_decide(tmp_path: Path) -> None:
                 "shares": "",
                 "price_vnd": "",
                 "note": "ok",
+                "token": _token(body),
             }
         )
         conn.request(
@@ -414,6 +420,36 @@ def test_serve_approve_ui_get_and_post_decide(tmp_path: Path) -> None:
     latest = ApproveStore(state).latest_decisions(TUE)
     assert latest["ORD1"].status == "approved"
     assert latest["ORD1"].approver == "Tester"
+
+
+def test_approve_ui_refuses_decisions_posted_by_another_site(tmp_path: Path) -> None:
+    state = tmp_path / "paper"
+    ApproveStore(state).save_batch(TUE, [_order()])
+    server = serve_approve_ui(state, TUE, port=0)
+    port = server.server_address[1]
+
+    def call(method: str, path: str, body: str | None = None, host: str = f"127.0.0.1:{port}") -> tuple[int, str]:
+        conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+        conn.request(method, path, body=body, headers={"Host": host, "Content-Type": "application/x-www-form-urlencoded"})
+        resp = conn.getresponse()
+        return resp.status, resp.read().decode("utf-8")
+
+    try:
+        token = _token(call("GET", "/")[1])
+        form = {"order_id": "ORD1", "status": "approved", "approver": "Tester"}
+        assert call("POST", "/decide", urlencode(form))[0] == 403
+        assert call("POST", "/decide", urlencode({**form, "token": "x" * len(token)}))[0] == 403
+        assert call("POST", "/decide", urlencode({**form, "token": "é"}))[0] == 403
+        # A name the attacker owns, pointed at 127.0.0.1, must not be able to read the token.
+        status, body = call("GET", "/", host=f"evil.example:{port}")
+        assert status == 403 and token not in body
+        assert call("POST", "/decide", urlencode({**form, "token": token}), host="evil.example")[0] == 403
+        assert ApproveStore(state).latest_decisions(TUE) == {}
+        assert call("POST", "/decide", urlencode({**form, "token": token}), host=f"localhost:{port}")[0] == 303
+    finally:
+        server.shutdown()
+        server.server_close()
+    assert ApproveStore(state).latest_decisions(TUE)["ORD1"].status == "approved"
 
 
 def test_serve_approve_ui_refuses_non_localhost_bind(tmp_path: Path) -> None:

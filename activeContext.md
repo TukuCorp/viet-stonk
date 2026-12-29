@@ -458,3 +458,25 @@ Brief: two new transcripts (Hedgineer interview, finance panel) say lasting edge
 - No dated company filings are collected. The SSC portal has no DNS record, and nothing replaces it yet.
 
 **Reviewed** by DeepSeek through OpenCode: three findings, none needing a change.
+
+## 2026-12-29 What agent #37 bets on, dated filings, and three small holes
+
+Goal: close the open masterplan items that should be in place before the paper year starts. Stop near 30% of the weekly Claude quota. The paper run itself is not started: that needs a clear yes from Tung.
+
+- [x] Each weekly paper step splits the return into market, momentum, small, calm and other (numbers only, no holdings)
+- [x] Dated company filings: VNDirect's disclosure feed, one request per day, in the weekly archive
+- [x] A source whose newest row is over two weeks old is a failure; Dragon (frozen since March) is out of the weekly run
+- [x] The approval page takes decisions only from its own page (token per run, localhost Host header only)
+- [x] Work email out of the three tracked files (it stays in old commits)
+- [x] Checks, merge into main, push
+- [x] First filings into `data/honest`, masterplan updated
+
+**Results:** 383 tests pass, 3 skipped (the paid model tests), 8 import contracts kept. A live archive into a scratch store: 5,666 rows, 5,406 of them filings, no failures. `trials.tsv` and agent #37 are unchanged.
+
+**First look at the split** (one dry paper run on 2024, in-sample, state kept outside the repo): agent #37 made 11.6% against 20.0% for the ETF. In points: calm stocks +8.2, market +4.2, momentum +3.7, small -1.0, other -3.0. The four plain bets explain 87% of its daily moves. One year is thin evidence, but nothing in it points to stock-picking skill.
+
+**Know before using the filings:** the feed's history starts in January 2024, so only one in-sample year exists. Publish times for old notices come from VNDirect and were not checked against the exchanges.
+
+**Reviewed** in a fresh context (Claude Sonnet; the DeepSeek review hung and was stopped): one small point, fixed. The printed split now says it adds up daily returns without compounding.
+
+**Left open:** the candidate guard. pandas offers too many ways to the operating system for a list of banned names to hold, so candidates need their own restricted process before any new search.
