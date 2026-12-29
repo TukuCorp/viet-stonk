@@ -1,0 +1,55 @@
+{
+  "task": "The weekly archive tells the truth; tries are counted one way",
+  "claims": [
+    {
+      "id": "fmarket-dates",
+      "claim": "Fmarket requests use compact dates",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_sources_p0.py::test_fmarket_plan_monthly_slices",
+      "fails_on_base": true,
+      "base_fail_pattern": "AssertionError"
+    },
+    {
+      "id": "early-nav",
+      "claim": "a NAV fetched before it counts as known is left for the next run",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_sources_p0.py::test_nav_published_before_it_counts_as_known_waits_for_the_next_run",
+      "fails_on_base": true,
+      "base_fail_pattern": "assert \\[1.0, 2.0\\] == \\[1.0\\]"
+    },
+    {
+      "id": "archive-truth",
+      "claim": "a source with no rows fails, an unpublished guessed file does not, a 404 is not retried",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_archive.py",
+      "expect_output": "6 passed"
+    },
+    {
+      "id": "live-archive",
+      "claim": "the real weekly archive runs with rows from Fmarket and no failures (needs the network)",
+      "run": "PYTHONPATH=src python -m vnq.cli archive --root \"$(mktemp -d)\"",
+      "expect_output": "(?s)fmarket: [1-9]\\d* row.*0 failure"
+    },
+    {
+      "id": "one-count",
+      "claim": "G0 and the climb judge report the same number of tries",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_bench_g0.py tests/test_climb.py",
+      "expect_output": "passed"
+    },
+    {
+      "id": "frozen-files",
+      "claim": "agent #37, the simulator, the costs, the strategies and trials.tsv are unchanged since cf9b180",
+      "run": "git diff --exit-code cf9b180 -- climb trials.tsv src/vnq/sim src/vnq/costs.py src/vnq/strategies"
+    },
+    {
+      "id": "suite",
+      "claim": "the full suite passes",
+      "run": "PYTHONPATH=src python -m pytest -q",
+      "expect_output": "371 passed, 3 skipped",
+      "timeout": 900
+    },
+    {
+      "id": "lint",
+      "claim": "ruff and the layer rules pass",
+      "run": "ruff check src tests && lint-imports",
+      "expect_output": "8 kept, 0 broken"
+    }
+  ]
+}

@@ -42,6 +42,8 @@ TRIAL_COLUMNS: tuple[str, ...] = (
 )
 
 OOS_START = date(2025, 1, 1)
+# 24 exact runs and 538 screens from the 2026-12-13 lanes that trials.tsv never saw.
+UNLOGGED_TRIALS = 562
 
 
 @dataclass(frozen=True)
@@ -191,3 +193,9 @@ def history(trials_path: Path = Path("trials.tsv")) -> pd.DataFrame:
     if not path.is_file() or path.stat().st_size == 0:
         return pd.DataFrame(columns=list(TRIAL_COLUMNS))
     return pd.read_csv(path, sep="\t")
+
+
+def count(log: pd.DataFrame) -> int:
+    """Distinct configurations ever tried, including those the log never saw.
+    Every gate that corrects for luck uses this one number."""
+    return UNLOGGED_TRIALS + (int(log["config_hash"].nunique()) if len(log) else 0)
