@@ -2,8 +2,9 @@
 
 One source (or request) failing is recorded in ArchiveReport.failures and never
 stops the others. A source that stores no rows at all has failed too, even if every
-request "succeeded"; an optional request the server does not have has not. The clock (`now`) and the fetch function are injected, so the
-full job runs in tests against RecordedFetcher. `fetched_at` stamped on stored
+request "succeeded", and so has one whose newest row is over two weeks old (a frozen
+feed). An optional request the server does not have is not a failure. The clock (`now`)
+and the fetch function are injected, so the full job runs in tests against RecordedFetcher. `fetched_at` stamped on stored
 rows is the injected `now`.
 """
 
@@ -21,6 +22,8 @@ if TYPE_CHECKING:  # typing only; keeps the runtime import graph downward-only
     from vnq.store import Store
 
 DEFAULT_SINCE_DAYS = 35  # covers the previous month-end NAV slice on a weekly run
+MAX_AGE_DAYS = 14  # Tet closes the market for up to nine days
+MOVES_WEEKLY = {"fund_nav", "news", "filings"}
 
 
 @dataclass
@@ -59,6 +62,7 @@ def run(
             continue
         report.requests_per_source[name] = len(requests)
         errors: list[str] = []
+        newest: list[datetime] = []
         for req in requests:
             try:
                 fetched = fetch(req)
@@ -72,11 +76,15 @@ def run(
                     if "fetched_at" not in frame.columns:
                         frame["fetched_at"] = now
                     report.rows_per_source[name] += store.ingest(table, frame, ref)
+                    if table in MOVES_WEEKLY and len(frame):
+                        newest.append(frame["known_at"].max())
             except Exception as exc:  # per-request isolation within the source
                 if not (req.optional and isinstance(exc, NotFound)):
                     errors.append(f"{req.url}: {type(exc).__name__}: {exc}")
         if not errors and report.rows_per_source[name] == 0:
             errors.append(f"no rows from {len(requests)} request(s)")
+        if newest and now - max(newest) > timedelta(days=MAX_AGE_DAYS):
+            errors.append(f"newest row is from {max(newest):%Y-%m-%d}: the feed has stopped")
         if errors:
             report.failures[name] = "; ".join(errors)
     return report

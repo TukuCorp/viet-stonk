@@ -350,6 +350,11 @@ def _cmd_paper_step(args: argparse.Namespace) -> int:
           f"worst drawdown={row['drawdown']:.2%} (both start at 100)")
     if row["restated"] >= 0.01:
         print(f"note: restated prices moved an earlier recorded week by up to {row['restated']:.2f} points")
+    if row["exposure"] is None:
+        print("return by source: the run is still too short to tell")
+    else:
+        parts = " ".join(f"{name}={points:+.2f}" for name, points in row["exposure"]["points"].items())
+        print(f"return by source, daily returns added up without compounding: {parts} (these bets explain {row['exposure']['fit']:.0%} of daily moves)")
     return 0
 
 

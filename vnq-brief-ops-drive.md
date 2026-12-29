@@ -2,7 +2,7 @@
 
 ## Goal
 Activate the weekly P0 archiver and Google Drive raw backup (DEC-010, Q-002) in `C:\Users\tukum\Downloads\viet-stonk`:
-1. Verify `gws` CLI access to Google Drive (work account `tah@allotropevc.com`) using a read-only API call first — **NEVER run `gws auth login`**!
+1. Verify `gws` CLI access to Google Drive (work account) using a read-only API call first — **NEVER run `gws auth login`**!
 2. Create `scripts/run_p0_archive.ps1` that:
    - Runs `vnq archive --root C:/Users/tukum/Downloads/viet-stonk/data --backup-drive C:/Users/tukum/Downloads/viet-stonk/data/backups`
    - Uploads the newly created `vnq-raw-*.zip` backup to a Google Drive folder named `vnq-raw-backups` using the native `C:/Users/tukum/AppData/Roaming/npm/node_modules/@googleworkspace/cli/bin/gws.exe` binary (or `gws` with proper PowerShell argument quoting — test the exact upload on a tiny smoke zip or verify folder lookup!).

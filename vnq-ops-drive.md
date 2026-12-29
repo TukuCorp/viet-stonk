@@ -9,7 +9,7 @@ Done 2026-12-06. Files: new `scripts/run_p0_archive.ps1`, updated `scripts/regis
   finds the newest `vnq-raw-*.zip` in `data/backups`, finds-or-creates Drive folder `vnq-raw-backups`, and uploads the zip via the native `gws.exe` (`C:\Users\tukum\AppData\Roaming\npm\node_modules\@googleworkspace\cli\bin\gws.exe`, `drive files create --upload`). All output is timestamp-logged to `data/logs/p0-archive.log`. Switches: `-SkipArchive` (upload newest existing zip only), `-SkipUpload` (archive only).
 - `scripts/register_p0_task.ps1`: registers task **`vnq-weekly-archive`** → `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "...\scripts\run_p0_archive.ps1" -Root ... -BackupDrive ... -LogFile ...`, weekly **Monday 07:00**, `StartWhenAvailable`, principal Interactive/Limited (user-level, no elevation). **Executed** — registration succeeded (exit 0). Fixed a pre-existing bug en route: `-DayOfWeek` → `-DaysOfWeek` (the old script had never run successfully).
 
-## gws Drive verification (work account `tah@allotropevc.com`, no `gws auth login` run)
+## gws Drive verification (work account, no `gws auth login` run)
 
 - Read-only call first: `drive files list --params {"pageSize":3,...}` via native `gws.exe` → exit 0, returned live files (e.g. `2026 SLC Grant Background info`).
 - Folder lookup `name='vnq-raw-backups' and mimeType='application/vnd.google-apps.folder'` → none; created it:

@@ -52,8 +52,12 @@ def render_approve_html(
     *,
     batch_date: date,
     ledger_nav_vnd: float,
+    token: str = "",
 ) -> str:
-    """Self-contained responsive page (mobile-safe at 390px, zero externals)."""
+    """Self-contained responsive page (mobile-safe at 390px, zero externals).
+
+    The server refuses a decision without its `token`; a page saved to disk has none.
+    """
     esc = html.escape
     cards = []
     for order in orders:
@@ -86,6 +90,7 @@ def render_approve_html(
             f'<dl class="fields">{rows}</dl>{decided_by}'
             '<form method="post" action="/decide">'
             f'<input type="hidden" name="order_id" value="{esc(order.order_id)}">'
+            f'<input type="hidden" name="token" value="{esc(token)}">'
             '<label>Approver<input name="approver" required autocomplete="name"></label>'
             f'<label>Shares (leave blank = {order.shares:,})'
             '<input name="shares" type="number" min="100" step="100" inputmode="numeric"></label>'

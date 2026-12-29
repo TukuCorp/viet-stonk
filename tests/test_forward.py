@@ -64,6 +64,16 @@ def test_drawdown_is_the_worst_since_the_start_not_just_today(market, tmp_path) 
     assert worst == sorted(worst, reverse=True) and worst[-1] < 0
 
 
+def test_each_step_says_where_the_return_came_from(market, tmp_path, capsys) -> None:
+    assert _paper(market, tmp_path, "start", "--on", "2017-01-03", "--dry-run") == 0
+    assert _paper(market, tmp_path, "step", "--on", "2017-02-03") == 0
+    assert forward.weekly_rows(tmp_path)[-1]["exposure"] is None and "too short" in capsys.readouterr().out
+    assert _paper(market, tmp_path, "step", "--on", "2017-06-30") == 0
+    printed, found = capsys.readouterr().out, forward.weekly_rows(tmp_path)[-1]["exposure"]
+    assert set(found["points"]) == {"market", "momentum", "small", "calm", "other"} and found["betas"]["market"] > 0.2
+    assert "market" in printed and "other" in printed and not re.search(r"\bS\d\d\b", printed)
+
+
 def test_etf_index_pays_one_buying_commission(market, tmp_path) -> None:
     assert _paper(market, tmp_path, "start", "--on", "2017-01-03", "--dry-run") == 0
     assert _paper(market, tmp_path, "step", "--on", "2017-01-03") == 0
