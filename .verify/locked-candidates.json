@@ -24,7 +24,7 @@
   {
    "id": "frozen-things",
    "claim": "trials.tsv and agent #37 are unchanged",
-   "run": "git diff --exit-code main -- trials.tsv climb/agent/champion.py"
+   "run": "git diff --exit-code bbff147 -- trials.tsv climb/agent/champion.py"
   },
   {
    "id": "suite",

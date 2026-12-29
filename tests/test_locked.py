@@ -88,6 +88,7 @@ def test_ordinary_pandas_work_is_not_blocked(market) -> None:
         "b['ticker'].str.lower(), b.sort_values(['ticker', 'date']).drop_duplicates('ticker'), r.stack(), r.melt()",
         "np.linalg.lstsq(np.column_stack([np.ones(len(x)), x]), r.iloc[:, 0], rcond=None), np.linalg.pinv(r.cov())",
         "np.random.default_rng(0).normal(size=3), np.polyfit(range(5), range(5), 1), np.fft.fft(x.to_numpy())",
+        "np.rec.array([(1, 2.0)]), np.char.upper(np.array(['a'])), r.to_records(), b.to_numpy(), r.iloc[:, 0].autocorr()",
         "print(r, b.dtypes), r.to_string(), repr(w), math.sqrt(2.0)",
         "r.iloc[0:0].mean(), r.div(0.0).replace([np.inf], np.nan), r.interpolate(), r.clip(0, 1).idxmax()",
         "assert self.calls == 1 and gone == set() and len(p) == len(r) and x.index[0] >= start",

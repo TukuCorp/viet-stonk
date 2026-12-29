@@ -25,14 +25,19 @@ ALLOWED = frozenset({
 # pandas and numpy load parts of themselves on first use, which the lock would refuse.
 PRELOAD = (
     "_strptime", "collections.abc", "dataclasses", "functools", "itertools", "math", "typing",
-    "numpy.fft", "numpy.lib", "numpy.linalg", "numpy.ma", "numpy.polynomial", "numpy.random",
+    "numpy.char", "numpy.dtypes", "numpy.exceptions", "numpy.fft", "numpy.lib", "numpy.linalg", "numpy.ma",
+    "numpy.polynomial", "numpy.random", "numpy.rec", "numpy.strings", "numpy.typing",
     "pandas.io.formats.info", "pandas.io.formats.string",
 )
+# pandas uses these when they happen to be installed. Left out, so that every machine behaves
+# the same, and because pyarrow opens files without Python noticing.
+OPTIONAL = ("bottleneck", "numba", "numexpr", "pyarrow", "scipy")
 ERRORS = {error.__name__: error for error in (TypeError, KeyError, IndexError, AttributeError)}
 
 
 def preload() -> None:
-    sys.modules["pyarrow"] = None  # opens files without Python noticing; pandas works without it
+    for name in OPTIONAL:
+        sys.modules[name] = None  # reads as "not installed"
     import pandas.core
 
     for name in PRELOAD:
@@ -45,9 +50,11 @@ def preload() -> None:
 
 
 def lock() -> None:
-    def refuse(event, _args, allowed=ALLOWED, error=PermissionError):
+    def refuse(event, args, allowed=ALLOWED, denied=PermissionError, missing=ImportError):
+        if event == "import":  # as if not installed, which pandas expects of its optional parts
+            raise missing(f"not allowed: import {args[0]}")
         if event not in allowed:
-            raise error(f"not allowed: {event}")
+            raise denied(f"not allowed: {event}")
 
     sys.addaudithook(refuse)
 
