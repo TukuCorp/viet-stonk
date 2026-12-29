@@ -40,6 +40,7 @@ from typing import TYPE_CHECKING
 
 import pandas as pd
 
+from vnq import trials as _trials
 from vnq.bench import blend, random_control
 
 if TYPE_CHECKING:
@@ -313,7 +314,7 @@ def verdict(
 ) -> Verdict:
     """Strict all-must-hold G0 verdict (DEC-012). See module docstring."""
     trials_frame = trials if isinstance(trials, pd.DataFrame) else pd.DataFrame(trials)
-    n_trials = int(len(trials_frame))
+    n_trials = _trials.count(trials_frame)
     oos_start, oos_end = _trial_window(oos)
     is_start, is_end = _trial_window(is_)
 

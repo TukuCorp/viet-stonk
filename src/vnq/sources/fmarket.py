@@ -1,9 +1,8 @@
 """Fmarket fund NAV history (POST /res/product/get-nav-history).
 
-Quirk (verified live 2026-12-06): narrow monthly windows return a single row shifted
-far into the past, while a wide window returns the full history. Per the design,
-plan() therefore emits monthly slices and the archive keeps *every* slice; parse()
-must not window-filter rows, and the store's PIT dedup collapses restated copies.
+Quirk (verified live 2026-12-29): dates must be YYYYMMDD. With dashes the API still
+answers "success", but with an empty list or rows from the wrong period. parse() does
+not window-filter rows; the store's PIT dedup collapses restated copies.
 known_at = NAV date + 1 business day, 09:00 ICT.
 """
 
@@ -36,7 +35,7 @@ class FmarketSource:
             slice_to = min(now.date(), _month_end(cursor))
             for fund, pid in PRODUCTS.items():
                 body = json.dumps(
-                    {"productId": pid, "fromDate": slice_from.isoformat(), "toDate": slice_to.isoformat()}
+                    {"productId": pid, "fromDate": f"{slice_from:%Y%m%d}", "toDate": f"{slice_to:%Y%m%d}"}
                 ).encode("utf-8")
                 reqs.append(
                     Request(

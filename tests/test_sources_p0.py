@@ -56,10 +56,16 @@ def test_fmarket_plan_monthly_slices() -> None:
     bodies = [json.loads(r.body) for r in reqs]
     assert {b["productId"] for b in bodies} == {20, 23, 68, 28, 25}
     slices = {(b["fromDate"], b["toDate"]) for b in bodies}
-    assert ("2026-10-15", "2026-10-31") in slices
-    assert ("2026-11-01", "2026-11-30") in slices
-    assert ("2026-12-01", "2026-12-06") in slices
+    # Compact dates only: with dashes the API answers "success" and an empty list.
+    assert slices == {("20261015", "20261031"), ("20261101", "20261130"), ("20261201", "20261206")}
     assert all(r.fixture.endswith(".json") for r in reqs)
+
+
+def test_nav_published_before_it_counts_as_known_waits_for_the_next_run() -> None:
+    # Fmarket shows tonight's NAV tonight; the store only knows it from 09:00 the next business day.
+    body = b'{"data": [{"navDate": "2026-12-03", "nav": 1.0}, {"navDate": "2026-12-04", "nav": 2.0}]}'
+    raw = Raw(source="fmarket", url="u", content=body, fetched_at=datetime(2026, 12, 4, 21, tzinfo=ICT), meta={"fund": "DCDS"})
+    assert list(get_source("fmarket").parse(raw)["fund_nav"]["nav"]) == [1.0]
 
 
 def test_fmarket_parse_golden() -> None:
@@ -77,16 +83,13 @@ def test_fmarket_parse_golden() -> None:
 
 # --- vinacapital -----------------------------------------------------------
 
-def test_vinacapital_plan_pages_and_daily_xlsx_candidates() -> None:
+def test_vinacapital_plan_daily_xlsx_candidates() -> None:
     src = get_source("vinacapital")
     reqs = src.plan(date(2026, 12, 1), FETCHED)  # FETCHED = 2026-12-06 12:00 ICT
-    pages = [r for r in reqs if r.fixture.endswith(".html")]
-    assert [r.url.rsplit("/", 2)[-2] for r in pages] == ["veof", "vesaf", "vmeef"]
     # Daily XLSX candidates: nav dates 2026-12-01..12-05 (filing = nav+1 day) x 3 funds.
-    # Publication is irregular (e.g. no Saturday files), so missing candidates 404
-    # live and the archiver isolates those per-request failures.
-    xlsx = [r for r in reqs if r.fixture.endswith(".xlsx")]
-    assert len(xlsx) == 15
+    # Publication is irregular (e.g. no Saturday files), so a missing one is no failure.
+    xlsx = [r for r in reqs if r.fixture.endswith(".xlsx") and r.optional]
+    assert len(xlsx) == len(reqs) == 15
     by_fixture = {r.fixture: r for r in xlsx}
     assert by_fixture["veof_2026-12-03.xlsx"].url == (
         "https://vinacapital.com/wp-content/uploads/2026/12/"

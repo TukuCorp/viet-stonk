@@ -126,7 +126,10 @@ def delistings_frame(records: list[dict], fetched_at: datetime) -> pd.DataFrame:
 
 
 def fund_nav_frame(rows: list[tuple[str, date, float]], fetched_at: datetime) -> pd.DataFrame:
-    """Build a fund_nav frame: fund, nav_date, nav, known_at, fetched_at."""
+    """Build a fund_nav frame: fund, nav_date, nav, known_at, fetched_at.
+
+    A NAV fetched before its known_at is left out; the next weekly run picks it up.
+    """
     records = [
         {
             "fund": fund,
@@ -136,6 +139,7 @@ def fund_nav_frame(rows: list[tuple[str, date, float]], fetched_at: datetime) ->
             "fetched_at": fetched_at,
         }
         for fund, nav_date, nav in rows
+        if next_business_day_9am(nav_date) <= fetched_at
     ]
     df = pd.DataFrame(records, columns=["fund", "nav_date", "nav", "known_at", "fetched_at"])
     if len(df):

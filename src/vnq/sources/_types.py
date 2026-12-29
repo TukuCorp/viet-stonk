@@ -19,6 +19,11 @@ class Request:
     headers: Mapping[str, str] = field(default_factory=dict)
     fixture: str = ""  # golden fixture filename under tests/golden/<source>/ for RecordedFetcher
     meta: Mapping[str, object] = field(default_factory=dict)
+    optional: bool = False  # a guessed address: NotFound means "not published", not a failure
+
+
+class NotFound(RuntimeError):
+    """The server answered that this address does not exist."""
 
 
 @dataclass

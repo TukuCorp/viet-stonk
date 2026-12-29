@@ -11,7 +11,7 @@ from typing import Protocol, runtime_checkable
 import pandas as pd
 
 from vnq.sources._http import RecordedFetcher, live_fetch
-from vnq.sources._types import Raw, Request, TableName
+from vnq.sources._types import NotFound, Raw, Request, TableName
 from vnq.sources.cafef import CafefSource
 from vnq.sources.cafef_delisted import CafefDelistedSource
 from vnq.sources.dragon import DragonSource
@@ -25,6 +25,7 @@ from vnq.sources.vnexpress_rss import VnexpressRssSource
 __all__ = [
     "ARCHIVE_SOURCES",
     "SOURCES",
+    "NotFound",
     "Raw",
     "RecordedFetcher",
     "Request",
@@ -53,18 +54,19 @@ SOURCES: tuple[Source, ...] = (
     VinacapitalSource(),
     DragonSource(),
     VnexpressRssSource(),
-    SscFilingsSource(),
     VietstockSource(),
     CafefSource(),
     CafefDelistedSource(),
     VndirectSource(),
+    SscFilingsSource(),
 )
 
 
 # What the weekly `vnq archive` fetches by default. Share prices come only from
 # `scripts/backfill_universe.py --refresh`: Vietstock and CafeF outrank VNDirect on read
 # and have gaps, and VNDirect's day sweep cannot see splits.
-ARCHIVE_SOURCES: tuple[Source, ...] = SOURCES[:5]
+# The SSC portal is left out while its address has no DNS record: a job that always fails hides real failures.
+ARCHIVE_SOURCES: tuple[Source, ...] = SOURCES[:4]
 
 
 def get_source(name: str) -> Source:

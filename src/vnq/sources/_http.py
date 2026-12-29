@@ -10,7 +10,7 @@ from pathlib import Path
 
 import httpx
 
-from vnq.sources._types import Raw, Request
+from vnq.sources._types import NotFound, Raw, Request
 
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -19,7 +19,7 @@ USER_AGENT = (
 
 
 def live_fetch(req: Request, *, timeout: float = 30.0, retries: int = 2) -> Raw:
-    """Fetch one Request over the network with retries. Returns raw bytes + audit metadata."""
+    """Fetch one Request over the network with retries. Raises NotFound at once on a 404."""
     headers = {"User-Agent": USER_AGENT, "Accept-Language": "vi,en;q=0.8", **dict(req.headers)}
     last_error: Exception | None = None
     for attempt in range(retries + 1):
@@ -31,6 +31,8 @@ def live_fetch(req: Request, *, timeout: float = 30.0, retries: int = 2) -> Raw:
                     content=req.body if req.method.upper() != "GET" else None,
                     params=dict(req.params) if req.params else None,
                 )
+                if resp.status_code == 404:  # retrying cannot help
+                    raise NotFound(f"404 Not Found: {req.url}")
                 resp.raise_for_status()
             return Raw(
                 source=req.source,

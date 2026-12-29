@@ -3,8 +3,11 @@
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+import httpx
+import pytest
+
 from vnq import archive
-from vnq.sources import Raw, RecordedFetcher, Request, get_source
+from vnq.sources import NotFound, Raw, RecordedFetcher, Request, _http, get_source
 from vnq.store import Store
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,3 +86,48 @@ def test_archive_plan_failure_isolated(tmp_path: Path) -> None:
     assert "no-plan" in report.failures["bad_plan"]
     assert report.rows_per_source["dragon"] >= 3
     assert report.rows_per_source.get("bad_plan", 0) == 0
+
+
+class GuessedFiles:
+    name = "guessed"
+
+    def plan(self, since, now):
+        return [Request(source=self.name, url=f"https://fixture.invalid/{n}", optional=True) for n in ("missing", "there")]
+
+    def parse(self, raw):
+        return get_source("dragon").parse(raw)
+
+
+def _guessed(published: set[str]):
+    body = (ROOT / "tests" / "golden" / "dragon" / "latest.json").read_bytes()
+
+    def fetch(req):
+        if req.url.rsplit("/", 1)[-1] not in published:
+            raise NotFound(req.url)
+        return Raw(source=req.source, url=req.url, content=body, fetched_at=NOW)
+
+    return fetch
+
+
+def test_a_guessed_file_that_was_never_published_is_not_a_failure(tmp_path: Path) -> None:
+    report = archive.run(Store(tmp_path / "data"), [GuessedFiles()], NOW, fetch=_guessed({"there"}))
+    assert report.ok and report.rows_per_source["guessed"] >= 3
+
+
+def test_a_source_that_stores_nothing_is_a_failure(tmp_path: Path) -> None:
+    # Fmarket answered "success" with an empty list for four weeks and nobody noticed.
+    report = archive.run(Store(tmp_path / "data"), [GuessedFiles()], NOW, fetch=_guessed(set()))
+    assert "no rows" in report.failures["guessed"]
+
+
+def test_live_fetch_does_not_retry_a_missing_page(monkeypatch) -> None:
+    calls = []
+
+    class Client(httpx.Client):
+        def __init__(self, **kw):
+            super().__init__(transport=httpx.MockTransport(lambda r: calls.append(r) or httpx.Response(404)), **kw)
+
+    monkeypatch.setattr(_http.httpx, "Client", Client)
+    with pytest.raises(NotFound):
+        _http.live_fetch(Request(source="x", url="https://fixture.invalid/x"))
+    assert len(calls) == 1

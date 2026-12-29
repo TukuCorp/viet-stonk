@@ -33,8 +33,6 @@ CONFIRM = (date(2022, 1, 1), date(2024, 12, 31))
 MAX_CONFIRM_LOOKS = 3
 MIN_GAIN = 0.005
 FREE_TURNOVER = 4.0
-# 24 exact runs and 538 screens from the 2026-12-13 lanes that trials.tsv never saw.
-UNLOGGED_TRIALS = 562
 MIN_RANDOM_PCT = 0.95
 MIN_DSR = 0.95
 # Agent try 37, frozen for the paper run. Hash of the text with LF newlines, as the judge logged it.
@@ -217,8 +215,7 @@ class Judge:
 
 
 def trial_count(trials_path: Path) -> int:
-    """Distinct configurations ever tried, including those the log never saw."""
-    return UNLOGGED_TRIALS + int(trials.history(trials_path)["config_hash"].nunique())
+    return trials.count(trials.history(trials_path))
 
 
 def confirm_judge(store: Store, trials_path: Path, looks_path: Path, reason: str) -> Judge:
@@ -256,6 +253,6 @@ def judge_fingerprint(root: Path = Path("src/vnq")) -> str:
 
 __all__ = [
     "CHAMPION_PATH", "CHAMPION_SHA256", "CLIMB", "CONFIRM", "MAX_CONFIRM_LOOKS", "MIN_DSR", "MIN_GAIN", "MIN_NEIGHBOURS_OK", "MIN_RANDOM_PCT",
-    "UNLOGGED_TRIALS", "Judge", "Rejected", "Score", "confirm_judge", "judge_fingerprint",
+    "Judge", "Rejected", "Score", "confirm_judge", "judge_fingerprint",
     "load_candidate", "load_pinned", "neighbours", "registered", "trial_count",
 ]

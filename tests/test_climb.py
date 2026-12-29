@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from vnq import climb
+from vnq import climb, trials
 from vnq.climb._guard import violations
 from vnq.store import Store
 from vnq.trials import history
@@ -118,7 +118,7 @@ def test_trial_count_has_unlogged_screens_and_ignores_reruns(store, tmp_path) ->
     judge = climb.Judge(store, WINDOW, log)
     for source in ("False", "False", "True"):
         judge.run(PICK % source)
-    assert climb.trial_count(log) == climb.UNLOGGED_TRIALS + 2
+    assert climb.trial_count(log) == trials.UNLOGGED_TRIALS + 2
 
 
 def test_neighbours_move_one_number_at_a_time() -> None:

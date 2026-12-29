@@ -1,7 +1,8 @@
 """Weekly archiver (P0): plan -> fetch -> put_raw -> parse -> ingest per source.
 
 One source (or request) failing is recorded in ArchiveReport.failures and never
-stops the others. The clock (`now`) and the fetch function are injected, so the
+stops the others. A source that stores no rows at all has failed too, even if every
+request "succeeded"; an optional request the server does not have has not. The clock (`now`) and the fetch function are injected, so the
 full job runs in tests against RecordedFetcher. `fetched_at` stamped on stored
 rows is the injected `now`.
 """
@@ -13,7 +14,7 @@ from datetime import date, datetime, timedelta
 from typing import TYPE_CHECKING
 
 from vnq.sources._http import live_fetch
-from vnq.sources._types import Raw, Request
+from vnq.sources._types import NotFound, Raw, Request
 
 if TYPE_CHECKING:  # typing only; keeps the runtime import graph downward-only
     from vnq.sources import Source
@@ -72,7 +73,10 @@ def run(
                         frame["fetched_at"] = now
                     report.rows_per_source[name] += store.ingest(table, frame, ref)
             except Exception as exc:  # per-request isolation within the source
-                errors.append(f"{req.url}: {type(exc).__name__}: {exc}")
+                if not (req.optional and isinstance(exc, NotFound)):
+                    errors.append(f"{req.url}: {type(exc).__name__}: {exc}")
+        if not errors and report.rows_per_source[name] == 0:
+            errors.append(f"no rows from {len(requests)} request(s)")
         if errors:
             report.failures[name] = "; ".join(errors)
     return report

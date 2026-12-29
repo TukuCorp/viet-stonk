@@ -435,3 +435,26 @@ Brief: less code, fewer tests that cannot fail, faster checks, and one GitHub wo
 **For Tung to tidy (nothing moved):** 88 research briefs and lane reports sit in the root folder: `bt-*` 3, `climb-*` 2, `p57-*` 6, `vnact-*` 6, `vnagent-*` 10, `vnalpha-*` 6, `vnbeat-*` 10, `vnlessons-*` 6, `vnopt-*` 14, `vnq-*` 16, `vnstrat-*` 9.
 
 **Known limit:** `vnq paper propose` reads a paper book that no command fills, so it always proposes from an empty one.
+
+## 2026-12-29 The weekly archive tells the truth, and tries are counted one way
+
+Brief: two new transcripts (Hedgineer interview, finance panel) say lasting edge comes from dated data others cannot rebuild. Check that the archive really collects it, then close the "count tries one way" item. Stop at 30% of the weekly Claude quota.
+
+- [x] Fmarket dates sent as YYYYMMDD: with dashes the API answers "success" and an empty list, so four weekly runs stored nothing
+- [x] A source that stores no rows is a failure
+- [x] A guessed VinaCapital file that was never published (404) is not a failure, and is not retried
+- [x] Drop the VinaCapital pages (403, never parsed) and the SSC portal (no DNS record) from the weekly run
+- [x] G0 and the climb judge use one count of tries
+- [x] Checks, merge into main, push
+- [x] Masterplan updated
+
+**Results:** 371 tests pass, 3 skipped (the paid model tests), 8 import contracts kept. A live run stored 273 rows with no failures, 125 of them from Fmarket. `trials.tsv` and agent #37 are unchanged; no strategy was run.
+
+**Effect on G0:** it now counts 653 tries (91 logged settings plus 562 unlogged) where it counted 105 log rows, so the luck check is stricter.
+
+**Found:**
+- Dragon Capital's NAV feed has been frozen since 26 March 2026. Fmarket now covers DCDS and DCDE; their stored history stopped at 3 December.
+- VinaCapital never lost data: 69 rows arrived every week. Its "failures" were files that were never published.
+- No dated company filings are collected. The SSC portal has no DNS record, and nothing replaces it yet.
+
+**Reviewed** by DeepSeek through OpenCode: three findings, none needing a change.

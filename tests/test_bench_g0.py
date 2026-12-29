@@ -20,7 +20,7 @@ import pytest
 from vnq import bench, g0
 from vnq.cli import main as cli_main
 from vnq.store import Store
-from vnq.trials import TrialConfig, TrialResult
+from vnq.trials import UNLOGGED_TRIALS, TrialConfig, TrialResult
 
 ROOT = Path(__file__).resolve().parents[1]
 GOLDEN = ROOT / "tests" / "golden" / "g0" / "cases.json"
@@ -352,9 +352,11 @@ def _synthetic_trials():
     return pd.DataFrame(
         [
             {"strategy": "c1_etf_trend", "start": "2023-01-02", "end": "2023-03-24",
-             "cagr": 0.1, "sharpe": 0.8, "mdd": -0.04, "touches_oos": False},
+             "cagr": 0.1, "sharpe": 0.8, "mdd": -0.04, "touches_oos": False, "config_hash": "a"},
             {"strategy": "c2_mom_lowvol", "start": "2024-01-02", "end": "2024-03-25",
-             "cagr": 0.12, "sharpe": 0.9, "mdd": -0.05, "touches_oos": False},
+             "cagr": 0.12, "sharpe": 0.9, "mdd": -0.05, "touches_oos": False, "config_hash": "b"},
+            {"strategy": "c2_mom_lowvol", "start": "2024-01-02", "end": "2024-03-25",
+             "cagr": 0.12, "sharpe": 0.9, "mdd": -0.05, "touches_oos": False, "config_hash": "b"},
         ]
     )
 
@@ -389,7 +391,7 @@ def test_verdict_golden_cases(case):
     assert v.passed == (len(failed) == 0)
     for expected in case["expected_failed"]:
         assert expected in failed, f"{case['name']}: expected {expected} in {sorted(failed)}"
-    assert v.n_trials == 2
+    assert v.n_trials == UNLOGGED_TRIALS + 2  # same count as the climb judge: a rerun is not a new try
     assert 0.0 <= v.dsr <= 1.0
     assert 0.0 <= v.pbo <= 1.0 or math.isnan(v.pbo)
 
@@ -435,7 +437,7 @@ def test_touches_oos_audit_first_in_report():
             {"strategy": "TOUCHED_STR", "start": "2024-06-03", "end": "2024-07-01",
              "cagr": 0.1, "sharpe": 0.8, "mdd": -0.04, "touches_oos": "True"},
         ]
-    )
+    ).assign(config_hash=list("abcd"))
     v = g0.verdict(oos, is_, trials, market, random_n=20, random_seed=0)
     assert set(v.touches_oos_rows["strategy"]) == {"TOUCHED_FLAG", "TOUCHED_DATE", "TOUCHED_STR"}
     md = v.summary_markdown
@@ -464,7 +466,7 @@ def test_verdict_empty_trials():
         date.fromisoformat(win["is_start"]), date.fromisoformat(win["is_end"]), case["is"]
     )
     v = g0.verdict(oos, is_, pd.DataFrame(), market, random_n=10, random_seed=0)
-    assert v.n_trials == 0
+    assert v.n_trials == UNLOGGED_TRIALS
     assert len(v.touches_oos_rows) == 0
     assert "## OOS Touch Audit (touches_oos)" in v.summary_markdown
 

@@ -9,13 +9,12 @@ file states "As at <nav_date>" and row 1.3 ("per Fund Certificate") carries
 NAV/unit for this period. Filing date = nav_date + 1 calendar day and the
 upload URL is deterministic per fund (VEOF: ``BC_Ngay_Ky-so``, VESAF/VMEEF:
 ``BC_Daily``), which is what plan() emits. Publication days are irregular
-(no Saturday files in Oct/Nov 2026 samples; Sunday files exist), so
-candidates for non-publication days 404 live and the archiver isolates those
-per-request failures. Weekly (``BC_Tuan``) and monthly files are NOT
+(no Saturday files in Oct/Nov 2026 samples; Sunday files exist), so every
+candidate is ``optional``: a 404 means "not published", not a failure. Weekly (``BC_Tuan``) and monthly files are NOT
 requested: the weekly template reuses row labels with different meanings
 (verified live, its row 1.3 is not NAV/unit). The XLSX is parsed with the
-stdlib zip/XML stack only (no openpyxl dependency). Fund pages are still
-planned so their raw HTML is archived as discovery evidence.
+stdlib zip/XML stack only (no openpyxl dependency). Fund pages are not
+requested: they answer 403 to this job, and nothing in them is ingested.
 known_at = NAV date + 1 business day, 09:00 ICT (via fund_nav_frame).
 """
 
@@ -31,7 +30,6 @@ from vnq.sources._helpers import fund_nav_frame
 from vnq.sources._types import Raw, Request
 
 FUNDS = ("VEOF", "VESAF", "VMEEF")
-PAGE_URL_TEMPLATE = "https://vinacapital.com/investment-solutions/onshore-funds/{slug}/"
 UPLOADS_URL = "https://vinacapital.com/wp-content/uploads"
 
 _XLSX_NAME = {
@@ -167,18 +165,9 @@ class VinacapitalSource:
     name = "vinacapital"
 
     def plan(self, since: date, now: datetime) -> list[Request]:
-        reqs: list[Request] = [
-            Request(
-                source=self.name,
-                url=PAGE_URL_TEMPLATE.format(slug=fund.lower()),
-                fixture=f"{fund.lower()}.html",
-                meta={"fund": fund, "kind": "html"},
-            )
-            for fund in FUNDS
-        ]
+        reqs: list[Request] = []
         # Daily-report candidates: filing is nav_date + 1 day, so the latest
-        # reachable nav_date is yesterday. Irregular publication days 404 and
-        # are isolated per-request by the archiver.
+        # reachable nav_date is yesterday.
         nav_date = since
         last_nav_date = now.date() - timedelta(days=1)
         while nav_date <= last_nav_date:
@@ -189,6 +178,7 @@ class VinacapitalSource:
                         url=_xlsx_url(fund, nav_date),
                         fixture=f"{fund.lower()}_{nav_date.isoformat()}.xlsx",
                         meta={"fund": fund, "nav_date": nav_date.isoformat(), "kind": "xlsx"},
+                        optional=True,
                     )
                 )
             nav_date += timedelta(days=1)
