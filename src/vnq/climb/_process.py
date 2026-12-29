@@ -93,6 +93,7 @@ class LockedCandidate:
             raise ValueError(f"candidate stopped: {why}") from exc
         except BaseException:
             process.kill()  # half a conversation: a later call must not read this one's answer
+            process.wait()  # kill returns before the process is gone
             raise
         finally:
             timer.cancel()

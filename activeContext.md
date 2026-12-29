@@ -494,6 +494,8 @@ Goal: close the hole that blocks any new strategy search. Model-written code ran
 
 **Results:** all ten lines are now refused. Agent #37 gives identical weights in all 54 months compared on real prices (June 2017 to December 2021, weights only, no simulation), at about the same speed. All 76 earlier candidates that pass the text check still load. `trials.tsv` is unchanged.
 
+**First push failed on GitHub** (cdb86d3): pandas loads `numpy.rec` on first use, and scipy, installed only on this machine, had hidden that. Optional packages are now kept out of the process, so it behaves the same everywhere, and the full suite is run in a clean environment too.
+
 **What the lock is not:** it is Python's own audit hook, not a Windows sandbox. It stops code that strays or cheats. It does not stop someone who corrupts memory through numpy.
 
 **New for candidates:** `DEFAULTS` may hold only numbers, text, true/false or None. scipy cannot be used, so `Series.corr(method="spearman")` fails; `DataFrame.corr(method="spearman")` works.
