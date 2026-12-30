@@ -1,7 +1,7 @@
 # Brief p57-p5: Build P5 Agent Layer (`src/vnq/agents/`)
 
 Worktree: `C:\Users\tukum\.treehouse\viet-stonk-432880\1\viet-stonk` (branch `necro/p57-p5`, cut from `necro/p57`). Work, edit and run every command there.
-Notes file: `C:\Users\tukum\Downloads\viet-stonk\p57-p5.md`.
+Notes file: `C:\Users\tukum\Downloads\viet-stonk\research\lanes\p57-p5.md`.
 Today is 2026-12-08 (ICT, UTC+7).
 
 Context: `vnq` is an own-account point-in-time VN quant system (P0–P4 complete: PIT DuckDB/Parquet store, sources, market, VN friction simulator, trials log, G0 gate). You own **Phase P5 (Agent Layer)** per `research/2026-12-04_vn-agentic-beat-funds.md` §§3, 5, 8, 9. Two other parallel lanes own P6 (`src/vnq/paper/`) and P7 (`src/vnq/broker/`). Stay strictly on P5.
@@ -87,7 +87,7 @@ Verify `python -c "import vnq; print(vnq.__file__)"` points inside your worktree
 - `$env:PYTHONPATH = "$PWD\src"; lint-imports` exits 0 (all contracts kept).
 - `ruff check src tests` exits 0.
 - `git status --porcelain` is empty in the worktree.
-- Notes file `C:\Users\tukum\Downloads\viet-stonk\p57-p5.md` is written with: files changed, commits (`git log --oneline necro/p57..`), exact check commands & outputs, requested shared-file changes (`pyproject.toml` layers, `cli.py` `vnq agents` subcommand, `STRATEGIES` registration), and anything unfinished.
+- Notes file `C:\Users\tukum\Downloads\viet-stonk\research\lanes\p57-p5.md` is written with: files changed, commits (`git log --oneline necro/p57..`), exact check commands & outputs, requested shared-file changes (`pyproject.toml` layers, `cli.py` `vnq agents` subcommand, `STRATEGIES` registration), and anything unfinished.
 
 ## Last action (mandatory)
 As your very last action, run:

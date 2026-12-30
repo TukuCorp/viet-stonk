@@ -1,6 +1,6 @@
 """One-shot historical backfill 2016-01-01..2026-12-06 into the vnq store (data/).
 
-Built from live probes on 2026-12-06 (see vnq-backfill-g0.md):
+Built from live probes on 2026-12-06 (see research/lanes/vnq-backfill-g0.md):
 - fmarket monthly slices return a single row shifted far into the past, and a
   single wide window (2016..2026-12-06) truncates at 2025-10-31. A wide window
   with toDate=2027-06-30 reaches 2026-12-04, so this script unions several

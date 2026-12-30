@@ -3,7 +3,7 @@
 Runs the three registered strategies in-sample through ``vnq.trials.run``
 (the only way a simulation may run), adds the market/fund benchmarks from
 ``vnq.bench`` plus VNINDEX, and shapes everything into the JSON-able dict
-defined in ``bt-contract.md``: a weekly grid sampled from daily series
+defined in ``research/lanes/bt-contract.md``: a weekly grid sampled from daily series
 rebased to 1.0, daily-computed metrics, calendar-year returns, cost
 sensitivity read back from the trial log, and G0 pass/fail counts parsed
 from the gate reports (numbers from those reports are never copied).

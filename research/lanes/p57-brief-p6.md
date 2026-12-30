@@ -1,7 +1,7 @@
 # Brief p57-p6: Build P6 Paper Ledger G1, Approve-List UI & Weekly Cycle (`src/vnq/paper/`)
 
 Worktree: `C:\Users\tukum\.treehouse\viet-stonk-432880\2\viet-stonk` (branch `necro/p57-p6`, cut from `necro/p57`). Work, edit and run every command there.
-Notes file: `C:\Users\tukum\Downloads\viet-stonk\p57-p6.md`.
+Notes file: `C:\Users\tukum\Downloads\viet-stonk\research\lanes\p57-p6.md`.
 Today is 2026-12-08 (ICT, UTC+7).
 
 Context: `vnq` is an own-account point-in-time VN quant system (P0–P4 complete: PIT DuckDB/Parquet store, sources, market, VN friction simulator, costs, trials log, G0 gate). You own **Phase P6 (Paper Trading G1 & Approve-List UI)** per `research/2026-12-04_vn-agentic-beat-funds.md` §§6, 7, 9. Two other parallel lanes own P5 (`src/vnq/agents/`) and P7 (`src/vnq/broker/`). Stay strictly on P6.
@@ -91,7 +91,7 @@ Verify `python -c "import vnq; print(vnq.__file__)"` points inside your worktree
 - `ruff check src tests` exits 0.
 - PowerShell AST syntax check passes for `scripts/run_p6_weekly.ps1` and `scripts/register_p6_task.ps1`.
 - `git status --porcelain` is empty in the worktree.
-- Notes file `C:\Users\tukum\Downloads\viet-stonk\p57-p6.md` is written with: files changed, commits (`git log --oneline necro/p57..`), exact check commands & outputs, requested shared-file changes (`pyproject.toml` layers, `cli.py` `vnq paper` / `vnq approve` subcommands), and anything unfinished.
+- Notes file `C:\Users\tukum\Downloads\viet-stonk\research\lanes\p57-p6.md` is written with: files changed, commits (`git log --oneline necro/p57..`), exact check commands & outputs, requested shared-file changes (`pyproject.toml` layers, `cli.py` `vnq paper` / `vnq approve` subcommands), and anything unfinished.
 
 ## Last action (mandatory)
 As your very last action, run:

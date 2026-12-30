@@ -31,7 +31,7 @@
 
 ## 2026-12-06 — `vnq-p0` (Wave 1: skeleton, PIT store, P0 sources, archive, CLI)
 
-Brief: `vnq-brief-p0.md`. Summary output: `vnq-p0.md`. Scratch: `_vnq_necro/`.
+Brief: `research/lanes/vnq-brief-p0.md`. Summary output: `research/lanes/vnq-p0.md`. Scratch: `_vnq_necro/`.
 
 - [x] `pyproject.toml` (src layout, console script `vnq`), import-linter contracts, `CLAUDE.md` (DEC-007), `.gitignore` (`data/`, `_vnq_necro/`)
 - [x] Tests first (red): `tests/test_repo_rules.py`, `test_store.py`, `test_sources_p0.py`, `test_archive.py` + golden fixtures; confirm failures
@@ -39,12 +39,12 @@ Brief: `vnq-brief-p0.md`. Summary output: `vnq-p0.md`. Scratch: `_vnq_necro/`.
 - [x] `src/vnq/sources/` (pure `plan`/`parse`, `_http.py` seam, 5 P0 sources) + golden fixtures
 - [x] `src/vnq/archive.py`, `src/vnq/cli.py`, `scripts/register_p0_task.ps1` (written, not executed)
 - [x] Prove import-linter catches a scratch violation, then clean `lint-imports` exits 0
-- [x] Green `pytest`; write `vnq-p0.md`; last action `hc send t163 ...`
+- [x] Green `pytest`; write `research/lanes/vnq-p0.md`; last action `hc send t163 ...`
 
 ### Results (2026-12-06)
 - `python -m pytest -q` → 27 passed, exit 0. `lint-imports` → 6 kept / 0 broken, exit 0 (scratch `import duckdb` in `sources/fmarket.py` → BROKEN exit 1, reverted).
 - `ruff check src tests` → all checks passed. `vnq archive --dry-run` smoke OK. PS registration script parse-checked, not executed.
-- Caveats: VinaCapital page NAV block stale (2022), SSC portal DNS-unreachable → representative fixture; details in `vnq-p0.md`.
+- Caveats: VinaCapital page NAV block stale (2022), SSC portal DNS-unreachable → representative fixture; details in `research/lanes/vnq-p0.md`.
 
 Live-probe notes (2026-12-06): Fmarket monthly windows return single shifted rows (wide window returns full history) — keep every monthly slice per brief, never window-filter in `parse`. Dragon endpoint `api.dragoncapital.com.vn/nav/getAllLatestNav.php` (latest snapshot only). VinaCapital fund-page `NAV/Unit as of` block is stale (2022); raw page archived, caveat for Wave 2. SSC disclosure portal `congbothongtin.ssc.gov.vn` DNS-unreachable from this host; parser built to its documented table columns, fixture adapted/synthetic. VnExpress RSS live.
 
@@ -54,7 +54,7 @@ Live-probe notes (2026-12-06): Fmarket monthly windows return single shifted row
 **Goal:** Build and test Phases P3 (store multi-source key fix + C2 momentum/low-vol strategy + IS golden test) and P4 (`vnq.bench`, `vnq.g0`, CLI `trial`/`g0` + golden tests) in parallel via `/necro` OpenCode `/goal` lanes on `opencode/tinsel-alpha-free`, then perform a fresh-eyed `agy` review/audit/verification pass across P0–P4 (keeping `agy` weekly quota burn ≤ 5%).
 
 ### Plan
-- [x] Write disjoint briefs `vnq-brief-p3.md` and `vnq-brief-p4.md` (preserving DEC-007 OOS discipline: synthetic/in-sample fixtures on `tmp_path` only).
+- [x] Write disjoint briefs `research/lanes/vnq-brief-p3.md` and `research/lanes/vnq-brief-p4.md` (preserving DEC-007 OOS discipline: synthetic/in-sample fixtures on `tmp_path` only).
 - [x] Run parallel `/necro` lanes (`vnq-p3` and `vnq-p4`) on `opencode/tinsel-alpha-free` via `_vnq_necro/launch_tinsel.py`.
 - [x] Clean up necro terminals and run integrated verification (`pytest`, `lint-imports`, `ruff`, CLI smoke checks).
 - [x] Perform `agy` review/audit/verify across P0–P4 (invariants I1/I2/I3, import-linter privacy contracts, OOS discipline, G0 criteria, file-size cap) and fix any real defects.
@@ -80,7 +80,7 @@ Live-probe notes (2026-12-06): Fmarket monthly windows return single shifted row
 **Goal:** Resolve remaining live-source caveats, activate weekly P0 archiver + `gws` Drive backup, run live P0/P1 historical backfill (2016–2026), run real P3 in-sample C1/C2 trials (2016–2024), run the one-shot P4 OOS 2025–26 G0 verdict on default C1 & C2, audit/verify with `agy` (≤ 5% weekly burn from 92% baseline → floor 87%), and commit + push to `origin/main`.
 
 ### Plan
-- [x] Record `agy` quota baseline (`gemini_weekly`: 92%, `gemini_5h`: 78%) and write Wave 1 briefs (`vnq-brief-sources-fix.md`, `vnq-brief-ops-drive.md`).
+- [x] Record `agy` quota baseline (`gemini_weekly`: 92%, `gemini_5h`: 78%) and write Wave 1 briefs (`research/lanes/vnq-brief-sources-fix.md`, `research/lanes/vnq-brief-ops-drive.md`).
 - [x] **Wave 1 (parallel `/necro` on `opencode/tinsel-alpha-free`):**
   - `vnq-sources-fix`: fix `cafef`, `cafef_delisted`, `vinacapital`, probe `ssc_filings`, capture live golden fixtures.
   - `vnq-ops-drive`: wire `gws` Google Drive raw backup in `scripts/run_p0_archive.ps1` and register `vnq-weekly-archive` in Windows Task Scheduler.
@@ -104,19 +104,19 @@ Live-probe notes (2026-12-06): Fmarket monthly windows return single shifted row
 
 ## 2026-12-06 — `vnq-backfill-g0` (live backfill + IS trials + one-shot OOS G0)
 
-Brief: `vnq-brief-backfill-g0.md`. Output: `vnq-backfill-g0.md`. Owner-authorized (DEC-007) one-shot OOS on default C1/C2 only — each candidate's OOS run exactly once via `vnq g0`, no tuning/re-runs. `trials.tsv` append-only.
+Brief: `research/lanes/vnq-brief-backfill-g0.md`. Output: `research/lanes/vnq-backfill-g0.md`. Owner-authorized (DEC-007) one-shot OOS on default C1/C2 only — each candidate's OOS run exactly once via `vnq g0`, no tuning/re-runs. `trials.tsv` append-only.
 
 - [x] Probe live endpoints (fmarket wide vs monthly, vietstock wide range, cafef) — **done**: fmarket monthly = 1 shifted row; wide truncated at 2025-10-31 for to=2026-12-06 but to=2027-06-30 reaches 2026-12-04 (union of wide windows); vietstock PageSize=3000 returns full 2016–2026 in 1 req/ticker (2726 rows VNM), E1VFVN30 null on vietstock demo → cafef monthly; cafef PageSize cap 30 → monthly slices.
 - [x] Write `scripts/backfill_2016_2026.py` (297 lines, ruff-clean, `Store`+`sources`+`archive`, no direct `duckdb`) and run it: P0 archive (35d, CLI-equivalent) + wide-window fmarket union (5 funds) + vietstock whitelist (BVH/SSI/VCB/VIC/VNM only) + vndirect `code:` wide for all 50 + E1VFVN30/VNINDEX + delisted (ROS/BCG/TCD/AMD) into `data/`; spot-checks logged (`data/backfill_spotcheck.json`): bars 161,075 rows/56 tickers to 2026-12-04, adj 68 rows/5 tickers, fund NAVs full to 2026-12-03, news 61. Pure optimizations applied (DuckDB conn/DESCRIBE cache, Market memoization, engine Market reuse): reads 82ms→28ms, suite 73s→15s, 154 passed / 8 contracts kept.
-- [x] P3 IS trials 2016–2024 via `vnq trial`: C1 `{}` × (ssi, tcbs, retail); C2 `{"top_n":50,"n_hold":20}` × (ssi, tcbs, retail). C2 ssi timed at 378s after optimization. Results in `vnq-backfill-g0.md` §3.
+- [x] P3 IS trials 2016–2024 via `vnq trial`: C1 `{}` × (ssi, tcbs, retail); C2 `{"top_n":50,"n_hold":20}` × (ssi, tcbs, retail). C2 ssi timed at 378s after optimization. Results in `research/lanes/vnq-backfill-g0.md` §3.
 - [x] `OOS_END=2026-12-04`; `vnq g0` ONCE each for C1/C2 (ssi, seed 0, random-n 1000) → `reports/g0-c1.md`, `reports/g0-c2.md`. **Both FAIL (exit 1)**, 6/9 criteria each; DSR 0.198/0.129, PBO 0 (proxy). No re-runs.
-- [x] Verify: `python -m pytest -q` → 154 passed exit 0; `lint-imports` → 8 kept exit 0; `ruff check src tests` → clean exit 0. `trials.tsv` = header + 10 rows (exactly 2 `touches_oos=True`). Wrote `vnq-backfill-g0.md`; last action `hc send t163 ...`.
+- [x] Verify: `python -m pytest -q` → 154 passed exit 0; `lint-imports` → 8 kept exit 0; `ruff check src tests` → clean exit 0. `trials.tsv` = header + 10 rows (exactly 2 `touches_oos=True`). Wrote `research/lanes/vnq-backfill-g0.md`; last action `hc send t163 ...`.
 
 ### Results (2026-12-06, `vnq-backfill-g0`)
 - **Data:** `data/` backfilled 2016–2026 — bars 161,075 rows/56 tickers to 2026-12-04, adj 68/5 tickers, fund NAVs full to 2026-12-03, news 61. Corrections vs brief assumptions: fmarket needs wide-window union (monthly = shifted single rows; wide to=2026-12-06 truncates 2025-10-31); vietstock demo serves only BVH/SSI/VCB/VIC/VNM of the 50 → vndirect `code:` wide for the rest (adj factors therefore 5 tickers only); E1VFVN30 via cafef; BCG/TCD cafef history only from 2026-07-24.
 - **IS (2016–2024):** C1 ssi/tcbs/retail CAGR 8.1%/8.8%/7.6%; C2 4.8%/6.2%/3.8% (MDD ≈ −48…−50%). C2 trial runtime 378–391s after pure optimizations (DuckDB conn/DESCRIBE cache, Market memoization, engine instance reuse; 154 tests + 8 contracts green before and after).
 - **OOS G0 (2025–2026-12-04, one-shot each, no re-runs):** C1 FAIL 6/9 (DSR 0.198), C2 FAIL 6/9 (DSR 0.129); both fail `cagr_gt_vn30_etf`, `beats_random_95pct`, `edge_not_only_oos`. Trusted NO-GO ×2. Exactly 2 `touches_oos=True` rows in `trials.tsv`.
-- Full evidence: `vnq-backfill-g0.md`, `reports/g0-c1.md`, `reports/g0-c2.md`, `data/backfill_spotcheck.json`.
+- Full evidence: `research/lanes/vnq-backfill-g0.md`, `reports/g0-c1.md`, `reports/g0-c2.md`, `data/backfill_spotcheck.json`.
 
 
 ## 2026-12-08 — Build P5–P7 via `/necro --code --goal` (`opencode/tinsel-alpha-free`) + `agy` Integration & Audit
@@ -127,7 +127,7 @@ Note on `--horde`: per `necro` skill §1b/§3b, `--horde` is for 40+ identical T
 
 ### Plan
 - [x] Cut branch `necro/p57` from `main` and acquire 3 `treehouse` worktrees (`necro/p57-p5`, `necro/p57-p6`, `necro/p57-p7`).
-- [x] Write disjoint code-lane briefs (`p57-brief-p5.md`, `p57-brief-p6.md`, `p57-brief-p7.md`) and launch all 3 `/goal` lanes on `opencode/tinsel-alpha-free` with stall watcher.
+- [x] Write disjoint code-lane briefs (`research/lanes/p57-brief-p5.md`, `research/lanes/p57-brief-p6.md`, `research/lanes/p57-brief-p7.md`) and launch all 3 `/goal` lanes on `opencode/tinsel-alpha-free` with stall watcher.
 - [x] Review diffs, merge `necro/p57-p5`, `necro/p57-p6`, `necro/p57-p7` one by one into `necro/p57`, running `pytest` + `lint-imports` + `ruff` after each merge.
 - [x] Wire shared files (`pyproject.toml` import-linter layers, `src/vnq/cli.py` subcommands `agents`/`paper`/`approve`/`live`, and `STRATEGIES` registration of `C3QualityValue`).
 - [x] Run `agy` fresh-eyed audit/verification (invariants I1–I3, Circular 121 approval/kill-switch safety, OOS discipline DEC-007, 1,000-line cap, `shot.py` on approve-list HTML UI), clean up lanes & worktrees, check `quota-axi`, and record results below.
@@ -150,10 +150,10 @@ Note on `--horde`: per `necro` skill §1b/§3b, `--horde` is for 40+ identical T
 
 ## 2026-12-08 — `vnact-verify` (independent audit of `vnopt-sample.tsv`, 25 rows)
 
-Brief: `vnact-brief-verify.md`. Output: `vnact-verify.md`. Scratch: `_vnact/`. No `src/`, `tests/`, `trials.tsv` or other lane files touched.
+Brief: `research/lanes/vnact-brief-verify.md`. Output: `research/lanes/vnact-verify.md`. Scratch: `_vnact/`. No `src/`, `tests/`, `trials.tsv` or other lane files touched.
 
 - [x] Re-opened each cited URL (max 2 fetches/searches per row: Python fetch with PDF extraction first, then `webfetch`/`websearch`/targeted re-read only where blocked) and checked `annual_cost` + `evidence_metric` numbers and the original `label`.
-- [x] Wrote `vnact-verify.md`: scorecard CONFIRMED 18, DOWNGRADE_LABEL 2, CORRECTION_NEEDED 1, UNREACHABLE 4 (of 25); full 25-row table (`id`, `original_label`, `verified_status`, `checked_url`, `finding`); top corrections for the PURSUE/HYBRID rows.
+- [x] Wrote `research/lanes/vnact-verify.md`: scorecard CONFIRMED 18, DOWNGRADE_LABEL 2, CORRECTION_NEEDED 1, UNREACHABLE 4 (of 25); full 25-row table (`id`, `original_label`, `verified_status`, `checked_url`, `finding`); top corrections for the PURSUE/HYBRID rows.
 - [x] Verified with `_vnact/check_report.py`: 25 table rows in sample order, labels/URLs match TSV, counts sum to 25, UTF-8 clean.
 
 ### Results (2026-12-08, `vnact-verify`)
@@ -167,7 +167,7 @@ Brief: `vnact-brief-verify.md`. Output: `vnact-verify.md`. Scratch: `_vnact/`. N
 
 Goal: `vnq report` backtests strategies vs VNINDEX / VN30 ETF / funds (in-sample 2016-2024) and writes a visual HTML page, published as an artifact. Claude weekly burn cap 5% (start: 38% left).
 
-- [x] Lanes `btdata` (collect + CLI) and `btviz` (renderer), contract in `bt-contract.md`
+- [x] Lanes `btdata` (collect + CLI) and `btviz` (renderer), contract in `research/lanes/bt-contract.md`
 - [x] Merge into `necro/bt`, pytest / lint-imports / ruff
 - [x] Real in-sample run in main checkout, phone screenshot check
 - [x] Publish artifact
@@ -180,18 +180,18 @@ Goal: `vnq report` backtests strategies vs VNINDEX / VN30 ETF / funds (in-sample
 
 ## 2026-12-13 — `vnstrat-strat-regime` (Market-Regime / Breadth / Vol-Targeting & Defensive Rotation)
 
-Brief: `vnstrat-brief-strat-regime.md`. Output: `vnstrat-strat-regime.md`. Scratch: `_vnstrat/strat-regime/`. Strict IS 2016-01-01..2024-12-31, no OOS access.
+Brief: `research/lanes/vnstrat-brief-strat-regime.md`. Output: `research/lanes/vnstrat-strat-regime.md`. Scratch: `_vnstrat/strat-regime/`. Strict IS 2016-01-01..2024-12-31, no OOS access.
 
 - [x] Probe data PIT view <=2024-12-31 (54 tickers incl VNINDEX/E1VFVN30, 2015 warmup, adj only 5 tickers)
 - [x] Stage 1: `_vnstrat/strat-regime/screen.py` — 112 variants (4 rounds, obs-basis feature fix) -> `screen_results.tsv`; best SCREENED 15.08%, 0 beat funds 15.56%
 - [x] Stage 2: `_vnstrat/strat-regime/strategies.py` (3 distinct, Market-only) + `verify.py` exact `vnq.trials.run()` ssi (+tcbs/retail best) -> `trials.tsv` (5 rows, all touches_oos=False)
 - [x] Robustness: annual 2016-2024 (2018/2020/2022), sub-period split, concentration audit (`audit.py`), parameter neighborhood (`neighborhood.py`, SCREENED), touches_oos check (`check_final.py`)
-- [x] Write `vnstrat-strat-regime.md`, verify vs trials.tsv, git status clean for src/tests/root trials.tsv, then `hc send t1qn ...`
+- [x] Write `research/lanes/vnstrat-strat-regime.md`, verify vs trials.tsv, git status clean for src/tests/root trials.tsv, then `hc send t1qn ...`
 
 ### Results (2026-12-13, `vnstrat-strat-regime`)
 - **VERIFIED ssi (0 beat both hurdles):** tier 11.44%/0.647/−39.5% (`9a1ee7fae2321977`), ma150_blend15 10.26%/0.613/−33.6% (`c03a3841baf28c7d`), hybrid_calmhalf 7.37%/0.466/−50.0% (`7d876d104ab746a3`). Best = tier also tcbs 12.29% (`dc0577e0ded1b6f2`), retail 10.68% (`57d6059ff47881ea`).
 - Screened weekly-hybrid leader (15.08%) fails exact (weekly drift turnover 4.82). Regime gates protect 2018/2022 but miss 2019/2023-24; no fund-beating verified strategy in this lane. E1VFVN30-in-universe episodes disclosed in report §3e.
-- Full evidence: `vnstrat-strat-regime.md`, `_vnstrat/strat-regime/trials.tsv`, `screen_results.tsv`, `audit_summary.tsv`.
+- Full evidence: `research/lanes/vnstrat-strat-regime.md`, `_vnstrat/strat-regime/trials.tsv`, `screen_results.tsv`, `audit_summary.tsv`.
 
 
 ## 2026-12-13 — 5-Lane Strategy Research (`/necro --goal`, `opencode-go/muse-ember-1.1-free`)
@@ -199,13 +199,13 @@ Brief: `vnstrat-brief-strat-regime.md`. Output: `vnstrat-strat-regime.md`. Scrat
 **Goal:** Run 5 OpenCode `/goal` lanes on `opencode-go/muse-ember-1.1-free` (IS 2016–2024 only, DEC-007; `agy` weekly burn cap ≤ 3% from 97% baseline → floor 94%) to identify 3+ distinct strategies beating both market (`E1VFVN30` 9.73% / `VNINDEX` 9.19%) and active fund blend (`blend_no_dcde` 15.56%) net of VN frictions (`cost="ssi"`).
 
 ### Plan
-- [x] Write 5 disjoint briefs (`vnstrat-brief-strat-{mom,regime,rev,qual,combo}.md`) covering momentum/breakouts, regime/breadth/vol-targeting, reversal/pullbacks/liquidity-flow, quality/BAB/frog-in-the-pan, and multi-factor/core-satellite composites.
+- [x] Write 5 disjoint briefs (`research/lanes/vnstrat-brief-strat-{mom,regime,rev,qual,combo}.md`) covering momentum/breakouts, regime/breadth/vol-targeting, reversal/pullbacks/liquidity-flow, quality/BAB/frog-in-the-pan, and multi-factor/core-satellite composites.
 - [x] Execute all 5 OpenCode `/goal` lanes on `opencode-go/muse-ember-1.1-free` in 2 RAM-safe waves (Wave 1: `strat-mom`, `strat-regime`, `strat-qual`; Wave 2: `strat-rev`, `strat-combo` after Wave 1 freed Windows commit memory).
 - [x] Verify all 24 exact `vnq.trials.run()` rows (`_vnstrat/verify_all.py`, 100% `touches_oos=False`) and audit data faults (`_vnstrat/audit_splits.py`).
-- [x] Clean up all necro lanes & watchers, write synthesized report `vnstrat-report.md`, and verify `agy` quota (≥ 94% weekly).
+- [x] Clean up all necro lanes & watchers, write synthesized report `research/lanes/vnstrat-report.md`, and verify `agy` quota (≥ 94% weekly).
 
 ### Results (2026-12-13)
-- **Deliverable:** `vnstrat-report.md` (24 VERIFIED `vnq.trials.run()` trials across 5 lanes, 100% `touches_oos=False`, `src/`/`tests/`/root `trials.tsv` untouched).
+- **Deliverable:** `research/lanes/vnstrat-report.md` (24 VERIFIED `vnq.trials.run()` trials across 5 lanes, 100% `touches_oos=False`, `src/`/`tests/`/root `trials.tsv` untouched).
 - **Verdict:** **0 of 24** VERIFIED runs beat `blend_no_dcde` (15.56% `ssi`) because of a **critical `data/` fault**: `adj_factors` covers only 5/56 tickers (`BVH, SSI, VCB, VIC, VNM`), leaving **169 unadjusted stock-dividend/split drops < −10% across 47 VNDirect tickers** booked as fake portfolio losses in the simulator.
 - **Top 3 distinct VERIFIED strategies (even with the unadjusted-split handicap):**
   1. `qual_bab` (`strat-qual`, Low-Beta + 126d trend, `n=8, buf=20`): **14.70% `ssi`** / **15.43% `tcbs`** (Sharpe 0.713, MDD −44.9%, `25b8b14d1e1728b6`)
@@ -233,7 +233,7 @@ Equal-weight, monthly, no costs, 2016-2024. Scripts: `_vnq_necro/climb-diag/` (g
 3. **Simulator never applies splits to held shares.** `engine.py` compares the same-day `adj_factor`, which is always 1.0 in a PIT view (checked on VNM, VCB, VIC, SSI ex-dates). Backfilling factors alone does not fix NAV.
 4. **Trial count understated.** Root `trials.tsv` has 19 rows; the lanes ran 24 more exact runs and 538 screens. DSR must count all of them.
 
-Fixing only (2), as `vnstrat-report.md` section 4 advises, would push most strategies past 15.56% for the wrong reason.
+Fixing only (2), as `research/lanes/vnstrat-report.md` section 4 advises, would push most strategies past 15.56% for the wrong reason.
 
 ### Plan
 - [ ] **Phase 1 — honest base** (red tests first)
@@ -273,7 +273,7 @@ Nothing is proven yet. No 2025-26 strategy run was made and no confirm look was 
 | rev_midmom126_buf | 14.30% | 0.82% | -63.8% |
 | qual_bab | 10.5-14.7% | -9.33% | -81.2% |
 
-None beats the ETF. `qual_bab` loses on names the 2026 list left out (ROS, HKB, TTF, CDO, HID, DST), so do not rely on `vnstrat-report.md`.
+None beats the ETF. `qual_bab` loses on names the 2026 list left out (ROS, HKB, TTF, CDO, HID, DST), so do not rely on `research/lanes/vnstrat-report.md`.
 
 **Pilot, climb window 2016-2021** (hurdle: fund blend, 20.9% a year)
 
@@ -432,7 +432,7 @@ Brief: less code, fewer tests that cannot fail, faster checks, and one GitHub wo
 
 **Speed:** the suite takes 75 seconds on GitHub and nearly 6 minutes on this machine. Git calls are about 5% of the local time and price reads about 24%, so no test was changed or dropped for speed.
 
-**For Tung to tidy (nothing moved):** 88 research briefs and lane reports sit in the root folder: `bt-*` 3, `climb-*` 2, `p57-*` 6, `vnact-*` 6, `vnagent-*` 10, `vnalpha-*` 6, `vnbeat-*` 10, `vnlessons-*` 6, `vnopt-*` 14, `vnq-*` 16, `vnstrat-*` 9.
+**For Tung to tidy (81 Markdown files moved to `research/lanes/` on 2026-12-30; 7 `vnopt-*.tsv` files stay in the root):** originally 88 research briefs and lane reports sat in the root folder: `bt-*` 3, `climb-*` 2, `p57-*` 6, `vnact-*` 6, `vnagent-*` 10, `vnalpha-*` 6, `vnbeat-*` 10, `vnlessons-*` 6, `vnopt-*` 14, `vnq-*` 16, `vnstrat-*` 9.
 
 **Known limit:** `vnq paper propose` reads a paper book that no command fills, so it always proposes from an empty one.
 
@@ -501,3 +501,13 @@ Goal: close the hole that blocks any new strategy search. Model-written code ran
 **New for candidates:** `DEFAULTS` may hold only numbers, text, true/false or None. scipy cannot be used, so `Series.corr(method="spearman")` fails; `DataFrame.corr(method="spearman")` works.
 
 **Review:** a fresh Claude Sonnet reviewer checked correctness only: five small findings, all fixed. A separate review that would try to break out was stopped by the model's safety filter and was not done.
+
+## 2026-12-30 Clean root, honest public pages, report store label, filing health
+
+Goal: on `main`, the root holds only project files, the README and public page show the clean-data verdict instead of the old returns, the backtest report names its data store, and `vnq paper health` flags stale filings. Unattended run; no strategy, trial, G0, climb, or full `vnq report` run.
+
+- [x] Move old lane notes out of the root to `research/lanes/`, fix links/paths, and enforce allowed root Markdown files in `tests/test_repo_rules.py`
+- [ ] Replace old 2016-2024 returns and plan in `README.md` and `docs/index.html` with recorded clean-store figures from `activeContext.md`; check phone and desktop screenshots and live page
+- [ ] Label backtest report data store in `vnq report` JSON and HTML (flagging reports without the clean-data marker as old and superseded) and re-render the existing report with `--from-json`
+- [ ] Add filing staleness check (>14 days) to `vnq paper health` with fresh, old, and empty store tests on `tmp_path`
+

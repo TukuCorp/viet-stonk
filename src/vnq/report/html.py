@@ -1,6 +1,6 @@
 """vnq.report.html: render(data) -> one self-contained visual HTML page.
 
-Pure function, standard library only, no I/O. Data follows bt-contract.md and
+Pure function, standard library only, no I/O. Data follows research/lanes/bt-contract.md and
 is embedded as JSON in a ``<script type="application/json">`` block (with
 ``</`` escaped). Charts are hand-written vanilla JS drawing inline SVG.
 Mostly visuals: visible prose stays well under 80 words (labels not counted).
