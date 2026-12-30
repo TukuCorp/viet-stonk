@@ -67,7 +67,7 @@ code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font
 .theme-btn{
   margin-left:auto;flex:none;background:none;
   border:1px solid var(--rule);color:var(--ink);
-  font:500 13px/1 inherit;padding:8px 10px;min-height:36px;cursor:pointer;
+  font-family:inherit;font-size:13px;font-weight:500;line-height:1;padding:8px 10px;min-height:36px;cursor:pointer;
 }
 .theme-btn:hover,.theme-btn:focus-visible{border-color:var(--etf);color:var(--etf);outline:none}
 @media(max-width:720px){.nav{position:static}.nav a{padding:7px 8px;min-height:36px}}
@@ -140,9 +140,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <header class="band" id="verdict">
   <div class="wrap">
-    <div class="notice">In-sample backtests only (data/honest, recorded in activeContext.md). Not investment advice.</div>
+    <div class="notice">In-sample backtests only (recorded in activeContext.md). Not investment advice.</div>
     <h1>No strategy is proven.</h1>
-    <p class="lede">None of the 7 strategies re-tested on clean data beat the VN30 ETF (2016-2024, in-sample). Earlier old-store returns were withdrawn because the old store used a 2026 hindsight stock list, missed price adjustments, and did not apply splits to held shares.</p>
+    <p class="lede">None of the 7 strategies re-tested on clean data beat the VN30 ETF (2016-2024, in-sample). Earlier returns were withdrawn because the old store used a 2026 hindsight stock list and missed price adjustments, and the old simulator did not apply splits to held shares.</p>
     <div class="tiles">
       <div class="tile hl">
         <div class="num">0 of 7</div>
@@ -180,7 +180,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         <thead>
           <tr>
             <th>Strategy</th>
-            <th class="r">Old</th>
+            <th class="r">Old (withdrawn)</th>
             <th class="r">Clean (SSI)</th>
             <th class="r">Max DD</th>
           </tr>
@@ -194,7 +194,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section class="band" id="climb">
   <div class="wrap">
     <h2>Agent hill-climb and simulator audit (2016-2021, in-sample)</h2>
-    <p class="lede">On 2016-2021 with SSI costs, agent #37 beat the 20.9% fund blend hurdle in-sample, but failed the deflated Sharpe luck check (0.86 vs 0.95 threshold, counting 562 unlogged trials for 653 total tries). Confirm looks used: 0 of 3.</p>
+    <p class="lede">On 2016-2021 with SSI costs, agent #37 beat the 20.9% fund blend hurdle in-sample, but failed the deflated Sharpe luck check (0.86 vs 0.95 threshold, counting 562 unlogged trials for 653 total tries). Language models may also remember this market's history. Confirm looks used: 0 of 3.</p>
 
     <div class="g2">
       <div class="panel">
@@ -242,7 +242,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
             </tbody>
           </table>
         </div>
-        <p class="note">Before the 26 Dec fix, agent #37 beat 100% of random portfolios (968 trades; random #7 beat 96.5%; threshold 95%). The 26 Dec simulator fix added rounded price-step limits, a 10% volume cap with zero-volume no-fill, and a 0.10% T+2 advance fee (970 trades). Deflated Sharpe (0.86) was recorded before that fix and was not re-run on the corrected figures.</p>
+        <p class="note">Before the 26 Dec fix, agent #37 beat 100% of random portfolios (968 trades; random #7 beat 96.5%; threshold 95%). The 26 Dec simulator fix added rounded price-step limits, a 10% volume cap with no fills on days without volume, and a 0.10% fee for buying with sale money before it settles (970 trades). Deflated Sharpe (0.86) was recorded before that fix and was not re-run on the corrected figures.</p>
       </div>
 
       <div class="panel">

@@ -60,11 +60,11 @@ Backtest report: `vnq report` takes about 55 minutes and appends 3 trials, and w
 
 ## Current verdict (clean store, in-sample)
 
-No strategy is proven. All figures below are in-sample backtests on `data/honest` (951 tickers through 2024, delisted names included), recorded in `activeContext.md`. Earlier old-store returns were withdrawn because the old store used a 2026 hindsight stock list, missed price adjustments, and did not apply splits to held shares.
+No strategy is proven. All figures below are in-sample. They use `data/honest` (951 tickers through 2024, delisted names included), recorded in `activeContext.md`, except the `Old (withdrawn)` column, which shows the withdrawn returns. Those earlier returns were withdrawn because the old store used a 2026 hindsight stock list and missed price adjustments, and the old simulator did not apply splits to held shares.
 
 **Re-baseline (2016-2024, in-sample).** None of the 7 re-baselined strategies beat `E1VFVN30` (`10.72%` a year on complete VNDirect prices; equal-weight real top 50 returned `5.45%` a year). Strategy figures below use SSI costs:
 
-| Strategy | Old store | Clean data | Max drawdown |
+| Strategy | Old (withdrawn) | Clean data | Max drawdown |
 |---|---:|---:|---:|
 | `c1_etf_trend` | 8.14% | 5.04% | -37.1% |
 | `c2_mom_lowvol` | 4.79% | 8.74% | -53.7% |
@@ -74,9 +74,18 @@ No strategy is proven. All figures below are in-sample backtests on `data/honest
 | `rev_midmom126_buf` | 14.30% | 0.82% | -63.8% |
 | `qual_bab` | 10.5-14.7% | -9.33% | -81.2% |
 
-**Agent hill-climb (2016-2021, SSI costs, in-sample).** Against the `20.9%` fund blend hurdle (drawdown `-40.4%`), agent #37 (52 tries) returned `36.28%` a year (Sharpe `1.804`, max drawdown `-32.5%`, 968 trades) and random #7 (22 tries) returned `28.5%` (Sharpe `1.45`, drawdown `-32.7%`). Agent #37 beat the hurdle in-sample but failed the deflated Sharpe check (`0.86` against the `0.95` threshold, counting `562` unlogged trials for `653` total tries; random #7 scored `0.63`). After 26 December simulator fixes (rounded price-step limits, 10% volume cap with zero-volume no-fill, and 0.10% T+2 advance fee), agent #37 dropped to `35.52%` a year (Sharpe `1.751`, max drawdown `-32.8%`, 970 trades); the deflated Sharpe check was not re-run on the corrected figures. Neither champion received a confirm look (`0` of `3` used).
+**Agent hill-climb (2016-2021, SSI costs, in-sample).**
 
-**2024 dry paper run (in-sample).** Agent #37 returned `11.6%` against `20.0%` for `E1VFVN30`. Plain factor exposures (calm `+8.2`, market `+4.2`, momentum `+3.7`, small `-1.0`, other `-3.0`; daily returns added without compounding) explained `87%` of daily moves. One year is thin evidence.
+| Run | CAGR | Sharpe | Max drawdown | Deflated Sharpe |
+|---|---:|---:|---:|---:|
+| Agent #37 (as logged, 52 tries) | 36.28% | 1.804 | -32.5% | 0.86 (fail) |
+| Agent #37 (after 26 Dec fix) | 35.52% | 1.751 | -32.8% | not re-run |
+| Random #7 (22 tries) | 28.5% | 1.45 | -32.7% | 0.63 (fail) |
+| Fund blend hurdle | 20.9% | - | -40.4% | - |
+
+Agent #37 beat the hurdle in-sample (968 trades) but failed the deflated Sharpe check (`0.86` against the `0.95` threshold, counting `562` unlogged trials for `653` total tries; `0` of `3` confirm looks used). After 26 December simulator fixes (rounded price-step limits, a 10% volume cap with no fills on days without volume, and a 0.10% fee for buying with sale money before it settles), agent #37 dropped to `35.52%` a year (`970` trades); the deflated Sharpe check was not re-run on the corrected figures. Language models may also remember this market's history.
+
+**2024 dry paper run (in-sample).** Agent #37 returned `11.6%` against `20.0%` for `E1VFVN30`. Four plain factors (calm `+8.2`, market `+4.2`, momentum `+3.7`, small `-1.0`) explained `87%` of daily moves; other was `-3.0`. Parts add daily returns without compounding, so they do not sum to `11.6%`. One year is thin evidence.
 
 **Status.** The 12-month frozen paper run of agent #37 (unproven, index numbers only, no holdings) is not started yet.
 
