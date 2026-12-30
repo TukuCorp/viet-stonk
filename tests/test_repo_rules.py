@@ -7,6 +7,7 @@ from vnq.store import TABLES
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_LINES = 1000
+ALLOWED_ROOT_MD = frozenset({"README.md", "CLAUDE.md", "activeContext.md"})
 
 
 def _py_files() -> list[Path]:
@@ -58,3 +59,13 @@ def test_claude_md_encodes_project_rules() -> None:
     text = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
     for needle in ("DEC-007", "trials.tsv", "1,000", "import-linter", "append-only"):
         assert needle in text, f"CLAUDE.md is missing {needle!r}"
+
+
+def test_root_markdown_files_allowed() -> None:
+    found = {p.name for p in ROOT.glob("*.md")}
+    extra = sorted(found - ALLOWED_ROOT_MD)
+    assert not extra, (
+        f"unexpected Markdown files in repo root ({len(extra)}): "
+        + ", ".join(extra)
+        + "; move lane notes to research/lanes/"
+    )

@@ -12,13 +12,13 @@ Vietnam stock market research workspace covering catalysts, market microstructur
 
 | Track | Briefs | Reports | Working folder |
 |---|---|---|---|
-| `vnalpha` | `vnalpha-brief-vn-catalysts.md`, `vnalpha-brief-vn-micro.md`, `vnalpha-brief-vn-stack.md` | `vnalpha-vn-catalysts.md`, `vnalpha-vn-micro.md`, `vnalpha-vn-stack.md` | `_vnalpha/` |
-| `vnbeat` | `vnbeat-brief-agents.md`, `vnbeat-brief-etf-dom.md`, `vnbeat-brief-etf-off.md`, `vnbeat-brief-funds.md`, `vnbeat-brief-quant.md` | `vnbeat-agents.md`, `vnbeat-etf-dom.md`, `vnbeat-etf-off.md`, `vnbeat-funds.md`, `vnbeat-quant.md` | `_vnbeat/` |
-| `vnlessons` | `vnlessons-brief-brokers.md`, `vnlessons-brief-credit.md`, `vnlessons-brief-houses.md` | `vnlessons-brokers.md`, `vnlessons-credit.md`, `vnlessons-houses.md` | `_vnlessons/` |
+| `vnalpha` | `research/lanes/vnalpha-brief-vn-catalysts.md`, `research/lanes/vnalpha-brief-vn-micro.md`, `research/lanes/vnalpha-brief-vn-stack.md` | `research/lanes/vnalpha-vn-catalysts.md`, `research/lanes/vnalpha-vn-micro.md`, `research/lanes/vnalpha-vn-stack.md` | `_vnalpha/` |
+| `vnbeat` | `research/lanes/vnbeat-brief-agents.md`, `research/lanes/vnbeat-brief-etf-dom.md`, `research/lanes/vnbeat-brief-etf-off.md`, `research/lanes/vnbeat-brief-funds.md`, `research/lanes/vnbeat-brief-quant.md` | `research/lanes/vnbeat-agents.md`, `research/lanes/vnbeat-etf-dom.md`, `research/lanes/vnbeat-etf-off.md`, `research/lanes/vnbeat-funds.md`, `research/lanes/vnbeat-quant.md` | `_vnbeat/` |
+| `vnlessons` | `research/lanes/vnlessons-brief-brokers.md`, `research/lanes/vnlessons-brief-credit.md`, `research/lanes/vnlessons-brief-houses.md` | `research/lanes/vnlessons-brokers.md`, `research/lanes/vnlessons-credit.md`, `research/lanes/vnlessons-houses.md` | `_vnlessons/` |
 
 ## Workflow
 
-Each research question starts as a `*-brief-*.md` prompt file and produces a matching report markdown file plus supporting artifacts inside `_vnalpha/`, `_vnbeat/`, or `_vnlessons/`. HTML reviews and agent scratchpads live under `.lavish/` and `.coop/`.
+Each research question starts as a `*-brief-*.md` prompt file in `research/lanes/` and produces a matching report markdown file there plus supporting artifacts inside `_vnalpha/`, `_vnbeat/`, or `_vnlessons/`. HTML reviews and agent scratchpads live under `.lavish/` and `.coop/`.
 
 ## vnq package
 

@@ -37,5 +37,5 @@ Prepared: 2026-12-08 (ICT) · Constraint profile: **VND 100m–500m own account,
 ## Full Data & Audit Trail
 
 - Full 48-row merged table with primary URLs and dates: `vnopt-merged.tsv`
-- Merge integrity report (0 flags): `vnopt-merge-report.md`
+- Merge integrity report (0 flags): `research/lanes/vnopt-merge-report.md`
 - Per-shard 25-row verification sample ready for optional verifier lane: `vnopt-sample.tsv`

@@ -53,7 +53,7 @@ Date: 2026-12-13 (ICT). Window: **strictly in-sample `2016-01-01` to `2024-12-31
 
 ## 5. Audit Trail & Artifacts
 
-- Lane reports: [vnstrat-strat-mom.md](file:///C:/Users/tukum/Downloads/viet-stonk/vnstrat-strat-mom.md), [vnstrat-strat-regime.md](file:///C:/Users/tukum/Downloads/viet-stonk/vnstrat-strat-regime.md), [vnstrat-strat-combo.md](file:///C:/Users/tukum/Downloads/viet-stonk/vnstrat-strat-combo.md).
+- Lane reports: [vnstrat-strat-mom.md](vnstrat-strat-mom.md), [vnstrat-strat-regime.md](vnstrat-strat-regime.md), [vnstrat-strat-combo.md](vnstrat-strat-combo.md).
 - Lane strategies & exact `trials.tsv`: `_vnstrat/strat-{mom,regime,rev,qual,combo}/strategies.py` and `trials.tsv`.
 - Cross-lane audit script: `_vnstrat/verify_all.py` (24 verified trials, 100% `touches_oos=False`) and `_vnstrat/audit_splits.py` (169 unadjusted drops <−10% across 47 tickers).
 - Repo hygiene: `src/`, `tests/`, and root `trials.tsv` untouched (`git status` clean).

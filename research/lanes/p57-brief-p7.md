@@ -1,7 +1,7 @@
 # Brief p57-p7: Build P7 Live Broker Adapter G2, Risk Guard & Reconciliation (`src/vnq/broker/`)
 
 Worktree: `C:\Users\tukum\.treehouse\viet-stonk-432880\3\viet-stonk` (branch `necro/p57-p7`, cut from `necro/p57`). Work, edit and run every command there.
-Notes file: `C:\Users\tukum\Downloads\viet-stonk\p57-p7.md`.
+Notes file: `C:\Users\tukum\Downloads\viet-stonk\research\lanes\p57-p7.md`.
 Today is 2026-12-08 (ICT, UTC+7).
 
 Context: `vnq` is an own-account point-in-time VN quant system (P0–P4 complete). You own **Phase P7 (Live Broker Adapter G2, Pre-Trade Risk Guard, Kill Switch, Circular 121 Reconciliation & Pre-Live Readiness Gate)** per `research/2026-12-04_vn-agentic-beat-funds.md` §§6, 7, 9. Two other parallel lanes own P5 (`src/vnq/agents/`) and P6 (`src/vnq/paper/`). Stay strictly on P7.
@@ -99,7 +99,7 @@ Verify `python -c "import vnq; print(vnq.__file__)"` points inside your worktree
 - `$env:PYTHONPATH = "$PWD\src"; lint-imports` exits 0.
 - `ruff check src tests` exits 0.
 - `git status --porcelain` is empty in the worktree.
-- Notes file `C:\Users\tukum\Downloads\viet-stonk\p57-p7.md` is written with: files changed, commits (`git log --oneline necro/p57..`), exact check commands & outputs, requested shared-file changes (`pyproject.toml` layers, `cli.py` `vnq live` subcommand), and anything unfinished.
+- Notes file `C:\Users\tukum\Downloads\viet-stonk\research\lanes\p57-p7.md` is written with: files changed, commits (`git log --oneline necro/p57..`), exact check commands & outputs, requested shared-file changes (`pyproject.toml` layers, `cli.py` `vnq live` subcommand), and anything unfinished.
 
 ## Last action (mandatory)
 As your very last action, run:
