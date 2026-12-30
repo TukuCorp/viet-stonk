@@ -36,6 +36,9 @@ body { margin: 0; background: var(--bg); color: var(--text);
 .head { display: flex; align-items: flex-start; gap: 12px; }
 h1 { font-size: 24px; margin: 2px 0 2px; letter-spacing: -0.01em; }
 .subtitle { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
+.superseded { margin: 0 0 14px; padding: 10px 14px; border-radius: 10px;
+              border: 1px solid var(--bad); background: var(--bad-bg); color: var(--bad);
+              font-size: 14px; }
 button { font: inherit; color: inherit; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .icon-btn { flex: none; width: 44px; height: 44px; margin-left: auto; border-radius: 50%;

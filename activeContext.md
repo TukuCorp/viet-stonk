@@ -507,7 +507,7 @@ Goal: close the hole that blocks any new strategy search. Model-written code ran
 Goal: on `main`, the root holds only project files, the README and public page show the clean-data verdict instead of the old returns, the backtest report names its data store, and `vnq paper health` flags stale filings. Unattended run; no strategy, trial, G0, climb, or full `vnq report` run.
 
 - [x] Move old lane notes out of the root to `research/lanes/`, fix links/paths, and enforce allowed root Markdown files in `tests/test_repo_rules.py`
-- [ ] Replace old 2016-2024 returns and plan in `README.md` and `docs/index.html` with recorded clean-store figures from `activeContext.md`; check phone and desktop screenshots and live page
-- [ ] Label backtest report data store in `vnq report` JSON and HTML (flagging reports without the clean-data marker as old and superseded) and re-render the existing report with `--from-json`
+- [x] Replace old 2016-2024 returns and plan in `README.md` and `docs/index.html` with recorded clean-store figures from `activeContext.md`; check phone and desktop screenshots and live page
+- [x] Label backtest report data store in `vnq report` JSON and HTML (flagging reports without the clean-data marker as old and superseded) and re-render the existing report with `--from-json`
 - [ ] Add filing staleness check (>14 days) to `vnq paper health` with fresh, old, and empty store tests on `tmp_path`
 

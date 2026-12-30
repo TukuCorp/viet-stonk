@@ -308,3 +308,26 @@ def test_missing_meta_dates_fall_back_to_data_dates() -> None:
     data["meta"] = {}
     html_text = render(data)
     assert "Backtest 2016-2024, net of costs" in html_text
+
+
+def test_store_label_and_superseded_banner() -> None:
+    clean = _load_sample()
+    clean["meta"] = {**clean["meta"], "store": "data/honest", "clean_data": True}
+    clean_html = render(clean)
+    assert "Store: data/honest" in clean_html
+    assert 'id="superseded-banner"' not in clean_html
+    assert "Old report (superseded)" not in clean_html
+
+    legacy = _load_sample()
+    legacy["meta"] = {k: v for k, v in legacy["meta"].items() if k not in ("store", "clean_data")}
+    legacy_html = render(legacy)
+    assert "Store: unknown" in legacy_html
+    assert 'id="superseded-banner"' in legacy_html
+    assert "Old report (superseded)" in legacy_html
+
+    non_clean = _load_sample()
+    non_clean["meta"] = {**non_clean["meta"], "store": "data", "clean_data": False}
+    non_clean_html = render(non_clean)
+    assert "Store: data" in non_clean_html
+    assert 'id="superseded-banner"' in non_clean_html
+    assert "Old report (superseded)" in non_clean_html

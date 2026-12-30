@@ -338,6 +338,14 @@ def _benchmark_market(store: "Store", end: date, market_factory) -> object:
     return factory(store.as_of(as_of))
 
 
+def _store_label(root: Path) -> str:
+    """POSIX store path, relative to cwd when inside it so tracked reports omit local paths."""
+    try:
+        return root.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        return root.as_posix()
+
+
 def collect(
     store: "Store",
     *,
@@ -430,6 +438,9 @@ def collect(
             "start": start.isoformat(),
             "end": end.isoformat(),
             "cost": cost,
+            "store": _store_label(store.root),
+            # covers this run's store only; costs and G0 badges come from trials.tsv and reports/g0-*.md
+            "clean_data": store.root.name == "honest",
         },
         "dates": [day.isoformat() for day in grid],
         "series": series_out,

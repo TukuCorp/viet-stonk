@@ -357,3 +357,27 @@ def test_collect_without_gate_files_or_history(tmp_path: Path) -> None:
         ("c2_mom_lowvol", "ssi"),
         ("c3_quality_value", "ssi"),
     }
+
+
+def test_collect_records_store_and_clean_data_marker(tmp_path: Path) -> None:
+    clean_store = _seed_store(tmp_path / "honest")
+    clean_data = collect(
+        clean_store,
+        trials_path=tmp_path / "trials_clean.tsv",
+        reports_dir=tmp_path / "no-such-dir",
+        start=START,
+        end=END,
+    )
+    assert clean_data["meta"]["store"].endswith("/honest") or clean_data["meta"]["store"] == "honest"
+    assert clean_data["meta"]["clean_data"] is True
+
+    legacy_store = _seed_store(tmp_path / "legacy")
+    legacy_data = collect(
+        legacy_store,
+        trials_path=tmp_path / "trials_legacy.tsv",
+        reports_dir=tmp_path / "no-such-dir",
+        start=START,
+        end=END,
+    )
+    assert legacy_data["meta"]["store"].endswith("/legacy") or legacy_data["meta"]["store"] == "legacy"
+    assert legacy_data["meta"]["clean_data"] is False
