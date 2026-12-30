@@ -138,3 +138,18 @@ def health(state_dir: Path, worst_drawdown: float) -> list[str] | None:
     if not run["dry_run"] and (due - date.fromisoformat(last)).days > MAX_LAG_DAYS:
         alerts.append(f"no step recorded since {last}: check the Monday job")
     return alerts
+
+
+def filing_alert(store: Store) -> str | None:
+    """Alert text when the store has no filings or its newest filing is over MAX_LAG_DAYS old."""
+    now = datetime.now(climb.ICT)
+    filings = store.as_of(now).read("filings")
+    if filings.empty:
+        return "no filings in store: check the weekly archive job"
+    newest = pd.to_datetime(filings["known_at"], utc=True).max().to_pydatetime()
+    if now.astimezone(timezone.utc) - newest > timedelta(days=MAX_LAG_DAYS):
+        return (
+            f"filings are stale: newest is from {newest.astimezone(climb.ICT):%Y-%m-%d} "
+            f"(over {MAX_LAG_DAYS} days old)"
+        )
+    return None

@@ -509,5 +509,5 @@ Goal: on `main`, the root holds only project files, the README and public page s
 - [x] Move old lane notes out of the root to `research/lanes/`, fix links/paths, and enforce allowed root Markdown files in `tests/test_repo_rules.py`
 - [x] Replace old 2016-2024 returns and plan in `README.md` and `docs/index.html` with recorded clean-store figures from `activeContext.md`; check phone and desktop screenshots and live page
 - [x] Label backtest report data store in `vnq report` JSON and HTML (flagging reports without the clean-data marker as old and superseded) and re-render the existing report with `--from-json`
-- [ ] Add filing staleness check (>14 days) to `vnq paper health` with fresh, old, and empty store tests on `tmp_path`
+- [x] Add filing staleness check (>14 days) to `vnq paper health` with fresh, old, and empty store tests on `tmp_path`
 

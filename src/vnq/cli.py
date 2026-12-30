@@ -360,25 +360,32 @@ def _cmd_paper_step(args: argparse.Namespace) -> int:
 
 def _cmd_paper_health(args: argparse.Namespace) -> int:
     state_dir = Path(args.state_dir)
+    stale = forward.filing_alert(Store(Path(args.root)))
     alerts = forward.health(state_dir, args.backtest_worst_mdd)
     if alerts is not None:
+        if stale:
+            alerts.append(stale)
         print(f"paper run health: {'ALERT' if alerts else 'OK'} weeks={len(forward.weekly_rows(state_dir))}")
         for alert in alerts:
             print(f"  ALERT: {alert}")
         return 1 if alerts else 0
     if not (state_dir / "nav.jsonl").is_file():
         print(f"error: nothing to check in {state_dir}: no paper run and no ledger")
+        if stale:
+            print(f"  ALERT: {stale}")
         return 1
     ledger = PaperLedger(state_dir)
     report = check_g1_health(ledger, backtest_worst_mdd=args.backtest_worst_mdd)
+    all_alerts = list(report.alerts) + ([stale] if stale else [])
+    healthy = not all_alerts
     print(
-        f"G1 health: {'OK' if report.healthy else 'ALERT'} "
+        f"G1 health: {'OK' if healthy else 'ALERT'} "
         f"mdd={report.max_drawdown:.4f} unfillable={report.unfillable_count} "
         f"data_incidents={report.data_incidents}"
     )
-    for alert in report.alerts:
+    for alert in all_alerts:
         print(f"  ALERT: {alert}")
-    return 0 if report.healthy else 1
+    return 0 if healthy else 1
 
 
 def _cmd_arena_start(args: argparse.Namespace) -> int:
@@ -627,6 +634,7 @@ def _register_p57_parsers(sub) -> None:
         p.add_argument("--state-dir", default=f"{DEFAULT_ROOT}/paper")
 
     p_ph = sub_p.add_parser("health", help="check G1 paper kill/demote health rules")
+    p_ph.add_argument("--root", default=DEFAULT_ROOT)
     p_ph.add_argument("--state-dir", default=f"{DEFAULT_ROOT}/paper")
     p_ph.add_argument("--backtest-worst-mdd", type=float, default=-0.25)
     p_ph.set_defaults(func=_cmd_paper_health)
