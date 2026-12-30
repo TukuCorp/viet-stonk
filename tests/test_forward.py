@@ -125,16 +125,77 @@ def test_run_cannot_be_restarted_swapped_or_fed_stale_data(market, tmp_path, cap
 
 
 def test_health_reads_the_weekly_record(tmp_path, capsys) -> None:
-    health = ["paper", "health", "--state-dir", str(tmp_path)]
+    now = datetime.now(ICT)
+    today = now.date()
+    store = _seed_filing(tmp_path / "store", now - timedelta(days=2))
+    state = tmp_path / "state"
+    state.mkdir()
+    health = ["paper", "health", "--root", str(store.root), "--state-dir", str(state)]
     assert cli.main(health) == 1 and "nothing to check" in capsys.readouterr().out
-    today = datetime.now(ICT).date()
     run = {"dry_run": False, "start": str(today - timedelta(days=60)), "end": str(today + timedelta(days=300))}
-    (tmp_path / "run.json").write_text(json.dumps(run), encoding="utf-8")
+    (state / "run.json").write_text(json.dumps(run), encoding="utf-8")
     good = [{"as_of": str(today - timedelta(days=d)), "drawdown": w} for d, w in ((40, 0.0), (3, -0.1))]
-    log = tmp_path / "weekly.jsonl"
+    log = state / "weekly.jsonl"
     log.write_text("".join(json.dumps(r) + "\n" for r in good), encoding="utf-8")
-    assert cli.main(health) == 0 and forward.paper_months(tmp_path) == 2
+    assert cli.main(health) == 0 and forward.paper_months(state) == 2
     log.write_text(json.dumps({**good[1], "drawdown": -0.3}) + "\n", encoding="utf-8")
     assert cli.main(health) == 1 and "drawdown" in capsys.readouterr().out
     log.write_text(json.dumps(good[0]) + "\n", encoding="utf-8")  # the Monday job stopped 40 days ago
     assert cli.main(health) == 1 and "no step recorded since" in capsys.readouterr().out
+
+
+def _seed_filing(root: Path, known_at: datetime) -> Store:
+    import pandas as pd
+
+    store = Store(root)
+    row = pd.DataFrame(
+        [
+            {
+                "ticker": "VNM",
+                "exchange": "HOSE",
+                "published_at": known_at,
+                "title": "Notice",
+                "url": "https://example.test/1",
+                "known_at": known_at,
+                "fetched_at": known_at,
+            }
+        ]
+    )
+    assert store.ingest("filings", row) == 1
+    return store
+
+
+def test_health_checks_filing_staleness(tmp_path, capsys) -> None:
+    from vnq.paper.ledger import PaperLedger
+
+    now = datetime.now(ICT)
+    today = now.date()
+    state = tmp_path / "state"
+    state.mkdir()
+    run = {"dry_run": False, "start": str(today - timedelta(days=60)), "end": str(today + timedelta(days=300))}
+    (state / "run.json").write_text(json.dumps(run), encoding="utf-8")
+    (state / "weekly.jsonl").write_text(
+        json.dumps({"as_of": str(today - timedelta(days=2)), "drawdown": -0.05}) + "\n",
+        encoding="utf-8",
+    )
+
+    fresh = _seed_filing(tmp_path / "fresh", now - timedelta(days=2))
+    assert cli.main(["paper", "health", "--root", str(fresh.root), "--state-dir", str(state)]) == 0
+    assert "filings" not in capsys.readouterr().out.lower()
+
+    boundary = _seed_filing(tmp_path / "boundary", now - timedelta(days=13))
+    assert cli.main(["paper", "health", "--root", str(boundary.root), "--state-dir", str(state)]) == 0
+    capsys.readouterr()
+
+    old = _seed_filing(tmp_path / "old", now - timedelta(days=15))
+    assert cli.main(["paper", "health", "--root", str(old.root), "--state-dir", str(state)]) == 1
+    assert "filings are stale" in capsys.readouterr().out
+
+    empty = Store(tmp_path / "empty")
+    assert cli.main(["paper", "health", "--root", str(empty.root), "--state-dir", str(state)]) == 1
+    assert "no filings in store" in capsys.readouterr().out
+
+    ledger_dir = tmp_path / "ledger_only"
+    PaperLedger(ledger_dir).mark_to_market(today, {})
+    assert cli.main(["paper", "health", "--root", str(old.root), "--state-dir", str(ledger_dir)]) == 1
+    assert "filings are stale" in capsys.readouterr().out
