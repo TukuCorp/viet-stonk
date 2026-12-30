@@ -37,6 +37,9 @@ body { margin: 0; background: var(--bg); color: var(--text);
 .head { display: flex; align-items: flex-start; gap: 12px; }
 h1 { font-size: 24px; margin: 2px 0 2px; letter-spacing: -0.01em; }
 .subtitle { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
+.superseded { margin: 0 0 14px; padding: 10px 14px; border-radius: 10px;
+              border: 1px solid var(--bad); background: var(--bad-bg); color: var(--bad);
+              font-size: 14px; }
 button { font: inherit; color: inherit; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .icon-btn { flex: none; width: 44px; height: 44px; margin-left: auto; border-radius: 50%;
@@ -136,7 +139,8 @@ footer a { color: var(--link); }
 </head>
 <body>
 <main class="wrap">
-<header class="head"><div><h1>Vietnam backtest</h1><p class="subtitle">Backtest 2016-2024, net of costs</p></div><button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button></header>
+<header class="head"><div><h1>Vietnam backtest</h1><p class="subtitle">Backtest 2016-2024, net of costs · Store: unknown</p></div><button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button></header>
+<div class="superseded" id="superseded-banner"><strong>Old report (superseded):</strong> generated without the clean-data marker (store: unknown). Do not rely on these returns.</div>
 <section id="tiles" aria-label="Verdict"><div class="tiles"><div class="tile"><span class="tlabel">Best strategy</span><span class="tval">+8.1%</span><span class="tsub">C1 ETF trend</span></div><div class="tile"><span class="tlabel">E1VFVN30</span><span class="tval">+9.7%</span><span class="tsub">VN30 ETF (E1VFVN30)</span></div><div class="tile"><span class="tlabel">Best fund</span><span class="tval">+14.8%</span><span class="tsub">DCDS fund</span></div><div class="tile"><span class="tlabel">VNINDEX</span><span class="tval">+9.2%</span><span class="tsub">VNINDEX</span></div></div><div class="gate-row"><span class="gate-item"><span class="gate-name">C1 ETF trend</span><span class="gate-badge gate-fail" title="Failed: cagr_gt_vn30_etf, beats_random_95pct, edge_not_only_oos">FAIL 6/9</span></span><span class="gate-item"><span class="gate-name">C2 momentum low-vol</span><span class="gate-badge gate-fail" title="Failed: cagr_gt_vn30_etf, beats_random_95pct, edge_not_only_oos">FAIL 6/9</span></span></div><div style="margin:12px 0;padding:10px 14px;border:1px solid #c98a00;border-radius:10px"><strong>⚠ Data warning: suspect price jumps</strong><ul style="margin:6px 0 0"><li>VN30 ETF (E1VFVN30) +41% in week of 2017-12-15 (C1 trades it)</li><li>DCDS fund +29% in week of 2020-01-05</li><li>DCDS fund -22% in week of 2020-01-10</li><li>DCDE fund +22% in week of 2020-01-05</li></ul></div></section>
 <div id="legend" class="legend" aria-label="Series"></div>
 <section class="card" id="growth"><div class="card-head"><h2>Growth of 1<sup class="fn">1,2,3,4</sup></h2><div class="section-tools"><button id="log-toggle" class="seg-btn" type="button" aria-pressed="false">Log</button></div></div><div class="chart-wrap"><div id="growth-chart" class="chart"></div><div id="growth-tooltip" class="tooltip" hidden></div></div></section>

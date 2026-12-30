@@ -430,6 +430,26 @@ def _skipped_html(data: dict) -> str:
     )
 
 
+def _store_meta(data: dict) -> tuple[str | None, bool]:
+    meta = data.get("meta") if isinstance(data.get("meta"), dict) else {}
+    raw_store = meta.get("store")
+    store = raw_store.strip() if isinstance(raw_store, str) and raw_store.strip() else None
+    return store, meta.get("clean_data") is True
+
+
+def _superseded_html(store: str | None, is_clean: bool) -> str:
+    if is_clean:
+        return ""
+    store_text = store or "unknown"
+    return (
+        '<div class="superseded" id="superseded-banner">'
+        "<strong>Old report (superseded):</strong> "
+        f"generated without the clean-data marker (store: {_esc(store_text)}). "
+        "Do not rely on these returns."
+        "</div>\n"
+    )
+
+
 def render(data: dict) -> str:
     """Render the bt-contract dict as one self-contained HTML page."""
     cleaned = _mark_short_histories(_clean(data if isinstance(data, dict) else {}))
@@ -437,7 +457,10 @@ def render(data: dict) -> str:
     kinds = {_kind(s) for s in series_list}
     sy, ey = _years(cleaned)
     span = f"{sy}-{ey}" if sy and ey else ""
-    subtitle = f"Backtest {span}, net of costs" if span else "Backtest, net of costs"
+    store_name, is_clean = _store_meta(cleaned)
+    store_label = f"Store: {store_name or 'unknown'}"
+    base_sub = f"Backtest {span}, net of costs" if span else "Backtest, net of costs"
+    subtitle = f"{base_sub} · {store_label}"
     title = f"Vietnam backtest {span}" if span else "Vietnam backtest"
     cover = f"cover {span} and are shown net of costs" if span else "and are shown net of costs"
     search_text = (
@@ -477,6 +500,7 @@ def render(data: dict) -> str:
         '<button id="theme-toggle" class="icon-btn" type="button" '
         'aria-label="Toggle theme" title="Toggle theme">◐</button>'
         "</header>\n"
+        f"{_superseded_html(store_name, is_clean)}"
         '<section id="tiles" aria-label="Verdict">'
         f'<div class="tiles">{_tiles_html(series_list)}</div>'
         f"{_gate_html(cleaned, series_list)}"
