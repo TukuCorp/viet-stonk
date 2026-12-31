@@ -12,6 +12,7 @@ from datetime import date, datetime, time, timedelta, timezone
 import numpy as np
 import pandas as pd
 
+from vnq.market._internal import filings as _filings
 from vnq.market._internal import universe as _universe
 from vnq.market._internal.precedence import (
     SOURCE_PRECEDENCE,
@@ -428,6 +429,10 @@ class PanelMarket:
         on_ord = _date_ord(on)
         mask = (self._data.del_known <= self._t_ns) & (self._data.del_eff <= on_ord)
         return {str(t).upper() for t in self._data.del_ticker[mask]}
+
+    def filings(self, tickers, start: date, end: date) -> pd.DataFrame:
+        """HOSE and HNX filings by the day they became known (an hour after their printed time)."""
+        return _filings.known_filings(self.view, tickers, start, end)
 
     def series(self, name: str, start: date, end: date) -> pd.Series:
         key = str(name).strip().upper()

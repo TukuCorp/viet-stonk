@@ -2,7 +2,7 @@
 
 Market wraps a PIT View and hides source precedence (Vietstock -> CafeF
 delisted -> CafeF -> VNDirect), delisted stitching, corporate-action factors
-and the VN-Index/E1VFVN30 fallback behind four methods. `bars()` returns RAW
+and the VN-Index/E1VFVN30 fallback behind a few reads. `bars()` returns RAW
 trade prices plus a PIT `adj_factor` known as of `view.t` (never back-adjusted
 OHLCV); `returns()` derives total returns from close * adj_factor.
 """
@@ -13,6 +13,7 @@ from datetime import date, timedelta
 import pandas as pd
 
 from vnq.market._internal import adjust as _adjust
+from vnq.market._internal import filings as _filings
 from vnq.market._internal import panel as _panel
 from vnq.market._internal import precedence as _precedence
 from vnq.market._internal import universe as _universe
@@ -176,6 +177,10 @@ class Market:
             for ticker, eff in zip(df["ticker"], eff_dates, strict=False)
             if eff <= on
         }
+
+    def filings(self, tickers, start: date, end: date) -> pd.DataFrame:
+        """HOSE and HNX filings by the day they became known (an hour after their printed time)."""
+        return _filings.known_filings(self.view, tickers, start, end)
 
     def series(self, name: str, start: date, end: date) -> pd.Series:
         """Daily series by date for E1VFVN30 (adjusted), VNINDEX (E1VFVN30 proxy

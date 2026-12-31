@@ -1,0 +1,30 @@
+"""Company filings as a market read: what was public at the decision time, and no sooner."""
+
+from datetime import date, timedelta, timezone
+
+import pandas as pd
+
+from vnq.store import View
+
+ICT = timezone(timedelta(hours=7), "ICT")
+# HOSE sometimes approves a notice up to 20 minutes after the time it prints, and printed times
+# drop the seconds (research/2027-01-01_filing-times.md).
+DELAY = timedelta(minutes=60)
+CHECKED = ("HOSE", "HNX")  # the exchanges whose printed times were compared with VNDirect's
+COLUMNS = ["date", "ticker", "exchange", "kind", "title"]
+
+
+def known_filings(view: View, tickers, start: date, end: date) -> pd.DataFrame:
+    """Filings of `tickers` that became known in [start, end], oldest first.
+
+    `date` is the Vietnam day a filing became known, delay included.
+    """
+    rows = view.read_all("filings")  # not read(): a correction inside the delay would hide the version before it
+    if rows.empty:
+        return pd.DataFrame(columns=COLUMNS)
+    rows = rows.assign(known=rows["known_at"] + DELAY)
+    rows = rows[rows["known"] <= pd.Timestamp(view.t)].sort_values(["known", "fetched_at", "url"], kind="stable")
+    rows = rows.drop_duplicates("url", keep="last")
+    rows = rows.assign(date=rows["known"].dt.tz_convert(ICT).dt.date, kind=rows["excerpt"])
+    wanted = rows["ticker"].isin([str(t).upper() for t in tickers]) & rows["exchange"].isin(CHECKED)
+    return rows.loc[wanted & (rows["date"] >= start) & (rows["date"] <= end), COLUMNS].reset_index(drop=True)

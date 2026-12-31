@@ -18,7 +18,7 @@ from typing import Any
 import pandas as pd
 
 ANSWER_SECONDS = 120  # for one set of weights; try 37 needs well under one
-READS = frozenset({"bars", "returns", "universe", "delisted", "series"})
+READS = frozenset({"bars", "returns", "universe", "delisted", "filings", "series"})
 # Enough to start Python and find a per-user pandas; no keys, no tokens.
 _ENV = ("SYSTEMROOT", "APPDATA", "USERPROFILE", "HOME")
 

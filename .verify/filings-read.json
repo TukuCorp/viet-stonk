@@ -1,0 +1,28 @@
+{
+  "task": "filings as a point-in-time market read",
+  "claims": [
+    {
+      "id": "no-look-ahead",
+      "claim": "a filing is invisible until an hour after its printed time, in Market, PanelMarket and a locked candidate",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_filings_read.py -k 'invisible or picked or locked_candidate or empty_table'",
+      "fails_on_base": true,
+      "base_fail_pattern": "has no attribute 'filings'"
+    },
+    {
+      "id": "lock-holds",
+      "claim": "the lock still refuses files, network, imports and other reads",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_filings_read.py tests/test_locked.py -k 'no_other_door or still_gets_nowhere or blocked_import or nothing_from_vnq'"
+    },
+    {
+      "id": "champion-same",
+      "claim": "agent #37 is unchanged and gives the same weights locked and in-process",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_locked.py -k champion && git diff --exit-code a29b0f9 -- trials.tsv climb/agent/champion.py"
+    },
+    {
+      "id": "contracts",
+      "claim": "ruff and the import contracts pass",
+      "run": "ruff check src tests && lint-imports",
+      "expect_output": "8 kept, 0 broken"
+    }
+  ]
+}
