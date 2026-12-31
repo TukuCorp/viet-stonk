@@ -518,7 +518,7 @@ Goal: the weekly paper job reports its own health, its results can be published 
 - [x] Weekly job runs `vnq paper health` after the step, logs it, and fails when it fails
 - [x] `vnq paper propose` refuses when there is no recorded paper book
 - [x] Seven `vnopt-*.tsv` files moved to `research/lanes/`, root-files test covers them
-- [ ] Filing times compared with HOSE and HNX (at least 60 filings from 2024), with a safe delay
+- [x] Filing times compared with HOSE and HNX (at least 60 filings from 2024), with a safe delay
 - [ ] Filings as a point-in-time market read for locked candidates, with that delay
 - [ ] Public paper results page, ready but empty
 - [ ] Idle cash: a dated source for Vietnamese deposit rates, off by default, or a record of what was tried
