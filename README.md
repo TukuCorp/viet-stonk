@@ -44,7 +44,7 @@ CLI commands listed by `vnq --help`:
 
 Store: every command defaults to `data/honest`. Update its prices with `python scripts/backfill_universe.py --refresh` (about 2 minutes). `vnq archive` does not fetch share prices.
 
-Paper run: agent #37 against the VN30 ETF for 12 months, pinned by file hash and labelled unproven. It keeps index numbers only and sends no orders. The start command also schedules the two Monday jobs.
+Paper run: agent #37 against the VN30 ETF for 12 months, pinned by file hash and labelled unproven. It keeps index numbers only and sends no orders. The start command also schedules the two Monday jobs. The paper job ends with `vnq paper health` and fails when that check fails.
 
 ```powershell
 powershell -File scripts/start_paper_run.ps1 -DryRun          # rehearsal on 2021 dates, schedules nothing
