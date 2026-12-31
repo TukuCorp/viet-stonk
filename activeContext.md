@@ -523,4 +523,13 @@ Goal: the weekly paper job reports its own health, its results can be published 
 - [x] Public paper results page, ready but empty
 - [x] Idle cash: a dated source for Vietnamese deposit rates, off by default, or a record of what was tried
 - [x] Restore drill: a weekly backup zip rebuilds a store
-- [ ] Masterplan page updated (not committed)
+- [x] Masterplan page updated (not committed)
+
+### Results
+
+- Health, proposals, root files, filing times, filings read, paper page, restore and idle cash are on `main`, each reviewed by a second agent.
+- Filing times: 150 filings from 2024 match HOSE and HNX to the minute. The market read waits one hour more, because HOSE can approve a notice after its printed time. Agent #37's weights did not change on 55 month-ends.
+- Restore drill on the real clean store: 6,040 files and all seven tables came back identical, `known_at` and `fetched_at` included. The four December zips hold raw pages only and cannot be restored; the next backup is a full one.
+- Idle cash: the State Bank's maximum rate for no-term deposits, eleven decisions, 29 October 2014 to 31 December 2024. Off unless a run names `ssi_cash`. No strategy was run with it.
+- `trials.tsv` is byte-identical to the start of the run.
+- Left: the paper run has not started, so the weekly archive still fills the old store. Filings before January 2024 do not exist in the feed.
