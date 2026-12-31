@@ -37,6 +37,7 @@ from vnq.paper import (
     render_approve_html,
 )
 from vnq.report.collect import collect as _collect_report
+from vnq.report.paper import render as _render_paper_page
 from vnq.sources import ARCHIVE_SOURCES, get_source
 from vnq.store import Store
 
@@ -364,6 +365,19 @@ def _cmd_paper_step(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_paper_page(args: argparse.Namespace) -> int:
+    state_dir = Path(args.state_dir)
+    try:
+        page = _render_paper_page(forward.recorded_run(state_dir), forward.weekly_rows(state_dir))
+    except ValueError as exc:
+        print(f"error: {exc}")
+        return 1
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(page, encoding="utf-8", newline="\n")
+    print(f"paper page: {args.out.resolve()}")
+    return 0
+
+
 def _cmd_paper_health(args: argparse.Namespace) -> int:
     state_dir = Path(args.state_dir)
     stale = forward.filing_alert(Store(Path(args.root)))
@@ -638,6 +652,11 @@ def _register_p57_parsers(sub) -> None:
     for p in (p_ps, p_pt):
         p.add_argument("--root", default=DEFAULT_ROOT)
         p.add_argument("--state-dir", default=f"{DEFAULT_ROOT}/paper")
+
+    p_pg = sub_p.add_parser("page", help="write the public results page: index numbers only, never holdings")
+    p_pg.add_argument("--state-dir", default=f"{DEFAULT_ROOT}/paper")
+    p_pg.add_argument("--out", type=Path, default=Path("reports/paper.html"))
+    p_pg.set_defaults(func=_cmd_paper_page)
 
     p_ph = sub_p.add_parser("health", help="check G1 paper kill/demote health rules")
     p_ph.add_argument("--root", default=DEFAULT_ROOT)

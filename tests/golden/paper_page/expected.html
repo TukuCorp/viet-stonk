@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper run: agent #37 against the VN30 ETF</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111317,#edf0f5);
+--mute:light-dark(#525866,#9aa3b2);--rule:light-dark(#dde1e8,#2a313d);--soft:light-dark(#f1f4f8,#171c24);
+--us:light-dark(#2a5bd7,#338ced);--etf:light-dark(#0b6b46,#2fa574)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 18px 40px}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.12;letter-spacing:-.02em;margin:10px 0 8px;text-wrap:balance}
+h2{font-size:19px;margin:36px 0 8px}
+p{margin:0 0 10px;max-width:64ch}
+.mute{color:var(--mute);font-size:14px}
+.flag{display:inline-block;background:var(--soft);font-size:14px;font-weight:600;padding:5px 10px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:0 20px;margin:22px 0 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.tile{padding:12px 0}
+.tile b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.key{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c)}
+.us{--c:var(--us)}.etf{--c:var(--etf)}
+.plot{position:relative;height:270px;margin:14px 104px 30px 38px;touch-action:pan-y}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plot path{fill:none;stroke:var(--c);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.grid{position:absolute;left:0;right:0;border-top:1px solid var(--rule)}
+.grid.base{border-top:1px dashed var(--mute)}
+.grid span{position:absolute;right:100%;top:-9px;padding-right:8px;font-size:12px;line-height:18px;color:var(--mute)}
+.when{position:absolute;top:100%;margin-top:8px;font-size:12px;color:var(--mute);white-space:nowrap;transform:translateX(-50%)}
+.when.first{transform:none}.when.last{transform:translateX(-100%)}
+.end{position:absolute;left:100%;margin:-10px 0 0 10px;font-size:13px;line-height:20px;white-space:nowrap}
+.none{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.cross{position:absolute;top:0;bottom:0;border-left:1px solid var(--mute);display:none}
+.tip{position:absolute;top:4px;background:var(--bg);border:1px solid var(--rule);padding:6px 9px;font-size:13px;line-height:1.45;white-space:nowrap;display:none}
+.bar{display:grid;grid-template-columns:11em 1fr 3.6em;gap:10px;align-items:center;padding:5px 0;font-size:15px}
+.bar i{position:relative;height:16px;display:block}
+.bar i::before{content:"";position:absolute;left:var(--z);top:-5px;bottom:-5px;border-left:1px solid var(--mute)}
+.bar i::after{content:"";position:absolute;left:var(--l);width:var(--w);top:0;bottom:0;background:var(--us);border-radius:3px}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rule div{background:var(--soft);padding:14px 16px}
+.rule b{display:block}
+details{margin-top:6px}summary{cursor:pointer;padding:8px 0;font-size:14px}
+.scroll{max-height:340px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}
+@media(max-width:600px){.tiles{grid-template-columns:1fr 1fr}.tile+.tile+.tile{border-top:1px solid var(--rule)}
+.plot{height:230px;margin-right:92px}.bar{grid-template-columns:8.6em 1fr 3.2em;gap:8px;font-size:14px}.rule{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<span class="flag">Unproven. Paper money only.</span><h1>3.3 points behind the ETF after 16 weeks</h1>
+<p>2 Jan 2017 to 1 Jan 2018. One frozen set of trading rules, agent #37, runs for 12 months against a fund that tracks 30 of Vietnam's largest and most traded stocks. Both start at 100, after trading costs.</p>
+<div class="tiles"><div class="tile"><span class="mute">Weeks done</span><b>16 of 52</b></div><div class="tile"><span class="mute"><i class="key us"></i>Agent #37</span><b>104.9</b></div><div class="tile"><span class="mute"><i class="key etf"></i>VN30 ETF</span><b>108.2</b></div><div class="tile"><span class="mute">Agent's worst fall</span><b>-6.0%</b></div></div>
+<h2>Week by week</h2><div class="plot"><div class="grid" style="top:100.00%"><span>95</span></div><div class="grid base" style="top:66.67%"><span>100</span></div><div class="grid" style="top:33.33%"><span>105</span></div><div class="grid" style="top:0.00%"><span>110</span></div><span class="when first" style="left:0%">Jan 2017</span><span class="when" style="left:50%">Jul 2017</span><span class="when last" style="left:100%">Jan 2018</span><svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Agent #37 and the ETF, both from 100. The table below has every week."><path class="etf" d="M0.00 66.67 L1.10 66.00 L3.02 60.67 L4.95 56.67 L6.87 54.67 L8.79 47.33 L10.71 44.67 L12.64 49.33 L14.56 60.00 L16.48 64.00 L18.41 58.67 L20.33 48.67 L22.25 40.00 L24.18 32.67 L26.10 24.67 L28.02 17.33 L29.95 12.00"/><path class="us" d="M0.00 66.67 L1.10 62.67 L3.02 54.00 L4.95 58.67 L6.87 48.00 L8.79 39.33 L10.71 46.67 L12.64 57.33 L14.56 72.00 L16.48 80.67 L18.41 74.67 L20.33 64.67 L22.25 55.33 L24.18 52.00 L26.10 42.67 L28.02 37.33 L29.95 34.00"/></svg><span class="end us" style="left:29.95%;top:34.00%"><i class="key"></i>Agent 104.9</span><span class="end etf" style="left:29.95%;top:12.00%"><i class="key"></i>ETF 108.2</span><div class="cross"></div><div class="tip"></div></div><script type="application/json" id="points">[{"x": 1.1, "text": "6 Jan 2017\nAgent 100.6\nETF 100.1"}, {"x": 3.02, "text": "13 Jan 2017\nAgent 101.9\nETF 100.9"}, {"x": 4.95, "text": "20 Jan 2017\nAgent 101.2\nETF 101.5"}, {"x": 6.87, "text": "27 Jan 2017\nAgent 102.8\nETF 101.8"}, {"x": 8.79, "text": "3 Feb 2017\nAgent 104.1\nETF 102.9"}, {"x": 10.71, "text": "10 Feb 2017\nAgent 103.0\nETF 103.3"}, {"x": 12.64, "text": "17 Feb 2017\nAgent 101.4\nETF 102.6"}, {"x": 14.56, "text": "24 Feb 2017\nAgent 99.2\nETF 101.0"}, {"x": 16.48, "text": "3 Mar 2017\nAgent 97.9\nETF 100.4"}, {"x": 18.41, "text": "10 Mar 2017\nAgent 98.8\nETF 101.2"}, {"x": 20.33, "text": "17 Mar 2017\nAgent 100.3\nETF 102.7"}, {"x": 22.25, "text": "24 Mar 2017\nAgent 101.7\nETF 104.0"}, {"x": 24.18, "text": "31 Mar 2017\nAgent 102.2\nETF 105.1"}, {"x": 26.1, "text": "7 Apr 2017\nAgent 103.6\nETF 106.3"}, {"x": 28.02, "text": "14 Apr 2017\nAgent 104.4\nETF 107.4"}, {"x": 29.95, "text": "21 Apr 2017\nAgent 104.9\nETF 108.2"}]</script><script>
+const plot=document.querySelector(".plot"),pts=JSON.parse(document.getElementById("points").textContent);
+const cross=plot.querySelector(".cross"),tip=plot.querySelector(".tip");
+plot.addEventListener("pointermove",e=>{
+  const box=plot.getBoundingClientRect(),x=100*(e.clientX-box.left)/box.width;
+  const p=pts.reduce((a,b)=>Math.abs(b.x-x)<Math.abs(a.x-x)?b:a);
+  cross.style.left=p.x+"%";cross.style.display=tip.style.display="block";tip.innerText=p.text;
+  const at=p.x*box.width/100;
+  tip.style.left=Math.max(0,at+10+tip.offsetWidth>box.width?at-10-tip.offsetWidth:at+10)+"px";
+});
+plot.addEventListener("pointerleave",()=>{cross.style.display=tip.style.display="none"});
+</script><details><summary>Every week as a table</summary><div class="scroll"><table><tr><th>Week to</th><th>Agent</th><th>ETF</th><th>Gap</th></tr><tr><td>21 Apr 2017</td><td>104.9</td><td>108.2</td><td>-3.3</td></tr><tr><td>14 Apr 2017</td><td>104.4</td><td>107.4</td><td>-3.0</td></tr><tr><td>7 Apr 2017</td><td>103.6</td><td>106.3</td><td>-2.7</td></tr><tr><td>31 Mar 2017</td><td>102.2</td><td>105.1</td><td>-2.9</td></tr><tr><td>24 Mar 2017</td><td>101.7</td><td>104.0</td><td>-2.3</td></tr><tr><td>17 Mar 2017</td><td>100.3</td><td>102.7</td><td>-2.4</td></tr><tr><td>10 Mar 2017</td><td>98.8</td><td>101.2</td><td>-2.4</td></tr><tr><td>3 Mar 2017</td><td>97.9</td><td>100.4</td><td>-2.5</td></tr><tr><td>24 Feb 2017</td><td>99.2</td><td>101.0</td><td>-1.8</td></tr><tr><td>17 Feb 2017</td><td>101.4</td><td>102.6</td><td>-1.2</td></tr><tr><td>10 Feb 2017</td><td>103.0</td><td>103.3</td><td>-0.3</td></tr><tr><td>3 Feb 2017</td><td>104.1</td><td>102.9</td><td>+1.2</td></tr><tr><td>27 Jan 2017</td><td>102.8</td><td>101.8</td><td>+1.0</td></tr><tr><td>20 Jan 2017</td><td>101.2</td><td>101.5</td><td>-0.3</td></tr><tr><td>13 Jan 2017</td><td>101.9</td><td>100.9</td><td>+1.0</td></tr><tr><td>6 Jan 2017</td><td>100.6</td><td>100.1</td><td>+0.5</td></tr></table></div></details>
+<h2>Where the agent's return came from</h2><div class="bar"><span>The whole market</span><i style="--z:32.0%;--l:32.0%;--w:68.0%"></i><span>+5.1</span></div><div class="bar"><span>Past-year winners</span><i style="--z:32.0%;--l:32.0%;--w:17.3%"></i><span>+1.3</span></div><div class="bar"><span>Thinly traded stocks</span><i style="--z:32.0%;--l:0.0%;--w:32.0%"></i><span>-2.4</span></div><div class="bar"><span>Calm stocks</span><i style="--z:32.0%;--l:32.0%;--w:8.0%"></i><span>+0.6</span></div><div class="bar"><span>Everything else</span><i style="--z:32.0%;--l:32.0%;--w:4.0%"></i><span>+0.3</span></div><p class="mute">Percentage points of daily return added up, without compounding. The first four are plain bets anyone can make; they explain 81% of the daily moves. Everything else is skill, luck, costs and timing.</p>
+<h2>When it stops</h2><p>The answer comes on 1 Jan 2018, not before.</p><div class="rule"><div><b>Behind the ETF</b>Stop, and hold the ETF instead.</div><div><b>Ahead of the ETF</b>Review it before any small real money.</div></div><p class="mute" style="margin-top:10px">A fall of more than 25% raises an alert at any time.</p>
+<p class="mute" style="margin-top:36px">This page never shows what the agent holds. It is a study, not investment advice. <a href="https://github.com/TukuCorp/viet-stonk" style="color:inherit">Code and method</a></p>
+</main></body>
+</html>

@@ -15,4 +15,5 @@ Thumbs.db
 *.log
 _vnagent/
 data/
+reports/paper.html
 _vnq_necro/
