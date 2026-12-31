@@ -31,10 +31,12 @@ class Jobs:
         for name in ("vnq", "python"):
             self.stub(name, 0)
 
-    def stub(self, name: str, code: int) -> None:
+    def stub(self, name: str, code: int, only: str = "") -> None:
+        """`only` limits a failure to one subcommand, e.g. `vnq paper health`."""
         # Python tools warn on stderr all the time; that must not stop a job.
         answer = DRIVE_OK if name == "drive" and code == 0 else "@echo a warning 1>&2"
-        text = f'@echo {name} %*>>"{self.log}"\n{answer}\n@exit /b {code}\n'
+        leave = f'@if "%2"=="{only}" (echo {only} failed& exit /b {code})\n@exit /b 0' if only else f"@exit /b {code}"
+        text = f'@echo {name} %*>>"{self.log}"\n{answer}\n{leave}\n'
         (self.bin / f"{name}.cmd").write_text(text, encoding="ascii")
 
     def zip(self, name: str) -> Path:
@@ -98,16 +100,32 @@ def test_only_backups_not_yet_on_drive_are_uploaded(jobs) -> None:
 
 
 @windows_only
-@pytest.mark.parametrize(("script", "step"), [("run_p6_weekly.ps1", "paper step"), ("run_arena_weekly.ps1", "arena step")])
-def test_weekly_job_refreshes_then_steps_even_if_the_refresh_has_a_failure(jobs, script, step) -> None:
+@pytest.mark.parametrize(("script", "steps"), [
+    ("run_p6_weekly.ps1", ["paper step", "paper health"]), ("run_arena_weekly.ps1", ["arena step"]),
+])
+def test_weekly_job_refreshes_then_steps_even_if_the_refresh_has_a_failure(jobs, script, steps) -> None:
     args = ("-Root", f"'{jobs.root / 'store'}'", "-LogFile", f"'{jobs.root / 'p6.log'}'")
     assert jobs.run(script, *args).returncode == 0
-    order = [c.split()[0] for c in jobs.log.read_text("utf-8-sig").splitlines()]
-    assert order == ["python", "vnq"]
-    assert "--refresh" in jobs.calls("python")[0] and step in jobs.calls("vnq")[0]
+    order = [" ".join(c.split()[:3]) for c in jobs.log.read_text("utf-8-sig").splitlines()]
+    assert order == ["python scripts/backfill_universe.py --refresh", *(f"vnq {step}" for step in steps)]
     jobs.stub("python", 1)
     assert jobs.run(script, *args).returncode == 1
-    assert len(jobs.calls("vnq")) == 1
+    assert len(jobs.calls("vnq")) == len(steps)
+
+
+@windows_only
+def test_the_paper_job_fails_and_says_why_when_the_run_is_unhealthy(jobs) -> None:
+    log, store = jobs.root / "p6.log", jobs.root / "store"
+    args = ("-Root", f"'{store}'", "-LogFile", f"'{log}'")
+    assert jobs.run("run_p6_weekly.ps1", *args).returncode == 0
+    assert jobs.calls("vnq")[-1] == f"vnq paper health --root {store} --state-dir {store}/paper"
+    assert "health failed" not in log.read_text("utf-8-sig")
+    jobs.stub("vnq", 1, only="health")
+    assert jobs.run("run_p6_weekly.ps1", *args).returncode == 1
+    assert "health failed" in log.read_text("utf-8-sig")
+    jobs.stub("vnq", 1, only="step")  # a failed step still gets its health check
+    assert jobs.run("run_p6_weekly.ps1", *args).returncode == 1
+    assert "paper health" in jobs.calls("vnq")[-1]
 
 
 @windows_only

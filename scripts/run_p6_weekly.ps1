@@ -2,8 +2,8 @@
 # 1. `backfill_universe.py --refresh` brings the clean store up to date.
 # 2. `vnq paper step` replays the frozen champion to the newest session and
 #    appends one row of index numbers. No order is proposed or sent.
-# A partly failed refresh is reported through the exit code but does not stop
-# the step, which itself refuses stale prices.
+# 3. `vnq paper health` checks the record: missed weeks, drawdown, stale filings.
+# Every part runs even if the one before it failed. Any failure fails the job.
 # Started once by scripts/start_paper_run.ps1; registered by register_p6_task.ps1.
 
 param(
@@ -28,5 +28,6 @@ function Invoke-Logged {
 
 $refresh = Invoke-Logged "python" @("scripts/backfill_universe.py", "--refresh", "--root", $Root)
 $step = Invoke-Logged "vnq" @("paper", "step", "--root", $Root, "--state-dir", "$Root/paper")
-if ($refresh -ne 0 -or $step -ne 0) { exit 1 }
+$health = Invoke-Logged "vnq" @("paper", "health", "--root", $Root, "--state-dir", "$Root/paper")
+if ($refresh -ne 0 -or $step -ne 0 -or $health -ne 0) { exit 1 }
 exit 0
