@@ -17,14 +17,14 @@ In the last row, 16 more HOSE notices were left out: 5 had no title match and 11
 Treat a filing as known **60 minutes after its VNDirect time**. Two things make the printed minute slightly early, and neither is VNDirect's doing.
 
 - **Seconds are dropped.** A filing shown at 14:16 may have gone up at 14:16:59.
-- **HOSE sometimes approves a notice after the time it prints.** HOSE's own data carries both times. They are equal in the 2024 rows checked, but many of those were re-entered when HOSE changed systems, so they prove little. In 294 notices from 2026, 284 were approved within a minute. Seven were approved 1 to 20 minutes later on the same day. Three were posted after 17:00 and approved about 08:15 the next morning.
+- **HOSE sometimes approves a notice after the time it prints.** HOSE's own data carries both times. The 2024 rows cannot measure the gap: the 15 HOSE rows before 29 March all carry an approval stamp from 26 April 2024, and in the other 60 the two times are identical. So 270 notices from 2026 were read instead, 30 drawn at random from each of nine days (20 January, 30 March, 20 April, 16 June, 30 July, 15 September, 20 October, 18 November, 10 December). In 261 the two times are identical. Six were approved 1 to 20 minutes later the same day ([longest](https://api.hsx.vn/n/api/v1/1/news/2431802), 09:00 to 09:19:48). Three were posted after 17:00 and approved between 08:12 and 08:18 the next morning ([1](https://api.hsx.vn/n/api/v1/1/news/2497320), [2](https://api.hsx.vn/n/api/v1/1/news/2497353), [3](https://api.hsx.vn/n/api/v1/1/news/2520369)).
 
 Sixty minutes is three times the longest same-day wait. The three overnight cases do no harm at a 15:00 decision: they were posted after one decision and approved before the next.
 
 ## How it was checked
 
 - 15 trading days covering all 12 months of 2024, with 5 HOSE and 5 HNX share filings drawn at random from each day (fixed seed).
-- VNDirect: its news feed, the source `vnq archive` uses. Each row links the public page for the same item.
+- VNDirect: its news feed, the source `vnq archive` uses. Each row links the public page for the same item; the feed itself answers at `api-finfo.vndirect.com.vn/v4/news?q=newsId:<id>`.
 - HOSE: the site's news service, `api.hsx.vn`. The old HOSE article id inside VNDirect's link is the same id HOSE stores for the item, so rows match by id, not by guesswork.
 - HNX: the notice page on `hnx.vn` that VNDirect links to. The page prints its own date and time.
 - The 2026 notices were read for their two timestamps only. No price or strategy result was looked at.
