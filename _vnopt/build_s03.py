@@ -1,6 +1,6 @@
 import csv, os
 base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-out = os.path.join(base, "vnopt-s03.tsv")
+out = os.path.join(base, "research/lanes/vnopt-s03.tsv")
 header = ["id","label","url","date","pillar","annual_cost","evidence_metric","vn_fit_at_100_500m","score_0_10","verdict","rationale"]
 rows = [
 ["data_ssc_pdf_pipeline","PARTIAL","https://ssc.gov.vn/cs/idcplg?IdcService=GET_FILE&dDocName=APPSSCGOVVN1620166575&dID=175284&filename=41.pdf","2025-10-09","Pillar2_DataExec","0 VND/yr cash plus own quarterly parsing maintenance; no subscription","Listed firms must disclose quarterly financial statements within 20 days of quarter end (30 days consolidated) under Circular 96/2020 as amended; HOSE filings are digitally signed PDFs up to 15MB","Feasible at VND 100m-500m for quarterly PIT research bursts but parser upkeep is concentrated effort not low weekly maintenance","5.0","HYBRID","Free SSC and HOSE PIT filings exist on a 20-day quarterly deadline but a self-built PDF parser has no independent return evidence and high upkeep so it is only a satellite research input."],

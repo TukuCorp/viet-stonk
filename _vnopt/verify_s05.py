@@ -2,7 +2,7 @@ import pathlib, re
 
 root = pathlib.Path(__file__).resolve().parent.parent
 shard = (root / "_vnopt/shard-05.tsv").read_text(encoding="utf-8").splitlines()
-out = root / "vnopt-s05.tsv"
+out = root / "research/lanes/vnopt-s05.tsv"
 raw = out.read_bytes()
 raw.decode("utf-8")  # raises if not UTF-8
 text = raw.decode("utf-8")

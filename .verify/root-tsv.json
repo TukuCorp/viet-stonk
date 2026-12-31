@@ -1,0 +1,22 @@
+{
+  "task": "last lane tables moved out of the repo root",
+  "claims": [
+    {
+      "id": "root-only-project-files",
+      "claim": "the root holds only project files, and the test names any other",
+      "run": "python -m pytest -q tests/test_repo_rules.py",
+      "fails_on_base": true,
+      "base_fail_pattern": "unexpected files in repo root: vnopt-merged.tsv"
+    },
+    {
+      "id": "scripts-find-them",
+      "claim": "the lane scripts find the moved files",
+      "run": "for s in _vnopt/verify_s01 _vnopt/verify_s02 _vnopt/verify_s04 _vnopt/verify_s05 _vnact/check_report; do python $s.py || exit 1; done"
+    },
+    {
+      "id": "no-old-path",
+      "claim": "no tracked file outside activeContext.md points at the old root path",
+      "run": "! git grep -nE '(^|[^/\\\\a-z-])vnopt-(merged|sample|s0[1-5])[.]tsv' -- ':!activeContext.md' ':!.verify'"
+    }
+  ]
+}

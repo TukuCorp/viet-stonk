@@ -1,7 +1,7 @@
 import csv, re, pathlib
 root = pathlib.Path(__file__).parent.parent
 inp = list(csv.DictReader((root/"_vnopt"/"shard-04.tsv").open(encoding="utf-8"), delimiter="\t"))
-raw = (root/"vnopt-s04.tsv").read_text(encoding="utf-8")
+raw = (root/"research/lanes/vnopt-s04.tsv").read_text(encoding="utf-8")
 lines = raw.strip().split("\n")
 header = "id\tlabel\turl\tdate\tpillar\taannual_cost".replace("aannual","annual") + "\tevidence_metric\tvn_fit_at_100_500m\tscore_0_10\tverdict\trationale"
 assert lines[0] == header, f"header mismatch: {lines[0]!r}"

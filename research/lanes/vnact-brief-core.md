@@ -2,7 +2,7 @@
 
 Folder: `C:\Users\tukum\Downloads\viet-stonk`. Output file: `vnact-core.md`. Throwaway files go in `_vnact/`. Today is 2026-12-08 (ICT, UTC+7).
 
-Context: The 48-option horde screen identified the lowest-regret path for a **VND 100m–500m VN own-account investor** (low weekly effort, zero/low data spend): a 70–80% VN30 ETF core (`FUEKIV30` 0.55% or `E1VFVN30` 0.65%/0.82% TER) via TCBS Zero Fee (0.03% exchange fee) + 20–30% in `VEOF` (hold >= 2y) / 12m bank term deposit (`5.2–6.8%/yr`) or a capped satellite, keeping `vnq` solely as a zero-cost macro/drawdown & rebalance discipline tool. Two other lanes are auditing `vnopt-sample.tsv` (`vnact-verify`) and running C3 IS backtests (`vnact-c3test`). Stay strictly on the practical core-satellite execution blueprint.
+Context: The 48-option horde screen identified the lowest-regret path for a **VND 100m–500m VN own-account investor** (low weekly effort, zero/low data spend): a 70–80% VN30 ETF core (`FUEKIV30` 0.55% or `E1VFVN30` 0.65%/0.82% TER) via TCBS Zero Fee (0.03% exchange fee) + 20–30% in `VEOF` (hold >= 2y) / 12m bank term deposit (`5.2–6.8%/yr`) or a capped satellite, keeping `vnq` solely as a zero-cost macro/drawdown & rebalance discipline tool. Two other lanes are auditing `research/lanes/vnopt-sample.tsv` (`vnact-verify`) and running C3 IS backtests (`vnact-c3test`). Stay strictly on the practical core-satellite execution blueprint.
 
 Out of scope: do NOT edit `src/`, `tests/`, `trials.tsv`, or other lanes' files.
 

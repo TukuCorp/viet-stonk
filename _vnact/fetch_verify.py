@@ -118,7 +118,7 @@ def snippets(text: str, row):
 
 
 def main():
-    rows = list(csv.DictReader((ROOT / "vnopt-sample.tsv").open(encoding="utf-8"), delimiter="\t"))
+    rows = list(csv.DictReader((ROOT / "research/lanes/vnopt-sample.tsv").open(encoding="utf-8"), delimiter="\t"))
     lines = [f"# Evidence snippets (derived text, not raw HTML)  rows={len(rows)}", ""]
     summary = []
     ctx = ssl.create_default_context()

@@ -1,6 +1,6 @@
 import pathlib
 
-OUT = pathlib.Path(__file__).resolve().parent.parent / "vnopt-s05.tsv"
+OUT = pathlib.Path(__file__).resolve().parent.parent / "research/lanes/vnopt-s05.tsv"
 HEADER = ["id", "label", "url", "date", "pillar", "annual_cost", "evidence_metric",
           "vn_fit_at_100_500m", "score_0_10", "verdict", "rationale"]
 

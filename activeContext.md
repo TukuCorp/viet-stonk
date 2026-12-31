@@ -432,7 +432,7 @@ Brief: less code, fewer tests that cannot fail, faster checks, and one GitHub wo
 
 **Speed:** the suite takes 75 seconds on GitHub and nearly 6 minutes on this machine. Git calls are about 5% of the local time and price reads about 24%, so no test was changed or dropped for speed.
 
-**For Tung to tidy (81 Markdown files moved to `research/lanes/` on 2026-12-30; 7 `vnopt-*.tsv` files stay in the root):** originally 88 research briefs and lane reports sat in the root folder: `bt-*` 3, `climb-*` 2, `p57-*` 6, `vnact-*` 6, `vnagent-*` 10, `vnalpha-*` 6, `vnbeat-*` 10, `vnlessons-*` 6, `vnopt-*` 14, `vnq-*` 16, `vnstrat-*` 9.
+**Root folder tidied (81 Markdown files moved to `research/lanes/` on 2026-12-30, the 7 `vnopt-*.tsv` files on 2027-01-01):** originally 88 research briefs and lane reports sat in the root folder: `bt-*` 3, `climb-*` 2, `p57-*` 6, `vnact-*` 6, `vnagent-*` 10, `vnalpha-*` 6, `vnbeat-*` 10, `vnlessons-*` 6, `vnopt-*` 14, `vnq-*` 16, `vnstrat-*` 9.
 
 **Known limit:** `vnq paper propose` reads a paper book that no command fills, so it always proposes from an empty one.
 
@@ -517,7 +517,7 @@ Goal: the weekly paper job reports its own health, its results can be published 
 
 - [x] Weekly job runs `vnq paper health` after the step, logs it, and fails when it fails
 - [x] `vnq paper propose` refuses when there is no recorded paper book
-- [ ] Seven `vnopt-*.tsv` files moved to `research/lanes/`, root-files test covers them
+- [x] Seven `vnopt-*.tsv` files moved to `research/lanes/`, root-files test covers them
 - [ ] Filing times compared with HOSE and HNX (at least 60 filings from 2024), with a safe delay
 - [ ] Filings as a point-in-time market read for locked candidates, with that delay
 - [ ] Public paper results page, ready but empty

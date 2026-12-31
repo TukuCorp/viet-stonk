@@ -2,7 +2,7 @@
 
 **For:** VND 100m–500m VN own-account investor, low weekly effort, zero/low data spend.
 **Date:** 2026-12-08 (ICT). **Notation:** "100m" = VND 100,000,000. All money amounts are VND.
-**Companion lanes (not edited here):** `vnact-verify` (audit of `vnopt-sample.tsv`), `vnact-c3test` (C3 IS backtests).
+**Companion lanes (not edited here):** `vnact-verify` (audit of `research/lanes/vnopt-sample.tsv`), `vnact-c3test` (C3 IS backtests).
 
 ## Decision in one page
 

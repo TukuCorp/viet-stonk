@@ -4,8 +4,8 @@ from collections import Counter
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-sample = list(csv.DictReader((root / "vnopt-sample.tsv").open(encoding="utf-8"), delimiter="\t"))
-text = (root / "vnact-verify.md").read_text(encoding="utf-8")
+sample = list(csv.DictReader((root / "research/lanes/vnopt-sample.tsv").open(encoding="utf-8"), delimiter="\t"))
+text = (root / "research/lanes/vnact-verify.md").read_text(encoding="utf-8")
 
 rows = []
 for line in text.splitlines():
