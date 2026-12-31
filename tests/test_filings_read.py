@@ -2,6 +2,7 @@
 
 from datetime import date, datetime, timedelta, timezone
 
+import numpy as np
 import pandas as pd
 import pytest
 from test_locked import SHELL, _source
@@ -72,6 +73,12 @@ def test_filings_are_picked_by_ticker_and_by_the_day_they_became_known(store) ->
         assert market.filings(["S03"], date(2017, 3, 29), date(2017, 3, 29)).empty
         assert market.filings(["S03"], date(2017, 3, 30), ON)["exchange"].tolist() == ["HNX"]
         assert market.filings([], date(2017, 3, 1), ON).empty
+
+
+@pytest.mark.parametrize("kind", [pd.Timestamp, np.datetime64], ids=["timestamp", "datetime64"])
+def test_dates_may_come_as_pandas_or_numpy_values(store, kind) -> None:
+    for market in _markets(store, CLOSE):
+        assert market.filings(NAMES, kind(ON), kind(ON)).equals(market.filings(NAMES, ON, ON))
 
 
 def test_a_store_without_filings_gives_an_empty_table(tmp_path) -> None:

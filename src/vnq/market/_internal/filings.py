@@ -26,5 +26,6 @@ def known_filings(view: View, tickers, start: date, end: date) -> pd.DataFrame:
     rows = rows[rows["known"] <= pd.Timestamp(view.t)].sort_values(["known", "fetched_at", "url"], kind="stable")
     rows = rows.drop_duplicates("url", keep="last")
     rows = rows.assign(date=rows["known"].dt.tz_convert(ICT).dt.date, kind=rows["excerpt"])
+    start, end = pd.Timestamp(start).date(), pd.Timestamp(end).date()
     wanted = rows["ticker"].isin([str(t).upper() for t in tickers]) & rows["exchange"].isin(CHECKED)
     return rows.loc[wanted & (rows["date"] >= start) & (rows["date"] <= end), COLUMNS].reset_index(drop=True)
