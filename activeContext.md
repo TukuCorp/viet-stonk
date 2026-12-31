@@ -515,8 +515,8 @@ Goal: on `main`, the root holds only project files, the README and public page s
 
 Goal: the weekly paper job reports its own health, its results can be published without holdings, and a future candidate can read company filings as they were known at the time. Unattended run; no strategy, trial, G0, climb or full `vnq report` run.
 
-- [ ] Weekly job runs `vnq paper health` after the step, logs it, and fails when it fails
-- [ ] `vnq paper propose` refuses when there is no recorded paper book
+- [x] Weekly job runs `vnq paper health` after the step, logs it, and fails when it fails
+- [x] `vnq paper propose` refuses when there is no recorded paper book
 - [ ] Seven `vnopt-*.tsv` files moved to `research/lanes/`, root-files test covers them
 - [ ] Filing times compared with HOSE and HNX (at least 60 filings from 2024), with a safe delay
 - [ ] Filings as a point-in-time market read for locked candidates, with that delay

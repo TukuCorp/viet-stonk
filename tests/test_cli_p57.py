@@ -5,9 +5,10 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 from vnq import cli
-from vnq.paper import ApproveStore, ProposedOrder, order_payload_sha256
+from vnq.paper import ApproveStore, PaperLedger, ProposedOrder, order_payload_sha256
 from vnq.strategies import STRATEGIES
 from vnq.store import Store
 
@@ -37,6 +38,13 @@ def _seed_store(root: Path) -> Store:
         )
     store.ingest("bars_daily", pd.DataFrame(rows))
     return store
+
+
+def _propose(root: Path, state_dir: Path) -> int:
+    return cli.main([
+        "paper", "propose", "--root", str(root), "--state-dir", str(state_dir), "--strategy", "c1_etf_trend",
+        "--params", '{"ma_window": 20, "weight": 0.5}', "--date", "2019-06-28",
+    ])
 
 
 def test_c3_registered_in_strategies() -> None:
@@ -76,29 +84,33 @@ def test_cli_agents_macro_and_paper_propose_and_approve_list(tmp_path: Path, cap
     assert rc_macro == 0
     assert "regime:" in capsys.readouterr().out
 
-    rc_prop = cli.main(
-        [
-            "paper",
-            "propose",
-            "--root",
-            str(root),
-            "--state-dir",
-            str(state_dir),
-            "--strategy",
-            "c1_etf_trend",
-            "--params",
-            '{"ma_days": 20}',
-            "--date",
-            "2019-06-28",
-        ]
-    )
+    ledger = PaperLedger(state_dir)
+    bought = ProposedOrder("seed", date(2019, 6, 3), "E1VFVN30", "BUY", 1000, 17_000.0, 17_000_000.0, 0.0)
+    ledger.apply_fill(bought, 17_000.0, date(2019, 6, 3))
+    rc_prop = _propose(root, state_dir)
     assert rc_prop == 0
     assert (state_dir / "approve_list_20190628.json").is_file()
     assert (state_dir / "approve_list_20190628.html").is_file()
+    orders = ApproveStore(state_dir).load_batch(date(2019, 6, 28))
+    assert [(o.side, o.ticker) for o in orders] == [("SELL", "E1VFVN30")], "an empty book could only buy"
 
     rc_list = cli.main(["approve", "list", "--state-dir", str(state_dir), "--date", "2019-06-28"])
     assert rc_list == 0
     assert "total:" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("paper_run", [False, True], ids=["nothing-there", "weekly-paper-run"])
+def test_propose_refuses_when_no_paper_book_is_recorded(tmp_path: Path, capsys, paper_run) -> None:
+    root, state_dir = tmp_path / "data", tmp_path / "paper"
+    _seed_store(root)
+    if paper_run:  # the 12-month run keeps index numbers only, never holdings
+        state_dir.mkdir()
+        (state_dir / "run.json").write_text("{}", encoding="utf-8")
+        (state_dir / "weekly.jsonl").write_text("", encoding="utf-8")
+    before = sorted(tmp_path.rglob("*"))
+    assert _propose(root, state_dir) == 2
+    assert "no recorded paper book" in capsys.readouterr().out
+    assert sorted(tmp_path.rglob("*")) == before
 
 
 def test_cli_live_bridge_dry_run_and_tamper_rejection(tmp_path: Path, capsys) -> None:
