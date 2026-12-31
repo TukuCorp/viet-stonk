@@ -30,7 +30,8 @@ class Refused(ValueError):
     """The paper run may not start or continue; nothing was recorded."""
 
 
-def _run(state_dir: Path) -> dict[str, Any] | None:
+def recorded_run(state_dir: Path) -> dict[str, Any] | None:
+    """What was frozen at the start, or None when no paper run exists."""
     path = Path(state_dir) / "run.json"
     return json.loads(path.read_text("utf-8")) if path.is_file() else None
 
@@ -44,7 +45,7 @@ def weekly_rows(state_dir: Path) -> list[dict[str, Any]]:
 
 def paper_months(state_dir: Path) -> int:
     """Calendar months with at least one recorded step of a real (not dry) run."""
-    run = _run(state_dir)
+    run = recorded_run(state_dir)
     if run is None or run["dry_run"]:
         return 0
     return len({row["as_of"][:7] for row in weekly_rows(state_dir)})
@@ -90,7 +91,7 @@ def start(state_dir: Path, store: Store, on: date, *, dry_run: bool = False) -> 
 def step(state_dir: Path, store: Store, on: date) -> dict[str, Any] | None:
     """Replay to the newest complete session and append one row; None if there is nothing new."""
     state_dir = Path(state_dir)
-    run = _run(state_dir)
+    run = recorded_run(state_dir)
     if run is None:
         raise Refused(f"no paper run in {state_dir}: use `vnq paper start` first")
     if run["dry_run"] and on > LAST_IN_SAMPLE:
@@ -126,7 +127,7 @@ def step(state_dir: Path, store: Store, on: date) -> dict[str, Any] | None:
 
 def health(state_dir: Path, worst_drawdown: float) -> list[str] | None:
     """Alerts for the recorded run, [] when healthy, None when there is no run to check."""
-    run = _run(state_dir)
+    run = recorded_run(state_dir)
     if run is None:
         return None
     rows, alerts = weekly_rows(state_dir), []

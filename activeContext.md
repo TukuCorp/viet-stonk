@@ -520,7 +520,7 @@ Goal: the weekly paper job reports its own health, its results can be published 
 - [x] Seven `vnopt-*.tsv` files moved to `research/lanes/`, root-files test covers them
 - [x] Filing times compared with HOSE and HNX (at least 60 filings from 2024), with a safe delay
 - [x] Filings as a point-in-time market read for locked candidates, with that delay
-- [ ] Public paper results page, ready but empty
+- [x] Public paper results page, ready but empty
 - [ ] Idle cash: a dated source for Vietnamese deposit rates, off by default, or a record of what was tried
 - [ ] Restore drill: a weekly backup zip rebuilds a store
 - [ ] Masterplan page updated (not committed)

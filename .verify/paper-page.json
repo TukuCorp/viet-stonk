@@ -1,0 +1,33 @@
+{
+  "task": "public paper results page",
+  "claims": [
+    {
+      "id": "page",
+      "claim": "vnq paper page turns the recorded weekly index numbers into the golden page, and an empty page before the run starts",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_paper_page.py -k 'golden or ready or first_weekly'",
+      "fails_on_base": true,
+      "base_fail_pattern": "cannot import name 'paper'"
+    },
+    {
+      "id": "no-codes",
+      "claim": "a stock code anywhere in the records stops the page and writes nothing",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_paper_page.py -k 'stock_code or extra_field'"
+    },
+    {
+      "id": "forward",
+      "claim": "the paper run itself still behaves",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_forward.py tests/test_paper_run.py"
+    },
+    {
+      "id": "not-linked",
+      "claim": "the page is not linked from the public site",
+      "run": "! grep -n 'paper.html' docs/index.html"
+    },
+    {
+      "id": "contracts",
+      "claim": "ruff and import contracts pass",
+      "run": "ruff check src tests && lint-imports",
+      "expect_output": "8 kept, 0 broken"
+    }
+  ]
+}
