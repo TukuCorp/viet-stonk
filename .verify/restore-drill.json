@@ -1,0 +1,33 @@
+{
+  "task": "weekly backup zips can rebuild a store",
+  "claims": [
+    {
+      "id": "round-trip",
+      "claim": "three weekly zips restore to the same rows, known_at and fetched_at included, and the same raw bytes",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_backup.py -k 'equals_the_original or empty_folder_works'",
+      "fails_on_base": true,
+      "base_fail_pattern": "No module named 'vnq.backup'"
+    },
+    {
+      "id": "refusals",
+      "claim": "a missing week, a damaged zip, a stray file or a used folder is refused and leaves nothing behind",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_backup.py -k 'noticed or refused or writes_over'"
+    },
+    {
+      "id": "weekly",
+      "claim": "the weekly job still writes only what is new",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_weekly_scripts.py"
+    },
+    {
+      "id": "contracts",
+      "claim": "ruff and import contracts pass",
+      "run": "ruff check src tests && lint-imports",
+      "expect_output": "8 kept, 0 broken"
+    },
+    {
+      "id": "old-series",
+      "claim": "old December zips in the same folder neither stop a restore nor count as a base for the next backup",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_backup.py -k 'old_kind or another_series or broken_newest'"
+    }
+  ]
+}

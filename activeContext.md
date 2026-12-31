@@ -236,12 +236,12 @@ Equal-weight, monthly, no costs, 2016-2024. Scripts: `_vnq_necro/climb-diag/` (g
 Fixing only (2), as `research/lanes/vnstrat-report.md` section 4 advises, would push most strategies past 15.56% for the wrong reason.
 
 ### Plan
-- [ ] **Phase 1 — honest base** (red tests first)
+- [x] **Phase 1 — honest base** (red tests first)
   - [x] Engine: apply ex-date events to held shares and pending orders; reference price for band locks adjusted on ex-date
   - [x] `vndirect` parser: emit `adj_factors` from `adClose/close` steps
   - [x] Universe: every HOSE/HNX name that ever ranked near the monthly top 100, delisted included (302 found so far); `delistings` filled; explicit exit rule for a held name that stops trading
   - [x] Benchmarks: repair E1VFVN30 2017 gap and DCDS/DCDE Jan 2020 spike
-  - [ ] (left off, no source yet) Idle cash: deposit-rate accrual as an explicit, sourced setting (default off until sourced)
+  - [x] (sourced 2027-01-01, still off by default) Idle cash: deposit-rate accrual as an explicit, sourced setting (default off until sourced)
   - [x] (30 s for a 9-year run, logged metrics identical to every digit) Trial speed: C2 took about 380 s; get it under 30 s with an identical NAV
 - [x] (7 of 7; none beats the ETF) **Phase 2 — re-baseline** C1-C3 and the four 12-13 leads through `trials.run()`. **Owner checkpoint.**
 - [x] **Phase 3 — frozen judge** the proposer cannot edit (hash-checked)
@@ -521,6 +521,15 @@ Goal: the weekly paper job reports its own health, its results can be published 
 - [x] Filing times compared with HOSE and HNX (at least 60 filings from 2024), with a safe delay
 - [x] Filings as a point-in-time market read for locked candidates, with that delay
 - [x] Public paper results page, ready but empty
-- [ ] Idle cash: a dated source for Vietnamese deposit rates, off by default, or a record of what was tried
-- [ ] Restore drill: a weekly backup zip rebuilds a store
-- [ ] Masterplan page updated (not committed)
+- [x] Idle cash: a dated source for Vietnamese deposit rates, off by default, or a record of what was tried
+- [x] Restore drill: a weekly backup zip rebuilds a store
+- [x] Masterplan page updated (not committed)
+
+### Results
+
+- Health, proposals, root files, filing times, filings read, paper page, restore and idle cash are on `main`, each reviewed by a second agent.
+- Filing times: 150 filings from 2024 match HOSE and HNX to the minute. The market read waits one hour more, because HOSE can approve a notice after its printed time. Agent #37's weights did not change on 55 month-ends.
+- Restore drill on the real clean store: 6,040 files and all seven tables came back identical, `known_at` and `fetched_at` included. The four December zips hold raw pages only and cannot be restored; the next backup is a full one.
+- Idle cash: the State Bank's maximum rate for no-term deposits, eleven decisions, 29 October 2014 to 31 December 2024. Off unless a run names `ssi_cash`. No strategy was run with it.
+- `trials.tsv` is byte-identical to the start of the run.
+- Left: the paper run has not started, so the weekly archive still fills the old store. Filings before January 2024 do not exist in the feed.

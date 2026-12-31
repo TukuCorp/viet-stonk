@@ -26,7 +26,7 @@ Each research question starts as a `*-brief-*.md` prompt file in `research/lanes
 
 Layering is downward-only, enforced by import-linter contracts in `pyproject.toml`:
 
-- Order: `cli` -> `report` -> `climb` -> `broker` -> `agents` -> `paper` -> `g0` -> `archive` -> `bench` -> `trials` -> `sim` -> `strategies` -> `costs` -> `market` -> `sources` -> `store`.
+- Order: `cli` -> `report` -> `climb` -> `broker` -> `agents` -> `paper` -> `g0` -> `archive` -> `backup` -> `bench` -> `trials` -> `sim` -> `strategies` -> `costs` -> `market` -> `sources` -> `store`.
 - `duckdb` only inside `vnq.store._internal`; `httpx`/`requests` only inside `vnq.sources._http`.
 - `vnq.store._internal` and `vnq.market._internal` are private to their packages; only `vnq.trials` may invoke `vnq.sim._internal`.
 - `vnq.sources` never imports `vnq.store`; `vnq.strategies` never imports `vnq.store` or `vnq.sim`.
@@ -34,6 +34,7 @@ Layering is downward-only, enforced by import-linter contracts in `pyproject.tom
 CLI commands listed by `vnq --help`:
 
 - `archive` — fetch fund NAVs, news and filings into the store (weekly job)
+- `restore` — rebuild a store from the weekly backup zips
 - `trial` — run one backtest trial and log it
 - `g0` — run IS + OOS trials and evaluate the G0 gate
 - `report` — backtest strategies vs market/funds and write an HTML report
@@ -43,6 +44,14 @@ CLI commands listed by `vnq --help`:
 - `live` — P7 G2 broker readiness, dry-run/live submit and kill switch
 
 Store: every command defaults to `data/honest`. Update its prices with `python scripts/backfill_universe.py --refresh` (about 2 minutes). `vnq archive` does not fetch share prices.
+
+Idle cash earns nothing by default. The cost preset `ssi_cash` pays the State Bank's maximum rate on no-term deposits, for days up to the end of 2024: the best case, not what a broker paid ([sources](research/2027-01-01_deposit-rates.md)).
+
+Restore: the weekly job zips what is new in the store and uploads it to the Drive folder `vnq-raw-backups`. To rebuild a store, download every `vnq-raw-*.zip` into one folder. The newest alone is not enough, and the command stops if a week is missing or damaged. It writes to a new folder only, so an existing store is safe.
+
+```powershell
+vnq restore --from path/to/zips --to data/restored   # prints the rows per table
+```
 
 Paper run: agent #37 against the VN30 ETF for 12 months, pinned by file hash and labelled unproven. It keeps index numbers only and sends no orders. The start command also schedules the two Monday jobs. The paper job ends with `vnq paper health` and fails when that check fails.
 
@@ -55,7 +64,7 @@ vnq paper page                                                # writes reports/p
 
 The page refuses to build if a stock code appears anywhere in the run's records. It is not linked from the public site until the run has started.
 
-Filings: `Market.filings(tickers, start, end)` gives a strategy the HOSE and HNX notices known at the decision time, one hour after their printed time ([why](research/2027-01-01_filing-times.md)). The store holds filings from 24 November 2026 only, so an in-sample test needs the 2016-2024 history loaded first.
+Filings: `Market.filings(tickers, start, end)` gives a strategy the HOSE and HNX notices known at the decision time, one hour after their printed time ([why](research/2027-01-01_filing-times.md)). The store holds filings from 24 November 2026 only. The feed goes back to January 2024, so 2024 is the only in-sample year that can be loaded.
 
 OOS rule: in-sample is 2016-2024. The 2025-26 window is out-of-sample, so do not run, tune, inspect or reason from any strategy result touching 2025-01-01 or later, except the single pre-registered OOS run at the G0 gate.
 

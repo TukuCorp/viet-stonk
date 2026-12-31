@@ -11,6 +11,7 @@ Only `vnq.trials.run` may call `simulate`. The engine:
   10% of ADTV and of the fill day's own volume, and charging commission, a fee on
   buys paid for with that day's sale money, half-spread slippage, the 0.10% sale tax and — when
   bars carry a per-share cash-dividend column — 5% tax on cash dividends,
+- pays interest on idle cash only when the cost preset asks for it,
 - marks a daily NAV and reports CAGR, annualized Sharpe (0% risk-free),
   max drawdown (signed: the worst peak-to-trough fraction, <= 0) and
   one-way annualized turnover (half of buys+sells notional over mean NAV,
@@ -33,7 +34,7 @@ from typing import Any, Sequence
 
 import pandas as pd
 
-from vnq.costs import COSTS, CostModel
+from vnq.costs import COSTS, CostModel, demand_rate
 from vnq.sim._internal.frictions import (
     cap_participation,
     half_spread_bps,
@@ -323,6 +324,10 @@ def simulate(
     nav_index: list[date] = []
 
     for idx, day in enumerate(calendar):
+        if cost_model.cash_interest and idx:
+            # Assumption: sale money still settling earns too; at these rates that is negligible.
+            nights = (day - calendar[idx - 1]).days
+            cash *= 1.0 + demand_rate(calendar[idx - 1]) * nights / 365
         market_today = market_factory(store.as_of(_ict_close(day)))
         orders_today = pending.pop(day, [])
         pending_tickers = {o["ticker"] for orders in pending.values() for o in orders}

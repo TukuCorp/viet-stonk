@@ -3,7 +3,6 @@
 import argparse
 import json
 import os
-import zipfile
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 
@@ -11,6 +10,8 @@ from vnq import archive
 from vnq import g0 as _g0
 from vnq import trials as _trials
 from vnq.agents import build_macro_brief, run_multi_seed
+from vnq.backup import backup as _backup
+from vnq.backup import restore as _restore
 from vnq.broker import (
     G2Gate,
     KillSwitch,
@@ -47,31 +48,6 @@ ICT = timezone(timedelta(hours=7), "ICT")
 DEFAULT_ROOT = "data/honest"  # the clean store: names as listed at the time, delisted ones kept
 
 
-def _backup_raw(root: Path, dest: Path, now: datetime) -> Path | None:
-    """Zip the raw files added since the newest backup in `dest`; None when there are none.
-
-    A backup is named after the moment its scan began, so a file written while it was being
-    zipped falls into the next one. The zip gets its final name only once it is complete.
-    """
-    raw_dir = root / "raw"
-    if not raw_dir.is_dir():
-        raise FileNotFoundError(f"nothing to back up: {raw_dir} does not exist")
-    dest.mkdir(parents=True, exist_ok=True)
-    stamp = "vnq-raw-%Y%m%d-%H%M%S.zip"
-    done = [datetime.strptime(p.name, stamp).replace(tzinfo=timezone.utc).timestamp() for p in dest.glob("vnq-raw-????????-??????.zip")]
-    since = max(done, default=0.0)
-    files = [p for p in sorted(raw_dir.rglob("*")) if p.is_file() and p.stat().st_mtime >= since]
-    if not files:
-        return None
-    path = dest / f"{now.astimezone(timezone.utc):{stamp}}"
-    part = path.with_suffix(".zip.tmp")
-    with zipfile.ZipFile(part, "w", zipfile.ZIP_DEFLATED) as archive_zip:
-        for file in files:
-            archive_zip.write(file, file.relative_to(raw_dir).as_posix())
-    os.replace(part, path)
-    return path
-
-
 def _cmd_archive(args: argparse.Namespace) -> int:
     now = datetime.now(timezone.utc)
     if args.sources:
@@ -102,8 +78,8 @@ def _cmd_archive(args: argparse.Namespace) -> int:
     print(f"total: {report.total_rows} row(s), {len(report.failures)} failure(s)")
 
     if args.backup_drive:
-        backup_path = _backup_raw(store.root, Path(args.backup_drive), datetime.now(timezone.utc))
-        print(f"backup written: {backup_path}" if backup_path else "backup: no new raw files")
+        backup_path = _backup(store.root, Path(args.backup_drive), datetime.now(timezone.utc))
+        print(f"backup written: {backup_path}" if backup_path else "backup: no new files")
 
     return 1 if report.failures else 0
 
@@ -149,6 +125,18 @@ def _print_trial(result) -> None:
             "WARNING: touches_oos=True — this window touches 2025-01-01 or later "
             "(DEC-007); the row is recorded in the trial log."
         )
+
+
+def _cmd_restore(args: argparse.Namespace) -> int:
+    try:
+        rows = _restore(args.source, args.to)
+    except ValueError as exc:
+        print(f"error: {exc}")
+        return 1
+    for table, count in rows.items():
+        print(f"{table}: {count} row(s)")
+    print(f"restored: {args.to.resolve()}")
+    return 0
 
 
 def _cmd_trial(args: argparse.Namespace) -> int:
@@ -720,8 +708,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_archive.add_argument("--root", default=DEFAULT_ROOT, help=f"store root directory (default: {DEFAULT_ROOT})")
     p_archive.add_argument("--sources", default=None, help="comma-separated source names")
     p_archive.add_argument("--dry-run", action="store_true", help="print planned requests only")
-    p_archive.add_argument("--backup-drive", default=None, help="optional directory for raw zip")
+    p_archive.add_argument("--backup-drive", default=None, help="optional folder for the weekly backup zip")
     p_archive.set_defaults(func=_cmd_archive)
+
+    p_restore = sub.add_parser("restore", help="rebuild a store from the weekly backup zips")
+    p_restore.add_argument("--from", dest="source", required=True, type=Path, help="folder holding every vnq-raw-*.zip")
+    p_restore.add_argument("--to", required=True, type=Path, help="new folder for the restored store")
+    p_restore.set_defaults(func=_cmd_restore)
 
     p_trial = sub.add_parser("trial", help="run one backtest trial and log it (I3)")
     p_trial.add_argument("--strategy", required=True, help="registered strategy name")
