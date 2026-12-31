@@ -1,7 +1,7 @@
 import csv, pathlib, re
 base = pathlib.Path(r"C:\Users\tukum\Downloads\viet-stonk")
 shard = list(csv.DictReader((base/"_vnopt/shard-01.tsv").open(encoding="utf-8"), delimiter="\t"))
-out_path = base/"vnopt-s01.tsv"
+out_path = base/"research/lanes/vnopt-s01.tsv"
 raw = out_path.read_bytes()
 text = raw.decode("utf-8")
 lines = text.splitlines()

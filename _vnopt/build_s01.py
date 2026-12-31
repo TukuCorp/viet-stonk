@@ -1,6 +1,6 @@
 import csv, pathlib
 
-out = pathlib.Path(r"C:\Users\tukum\Downloads\viet-stonk\vnopt-s01.tsv")
+out = pathlib.Path(r"C:\Users\tukum\Downloads\viet-stonk\research\lanes\vnopt-s01.tsv")
 header = ["id","label","url","date","pillar","annual_cost","evidence_metric","vn_fit_at_100_500m","score_0_10","verdict","rationale"]
 
 rows = [

@@ -1,4 +1,4 @@
-# vnact-verify: independent verification of the 25-row sample in `vnopt-sample.tsv`
+# vnact-verify: independent verification of the 25-row sample in `research/lanes/vnopt-sample.tsv`
 
 Date: 2026-12-08 (ICT). Verifier lane: `vnact-verify`. Scope: only the cited URL of each of the 25 sample rows was re-opened and checked against the row's `annual_cost` and `evidence_metric` claims. No source files were edited.
 
@@ -58,7 +58,7 @@ Original labels in sample: 15 VERIFIED, 10 PARTIAL. Both downgrades are original
 2. **`bench_fuemav30_kiv30` (PURSUE, score 7.0) — downgrade VERIFIED to PARTIAL (cited URL).** The cited KIM factsheet fully verifies FUEKIV30 (0.55%/yr, NAV VND 2,597.6bn, June 2026), which alone carries the PURSUE (0.10pp/yr saving vs E1VFVN30 at about 0.65%). The FUEMAV30 0.6%/yr figure is correct per Mirae Asset's own factsheet but is not in the cited URL; add that citation. Do not present the pair as single-source verified.
 3. **`exec_tcbs_iflash_zero` (PURSUE, score 7.5) — CONFIRMED, no correction.** TCBS Zero Fee (0 VND commission plus 0.03% exchange-payable, from 2023-01-01, excluding iWealth Partner referrals) is verbatim on the official page. The execution-cost advantage underpinning the whole menu stands.
 4. **`bench_veof_dca` (HYBRID, score 6.5) — CONFIRMED, no correction.** All VEOF fees (1.75%/yr, 2%/1%/0% redemption by day bands from Day 730) and calendar returns (+13.6% vs +40.9% in 2025; +24.4% vs +12.1% in 2024; inception 01/07/2014) match the official page exactly. The active-leg hybrid rationale is unchanged.
-5. **`bench_e1vfvn30_dca` — not in this sample.** No row with this id exists in `vnopt-sample.tsv`, so it was not audited. Its fee figures enter the sample only inside `hybrid_80_etf_20_sat`, whose Dragon Capital URL was UNREACHABLE (JS shell in both attempts); the claimed management 0.65%/yr, 12-month expense ratio 0.82% and tracking error 0.18% are therefore unverified by this audit and should not be quoted as checked.
+5. **`bench_e1vfvn30_dca` — not in this sample.** No row with this id exists in `research/lanes/vnopt-sample.tsv`, so it was not audited. Its fee figures enter the sample only inside `hybrid_80_etf_20_sat`, whose Dragon Capital URL was UNREACHABLE (JS shell in both attempts); the claimed management 0.65%/yr, 12-month expense ratio 0.82% and tracking error 0.18% are therefore unverified by this audit and should not be quoted as checked.
 6. **Minor corrections with no decision impact:** `strat_vndiamond_etf_trend` cited PDF shows 12-month expense ratio 1.0% (row says 1.05% from a different Dragon report; 0.05pp); `bench_ssisca_dca` citation is stale (31 Oct 2024 data) although its +11.99% 2025 figure is correct in SSIAM's 2025 report; `strat_vnfinlead_etf_rot` bank exposure is 78.39% commercial banks plus 6.55% SOCBs (84.94% total banks) if that aggregate is ever quoted.
 
 ## Unreachable rows (no guessing)
@@ -71,5 +71,5 @@ For these four, the original labels were PARTIAL in three cases and VERIFIED in 
 
 ## Files
 
-- This report: `vnact-verify.md` (the only deliverable; no `src/`, `tests/`, `trials.tsv`, `vnopt-merged.tsv` or other lane files were touched).
+- This report: `vnact-verify.md` (the only deliverable; no `src/`, `tests/`, `trials.tsv`, `research/lanes/vnopt-merged.tsv` or other lane files were touched).
 - Throwaway working files in `_vnact/`: `fetch_verify.py`, `targeted.py`, `evidence.md` (derived-text snippets only).

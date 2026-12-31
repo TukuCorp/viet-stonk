@@ -1,13 +1,13 @@
-# Brief vnact-verify: Independently verify the 25-row sample from `vnopt-sample.tsv`
+# Brief vnact-verify: Independently verify the 25-row sample from `research/lanes/vnopt-sample.tsv`
 
 Folder: `C:\Users\tukum\Downloads\viet-stonk`. Output file: `vnact-verify.md`. Throwaway files go in `_vnact/`. Today is 2026-12-08 (ICT, UTC+7).
 
-Context: A 5-lane horde screen produced `vnopt-merged.tsv` (48 VN quant/portfolio options) and a 25-row verification sample `vnopt-sample.tsv`. You are the independent verifier lane. Two other parallel lanes (`vnact-c3test` and `vnact-core`) are running C3 IS backtests and building the core-satellite blueprint; stay strictly on verifying `vnopt-sample.tsv`.
+Context: A 5-lane horde screen produced `research/lanes/vnopt-merged.tsv` (48 VN quant/portfolio options) and a 25-row verification sample `research/lanes/vnopt-sample.tsv`. You are the independent verifier lane. Two other parallel lanes (`vnact-c3test` and `vnact-core`) are running C3 IS backtests and building the core-satellite blueprint; stay strictly on verifying `research/lanes/vnopt-sample.tsv`.
 
-Out of scope: do NOT edit `src/`, `tests/`, `trials.tsv`, `vnopt-merged.tsv`, or any other lane's files.
+Out of scope: do NOT edit `src/`, `tests/`, `trials.tsv`, `research/lanes/vnopt-merged.tsv`, or any other lane's files.
 
 ## Task
-1. Read `vnopt-sample.tsv` (25 rows).
+1. Read `research/lanes/vnopt-sample.tsv` (25 rows).
 2. For each of the 25 rows, re-open its cited `url` (using `webfetch` or a Python script / `websearch` if a PDF or JS page blocks direct fetch) and check:
    - Does the URL load / exist and actually support the `annual_cost` and `evidence_metric` numbers claimed?
    - Is the `label` (`VERIFIED`, `PARTIAL`, `CLAIMED`) accurate, or should it be downgraded?
@@ -23,7 +23,7 @@ Out of scope: do NOT edit `src/`, `tests/`, `trials.tsv`, `vnopt-merged.tsv`, or
 3. UTF-8 for all files. Avoid dollar signs in shell text.
 
 ## Done when
-All 25 rows from `vnopt-sample.tsv` appear in `vnact-verify.md` with an explicit status and concise finding.
+All 25 rows from `research/lanes/vnopt-sample.tsv` appear in `vnact-verify.md` with an explicit status and concise finding.
 
 ## Last action (mandatory)
 As your very last action, run:

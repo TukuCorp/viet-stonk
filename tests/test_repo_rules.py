@@ -1,5 +1,6 @@
 """Repo rules: 1,000-line file cap and registry invariants (DEC-016, design section 5)."""
 
+import subprocess
 from pathlib import Path
 
 from vnq.sources import SOURCES
@@ -7,7 +8,7 @@ from vnq.store import TABLES
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_LINES = 1000
-ALLOWED_ROOT_MD = frozenset({"README.md", "CLAUDE.md", "activeContext.md"})
+ALLOWED_ROOT_FILES = frozenset({".gitignore", "CLAUDE.md", "README.md", "activeContext.md", "pyproject.toml", "trials.tsv"})
 
 
 def _py_files() -> list[Path]:
@@ -61,11 +62,12 @@ def test_claude_md_encodes_project_rules() -> None:
         assert needle in text, f"CLAUDE.md is missing {needle!r}"
 
 
-def test_root_markdown_files_allowed() -> None:
-    found = {p.name for p in ROOT.glob("*.md")}
-    extra = sorted(found - ALLOWED_ROOT_MD)
-    assert not extra, (
-        f"unexpected Markdown files in repo root ({len(extra)}): "
-        + ", ".join(extra)
-        + "; move lane notes to research/lanes/"
-    )
+def test_only_project_files_in_the_root() -> None:
+    """Files git tracks or would track; ignored local files are not checked."""
+    listed = subprocess.run(
+        ["git", "ls-files", "--cached", "--others", "--exclude-standard"],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    ).stdout.splitlines()
+    found = {name for name in listed if "/" not in name and (ROOT / name).is_file()}
+    extra = sorted(found - ALLOWED_ROOT_FILES)
+    assert not extra, f"unexpected files in repo root: {', '.join(extra)}; move lane files to research/lanes/"

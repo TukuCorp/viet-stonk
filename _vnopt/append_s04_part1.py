@@ -1,5 +1,5 @@
 import pathlib
-out = pathlib.Path(__file__).parent.parent / "vnopt-s04.tsv"
+out = pathlib.Path(__file__).parent.parent / "research/lanes/vnopt-s04.tsv"
 header = ["id","label","url","date","pillar","annual_cost","evidence_metric","vn_fit_at_100_500m","score_0_10","verdict","rationale"]
 rows = [
 ["hybrid_vol_target_etf","VERIFIED","https://www.sciencedirect.com/science/article/abs/pii/S0304405X2030132X","2020","Pillar3_Hybrid","0.65%/yr E1VFVN30 mgmt fee plus brokerage and 0.1% sale tax on every volatility-driven trim/add","JFE 2020: reasonable out-of-sample vol-managed versions generally earn lower Sharpe than unmanaged; only 53 of 103 strategies beat unmanaged","Feasible mechanically at 100-500m VND (100-unit lots, monthly scaling) but T+2 and HOSE 7% bands delay cuts in crashes","4.0","SKIP","Skip: Moreira-Muir in-sample market alpha 4.9% does not survive out-of-sample per JFE 2020, so vol-scaling E1VFVN30 adds turnover and 0.1% sale tax without proven Sharpe gain."],

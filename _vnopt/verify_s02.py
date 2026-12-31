@@ -2,9 +2,9 @@ import csv, re, sys
 base = r"C:\Users\tukum\Downloads\viet-stonk"
 shard = list(csv.DictReader(open(base + r"\_vnopt\shard-02.tsv", encoding="utf-8"), delimiter="\t"))
 exp_header = ["id","label","url","date","pillar","annual_cost","evidence_metric","vn_fit_at_100_500m","score_0_10","verdict","rationale"]
-raw = open(base + r"\vnopt-s02.tsv", encoding="utf-8").read()
+raw = open(base + r"\research\lanes\vnopt-s02.tsv", encoding="utf-8").read()
 lines = raw.strip().split("\n")
-rows = list(csv.DictReader(open(base + r"\vnopt-s02.tsv", encoding="utf-8"), delimiter="\t"))
+rows = list(csv.DictReader(open(base + r"\research\lanes\vnopt-s02.tsv", encoding="utf-8"), delimiter="\t"))
 errs = []
 assert lines[0].split("\t") == exp_header, "header mismatch"
 ids = [r["id"] for r in rows]

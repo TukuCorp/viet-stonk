@@ -1,6 +1,6 @@
 # Options Forward for `vnq` vs `E1VFVN30` and `VEOF` (48-Option Horde Screen)
 
-Prepared: 2026-12-08 (ICT) · Constraint profile: **VND 100m–500m own account, spot equities/ETFs/funds, low weekly maintenance, zero/low data spend** · Inputs: 5-lane `/necro --horde --goal` screen (`vnopt-s01`–`vnopt-s05`, 48/48 merged cleanly with 0 flags in `vnopt-merged.tsv`, 0% `opencode-go` quota burned). All labels preserved verbatim from shards (`VERIFIED` / `PARTIAL` / `CLAIMED`).
+Prepared: 2026-12-08 (ICT) · Constraint profile: **VND 100m–500m own account, spot equities/ETFs/funds, low weekly maintenance, zero/low data spend** · Inputs: 5-lane `/necro --horde --goal` screen (`vnopt-s01`–`vnopt-s05`, 48/48 merged cleanly with 0 flags in `research/lanes/vnopt-merged.tsv`, 0% `opencode-go` quota burned). All labels preserved verbatim from shards (`VERIFIED` / `PARTIAL` / `CLAIMED`).
 
 ## Executive Verdict (Decision-First)
 
@@ -36,6 +36,6 @@ Prepared: 2026-12-08 (ICT) · Constraint profile: **VND 100m–500m own account,
 
 ## Full Data & Audit Trail
 
-- Full 48-row merged table with primary URLs and dates: `vnopt-merged.tsv`
+- Full 48-row merged table with primary URLs and dates: `research/lanes/vnopt-merged.tsv`
 - Merge integrity report (0 flags): `research/lanes/vnopt-merge-report.md`
-- Per-shard 25-row verification sample ready for optional verifier lane: `vnopt-sample.tsv`
+- Per-shard 25-row verification sample ready for optional verifier lane: `research/lanes/vnopt-sample.tsv`
