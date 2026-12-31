@@ -290,6 +290,12 @@ def _latest_ledger_nav(state_dir: Path, ledger: PaperLedger) -> float:
 
 def _cmd_paper_propose(args: argparse.Namespace) -> int:
     state_dir = Path(args.state_dir)
+    if not (state_dir / "state.json").is_file():
+        print(
+            f"error: no recorded paper book in {state_dir}, so there are no holdings to propose orders from. "
+            "No vnq command records fills yet, and the 12-month paper run keeps index numbers only."
+        )
+        return 2
     store = Store(Path(args.root))
     as_of = datetime.combine(args.date, time(15, 0), tzinfo=ICT)
     market = Market(store.as_of(as_of))
@@ -612,7 +618,7 @@ def _register_p57_parsers(sub) -> None:
 
     p_paper = sub.add_parser("paper", help="P6 paper ledger & proposal generator")
     sub_p = p_paper.add_subparsers(dest="paper_cmd", required=True)
-    p_pp = sub_p.add_parser("propose", help="generate board-lot proposals + approve-list HTML")
+    p_pp = sub_p.add_parser("propose", help="board-lot proposals from a recorded paper book, for human approval")
     p_pp.add_argument("--root", default=DEFAULT_ROOT)
     p_pp.add_argument("--state-dir", default=f"{DEFAULT_ROOT}/paper")
     p_pp.add_argument("--strategy", default="c1_etf_trend")

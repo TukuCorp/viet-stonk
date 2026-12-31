@@ -38,7 +38,7 @@ CLI commands listed by `vnq --help`:
 - `g0` — run IS + OOS trials and evaluate the G0 gate
 - `report` — backtest strategies vs market/funds and write an HTML report
 - `agents` — P5 agent layer (macro brief, IS multi-seed research)
-- `paper` — the frozen 12-month paper run (`start`, `step`, `health`) and the P6 proposal generator
+- `paper` — the frozen 12-month paper run (`start`, `step`, `health`) and `propose`, which refuses until a paper book with holdings is recorded
 - `approve` — P6 Circular 121 human approve-list
 - `live` — P7 G2 broker readiness, dry-run/live submit and kill switch
 

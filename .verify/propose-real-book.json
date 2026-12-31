@@ -1,0 +1,22 @@
+{
+  "task": "vnq paper propose refuses without a recorded paper book",
+  "claims": [
+    {
+      "id": "refuses",
+      "claim": "with no recorded book, or only a weekly paper run, propose exits 2, says why and writes nothing",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_cli_p57.py -k refuses_when_no_paper_book",
+      "fails_on_base": true,
+      "base_fail_pattern": "assert 0 == 2"
+    },
+    {
+      "id": "reads-book",
+      "claim": "with a recorded holding, propose sells from it and approve list still works",
+      "run": "python -m pytest -q tests/test_cli_p57.py tests/test_paper.py"
+    },
+    {
+      "id": "repo-rules",
+      "claim": "the repo rules (file sizes, root files) still hold",
+      "run": "python -m pytest -q tests/test_repo_rules.py"
+    }
+  ]
+}
