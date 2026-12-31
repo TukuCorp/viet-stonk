@@ -50,7 +50,7 @@ Idle cash earns nothing by default. The cost preset `ssi_cash` pays the State Ba
 Restore: the weekly job zips what is new in the store and uploads it to the Drive folder `vnq-raw-backups`. To rebuild a store, download every `vnq-raw-*.zip` into one folder. The newest alone is not enough, and the command stops if a week is missing or damaged. It writes to a new folder only, so an existing store is safe.
 
 ```powershell
-vnq restore --from path/to/zips --root data/restored   # prints the rows per table
+vnq restore --from path/to/zips --to data/restored   # prints the rows per table
 ```
 
 Paper run: agent #37 against the VN30 ETF for 12 months, pinned by file hash and labelled unproven. It keeps index numbers only and sends no orders. The start command also schedules the two Monday jobs. The paper job ends with `vnq paper health` and fails when that check fails.

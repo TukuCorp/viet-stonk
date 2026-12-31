@@ -129,13 +129,13 @@ def _print_trial(result) -> None:
 
 def _cmd_restore(args: argparse.Namespace) -> int:
     try:
-        rows = _restore(args.source, args.root)
+        rows = _restore(args.source, args.to)
     except ValueError as exc:
         print(f"error: {exc}")
         return 1
     for table, count in rows.items():
         print(f"{table}: {count} row(s)")
-    print(f"restored: {args.root.resolve()}")
+    print(f"restored: {args.to.resolve()}")
     return 0
 
 
@@ -713,7 +713,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_restore = sub.add_parser("restore", help="rebuild a store from the weekly backup zips")
     p_restore.add_argument("--from", dest="source", required=True, type=Path, help="folder holding every vnq-raw-*.zip")
-    p_restore.add_argument("--root", required=True, type=Path, help="new folder for the restored store")
+    p_restore.add_argument("--to", required=True, type=Path, help="new folder for the restored store")
     p_restore.set_defaults(func=_cmd_restore)
 
     p_trial = sub.add_parser("trial", help="run one backtest trial and log it (I3)")

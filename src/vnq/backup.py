@@ -76,8 +76,9 @@ def _restorable(path: Path) -> bool:
     """False for a broken zip, and for those made before 2027, which hold raw pages only."""
     try:
         with zipfile.ZipFile(path) as archive_zip:
-            return all(name.startswith(("raw/", "tables/")) for name in archive_zip.namelist())
-    except zipfile.BadZipFile:
+            ours = all(name.startswith(("raw/", "tables/")) for name in archive_zip.namelist())
+            return ours and archive_zip.testzip() is None
+    except (zipfile.BadZipFile, OSError, zlib.error):
         return False
 
 
@@ -88,6 +89,8 @@ def _series(source: Path) -> list[Path]:
         raise ValueError(f"no vnq-raw-*.zip in {source}")
     series = [path]
     while needs := _follows(path):
+        if not re.fullmatch(r"vnq-raw-\d{8}-\d{6}\.zip", needs) or needs >= path.name:
+            raise ValueError(f"{path.name} follows {needs!r}, which is not an older backup")
         path = source / needs
         if not path.is_file():
             raise ValueError(f"{series[0].name} follows {needs}, which is missing")

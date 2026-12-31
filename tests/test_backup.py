@@ -38,7 +38,7 @@ def drill(tmp_path) -> tuple[Store, Path]:
 
 
 def _restore(zips: Path, root: Path) -> int:
-    return cli.main(["restore", "--from", str(zips), "--root", str(root)])
+    return cli.main(["restore", "--from", str(zips), "--to", str(root)])
 
 
 def _everything(store: Store, table: str) -> pd.DataFrame:
@@ -95,9 +95,16 @@ def test_the_first_backup_after_the_old_kind_holds_everything(tmp_path) -> None:
     assert (tmp_path / "back" / "raw" / "src" / "a.bin").read_bytes() == b"x"
 
 
-def test_a_broken_newest_backup_is_followed_by_a_full_one(drill, tmp_path) -> None:
+def _flip_a_byte(path: Path) -> None:
+    data = bytearray(path.read_bytes())
+    data[len(data) // 2] ^= 0xFF
+    path.write_bytes(data)
+
+
+@pytest.mark.parametrize("spoil", [_flip_a_byte, lambda path: path.write_bytes(b"not a zip")])
+def test_a_broken_newest_backup_is_followed_by_a_full_one(drill, tmp_path, spoil) -> None:
     store, zips = drill
-    max(zips.glob("*.zip")).write_bytes(b"not a zip")
+    spoil(max(zips.glob("*.zip")))
     assert backup(store.root, zips, WEEKS[-1] + timedelta(days=7))
     assert _restore(zips, tmp_path / "back") == 0
     assert len(_everything(Store(tmp_path / "back"), "filings")) == len(_everything(store, "filings"))
@@ -111,10 +118,15 @@ def test_older_backups_of_another_series_do_not_stop_a_restore(drill, tmp_path) 
 
 def test_a_damaged_zip_is_refused(drill, tmp_path, capsys) -> None:
     last = sorted(drill[1].glob("*.zip"))[-1]
-    data = bytearray(last.read_bytes())
-    data[len(data) // 2] ^= 0xFF
-    last.write_bytes(data)
+    _flip_a_byte(last)
     _refused(drill, tmp_path, capsys, last.name)
+
+
+@pytest.mark.parametrize("follows", ["../vnq-raw-20261130-000000.zip", "vnq-raw-20991231-000000.zip"])
+def test_a_zip_may_only_follow_an_older_backup_in_the_same_folder(drill, tmp_path, capsys, follows) -> None:
+    with zipfile.ZipFile(max(drill[1].glob("*.zip")), "a") as last:
+        last.comment = follows.encode()
+    _refused(drill, tmp_path, capsys, "is not an older backup")
 
 
 @pytest.mark.parametrize("name", ["src/a.bin", "raw/../../evil.bin", "raw/src/../evil.bin", "raw/c:/evil.bin", "tables/x.parquet"])
