@@ -241,7 +241,7 @@ Fixing only (2), as `research/lanes/vnstrat-report.md` section 4 advises, would 
   - [x] `vndirect` parser: emit `adj_factors` from `adClose/close` steps
   - [x] Universe: every HOSE/HNX name that ever ranked near the monthly top 100, delisted included (302 found so far); `delistings` filled; explicit exit rule for a held name that stops trading
   - [x] Benchmarks: repair E1VFVN30 2017 gap and DCDS/DCDE Jan 2020 spike
-  - [ ] (left off, no source yet) Idle cash: deposit-rate accrual as an explicit, sourced setting (default off until sourced)
+  - [x] (sourced 2027-01-01, still off by default) Idle cash: deposit-rate accrual as an explicit, sourced setting (default off until sourced)
   - [x] (30 s for a 9-year run, logged metrics identical to every digit) Trial speed: C2 took about 380 s; get it under 30 s with an identical NAV
 - [x] (7 of 7; none beats the ETF) **Phase 2 — re-baseline** C1-C3 and the four 12-13 leads through `trials.run()`. **Owner checkpoint.**
 - [x] **Phase 3 — frozen judge** the proposer cannot edit (hash-checked)
@@ -521,6 +521,6 @@ Goal: the weekly paper job reports its own health, its results can be published 
 - [x] Filing times compared with HOSE and HNX (at least 60 filings from 2024), with a safe delay
 - [x] Filings as a point-in-time market read for locked candidates, with that delay
 - [x] Public paper results page, ready but empty
-- [ ] Idle cash: a dated source for Vietnamese deposit rates, off by default, or a record of what was tried
+- [x] Idle cash: a dated source for Vietnamese deposit rates, off by default, or a record of what was tried
 - [x] Restore drill: a weekly backup zip rebuilds a store
 - [ ] Masterplan page updated (not committed)

@@ -1,0 +1,25 @@
+{
+  "task": "Idle cash can earn a sourced deposit rate, off by default",
+  "claims": [
+    {
+      "id": "rates-and-interest",
+      "claim": "the rate changes on each decision's effective date, idle cash earns it by calendar day, and unsourced days are refused",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_idle_cash.py"
+    },
+    {
+      "id": "off-by-default",
+      "claim": "with interest off the simulator still matches its golden files",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_trials_sim.py tests/test_corporate_actions.py tests/test_frictions.py"
+    },
+    {
+      "id": "golden-unchanged",
+      "claim": "no golden file and no trial row changed",
+      "run": "git diff --exit-code a99cf8f -- tests/golden trials.tsv climb/agent"
+    },
+    {
+      "id": "layers",
+      "claim": "lint and layer rules hold",
+      "run": "ruff check src tests && lint-imports"
+    }
+  ]
+}

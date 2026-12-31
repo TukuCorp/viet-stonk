@@ -25,7 +25,7 @@ from vnq.sim._internal.frictions import (
 
 
 def test_cost_presets_exact() -> None:
-    assert set(COSTS) == {"ssi", "tcbs", "retail"}
+    assert set(COSTS) == {"ssi", "tcbs", "retail", "ssi_cash"}
     ssi = COSTS["ssi"]
     assert (ssi.buy_comm, ssi.sell_comm, ssi.sale_tax, ssi.div_tax) == (
         0.0015,

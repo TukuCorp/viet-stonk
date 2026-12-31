@@ -45,6 +45,8 @@ CLI commands listed by `vnq --help`:
 
 Store: every command defaults to `data/honest`. Update its prices with `python scripts/backfill_universe.py --refresh` (about 2 minutes). `vnq archive` does not fetch share prices.
 
+Idle cash earns nothing by default. The cost preset `ssi_cash` pays the State Bank's maximum rate on no-term deposits, for days up to the end of 2024: the best case, not what a broker paid ([sources](research/2027-01-01_deposit-rates.md)).
+
 Restore: the weekly job zips what is new in the store and uploads it to the Drive folder `vnq-raw-backups`. To rebuild a store, download every `vnq-raw-*.zip` into one folder. The newest alone is not enough, and the command stops if a week is missing or damaged. It writes to a new folder only, so an existing store is safe.
 
 ```powershell
