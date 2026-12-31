@@ -90,7 +90,7 @@ class Pipe:
 
 
 class Market:
-    """The five reads a candidate may make; the judge answers them."""
+    """The reads a candidate may make; the judge answers them."""
 
     def __init__(self, pipe: Pipe):
         self._pipe = pipe
@@ -113,6 +113,9 @@ class Market:
 
     def delisted(self, *args, **kwargs):
         return self._ask("delisted", args, kwargs)
+
+    def filings(self, *args, **kwargs):
+        return self._ask("filings", args, kwargs)
 
     def series(self, *args, **kwargs):
         return self._ask("series", args, kwargs)

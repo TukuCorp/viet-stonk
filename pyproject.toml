@@ -119,9 +119,11 @@ source_modules = ["vnq"]
 forbidden_modules = ["vnq.market._internal"]
 ignore_imports = [
     "vnq.market -> vnq.market._internal.adjust",
+    "vnq.market -> vnq.market._internal.filings",
     "vnq.market -> vnq.market._internal.panel",
     "vnq.market -> vnq.market._internal.precedence",
     "vnq.market -> vnq.market._internal.universe",
+    "vnq.market._internal.panel -> vnq.market._internal.filings",
     "vnq.market._internal.panel -> vnq.market._internal.precedence",
     "vnq.market._internal.panel -> vnq.market._internal.universe",
 ]
