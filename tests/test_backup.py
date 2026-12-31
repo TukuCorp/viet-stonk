@@ -1,0 +1,110 @@
+"""The weekly backup zips can rebuild the store: same rows, same times, same raw bytes."""
+
+import os
+import zipfile
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from vnq import archive, cli
+from vnq.backup import backup
+from vnq.sources import RecordedFetcher, get_source
+from vnq.store import TABLES, Store
+
+GOLDEN = Path(__file__).parent / "golden"
+WEEKS = [datetime(2026, 12, 7, 2, tzinfo=timezone.utc) + timedelta(days=7 * i) for i in range(3)]
+
+
+@pytest.fixture
+def drill(tmp_path) -> tuple[Store, Path]:
+    """Three weekly jobs on recorded pages, each followed by its backup, and a price refresh in between."""
+    store, zips, dated = Store(tmp_path / "live"), tmp_path / "zips", set()
+    sources = [get_source(name) for name in ("vndirect_filings", "vnexpress_rss", "dragon")]
+    for week, now in enumerate(WEEKS):
+        # the same pages come back every week: raw bytes are stored once, rows get a new fetched_at
+        archive.run(store, sources, now, fetch=RecordedFetcher(GOLDEN, fetched_at=now), since=date(2026, 12, 1))
+        store.ingest("bars_daily", pd.DataFrame([{
+            "date": date(2026, 12, 4), "ticker": "S00", "close": 1e4 + week, "source": "vndirect",
+            "known_at": now - timedelta(hours=1), "fetched_at": now,
+        }]))
+        new = set(store.root.rglob("*.*")) - dated
+        for file in new:  # the backup goes by file time, so give each file the time of its week
+            os.utime(file, (now.timestamp() - 60,) * 2)
+        dated |= new
+        assert backup(store.root, zips, now)
+    return store, zips
+
+
+def _restore(zips: Path, root: Path) -> int:
+    return cli.main(["restore", "--from", str(zips), "--root", str(root)])
+
+
+def _everything(store: Store, table: str) -> pd.DataFrame:
+    rows = store.as_of(WEEKS[-1] + timedelta(days=1)).read_all(table)
+    return rows.sort_values(list(rows.columns), ignore_index=True) if len(rows) else rows
+
+
+def test_a_restored_store_equals_the_original(drill, tmp_path, capsys) -> None:
+    store, zips = drill
+    assert _restore(zips, tmp_path / "back") == 0
+    back = Store(tmp_path / "back")
+    held = [table for table in TABLES if len(_everything(store, table))]
+    assert held == ["bars_daily", "fund_nav", "news", "filings"]
+    for table in TABLES:
+        pd.testing.assert_frame_equal(_everything(back, table), _everything(store, table))
+    assert _everything(back, "filings")["fetched_at"].nunique() == len(WEEKS), "every weekly fetched_at came back"
+    raw = [{p.relative_to(s.root): p.read_bytes() for p in (s.root / "raw").rglob("*.*")} for s in (store, back)]
+    assert raw[0] == raw[1] and raw[0]
+    assert f"filings: {len(_everything(store, 'filings'))} row(s)" in capsys.readouterr().out
+
+
+def _refused(drill, tmp_path, capsys, why: str, root: str = "back") -> None:
+    assert _restore(drill[1], tmp_path / root) == 1
+    assert why in capsys.readouterr().out
+    assert not list(tmp_path.glob("back*")), "a refused restore leaves nothing behind"
+
+
+def test_a_missing_week_is_noticed(drill, tmp_path, capsys) -> None:
+    sorted(drill[1].glob("*.zip"))[1].unlink()
+    _refused(drill, tmp_path, capsys, "is missing")
+
+
+def test_a_missing_first_backup_is_noticed(drill, tmp_path, capsys) -> None:
+    sorted(drill[1].glob("*.zip"))[0].unlink()
+    _refused(drill, tmp_path, capsys, "is missing")
+
+
+def test_a_damaged_zip_is_refused(drill, tmp_path, capsys) -> None:
+    last = sorted(drill[1].glob("*.zip"))[-1]
+    data = bytearray(last.read_bytes())
+    data[len(data) // 2] ^= 0xFF
+    last.write_bytes(data)
+    _refused(drill, tmp_path, capsys, last.name)
+
+
+@pytest.mark.parametrize("name", ["src/a.bin", "raw/../../evil.bin", "raw/src/../evil.bin", "raw/c:/evil.bin", "tables/x.parquet"])
+def test_a_file_that_does_not_belong_is_refused(drill, tmp_path, capsys, name) -> None:
+    with zipfile.ZipFile(sorted(drill[1].glob("*.zip"))[-1], "a") as last:
+        last.writestr(name, b"x")
+    _refused(drill, tmp_path, capsys, "unexpected file")
+
+
+def test_an_empty_backup_folder_is_refused(tmp_path, capsys) -> None:
+    (tmp_path / "zips").mkdir()
+    _refused((None, tmp_path / "zips"), tmp_path, capsys, "no vnq-raw-*.zip")
+
+
+def test_restore_never_writes_over_a_store(drill, tmp_path, capsys) -> None:
+    store, zips = drill
+    before = {p: p.read_bytes() for p in store.root.rglob("*.*")}
+    assert _restore(zips, store.root) == 1
+    assert "is not empty" in capsys.readouterr().out
+    assert {p: p.read_bytes() for p in store.root.rglob("*.*")} == before
+
+
+def test_restore_into_an_empty_folder_works(drill, tmp_path) -> None:
+    (tmp_path / "back").mkdir()
+    assert _restore(drill[1], tmp_path / "back") == 0
+    assert len(_everything(Store(tmp_path / "back"), "filings"))

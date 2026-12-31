@@ -522,5 +522,5 @@ Goal: the weekly paper job reports its own health, its results can be published 
 - [x] Filings as a point-in-time market read for locked candidates, with that delay
 - [x] Public paper results page, ready but empty
 - [ ] Idle cash: a dated source for Vietnamese deposit rates, off by default, or a record of what was tried
-- [ ] Restore drill: a weekly backup zip rebuilds a store
+- [x] Restore drill: a weekly backup zip rebuilds a store
 - [ ] Masterplan page updated (not committed)

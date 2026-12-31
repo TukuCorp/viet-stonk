@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from vnq.cli import _backup_raw
+from vnq.backup import backup
 
 SCRIPTS = Path(__file__).parents[1] / "scripts"
 DRIVE_OK = '@echo {"id":"file1","files":[{"id":"folder1"}]}'
@@ -188,11 +188,11 @@ def test_backups_hold_only_what_changed_since_the_last_one(tmp_path, monkeypatch
         os.utime(raw / name, (at.timestamp(), at.timestamp()))
 
     put("a.bin", week[0] - timedelta(hours=1))
-    first = _backup_raw(tmp_path, dest, week[0])
+    first = backup(tmp_path, dest, week[0])
     put("b.bin", week[0] + timedelta(minutes=1))  # written while the first backup was still zipping
-    second = _backup_raw(tmp_path, dest, week[1])
-    assert _names(first) == {"src/a.bin"} and _names(second) == {"src/b.bin"}
-    assert _backup_raw(tmp_path, dest, week[2]) is None
+    second = backup(tmp_path, dest, week[1])
+    assert _names(first) == {"raw/src/a.bin"} and _names(second) == {"raw/src/b.bin"}
+    assert backup(tmp_path, dest, week[2]) is None
 
     put("c.bin", week[2])
 
@@ -202,6 +202,6 @@ def test_backups_hold_only_what_changed_since_the_last_one(tmp_path, monkeypatch
     with monkeypatch.context() as broken:
         broken.setattr(zipfile.ZipFile, "write", full_disk)
         with pytest.raises(OSError, match="disk full"):
-            _backup_raw(tmp_path, dest, week[2])
+            backup(tmp_path, dest, week[2])
     assert len(list(dest.glob("*.zip"))) == 2, "a half-written backup must not count"
-    assert _names(_backup_raw(tmp_path, dest, week[3])) == {"src/c.bin"}
+    assert _names(backup(tmp_path, dest, week[3])) == {"raw/src/c.bin"}
