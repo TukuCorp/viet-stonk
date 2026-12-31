@@ -236,7 +236,7 @@ Equal-weight, monthly, no costs, 2016-2024. Scripts: `_vnq_necro/climb-diag/` (g
 Fixing only (2), as `research/lanes/vnstrat-report.md` section 4 advises, would push most strategies past 15.56% for the wrong reason.
 
 ### Plan
-- [ ] **Phase 1 — honest base** (red tests first)
+- [x] **Phase 1 — honest base** (red tests first)
   - [x] Engine: apply ex-date events to held shares and pending orders; reference price for band locks adjusted on ex-date
   - [x] `vndirect` parser: emit `adj_factors` from `adClose/close` steps
   - [x] Universe: every HOSE/HNX name that ever ranked near the monthly top 100, delisted included (302 found so far); `delistings` filled; explicit exit rule for a held name that stops trading
