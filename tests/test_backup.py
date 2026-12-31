@@ -76,6 +76,39 @@ def test_a_missing_first_backup_is_noticed(drill, tmp_path, capsys) -> None:
     _refused(drill, tmp_path, capsys, "is missing")
 
 
+def _old_zip(folder: Path) -> None:
+    """A backup as made before 2027: raw pages only, named without raw/."""
+    folder.mkdir(exist_ok=True)
+    path = folder / "vnq-raw-20261130-000000.zip"
+    with zipfile.ZipFile(path, "w") as old:
+        old.writestr("cafef/a.bin", b"x")
+
+
+def test_the_first_backup_after_the_old_kind_holds_everything(tmp_path) -> None:
+    _old_zip(tmp_path / "zips")
+    page = tmp_path / "live" / "raw" / "src" / "a.bin"
+    page.parent.mkdir(parents=True)
+    page.write_bytes(b"x")
+    os.utime(page, (0, 10**9))  # far older than the old zip, which cannot be restored
+    assert backup(tmp_path / "live", tmp_path / "zips", WEEKS[0])
+    assert _restore(tmp_path / "zips", tmp_path / "back") == 0
+    assert (tmp_path / "back" / "raw" / "src" / "a.bin").read_bytes() == b"x"
+
+
+def test_a_broken_newest_backup_is_followed_by_a_full_one(drill, tmp_path) -> None:
+    store, zips = drill
+    max(zips.glob("*.zip")).write_bytes(b"not a zip")
+    assert backup(store.root, zips, WEEKS[-1] + timedelta(days=7))
+    assert _restore(zips, tmp_path / "back") == 0
+    assert len(_everything(Store(tmp_path / "back"), "filings")) == len(_everything(store, "filings"))
+
+
+def test_older_backups_of_another_series_do_not_stop_a_restore(drill, tmp_path) -> None:
+    _old_zip(drill[1])  # everything on Drive sits in one folder
+    assert _restore(drill[1], tmp_path / "back") == 0
+    assert len(_everything(Store(tmp_path / "back"), "filings")) == len(_everything(drill[0], "filings"))
+
+
 def test_a_damaged_zip_is_refused(drill, tmp_path, capsys) -> None:
     last = sorted(drill[1].glob("*.zip"))[-1]
     data = bytearray(last.read_bytes())

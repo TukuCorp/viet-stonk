@@ -23,6 +23,11 @@
       "claim": "ruff and import contracts pass",
       "run": "ruff check src tests && lint-imports",
       "expect_output": "8 kept, 0 broken"
+    },
+    {
+      "id": "old-series",
+      "claim": "old December zips in the same folder neither stop a restore nor count as a base for the next backup",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_backup.py -k 'old_kind or another_series or broken_newest'"
     }
   ]
 }

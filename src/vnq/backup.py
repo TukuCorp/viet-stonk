@@ -1,7 +1,8 @@
 """Weekly zips of the store, and the way back from them.
 
-Each zip holds the files added since the one before it and names that one in its zip comment,
-so a restore can tell when a week is missing. Both raw/ and tables/ are kept: raw pages alone
+Each zip holds the files added since the one before it and names that one in its zip comment.
+A full backup names none. A restore follows the names back from the newest zip to the last full one,
+so it notices a missing week and ignores any older series in the same folder. Both raw/ and tables/ are kept: raw pages alone
 cannot give the rows back, because identical bytes are stored once and price rows only when they change.
 """
 
@@ -30,7 +31,8 @@ def backup(root: Path, dest: Path, now: datetime) -> Path | None:
     if not (root / "raw").is_dir():
         raise FileNotFoundError(f"nothing to back up: {root / 'raw'} does not exist")
     dest.mkdir(parents=True, exist_ok=True)
-    before = max((p.name for p in dest.glob(PATTERN)), default="")
+    newest = max(dest.glob(PATTERN), default=None)
+    before = newest.name if newest and _restorable(newest) else ""
     since = datetime.strptime(before, STAMP).replace(tzinfo=timezone.utc).timestamp() if before else 0.0
     files = [p for part in ("raw", "tables") for p in sorted((root / part).rglob("*"))
              if p.is_file() and p.stat().st_mtime >= since]
@@ -47,20 +49,18 @@ def backup(root: Path, dest: Path, now: datetime) -> Path | None:
 
 
 def restore(source: Path, root: Path) -> dict[str, int]:
-    """Rebuild a store in `root` from every zip in `source`; returns the rows per table.
+    """Rebuild a store in `root` from the newest series of zips in `source`; returns the rows per table.
 
     `root` must be new or empty, and only appears once every file has been read back.
     """
-    zips = sorted(source.glob(PATTERN))
-    if not zips:
-        raise ValueError(f"no vnq-raw-*.zip in {source}")
+    zips = _series(source)
     if root.exists() and any(root.iterdir()):
         raise ValueError(f"{root} is not empty: restore into a new folder")
     root.parent.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix=f"{root.name}-restoring-", dir=root.parent))
     try:
-        for i, path in enumerate(zips):
-            _unpack(path, zips[i - 1].name if i else "", staging)
+        for path in zips:
+            _unpack(path, staging)
         store, now = Store(staging), datetime.now(timezone.utc)
         rows = {table: len(store.as_of(now).read_all(table)) for table in TABLES}
         if root.exists():
@@ -72,16 +72,44 @@ def restore(source: Path, root: Path) -> dict[str, int]:
     return rows
 
 
-def _unpack(path: Path, previous: str, into: Path) -> None:
+def _restorable(path: Path) -> bool:
+    """False for a broken zip, and for those made before 2027, which hold raw pages only."""
+    try:
+        with zipfile.ZipFile(path) as archive_zip:
+            return all(name.startswith(("raw/", "tables/")) for name in archive_zip.namelist())
+    except zipfile.BadZipFile:
+        return False
+
+
+def _series(source: Path) -> list[Path]:
+    """The last full backup in `source` and every one after it, oldest first."""
+    path = max(source.glob(PATTERN), default=None)
+    if path is None:
+        raise ValueError(f"no vnq-raw-*.zip in {source}")
+    series = [path]
+    while needs := _follows(path):
+        path = source / needs
+        if not path.is_file():
+            raise ValueError(f"{series[0].name} follows {needs}, which is missing")
+        series.insert(0, path)
+    return series
+
+
+def _follows(path: Path) -> str:
+    try:
+        with zipfile.ZipFile(path) as archive_zip:
+            return archive_zip.comment.decode("ascii", "replace")
+    except (zipfile.BadZipFile, OSError) as exc:
+        raise ValueError(f"cannot read {path.name}: {exc}") from exc
+
+
+def _unpack(path: Path, into: Path) -> None:
     try:
         with zipfile.ZipFile(path) as archive_zip:
             strange = [name for name in archive_zip.namelist() if not _MEMBER.fullmatch(name)]
             if strange:
                 raise ValueError(f"{path.name} holds an unexpected file: {strange[0]} "
                                  "(backups made before 2027 hold raw pages only and cannot be restored)")
-            needs = archive_zip.comment.decode("ascii", "replace")
-            if needs not in ("", previous):  # "" starts a new full series
-                raise ValueError(f"{path.name} follows {needs}, which is missing")
             archive_zip.extractall(into)
     except (zipfile.BadZipFile, OSError, zlib.error) as exc:
         raise ValueError(f"cannot read {path.name}: {exc}") from exc
