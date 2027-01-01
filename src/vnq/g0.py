@@ -41,7 +41,7 @@ from typing import TYPE_CHECKING
 import pandas as pd
 
 from vnq import trials as _trials
-from vnq.bench import blend, random_control
+from vnq.bench import blend, covers, part_covered, random_control
 
 if TYPE_CHECKING:
     from vnq.market import Market
@@ -324,11 +324,17 @@ def verdict(
     is_blend_with_s = blend(market, is_start, is_end, include_dcde=True)
     is_blend_no_s = blend(market, is_start, is_end, include_dcde=False)
 
-    has_bw = len(blend_with_s) >= 2
-    has_bn = len(blend_no_s) >= 2
-    has_etf = len(etf_s) >= 2
-    has_is_bw = len(is_blend_with_s) >= 2
-    has_is_bn = len(is_blend_no_s) >= 2
+    # A benchmark that stops part way is missing too: comparing with what is left of it would flatter the strategy.
+    lost_with = part_covered(market, oos_start, oos_end, include_dcde=True)
+    lost_no = [name for name in lost_with if name != "DCDE"]
+    lost_is = part_covered(market, is_start, is_end, include_dcde=True)
+    has_bw = not lost_with
+    has_bn = not lost_no
+    has_etf = covers(etf_s, oos_start, oos_end)
+    has_is_bw = not lost_is
+    has_is_bn = lost_is in ([], ["DCDE"])
+    no_bw = f"benchmark blend (with DCDE) unavailable: no full prices for {', '.join(lost_with)}"
+    no_bn = f"benchmark blend (no DCDE) unavailable: no full prices for {', '.join(lost_no)}"
 
     blend_with = _metrics(blend_with_s) if has_bw else (float("nan"), float("nan"), float("nan"))
     blend_no = _metrics(blend_no_s) if has_bn else (float("nan"), float("nan"), float("nan"))
@@ -365,7 +371,7 @@ def verdict(
         )
 
     # mdd is signed (<= 0): "no worse" is >= against the blend's signed mdd.
-    # Missing benchmark series (<2 points) always fail closed.
+    # Missing benchmark series always fail closed.
     is_threshold = (
         max(is_blend_with[0], is_blend_no[0]) if (has_is_bw and has_is_bn) else float("nan")
     )
@@ -373,39 +379,39 @@ def verdict(
         crit(
             "cagr_gt_blend_with_dcde", oos.cagr, blend_with[0],
             has_bw and oos.cagr > blend_with[0],
-            "" if has_bw else "benchmark blend (with DCDE) unavailable",
+            "" if has_bw else no_bw,
         ),
         crit(
             "cagr_gt_blend_no_dcde", oos.cagr, blend_no[0],
             has_bn and oos.cagr > blend_no[0],
-            "" if has_bn else "benchmark blend (no DCDE) unavailable",
+            "" if has_bn else no_bn,
         ),
         crit(
             "cagr_gt_vn30_etf", oos.cagr, etf[0],
             has_etf and oos.cagr > etf[0],
-            "" if has_etf else "E1VFVN30 benchmark series unavailable",
+            "" if has_etf else "E1VFVN30 benchmark series unavailable: no full prices",
         ),
         crit(
             "sharpe_gt_blend_with_dcde", oos.sharpe, blend_with[1],
             has_bw and oos.sharpe > blend_with[1],
-            "" if has_bw else "benchmark blend (with DCDE) unavailable",
+            "" if has_bw else no_bw,
         ),
         crit(
             "sharpe_gt_blend_no_dcde", oos.sharpe, blend_no[1],
             has_bn and oos.sharpe > blend_no[1],
-            "" if has_bn else "benchmark blend (no DCDE) unavailable",
+            "" if has_bn else no_bn,
         ),
         crit(
             "mdd_le_blend_with_dcde", oos.mdd, blend_with[2],
             has_bw and oos.mdd >= blend_with[2],
             "signed mdd (<=0): higher (closer to 0) is better"
-            if has_bw else "benchmark blend (with DCDE) unavailable",
+            if has_bw else no_bw,
         ),
         crit(
             "mdd_le_blend_no_dcde", oos.mdd, blend_no[2],
             has_bn and oos.mdd >= blend_no[2],
             "signed mdd (<=0): higher (closer to 0) is better"
-            if has_bn else "benchmark blend (no DCDE) unavailable",
+            if has_bn else no_bn,
         ),
         crit("beats_random_95pct", beats, 0.95, beats >= 0.95, random_detail),
         crit(
@@ -414,7 +420,7 @@ def verdict(
             is_threshold,
             has_is_bw and has_is_bn and is_.cagr > is_blend_with[0] and is_.cagr > is_blend_no[0],
             "IS CAGR must beat both IS blends (with and without DCDE)"
-            if (has_is_bw and has_is_bn) else "IS benchmark blend unavailable",
+            if (has_is_bw and has_is_bn) else f"IS benchmark blend unavailable: no full prices for {', '.join(lost_is)}",
         ),
     )
     passed = all(c.passed for c in criteria)

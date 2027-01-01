@@ -35,6 +35,7 @@ from typing import Any, Sequence
 import pandas as pd
 
 from vnq.costs import COSTS, CostModel, demand_rate
+from vnq.market import INDEX_TICKER
 from vnq.sim._internal.frictions import (
     cap_participation,
     half_spread_bps,
@@ -129,6 +130,8 @@ def _validate_weights(raw: Any) -> dict[str, float]:
     for ticker, w in weights.items():
         if w < -1e-12:
             raise ValueError(f"negative weight for {ticker}: {w} (long-only, no shorting)")
+        if w > 0 and ticker.upper() == INDEX_TICKER:  # its bars carry the whole market's volume, so it would fill
+            raise ValueError(f"{INDEX_TICKER} is an index and cannot be bought")
     weights = {t: max(w, 0.0) for t, w in weights.items()}
     total = sum(weights.values())
     if total > 1.0 + _WEEK_TOL:
