@@ -558,6 +558,6 @@ Goal: the code behind the verdict has been attacked on made-up prices and holds,
 - [x] `vnq paper accept` accepts one named day with a hole in prices, with a reason kept in the weekly record
 - [x] The macro brief waits for the filing delay; a title edited and restored, or a changed ticker, reads right
 - [x] Attack the simulator, benchmarks, G0, trial count and costs with known answers worked out by hand
-- [ ] 2024 filings sorted by type from titles; table in the judging note; no prices read
+- [x] 2024 filings sorted by type from titles; table in the judging note; no prices read
 - [ ] `src/vnq/cli.py` split by responsibility, behaviour pinned by a golden test first
 - [ ] Masterplan page updated (not committed)
