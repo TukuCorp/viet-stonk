@@ -177,9 +177,10 @@ def test_build_macro_brief_pit_isolation(tmp_path: Path) -> None:
         [
             _filing_row("Visible filing", datetime(2019, 2, 25, 9, tzinfo=ICT), "https://f/1"),
             _filing_row("Future filing", datetime(2019, 3, 10, 9, tzinfo=ICT), "https://f/2"),
+            _filing_row("Printed half an hour ago", datetime(2019, 2, 28, 14, 30, tzinfo=ICT), "https://f/3", ticker="BBB"),
         ]
     )
-    assert store.ingest("filings", filings, None) == 2
+    assert store.ingest("filings", filings, None) == 3
 
     on = date(2019, 2, 28)
     view = store.as_of(datetime(2019, 2, 28, 15, tzinfo=ICT))

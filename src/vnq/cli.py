@@ -38,6 +38,7 @@ from vnq.paper import (
     render_approve_html,
 )
 from vnq.report.collect import collect as _collect_report
+from vnq.report.paper import refuse_codes as _refuse_codes
 from vnq.report.paper import render as _render_paper_page
 from vnq.sources import ARCHIVE_SOURCES, get_source
 from vnq.store import Store
@@ -366,6 +367,10 @@ def _cmd_paper_step(args: argparse.Namespace) -> int:
         print(f"note: {row['missed_weeks']} earlier week(s) have no row of their own; this row covers them")
     if row["no_prices"]:
         print(f"note: no prices on {', '.join(row['no_prices'])}: fine for a holiday, otherwise the source missed a day")
+    for hole in row["accepted"]:
+        print(f"note: the hole in prices on {hole['day']} was accepted ({hole['missing']}). Reason: {hole['reason']}")
+    for change in row["changes"]:
+        print(f"note: changed since the start: {change}")
     if row["restated"] >= 0.01:
         print(f"note: restated prices moved an earlier recorded week by up to {row['restated']:.2f} points")
     if row["exposure"] is None:
@@ -373,6 +378,17 @@ def _cmd_paper_step(args: argparse.Namespace) -> int:
     else:
         parts = " ".join(f"{name}={points:+.2f}" for name, points in row["exposure"]["points"].items())
         print(f"return by source, daily returns added up without compounding: {parts} (these bets explain {row['exposure']['fit']:.0%} of daily moves)")
+    return 0
+
+
+def _cmd_paper_accept(args: argparse.Namespace) -> int:
+    try:
+        _refuse_codes(args.reason)  # the reason goes into the record the public page is made from
+        hole = forward.accept(Path(args.state_dir), Store(Path(args.root)), args.day, args.reason)
+    except ValueError as exc:
+        print(f"error: {exc}")
+        return 1
+    print(f"accepted {hole['day']}: {hole['missing']}. The weekly row that covers it will say so.")
     return 0
 
 
@@ -662,7 +678,12 @@ def _register_p57_parsers(sub) -> None:
     p_pt = sub_p.add_parser("step", help="record the paper run up to the newest session (weekly job)")
     p_pt.add_argument("--on", type=_date_arg, default=None, help="as-of date (default: today)")
     p_pt.set_defaults(func=_cmd_paper_step)
-    for p in (p_ps, p_pt):
+
+    p_pa = sub_p.add_parser("accept", help="let the paper run pass one day whose prices the source never filled")
+    p_pa.add_argument("--day", required=True, type=_date_arg, help="the day the weekly step refuses, YYYY-MM-DD")
+    p_pa.add_argument("--reason", required=True, help="why; kept in the weekly record")
+    p_pa.set_defaults(func=_cmd_paper_accept)
+    for p in (p_ps, p_pt, p_pa):
         p.add_argument("--root", default=DEFAULT_ROOT)
         p.add_argument("--state-dir", default=f"{DEFAULT_ROOT}/paper")
 

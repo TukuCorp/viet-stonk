@@ -1,7 +1,8 @@
 """vnq.climb.forward: the 12-month paper run of the frozen champion against the VN30 ETF.
 
 State lives in one folder: run.json (what was frozen, and when), weekly.jsonl
-(append-only, one row per weekly step) and paper_trials.tsv (one row per replay).
+(append-only, one row per weekly step), accepted.jsonl (holes in prices the owner let
+pass, by day) and paper_trials.tsv (one row per replay).
 
 Each step replays the run from its first day with the simulator that judged the
 champion. A missed week therefore loses nothing, and the champion's memory of what it
@@ -9,6 +10,8 @@ holds survives between processes. Only index numbers are kept or printed, never 
 """
 
 import json
+import subprocess
+from dataclasses import asdict
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -21,6 +24,7 @@ from vnq.costs import COSTS
 from vnq.market import FILING_EXCHANGES, panel_market_factory
 from vnq.store import Store, write_whole
 
+REPO = Path(__file__).resolve().parents[3]
 COST = "ssi"
 MAX_LAG_DAYS = 14  # Tet closes the market for up to nine days
 # A session with fewer stocks than this share of the usual number was only half fetched. From 2016 to 2024
@@ -54,20 +58,27 @@ def paper_months(state_dir: Path) -> int:
     return len({row["as_of"][:7] for row in weekly_rows(state_dir)})
 
 
-def _last_session(store: Store, on: date, since: date | None = None) -> date:
-    """Newest session on or before `on`; Refused when it is old, or when prices are missing in it or in a session from `since`."""
+def accepted_holes(state_dir: Path) -> list[dict[str, Any]]:
+    path = Path(state_dir) / "accepted.jsonl"
+    return [json.loads(line) for line in path.read_text("utf-8").splitlines()] if path.is_file() else []
+
+
+def _bars(store: Store, on: date, since: date) -> pd.DataFrame:
+    """Prices known at the close of `on`, from 60 days before `since`."""
     at_close = datetime.combine(on, time(15), tzinfo=climb.ICT)
-    bars = store.as_of(at_close).read("bars_daily", start=min(since or on, on) - timedelta(days=60), end=on)
+    bars = store.as_of(at_close).read("bars_daily", start=min(since, on) - timedelta(days=60), end=on)
     if bars.empty:
         raise Refused(f"prices are stale: the store has none in the 60 days to {on}. Refresh the store first")
-    bars = bars.assign(date=pd.to_datetime(bars["date"]).dt.date)
-    last = max(bars["date"])
-    if (on - last).days > MAX_LAG_DAYS:
-        raise Refused(f"prices are stale: last session is {last}, wanted {on}. Refresh the store first")
+    return bars.assign(date=pd.to_datetime(bars["date"]).dt.date)
+
+
+def _holes(bars: pd.DataFrame, since: date, last: date) -> dict[date, str]:
+    """What is missing in each incomplete session from `since` to `last`, the session that closes the week."""
     marks = {name: set(bars.loc[bars["ticker"] == name, "date"]) for name in ("VNINDEX", "E1VFVN30")}
     shares = bars[~bars["ticker"].isin(list(marks))]
     stocks, hose = shares.groupby("date")["ticker"].nunique(), set(shares.loc[shares["exchange"] == "HOSE", "date"])
-    for day in sorted(d for d in set(bars["date"]) if d >= min(since or last, last)):
+    holes = {}
+    for day in sorted(d for d in set(bars["date"]) if since <= d <= last):
         if day != last and day not in hose and not any(day in days for days in marks.values()):
             continue  # HOSE was shut that day, as on 23 January 2018; no refresh can fill it
         found, usual = int(stocks.get(day, 0)), float(stocks[stocks.index < day].tail(20).median())
@@ -76,8 +87,77 @@ def _last_session(store: Store, on: date, since: date | None = None) -> date:
         if found == 0 or found < WHOLE * usual:
             missing.append(f"only {found} stocks, usually {usual:.0f}")
         if missing:
-            raise Refused(f"prices for {day} are incomplete ({', '.join(missing)}). Refresh the store first")
+            holes[day] = ", ".join(missing)
+    return holes
+
+
+def _last_session(store: Store, on: date, since: date | None = None, accepted: frozenset[date] = frozenset()) -> date:
+    """Newest session on or before `on`; Refused when it is old, or when prices are missing in it or in a session from `since`.
+
+    A hole on an `accepted` day is let through, but such a day is never the newest session: a row needs whole prices.
+    """
+    bars = _bars(store, on, since or on)
+    sessions = sorted(set(bars["date"]))
+    while sessions and sessions[-1] in accepted and _holes(bars, sessions[-1], sessions[-1]):
+        sessions.pop()
+    if not sessions or (on - sessions[-1]).days > MAX_LAG_DAYS:
+        raise Refused(f"prices are stale: last session is {max(sessions, default=None)}, wanted {on}. Refresh the store first")
+    last = sessions[-1]
+    for day, missing in _holes(bars, min(since or last, last), last).items():
+        if day not in accepted:
+            raise Refused(f"prices for {day} are incomplete ({missing}). Refresh the store first")
     return last
+
+
+def accept(state_dir: Path, store: Store, day: date, reason: str) -> dict[str, Any]:
+    """Let the run pass the hole in prices on `day`, which no refresh could fill. Only the owner calls this."""
+    run, rows = recorded_run(state_dir), weekly_rows(state_dir)
+    if run is None:
+        raise Refused(f"no paper run in {state_dir}: use `vnq paper start` first")
+    first = date.fromisoformat(rows[-1]["as_of"]) + timedelta(days=1) if rows else date.fromisoformat(run["start"])
+    until = min(datetime.now(climb.ICT).date(), date.fromisoformat(run["end"]), *([LAST_IN_SAMPLE] if run["dry_run"] else []))
+    if not first <= day <= until:
+        raise Refused(f"only a day after the last recorded week can be accepted: {first} to {until}")
+    if not reason.strip():
+        raise Refused("give a reason: it goes into the weekly record")
+    already = accepted_holes(state_dir)
+    if day.isoformat() in {hole["day"] for hole in already}:
+        raise Refused(f"{day} is already accepted")
+    bars = _bars(store, until, day)
+    missing = _holes(bars[bars["date"] <= day], day, day).get(day)
+    if missing is None:
+        raise Refused(f"nothing to accept on {day}: its prices are complete, or the market was shut")
+    hole = {"day": day.isoformat(), "missing": missing, "reason": reason.strip(),
+            "accepted_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    lines = "".join(json.dumps(h) + "\n" for h in [*already, hole])
+    write_whole(Path(state_dir) / "accepted.jsonl", lambda part: part.write_text(lines, encoding="utf-8"))
+    return hole
+
+
+def _git(*args: str) -> str | None:
+    """Output of a git command in this repo; None when git or the repo cannot answer."""
+    try:
+        done = subprocess.run(["git", *args], cwd=REPO, capture_output=True, text=True, encoding="utf-8", timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return done.stdout.strip() if done.returncode == 0 else None
+
+
+def _changes(run: dict[str, Any]) -> list[str]:
+    """Cost rates and code that differ from what the run was started with; runs from before these were kept say nothing."""
+    changes = []
+    if run.get("rates"):
+        then, now = run["rates"], asdict(COSTS[run["cost"]])
+        changes += [f"cost rate {k}: {then.get(k, 'none')} at the start, {now.get(k, 'none')} now"
+                    for k in sorted(then | now) if then.get(k) != now.get(k)]
+    if run.get("commit"):
+        # Files, not commit names: a commit that only publishes a page changes nothing here. Unsaved edits count.
+        files = _git("diff", "--name-only", run["commit"], "--", "src/vnq")
+        if files is None:
+            changes.append(f"code: cannot be compared with commit {run['commit'][:12]}")
+        elif files:
+            changes.append(f"code since commit {run['commit'][:12]}: {', '.join(files.splitlines())}")
+    return changes
 
 
 def _monday(day: date) -> date:
@@ -96,7 +176,8 @@ def _to_freeze(state_dir: Path, on: date, dry_run: bool) -> dict[str, Any]:
     champion = climb.load_pinned(climb.CHAMPION_PATH, climb.CHAMPION_SHA256)
     return {
         "label": "unproven", "dry_run": dry_run, "champion": champion.name, "sha256": climb.CHAMPION_SHA256,
-        "params": champion.DEFAULTS, "cost": COST, "start": on.isoformat(),
+        "params": champion.DEFAULTS, "cost": COST, "rates": asdict(COSTS[COST]), "commit": _git("rev-parse", "HEAD"),
+        "start": on.isoformat(),
         "end": ((pd.Timestamp(on) + pd.DateOffset(years=1)).date() - timedelta(days=1)).isoformat(),
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
@@ -133,7 +214,9 @@ def step(state_dir: Path, store: Store, on: date) -> dict[str, Any] | None:
     rows = weekly_rows(state_dir)
     if on < begin:
         return None
-    last = _last_session(store, min(on, end), since=date.fromisoformat(rows[-1]["as_of"]) + timedelta(days=1) if rows else begin)
+    fresh = date.fromisoformat(rows[-1]["as_of"]) + timedelta(days=1) if rows else begin
+    accepted = {date.fromisoformat(hole["day"]): hole for hole in accepted_holes(state_dir)}
+    last = _last_session(store, min(on, end), since=fresh, accepted=frozenset(accepted))
     if last < begin or (rows and last <= date.fromisoformat(rows[-1]["as_of"])):
         return None
 
@@ -148,14 +231,14 @@ def step(state_dir: Path, store: Store, on: date) -> dict[str, Any] | None:
     moved = [abs(float(line[date.fromisoformat(r["as_of"])]) - r[name])
              for r in rows for name, line in (("strategy", nav), ("etf", etf))]
     since = _monday(date.fromisoformat(rows[-1]["as_of"])) + timedelta(days=7) if rows else _monday(begin)
-    fresh = date.fromisoformat(rows[-1]["as_of"]) + timedelta(days=1) if rows else begin
-    quiet = [d.date().isoformat() for d in pd.bdate_range(fresh, last) if d.date() not in prices.index]
+    quiet = [d.date().isoformat() for d in pd.bdate_range(fresh, last) if d.date() not in {*prices.index, *accepted}]
     skipped = {_monday(day) for day in nav.index if since <= day < _monday(last)}
     row = {
         "as_of": last.isoformat(), "recorded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "strategy": round(float(nav.iloc[-1]), 4), "etf": round(float(etf.iloc[-1]), 4),
         "drawdown": round(float((nav / nav.cummax() - 1).min()), 4), "restated": round(max(moved, default=0.0), 4),
         "missed_weeks": len(skipped), "no_prices": quiet,
+        "accepted": [accepted[day] for day in sorted(accepted) if fresh <= day <= last], "changes": _changes(run),
         "exposure": exposure.split(nav, market, int(run["params"]["top_n"])),
     }
     if weekly_rows(state_dir) != rows:

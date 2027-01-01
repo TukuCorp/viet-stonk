@@ -64,6 +64,8 @@ vnq paper health
 vnq paper page                                                # writes reports/paper.html, index numbers only
 ```
 
+The weekly step refuses a week with a hole in its prices. If no refresh can fill it, `vnq paper accept --day YYYY-MM-DD --reason "..."` lets that one day pass and writes it into the weekly record. The record also names any cost rate or code file that changed since the start.
+
 The page refuses to build if a stock code appears anywhere in the run's records. It is not linked from the public site until the run has started.
 
 Filings: `Market.filings(tickers, start, end)` gives a strategy the HOSE, HNX and UPCOM notices known at the decision time, one hour after their printed time ([why](research/2027-01-01_filing-times.md)). The store holds filings from 24 November 2026 only. The feed goes back to January 2024, so 2024 is the only in-sample year that can be loaded.

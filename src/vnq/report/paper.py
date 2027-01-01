@@ -16,7 +16,7 @@ SOURCES = {
     "calm": "Calm stocks", "other": "Everything else",
 }
 _CODE = re.compile(r"(?<![A-Za-z0-9])(?:[A-Z][A-Z0-9]{2}|[A-Z][A-Z0-9]{5,7})(?![A-Za-z0-9])")
-_NOT_A_CODE = {"ETF", "VNINDEX", "E1VFVN30"}
+_NOT_A_CODE = {"ETF", "HNX", "VNINDEX", "E1VFVN30"}
 _CLOCK = re.compile(r"T\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)?")
 
 CSS = """
@@ -79,7 +79,8 @@ plot.addEventListener("pointerleave",()=>{cross.style.display=tip.style.display=
 """
 
 
-def _refuse_codes(text: str) -> None:
+def refuse_codes(text: str) -> None:
+    """ValueError when `text` holds anything that looks like a stock code."""
     found = sorted({m for m in _CODE.findall(_CLOCK.sub("", text)) if m not in _NOT_A_CODE})
     if found:
         raise ValueError(f"the paper page may not name a stock, found: {', '.join(found)}")
@@ -176,7 +177,7 @@ def _table(rows: list[dict[str, Any]]) -> str:
 
 def render(run: dict[str, Any] | None, rows: list[dict[str, Any]]) -> str:
     """The whole page. `run` None means nothing has started; ValueError if a stock code turns up."""
-    _refuse_codes(json.dumps([run, rows]))
+    refuse_codes(json.dumps([run, rows]))
     weeks = min(WEEKS, len({date.fromisoformat(r["as_of"]).isocalendar()[:2] for r in rows}))
     newest = rows[-1] if rows else None
     flag = "Rehearsal on past dates, not a result" if run and run["dry_run"] else "Unproven. Paper money only."
@@ -203,7 +204,7 @@ def render(run: dict[str, Any] | None, rows: list[dict[str, Any]]) -> str:
         '<a href="https://github.com/TukuCorp/viet-stonk" style="color:inherit">Code and method</a></p>',
     ]
     body = "\n".join(p for p in parts if p)
-    _refuse_codes(re.sub(r"<style>.*?</style>|<script.*?</script>|<[^>]+>", " ", body, flags=re.S))
+    refuse_codes(re.sub(r"<style>.*?</style>|<script.*?</script>|<[^>]+>", " ", body, flags=re.S))
     return (
         '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width,initial-scale=1">\n'

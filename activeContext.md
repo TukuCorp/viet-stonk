@@ -549,3 +549,15 @@ Goal: the 12-month paper run is rehearsed against what is likely to go wrong, th
 - [x] Masterplan page updated (not committed)
 
 Results so far: the 2024 filings load cleanly into a scratch store (54,687 rows, no failed days, a second run adds none). `trials.tsv` is unchanged. UPCOM times match in 75 of 75 samples, so UPCOM joined the read with its own one-hour delay. The full test suite passes.
+
+## 2027-01-01 (third run) A verdict that is harder to fool, and a paper run that explains its own changes
+
+Goal: the code behind the verdict has been attacked on made-up prices and holds, the paper run records what it was started with, and the owner can choose filing types from a table. Unattended run; no strategy, trial, G0, climb or full `vnq report` run. agy is at its quota floor, so Claude builds and a fresh read-only subagent reviews.
+
+- [ ] run.json keeps the cost rates and the commit; the weekly row names a later change to either
+- [ ] `vnq paper accept` accepts one named day with a hole in prices, with a reason kept in the weekly record
+- [ ] The macro brief waits for the filing delay; a title edited and restored, or a changed ticker, reads right
+- [ ] Attack the simulator, benchmarks, G0, trial count and costs with known answers worked out by hand
+- [ ] 2024 filings sorted by type from titles; table in the judging note; no prices read
+- [ ] `src/vnq/cli.py` split by responsibility, behaviour pinned by a golden test first
+- [ ] Masterplan page updated (not committed)

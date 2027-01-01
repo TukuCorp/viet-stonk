@@ -153,7 +153,9 @@ def build_macro_brief(
     start = on - timedelta(days=lookback_days)
 
     news = _pit_window_rows(_read_table(view, "news"), view_t, start, on)
-    filings = _pit_window_rows(_read_table(view, "filings"), view_t, start, on)
+    filings = _read_table(view, "filings")
+    if len(filings):  # through the market, which waits an hour after the printed time
+        filings = market.filings(filings["ticker"].dropna().unique(), start + timedelta(days=1), on)
     trailing, vol = _index_stats(market, on, lookback_days)
 
     if trailing <= RISK_OFF_RETURN or vol >= RISK_OFF_VOL:
