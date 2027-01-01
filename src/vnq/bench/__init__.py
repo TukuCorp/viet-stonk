@@ -109,9 +109,9 @@ def _active_funds(day: date, include_dcde: bool) -> list[str]:
 
 
 def covers(series: pd.Series, start: date, end: date) -> bool:
-    """Whether a benchmark's prices reach from the start to the end of a window."""
-    days = _clean_series(series).index
-    return len(days) > 1 and days[0] - start <= MAX_SILENCE and end - days[-1] <= MAX_SILENCE
+    """Whether a benchmark has prices from the start to the end of a window, without a long hole."""
+    days = list(_clean_series(series).index)
+    return len(days) > 1 and all(b - a <= MAX_SILENCE for a, b in zip([start, *days], [*days, end], strict=True))
 
 
 def part_covered(market: "Market", start: date, end: date, *, include_dcde: bool) -> list[str]:
