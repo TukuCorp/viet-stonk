@@ -322,6 +322,12 @@ def _cmd_paper_propose(args: argparse.Namespace) -> int:
 
 def _cmd_paper_start(args: argparse.Namespace) -> int:
     try:
+        if args.check:
+            run, prices = forward.preview(Path(args.state_dir), Store(Path(args.root)), args.on)
+            print(f"would freeze: {run['champion']} (sha256 {run['sha256'][:12]}), {run['start']} to {run['end']}, costs {run['cost']}")
+            print(f"settings: {json.dumps(run['params'])}")
+            print(f"prices now: {prices}")
+            return 0
         run = forward.start(Path(args.state_dir), Store(Path(args.root)), args.on, dry_run=args.dry_run)
     except ValueError as exc:  # climb.Rejected and forward.Refused
         print(f"error: {exc}")
@@ -633,7 +639,9 @@ def _register_p57_parsers(sub) -> None:
 
     p_ps = sub_p.add_parser("start", help="freeze the champion for a 12-month paper run against the ETF")
     p_ps.add_argument("--on", required=True, type=_date_arg, help="first day, YYYY-MM-DD, today or later")
-    p_ps.add_argument("--dry-run", action="store_true", help="rehearse on dates up to 2024-12-31")
+    how = p_ps.add_mutually_exclusive_group()
+    how.add_argument("--dry-run", action="store_true", help="rehearse on dates up to 2024-12-31")
+    how.add_argument("--check", action="store_true", help="say what would be frozen; write nothing")
     p_ps.set_defaults(func=_cmd_paper_start)
 
     p_pt = sub_p.add_parser("step", help="record the paper run up to the newest session (weekly job)")

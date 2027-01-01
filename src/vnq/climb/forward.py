@@ -78,24 +78,38 @@ def _monday(day: date) -> date:
     return day - timedelta(days=day.weekday())
 
 
-def start(state_dir: Path, store: Store, on: date, *, dry_run: bool = False) -> dict[str, Any]:
-    """Freeze the champion and its settings for 12 months from `on`."""
-    path = Path(state_dir) / "run.json"
+def _to_freeze(state_dir: Path, on: date, dry_run: bool) -> dict[str, Any]:
+    """What a start on `on` would write to run.json; Refused when it may not start."""
     today = datetime.now(climb.ICT).date()
-    if path.is_file():
+    if recorded_run(state_dir) is not None:
         raise Refused(f"a paper run already exists in {state_dir}")
     if dry_run and on > LAST_IN_SAMPLE:
         raise Refused(f"a dry run must start on or before {LAST_IN_SAMPLE}")
     if not dry_run and on < today:
         raise Refused(f"{on} is in the past: a paper run cannot be back-dated")
     champion = climb.load_pinned(climb.CHAMPION_PATH, climb.CHAMPION_SHA256)
-    _last_session(store, on if dry_run else today)
-    run = {
+    return {
         "label": "unproven", "dry_run": dry_run, "champion": champion.name, "sha256": climb.CHAMPION_SHA256,
         "params": champion.DEFAULTS, "cost": COST, "start": on.isoformat(),
         "end": ((pd.Timestamp(on) + pd.DateOffset(years=1)).date() - timedelta(days=1)).isoformat(),
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
+
+
+def preview(state_dir: Path, store: Store, on: date) -> tuple[dict[str, Any], str]:
+    """What `start` would freeze, and how fresh prices are now. Writes nothing."""
+    run = _to_freeze(state_dir, on, dry_run=False)
+    try:
+        return run, f"complete to {_last_session(store, datetime.now(climb.ICT).date())}"
+    except Refused as exc:
+        return run, str(exc)
+
+
+def start(state_dir: Path, store: Store, on: date, *, dry_run: bool = False) -> dict[str, Any]:
+    """Freeze the champion and its settings for 12 months from `on`."""
+    run = _to_freeze(state_dir, on, dry_run)
+    _last_session(store, on if dry_run else datetime.now(climb.ICT).date())
+    path = Path(state_dir) / "run.json"
     write_whole(path, lambda part: part.write_text(json.dumps(run, indent=1), encoding="utf-8"))
     return run
 

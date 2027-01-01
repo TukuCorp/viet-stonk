@@ -80,6 +80,17 @@ def test_a_stock_code_anywhere_in_the_records_stops_the_page(tmp_path, capsys, s
     assert "may not name a stock" in capsys.readouterr().out
 
 
+def test_a_refused_page_leaves_the_last_good_one_alone(tmp_path) -> None:
+    out = tmp_path / "paper.html"
+    page = ["paper", "page", "--state-dir", str(tmp_path), "--out", str(out)]
+    (tmp_path / "run.json").write_text(json.dumps(RUN), "utf-8")
+    (tmp_path / "weekly.jsonl").write_text(json.dumps(ROWS[0]), "utf-8")
+    assert cli.main(page) == 0
+    good = out.read_bytes()
+    (tmp_path / "weekly.jsonl").write_text(json.dumps({**ROWS[0], "note": "sold HPG"}), "utf-8")
+    assert cli.main(page) == 1 and out.read_bytes() == good
+
+
 def test_an_extra_field_never_reaches_the_page() -> None:
     rows = [*ROWS[:-1], {**ROWS[-1], "cash": 123454321}]
     assert paper.render(RUN, rows) == paper.render(RUN, ROWS)

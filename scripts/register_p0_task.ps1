@@ -12,7 +12,8 @@ param(
     [string]$LogFile = "C:/Users/tukum/Downloads/viet-stonk/data/honest/logs/p0-archive.log",
     [string]$WorkingDirectory = "C:\Users\tukum\Downloads\viet-stonk",
     [string]$DayOfWeek = "Monday",
-    [string]$At = "07:00"
+    [string]$At = "07:00",
+    [switch]$Check  # say what would be registered, and stop
 )
 
 $ErrorActionPreference = "Stop"
@@ -21,6 +22,11 @@ $scriptPath = Join-Path $WorkingDirectory "scripts\run_p0_archive.ps1"
 if (-not (Test-Path $scriptPath)) { throw "Runner script not found: $scriptPath" }
 
 $actionArg = "-NoProfile -ExecutionPolicy Bypass -File `"$scriptPath`" -Root `"$Root`" -BackupDrive `"$BackupDrive`" -LogFile `"$LogFile`""
+if ($Check) {
+    $old = if (Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue) { " (replaces the task of that name)" } else { "" }
+    Write-Host "would schedule '$TaskName'${old}: weekly $DayOfWeek at $At, powershell.exe $actionArg"
+    return
+}
 $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument $actionArg -WorkingDirectory $WorkingDirectory
 $trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek $DayOfWeek -At $At
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
