@@ -9,7 +9,7 @@ from test_locked import SHELL, _source
 
 from vnq import climb
 from vnq.market import Market, panel_market_factory
-from vnq.market._internal.filings import DELAYS, known_filings
+from vnq.market._internal.filings import known_filings
 from vnq.store import Store
 
 ICT = timezone(timedelta(hours=7), "ICT")
@@ -111,6 +111,6 @@ def test_reading_filings_opens_no_other_door(store, line) -> None:
 def test_upcom_filings_are_read_after_their_own_delay(tmp_path) -> None:
     store = Store(tmp_path)
     store.ingest("filings", pd.DataFrame([_row("S05", _at(9, 0), "upcom notice", exchange="UPCOM")]))
-    ready, day = _at(9, 0) + DELAYS["UPCOM"], ON
+    ready, day = _at(10, 0), ON
     assert known_filings(store.as_of(ready - timedelta(seconds=1)), ["S05"], day, day).empty
     assert list(known_filings(store.as_of(ready), ["S05"], day, day)["exchange"]) == ["UPCOM"]
