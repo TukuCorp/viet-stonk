@@ -92,9 +92,9 @@ def _pit_window_rows(
     return df.loc[keep].reset_index(drop=True)
 
 
-def _read_table(view: Any, table: str) -> pd.DataFrame:
+def _read_table(view: Any, table: str, how: str = "read") -> pd.DataFrame:
     try:
-        frame = view.read(table)
+        frame = getattr(view, how)(table)
     except Exception:  # a view without the table must not kill the brief
         return pd.DataFrame()
     if frame is None or not isinstance(frame, pd.DataFrame):
@@ -153,7 +153,7 @@ def build_macro_brief(
     start = on - timedelta(days=lookback_days)
 
     news = _pit_window_rows(_read_table(view, "news"), view_t, start, on)
-    filings = _read_table(view, "filings")
+    filings = _read_table(view, "filings", "read_all")  # read() would drop the ticker a filing had before a change
     if len(filings):  # through the market, which waits an hour after the printed time
         filings = market.filings(filings["ticker"].dropna().unique(), start + timedelta(days=1), on)
     trailing, vol = _index_stats(market, on, lookback_days)

@@ -150,6 +150,8 @@ def _changes(run: dict[str, Any]) -> list[str]:
         then, now = run["rates"], asdict(COSTS[run["cost"]])
         changes += [f"cost rate {k}: {then.get(k, 'none')} at the start, {now.get(k, 'none')} now"
                     for k in sorted(then | now) if then.get(k) != now.get(k)]
+    if run.get("unsaved"):
+        changes.append(f"code at the start had edits that no commit holds: {', '.join(run['unsaved'])}")
     if run.get("commit"):
         # Files, not commit names: a commit that only publishes a page changes nothing here. Unsaved edits count.
         files = _git("diff", "--name-only", run["commit"], "--", "src/vnq")
@@ -177,7 +179,7 @@ def _to_freeze(state_dir: Path, on: date, dry_run: bool) -> dict[str, Any]:
     return {
         "label": "unproven", "dry_run": dry_run, "champion": champion.name, "sha256": climb.CHAMPION_SHA256,
         "params": champion.DEFAULTS, "cost": COST, "rates": asdict(COSTS[COST]), "commit": _git("rev-parse", "HEAD"),
-        "start": on.isoformat(),
+        "unsaved": (_git("diff", "--name-only", "HEAD", "--", "src/vnq") or "").splitlines(), "start": on.isoformat(),
         "end": ((pd.Timestamp(on) + pd.DateOffset(years=1)).date() - timedelta(days=1)).isoformat(),
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
@@ -232,13 +234,14 @@ def step(state_dir: Path, store: Store, on: date) -> dict[str, Any] | None:
              for r in rows for name, line in (("strategy", nav), ("etf", etf))]
     since = _monday(date.fromisoformat(rows[-1]["as_of"])) + timedelta(days=7) if rows else _monday(begin)
     quiet = [d.date().isoformat() for d in pd.bdate_range(fresh, last) if d.date() not in {*prices.index, *accepted}]
+    named = {hole["day"] for r in rows for hole in r.get("accepted", [])}
     skipped = {_monday(day) for day in nav.index if since <= day < _monday(last)}
     row = {
         "as_of": last.isoformat(), "recorded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "strategy": round(float(nav.iloc[-1]), 4), "etf": round(float(etf.iloc[-1]), 4),
         "drawdown": round(float((nav / nav.cummax() - 1).min()), 4), "restated": round(max(moved, default=0.0), 4),
         "missed_weeks": len(skipped), "no_prices": quiet,
-        "accepted": [accepted[day] for day in sorted(accepted) if fresh <= day <= last], "changes": _changes(run),
+        "accepted": [accepted[day] for day in sorted(accepted) if day <= min(on, end) and accepted[day]["day"] not in named], "changes": _changes(run),
         "exposure": exposure.split(nav, market, int(run["params"]["top_n"])),
     }
     if weekly_rows(state_dir) != rows:

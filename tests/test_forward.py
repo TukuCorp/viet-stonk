@@ -81,6 +81,9 @@ def test_code_changed_mid_run_is_named_and_other_commits_are_not(market, tmp_pat
     subprocess.run(["git", "init", "-q", str(repo)], check=True, capture_output=True)
     commit(code, "a = 1\n")
     monkeypatch.setattr(forward, "REPO", repo)
+    code.write_text("a = 9\n", encoding="utf-8")
+    assert forward.start(tmp_path / "unsaved", market, date(2017, 1, 3), dry_run=True)["unsaved"] == ["src/vnq/engine.py"]
+    code.write_text("a = 1\n", encoding="utf-8")
     assert _paper(market, state, "start", "--on", "2017-01-03", "--dry-run") == 0
     commit(repo / "notes.txt", "a page was published")
     assert _paper(market, state, "step", "--on", "2017-01-06") == 0
@@ -93,7 +96,7 @@ def test_code_changed_mid_run_is_named_and_other_commits_are_not(market, tmp_pat
 def test_a_run_started_before_rates_were_recorded_still_steps(market, tmp_path) -> None:
     assert _paper(market, tmp_path, "start", "--on", "2017-01-03", "--dry-run") == 0
     path = tmp_path / "run.json"
-    old = {k: v for k, v in json.loads(path.read_text("utf-8")).items() if k not in ("rates", "commit")}
+    old = {k: v for k, v in json.loads(path.read_text("utf-8")).items() if k not in ("rates", "commit", "unsaved")}
     path.write_text(json.dumps(old), encoding="utf-8")
     assert _paper(market, tmp_path, "step", "--on", "2017-02-03") == 0
     assert forward.weekly_rows(tmp_path)[-1]["changes"] == []

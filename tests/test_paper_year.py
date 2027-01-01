@@ -193,6 +193,7 @@ def test_a_hole_the_owner_accepts_is_passed_and_named(paper, capsys, day, what, 
     assert paper.cli("accept", "--day", str(day), "--reason", "the source lost it") == 0
     assert what in capsys.readouterr().out
     assert paper.monday(MONDAYS[1], hole) == 0 and paper.rows[0]["as_of"] == str(as_of)
+    assert [a["day"] for a in paper.rows[0]["accepted"]] == [str(day)], "named in the week of the hole, also when it is the last"
     for monday in MONDAYS[2:4]:
         assert paper.monday(monday, hole) == 0
     named = [a for r in paper.rows for a in r["accepted"]]
