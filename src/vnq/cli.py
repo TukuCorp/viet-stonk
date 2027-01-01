@@ -732,7 +732,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_filings = sub.add_parser("filings", help="load past company filings; safe to repeat")
     p_filings.add_argument("--since", required=True, type=_date_arg, help="first day, YYYY-MM-DD; the feed starts in January 2024")
     p_filings.add_argument("--until", required=True, type=_date_arg, help="last day, YYYY-MM-DD")
-    p_filings.add_argument("--root", required=True, help="store to load into")
+    p_filings.add_argument("--root", default=DEFAULT_ROOT, help="store to load into")
     p_filings.set_defaults(func=_cmd_filings_load)
 
     p_archive = sub.add_parser("archive", help="fetch fund NAVs, news and filings into the store (weekly job)")
