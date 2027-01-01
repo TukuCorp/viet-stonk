@@ -1,7 +1,7 @@
 """Typed wire/domain values for the P7 live broker package.
 
 Self-contained by design: P6 (`vnq.paper`) is a parallel lane, so P7 carries
-its own `OrderRequest` / `ApprovalProof` frozen dataclasses and `cli.py`
+its own `OrderRequest` / `ApprovalProof` frozen dataclasses and `vnq.cli`
 bridges P6 -> P7. Nothing here imports duckdb/httpx/requests or vnq.sim.
 """
 

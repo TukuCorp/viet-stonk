@@ -559,5 +559,5 @@ Goal: the code behind the verdict has been attacked on made-up prices and holds,
 - [x] The macro brief waits for the filing delay; a title edited and restored, or a changed ticker, reads right
 - [x] Attack the simulator, benchmarks, G0, trial count and costs with known answers worked out by hand
 - [x] 2024 filings sorted by type from titles; table in the judging note; no prices read
-- [ ] `src/vnq/cli.py` split by responsibility, behaviour pinned by a golden test first
+- [x] `src/vnq/cli.py` split by responsibility, behaviour pinned by a golden test first
 - [ ] Masterplan page updated (not committed)
