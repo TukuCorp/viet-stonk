@@ -98,7 +98,7 @@ def _restorable(path: Path) -> bool:
     """False for a broken zip, and for those made before 2027, which hold raw pages only."""
     try:
         with zipfile.ZipFile(path) as archive_zip:
-            ours = all(name.startswith(("raw/", "tables/")) for name in archive_zip.namelist())
+            ours = all(_MEMBER.fullmatch(name) for name in archive_zip.namelist())
             return ours and archive_zip.testzip() is None
     except (zipfile.BadZipFile, OSError, zlib.error):
         return False

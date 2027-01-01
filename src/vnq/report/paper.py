@@ -15,9 +15,9 @@ SOURCES = {
     "market": "The whole market", "momentum": "Past-year winners", "small": "Thinly traded stocks",
     "calm": "Calm stocks", "other": "Everything else",
 }
-_CODE = re.compile(r"\b(?:[A-Z][A-Z0-9]{2}|[A-Z][A-Z0-9]{5,7})\b")
+_CODE = re.compile(r"(?<![A-Za-z0-9])(?:[A-Z][A-Z0-9]{2}|[A-Z][A-Z0-9]{5,7})(?![A-Za-z0-9])")
 _NOT_A_CODE = {"ETF", "VNINDEX", "E1VFVN30"}
-_CLOCK = re.compile(r"T\d\d:\d\d:\d\d\S*")
+_CLOCK = re.compile(r"T\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)?")
 
 CSS = """
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111317,#edf0f5);

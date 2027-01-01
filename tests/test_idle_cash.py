@@ -44,6 +44,24 @@ def test_idle_cash_earns_each_calendar_day_at_the_rate_of_that_day(tmp_path, mon
     assert nav.iloc[0] == 1e9
 
 
+def _cash_only(tmp_path, monkeypatch, days: list[date]) -> float:
+    store = _store(tmp_path / "gap", [_bar(d, "AAA", 100_000.0) for d in days])
+    monkeypatch.setitem(STRATEGIES, "scripted", _Scripted({}))
+    config = TrialConfig(strategy="scripted", params={}, start=days[0], end=days[-1], cost="ssi_cash")
+    return run(config, store, trials_path=tmp_path / "trials.tsv").nav.iloc[-1]
+
+
+def test_a_rate_cut_during_a_market_closure_counts_from_its_own_day(tmp_path, monkeypatch) -> None:
+    end = _cash_only(tmp_path, monkeypatch, [date(2019, 11, 15), date(2019, 11, 25)])
+    assert end == pytest.approx(1e9 * (1 + (4 * 0.010 + 6 * 0.008) / 365), rel=1e-12)
+
+
+@pytest.mark.parametrize("days", [[date(2024, 12, 30), date(2025, 1, 2)], [date(2014, 10, 28)]])
+def test_a_run_that_leaves_the_checked_years_is_refused(tmp_path, monkeypatch, days) -> None:
+    with pytest.raises(ValueError, match="no sourced deposit rate"):
+        _cash_only(tmp_path, monkeypatch, days)
+
+
 def test_only_the_cash_left_over_earns(tmp_path, monkeypatch) -> None:
     plain = _nav(tmp_path, monkeypatch, "ssi", {"AAA": 0.9})
     paid = _nav(tmp_path, monkeypatch, "ssi_cash", {"AAA": 0.9})

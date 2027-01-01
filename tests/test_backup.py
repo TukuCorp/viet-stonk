@@ -137,6 +137,14 @@ def test_a_file_that_arrives_with_an_old_time_is_still_backed_up(drill, tmp_path
     assert (tmp_path / "back" / "raw" / "src" / "copied.bin").is_file()
 
 
+def test_a_zip_with_a_file_a_restore_refuses_is_not_built_on(drill, tmp_path) -> None:
+    store, zips = drill
+    with zipfile.ZipFile(max(zips.glob("*.zip")), "a") as last:
+        last.writestr("raw/src/deeper/a.bin", b"x")
+    assert backup(store.root, zips, WEEKS[-1] + timedelta(days=7))
+    assert _restore(zips, tmp_path / "back") == 0
+
+
 @pytest.mark.parametrize("now", [WEEKS[-1], WEEKS[-1] - timedelta(days=1)], ids=["same-second", "clock-set-back"])
 def test_a_backup_never_replaces_or_hides_behind_an_earlier_one(drill, now) -> None:
     store, zips = drill
