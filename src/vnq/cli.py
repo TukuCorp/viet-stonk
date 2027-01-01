@@ -84,6 +84,19 @@ def _cmd_archive(args: argparse.Namespace) -> int:
     return 1 if report.failures else 0
 
 
+def _cmd_filings_load(args: argparse.Namespace) -> int:
+    now, store = datetime.now(timezone.utc), Store(Path(args.root))
+    if args.until < args.since or args.until >= now.astimezone(ICT).date():
+        print(f"error: --until must be a past day, on or after {args.since}")
+        return 2
+    added, failures = archive.load_filings(store, get_source("vndirect_filings"), args.since, args.until, now)
+    print("\n".join(archive.describe_filings(store, args.since, args.until, now)))
+    for failure in failures:
+        print(f"FAILED {failure}")
+    print(f"added {added} filing(s), {len(failures)} day(s) failed{': run the same command again' if failures else ''}")
+    return 1 if failures else 0
+
+
 def _date_arg(value: str) -> date:
     try:
         return datetime.strptime(value, "%Y-%m-%d").date()
@@ -713,6 +726,12 @@ def _register_p57_parsers(sub) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="vnq", description="vnq point-in-time VN quant system")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    p_filings = sub.add_parser("filings", help="load past company filings; safe to repeat")
+    p_filings.add_argument("--since", required=True, type=_date_arg, help="first day, YYYY-MM-DD; the feed starts in January 2024")
+    p_filings.add_argument("--until", required=True, type=_date_arg, help="last day, YYYY-MM-DD")
+    p_filings.add_argument("--root", required=True, help="store to load into")
+    p_filings.set_defaults(func=_cmd_filings_load)
 
     p_archive = sub.add_parser("archive", help="fetch fund NAVs, news and filings into the store (weekly job)")
     p_archive.add_argument("--root", default=DEFAULT_ROOT, help=f"store root directory (default: {DEFAULT_ROOT})")

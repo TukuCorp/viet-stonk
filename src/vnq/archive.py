@@ -8,13 +8,17 @@ and the fetch function are injected, so the full job runs in tests against Recor
 rows is the injected `now`.
 """
 
+import calendar
 import dataclasses
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from typing import TYPE_CHECKING
 
+import pandas as pd
+
 from vnq.sources._http import live_fetch
+from vnq.sources._helpers import ICT
 from vnq.sources._types import NotFound, Raw, Request
 
 if TYPE_CHECKING:  # typing only; keeps the runtime import graph downward-only
@@ -88,3 +92,57 @@ def run(
         if errors:
             report.failures[name] = "; ".join(errors)
     return report
+
+
+_SAME_FILING = ["url", "known_at", "ticker", "title"]
+
+
+def load_filings(store: "Store", source: "Source", since: date, until: date, now: datetime, fetch=live_fetch) -> tuple[int, list[str]]:
+    """Store every filing printed from `since` to `until` that the store lacks; returns rows added and failed days.
+
+    Safe to repeat: a second run adds nothing, and fills the days that failed in the first.
+    """
+    held = store.as_of(now).read_all("filings")
+    seen = set(held[_SAME_FILING].itertuples(index=False, name=None)) if len(held) else set()
+    added, failures = 0, []
+    requests = source.plan(since, datetime.combine(until, datetime.max.time(), tzinfo=ICT))
+    for month in sorted({req.fixture[:7] for req in requests}):  # one file per month, not one per day
+        days = []
+        for req in (r for r in requests if r.fixture[:7] == month):
+            try:
+                raw = dataclasses.replace(fetch(req), fetched_at=now)
+                rows = source.parse(raw)["filings"]
+                store.put_raw(raw)
+                days.append(rows)
+            except Exception as exc:  # one bad day must not lose the others
+                failures.append(f"{req.fixture[:10]}: {type(exc).__name__}: {exc}")
+        rows = pd.concat([d for d in days if len(d)], ignore_index=True) if any(len(d) for d in days) else pd.DataFrame()
+        if len(rows):
+            utc = rows.assign(known_at=rows["known_at"].dt.tz_convert("UTC"))
+            keys = list(utc[_SAME_FILING].itertuples(index=False, name=None))
+            fresh = rows[[key not in seen for key in keys]].drop_duplicates(_SAME_FILING)
+            added += store.ingest("filings", fresh) if len(fresh) else 0
+            seen.update(keys)
+    return added, failures
+
+
+def describe_filings(store: "Store", since: date, until: date, now: datetime) -> list[str]:
+    """Counts per month and exchange, missing weekdays, duplicates and odd times, as lines to print."""
+    rows = store.as_of(now).read("filings")
+    if rows.empty:
+        return ["no filings in the store"]
+    at = pd.to_datetime(rows["published_at"], utc=True).dt.tz_convert(ICT)  # the store hands it back in UTC
+    rows = rows.assign(at=at, day=at.dt.date)[(at.dt.date >= since) & (at.dt.date <= until)]
+    out = pd.crosstab(rows["at"].dt.strftime("%Y-%m"), rows["exchange"], margins=True, margins_name="total")
+    lines = [*out.rename_axis(index="month", columns=None).to_string().splitlines()]
+    weekdays = [d.date() for d in pd.bdate_range(since, until)]
+    for exchange in ("HOSE", "HNX", "UPCOM"):
+        quiet = sorted(set(weekdays) - set(rows.loc[rows["exchange"] == exchange, "day"]))
+        lines.append(f"{exchange}: {len(quiet)} weekdays without a filing: {', '.join(map(str, quiet)) or 'none'}")
+    twice = rows.duplicated(["ticker", "title", "at"], keep=False) & (rows["ticker"] != "")
+    clock = rows["at"].dt.strftime("%H:%M:%S")
+    lines.append(f"same ticker, title and minute under two links: {int(twice.sum())} rows")
+    lines.append(f"no ticker: {int((rows['ticker'] == '').sum())}; no time given (known at the end of the day): {int((clock == '00:00:00').sum())}")
+    lines.append(f"printed before 06:00 or after 22:00: {int(((clock < '06:00:00') & (clock != '00:00:00') | (clock >= '22:00:00')).sum())}; "
+                 f"at a weekend: {int((rows['at'].dt.weekday >= calendar.SATURDAY).sum())}")
+    return lines
