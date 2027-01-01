@@ -560,4 +560,12 @@ Goal: the code behind the verdict has been attacked on made-up prices and holds,
 - [x] Attack the simulator, benchmarks, G0, trial count and costs with known answers worked out by hand
 - [x] 2024 filings sorted by type from titles; table in the judging note; no prices read
 - [x] `src/vnq/cli.py` split by responsibility, behaviour pinned by a golden test first
-- [ ] Masterplan page updated (not committed)
+- [x] Masterplan page updated (not committed)
+
+### Results
+
+- Merged: the paper run keeps its rates and commit, `vnq paper accept`, filing reads right after edits, G0 and the climb judge refuse a benchmark with missing prices, an index cannot be bought, `vnq filing-types`, and `src/vnq/cli/` in four parts.
+- Parked on `parked/engine-restates-results`, needs the owner: a weekly strategy buys twice in a week with one session (27 January 2023), and a buy after a share dividend can be for odd lots. Both fixes may move published numbers, C1's first of all.
+- Held: fees and tax, no look-ahead by a day, dividends and splits counted once, a split during a halt, ties at the gates, the count of tries when settings are reordered.
+- 2024 filings: 54,687 in 31 types, 0.5% unsorted, 99 of 100 blind labels agree. VNDirect's feed loses a group of filings from August 2024.
+- trials.tsv is unchanged. No strategy, trial, G0, climb or report run was made.
