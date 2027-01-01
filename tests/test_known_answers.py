@@ -128,6 +128,7 @@ def test_random_portfolios_that_tie_are_not_beaten(monkeypatch, beaten, passes) 
     ("DCDE", "oos", "early", {"cagr_gt_blend_with_dcde", "sharpe_gt_blend_with_dcde", "mdd_le_blend_with_dcde"}),
     ("E1VFVN30", "oos", "late", {"cagr_gt_vn30_etf"}),
     ("DCDS", "is", "gone", {"edge_not_only_oos"}),
+    ("DCDE", "oos", "hole", {"cagr_gt_blend_with_dcde", "sharpe_gt_blend_with_dcde", "mdd_le_blend_with_dcde"}),
 ])
 def test_a_benchmark_that_covers_part_of_the_window_fails_closed(name, window, end, fails) -> None:
     """A fund whose prices stop adds 0% a day to the blend, which makes the blend easier to beat."""
@@ -135,7 +136,8 @@ def test_a_benchmark_that_covers_part_of_the_window_fails_closed(name, window, e
     assert _verdict(market).passed
     first, last = _WIN[f"{window}_start"], _WIN[f"{window}_end"]
     middle, series = first + (last - first) / 2, market.levels[name]
-    lost = {"late": lambda d: d > middle, "early": lambda d: d < middle, "gone": lambda d: True}[end]
+    lost = {"late": lambda d: d > middle, "early": lambda d: d < middle, "gone": lambda d: True,
+            "hole": lambda d: abs((d - middle).days) < 15}[end]
     market.levels[name] = series[[not (first <= d <= last and lost(d)) for d in series.index]]
     verdict = _verdict(market)
     assert {c.name for c in verdict.criteria if not c.passed} == fails

@@ -121,8 +121,10 @@ class Judge:
             "E1VFVN30": self.market.series("E1VFVN30", *window),
             "fund_blend": bench.blend(self.market, *window, include_dcde=False),
         }
-        if any(len(nav) < 200 for nav in hurdles.values()):
-            raise ValueError(f"benchmark history missing in {window}")
+        lost = bench.part_covered(self.market, *window, include_dcde=False)
+        lost += [] if bench.covers(hurdles["E1VFVN30"], *window) else ["E1VFVN30"]
+        if lost or any(len(nav) < 200 for nav in hurdles.values()):
+            raise ValueError(f"benchmark history missing in {window}: {', '.join(lost)}")
         self.hurdles = {name: (nav, *_stats(nav)) for name, nav in hurdles.items()}
         self.hurdle = max(self.hurdles, key=lambda name: self.hurdles[name][1])
 
