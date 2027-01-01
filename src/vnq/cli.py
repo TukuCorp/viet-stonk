@@ -6,7 +6,7 @@ import os
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 
-from vnq import archive
+from vnq import archive, filing_types
 from vnq import g0 as _g0
 from vnq import trials as _trials
 from vnq.agents import build_macro_brief, run_multi_seed
@@ -83,6 +83,16 @@ def _cmd_archive(args: argparse.Namespace) -> int:
         print(f"backup written: {backup_path}" if backup_path else "backup: no new files")
 
     return 1 if report.failures else 0
+
+
+def _cmd_filing_types(args: argparse.Namespace) -> int:
+    held = Store(Path(args.root)).as_of(datetime.now(timezone.utc)).read("filings")
+    rows = filing_types.sort_filings(held, args.since, args.until) if len(held) else held
+    if rows.empty:
+        print(f"error: no filings from {args.since} to {args.until} in {args.root}")
+        return 2
+    print("\n".join(filing_types.describe(rows)))
+    return 0
 
 
 def _cmd_filings_load(args: argparse.Namespace) -> int:
@@ -755,6 +765,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_filings.add_argument("--until", required=True, type=_date_arg, help="last day, YYYY-MM-DD")
     p_filings.add_argument("--root", default=DEFAULT_ROOT, help="store to load into")
     p_filings.set_defaults(func=_cmd_filings_load)
+
+    p_types = sub.add_parser("filing-types", help="count the filings in the store by type, from their titles alone")
+    p_types.add_argument("--since", required=True, type=_date_arg, help="first day, YYYY-MM-DD")
+    p_types.add_argument("--until", required=True, type=_date_arg, help="last day, YYYY-MM-DD")
+    p_types.add_argument("--root", default=DEFAULT_ROOT, help="store to read")
+    p_types.set_defaults(func=_cmd_filing_types)
 
     p_archive = sub.add_parser("archive", help="fetch fund NAVs, news and filings into the store (weekly job)")
     p_archive.add_argument("--root", default=DEFAULT_ROOT, help=f"store root directory (default: {DEFAULT_ROOT})")

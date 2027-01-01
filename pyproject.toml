@@ -53,6 +53,7 @@ layers = [
     "vnq.paper",
     "vnq.g0",
     "vnq.archive",
+    "vnq.filing_types",
     "vnq.backup",
     "vnq.bench",
     "vnq.trials",

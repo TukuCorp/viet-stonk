@@ -26,13 +26,14 @@ Each research question starts as a `*-brief-*.md` prompt file in `research/lanes
 
 Layering is downward-only, enforced by import-linter contracts in `pyproject.toml`:
 
-- Order: `cli` -> `report` -> `climb` -> `broker` -> `agents` -> `paper` -> `g0` -> `archive` -> `backup` -> `bench` -> `trials` -> `sim` -> `strategies` -> `costs` -> `market` -> `sources` -> `store`.
+- Order: `cli` -> `report` -> `climb` -> `broker` -> `agents` -> `paper` -> `g0` -> `archive` -> `filing_types` -> `backup` -> `bench` -> `trials` -> `sim` -> `strategies` -> `costs` -> `market` -> `sources` -> `store`.
 - `duckdb` only inside `vnq.store._internal`; `httpx`/`requests` only inside `vnq.sources._http`.
 - `vnq.store._internal` and `vnq.market._internal` are private to their packages; only `vnq.trials` may invoke `vnq.sim._internal`.
 - `vnq.sources` never imports `vnq.store`; `vnq.strategies` never imports `vnq.store` or `vnq.sim`.
 
 CLI commands listed by `vnq --help`:
 
+- `filing-types` — count the filings in the store by type, from their titles alone
 - `archive` — fetch fund NAVs, news and filings into the store (weekly job)
 - `restore` — rebuild a store from the weekly backup zips
 - `trial` — run one backtest trial and log it

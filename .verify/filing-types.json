@@ -1,0 +1,35 @@
+{
+  "task": "2024 filings sorted by type from their titles",
+  "claims": [
+    {
+      "id": "types",
+      "claim": "titles get the right type, counts add up, and days are Vietnam days",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_filing_types.py",
+      "fails_on_base": true,
+      "base_fail_pattern": "cannot import name 'type_of'|No module named 'vnq.filing_types'"
+    },
+    {
+      "id": "note-adds-up",
+      "claim": "the table in the judging note adds up to 54,687 by exchange, by month and by type",
+      "run": "python -I -X utf8 .verify/checks/check_filing_table.py",
+      "expect_output": "^54687 by exchange, 54687 by month$"
+    },
+    {
+      "id": "suite",
+      "claim": "the full test suite passes",
+      "run": "PYTHONPATH=src python -m pytest -q",
+      "timeout": 1800
+    },
+    {
+      "id": "lint",
+      "claim": "ruff and the import contracts pass",
+      "run": "ruff check src tests && lint-imports",
+      "expect_output": "8 kept, 0 broken"
+    },
+    {
+      "id": "frozen",
+      "claim": "agent #37 and trials.tsv are unchanged",
+      "run": "git diff --exit-code 1354703 -- climb/agent/champion.py trials.tsv"
+    }
+  ]
+}
