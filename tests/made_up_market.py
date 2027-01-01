@@ -11,12 +11,12 @@ from vnq.store import Store
 ICT = timezone(timedelta(hours=7), "ICT")
 
 
-def random_walks(root: Path, first: str, last: str, fetched: datetime, split: date | None = None) -> Store:
-    """30 stocks S00 to S29 plus the ETF and the index; S00 halves its price on `split`."""
+def random_walks(root: Path, first: str, last: str, fetched: datetime, split: date | None = None, stocks: int = 30) -> Store:
+    """`stocks` names from S00 plus the ETF and the index; S00 halves its price on `split`."""
     days = [d.date() for d in pd.bdate_range(first, last)]
     rng, rows = np.random.default_rng(7), []
-    for k in range(32):
-        ticker = {30: "E1VFVN30", 31: "VNINDEX"}.get(k, f"S{k:02d}")
+    for k in range(stocks + 2):
+        ticker = {stocks: "E1VFVN30", stocks + 1: "VNINDEX"}.get(k, f"S{k:02d}")
         close = 20_000 * np.cumprod(1 + 0.0004 + rng.normal(0, 0.01, len(days)))
         if ticker == "S00" and split:
             close = close / [2 if d >= split else 1 for d in days]

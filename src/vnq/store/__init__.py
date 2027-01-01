@@ -17,6 +17,8 @@ import pandas as pd
 
 from vnq.store._internal import duck
 
+write_whole = duck.write_whole  # a crash never leaves half a file
+
 TABLES: tuple[str, ...] = (
     "bars_daily",
     "adj_factors",
