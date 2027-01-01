@@ -83,6 +83,16 @@ def test_a_week_with_one_session_does_not_buy_twice(tmp_path, monkeypatch) -> No
     assert _held(res.trades) == 40_000
 
 
+def test_a_waiting_order_that_could_not_fill_does_not_turn_the_next_one_around(tmp_path, monkeypatch) -> None:
+    days = _weekdays(date(2019, 1, 4), 11)  # a Friday; its orders would fill on the 8th, which has no volume
+    store = _store(tmp_path, [{**_bar(d, "AAA", 10_000.0), **({"volume": 0.0} if d == days[2] else {})} for d in days])
+    plan = {days[0]: 0.8, days[1]: 0.6, days[6]: 0.6}
+    weekly = SimpleNamespace(rebalance="W", target_weights=lambda market, on, params: pd.Series({"AAA": plan[on]}))
+    monkeypatch.setitem(STRATEGIES, "weekly", weekly)
+    res = trials.run(trials.TrialConfig("weekly", {}, days[0], days[-1]), store, trials_path=tmp_path / "t.tsv")
+    assert abs(_held(res.trades) - 60_000) <= 200
+
+
 def test_a_buy_after_a_share_dividend_is_still_in_whole_lots(tmp_path, monkeypatch) -> None:
     days = _weekdays(date(2019, 1, 2), 30)
     bars = [_bar(d, "AAA", 10_000.0 if i < 8 else 8_000.0) for i, d in enumerate(days)]
