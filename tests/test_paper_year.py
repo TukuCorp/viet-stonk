@@ -173,6 +173,53 @@ def test_a_hole_before_the_newest_session_is_refused_until_it_is_filled(paper, p
     assert [r["strategy"] for r in paper.rows] == [r["strategy"] for r in clean.rows]
 
 
+WEDNESDAY, FRIDAY = date(2017, 1, 11), MONDAYS[1] - timedelta(days=3)
+
+
+@pytest.mark.parametrize(("day", "what", "as_of"), [
+    (WEDNESDAY, "stocks", FRIDAY),
+    (START, "E1VFVN30", FRIDAY),
+    (WEDNESDAY, "E1VFVN30", FRIDAY),
+    (FRIDAY, "stocks", FRIDAY - timedelta(days=1)),  # an accepted day never closes a week
+    (FRIDAY, "VNINDEX", FRIDAY - timedelta(days=1)),
+], ids=["stocks", "etf-first-day", "etf", "stocks-friday", "index-friday"])
+def test_a_hole_the_owner_accepts_is_passed_and_named(paper, capsys, day, what, as_of) -> None:
+    hole = lambda new: (_a_third(new) if what == "stocks" else new["ticker"] == what) & (new["date"] == day)  # noqa: E731
+    assert paper.monday(MONDAYS[1], hole) == 1 and not paper.rows
+    wrong = day + timedelta(days=1 if day != FRIDAY else -1)
+    assert paper.cli("accept", "--day", str(wrong), "--reason", "wrong day") == 1
+    assert paper.monday(MONDAYS[1], hole) == 1 and not paper.rows
+    capsys.readouterr()
+    assert paper.cli("accept", "--day", str(day), "--reason", "the source lost it") == 0
+    assert what in capsys.readouterr().out
+    assert paper.monday(MONDAYS[1], hole) == 0 and paper.rows[0]["as_of"] == str(as_of)
+    assert [a["day"] for a in paper.rows[0]["accepted"]] == [str(day)], "named in the week of the hole, also when it is the last"
+    for monday in MONDAYS[2:4]:
+        assert paper.monday(monday, hole) == 0
+    named = [a for r in paper.rows for a in r["accepted"]]
+    assert [(a["day"], a["reason"]) for a in named] == [(str(day), "the source lost it")] and what in named[0]["missing"]
+    assert "the source lost it" in capsys.readouterr().out
+    assert all(r["restated"] == 0 and r["strategy"] > 50 and r["etf"] > 50 for r in paper.rows)
+    second = lambda new: hole(new) | _a_third(new) & (new["date"] == MONDAYS[4])  # noqa: E731
+    assert paper.monday(MONDAYS[5], second) == 1, "an accepted day must not open the door for another"
+
+
+def test_accept_refuses_what_it_should(paper, tmp_path, capsys) -> None:
+    hole = lambda new: _a_third(new) & (new["date"] == WEDNESDAY)  # noqa: E731
+    assert paper.monday(MONDAYS[1], hole) == 1
+    accept = lambda day, reason: paper.cli("accept", "--day", str(day), "--reason", reason)  # noqa: E731
+    for day, reason, why in (
+        (START, "x", "nothing to accept"), (date(2017, 1, 14), "x", "nothing to accept"), (MONDAYS[1] + timedelta(days=1), "x", "only"),
+        (START - timedelta(days=3), "x", "only"), (WEDNESDAY, "  ", "reason"), (WEDNESDAY, "HPG was halted", "HPG"),
+    ):
+        capsys.readouterr()
+        assert accept(day, reason) == 1 and why in capsys.readouterr().out
+    assert not (paper.state / "accepted.jsonl").exists()
+    assert accept(WEDNESDAY, "HNX sent nothing") == 0 and accept(WEDNESDAY, "again") == 1
+    assert cli.main(["paper", "accept", "--day", "2017-01-11", "--reason", "x", "--state-dir", str(tmp_path / "none"),
+                     "--root", str(paper.store.root)]) == 1
+
+
 def test_a_weekday_with_no_prices_at_all_is_named_in_the_row(paper, capsys) -> None:
     assert paper.monday(MONDAYS[1], lambda new: new["date"] == date(2017, 1, 11)) == 0
     assert paper.rows[-1]["no_prices"] == ["2017-01-11"]

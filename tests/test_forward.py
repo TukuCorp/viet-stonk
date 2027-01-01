@@ -5,6 +5,7 @@ import re
 import shutil
 import subprocess
 import sys
+from dataclasses import asdict, replace
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -13,6 +14,7 @@ from made_up_market import ICT, random_walks
 
 from vnq import cli, climb
 from vnq.climb import forward
+from vnq.costs import COSTS
 from vnq.store import Store
 from vnq.trials import history
 
@@ -54,6 +56,50 @@ def test_weekly_steps_in_separate_processes_equal_one_replay(market, tmp_path) -
     run = json.loads((weekly / "run.json").read_text("utf-8"))
     assert run["sha256"] == climb.CHAMPION_SHA256 and run["label"] == "unproven" and len(run["params"]) == 13
     assert (run["start"], run["end"]) == ("2017-01-03", "2018-01-02")
+
+
+def test_a_rate_changed_mid_run_is_named_in_the_weekly_note(market, tmp_path, capsys, monkeypatch) -> None:
+    assert _paper(market, tmp_path, "start", "--on", "2017-01-03", "--dry-run") == 0
+    run = json.loads((tmp_path / "run.json").read_text("utf-8"))
+    assert run["rates"] == asdict(COSTS["ssi"]) and re.fullmatch("[0-9a-f]{40}", run["commit"])
+    monkeypatch.setitem(COSTS, "ssi", replace(COSTS["ssi"], buy_comm=0.0025))
+    assert _paper(market, tmp_path, "step", "--on", "2017-02-03") == 0
+    named = "cost rate buy_comm: 0.0015 at the start, 0.0025 now"
+    assert named in forward.weekly_rows(tmp_path)[-1]["changes"] and named in capsys.readouterr().out
+
+
+def test_code_changed_mid_run_is_named_and_other_commits_are_not(market, tmp_path, monkeypatch) -> None:
+    repo, state = tmp_path / "repo", tmp_path / "state"
+    code = repo / "src" / "vnq" / "engine.py"
+    code.parent.mkdir(parents=True)
+
+    def commit(path: Path, text: str) -> None:
+        path.write_text(text, encoding="utf-8")
+        for argv in (["add", "."], ["-c", "user.name=t", "-c", "user.email=t@example.test", "commit", "-qm", "x"]):
+            subprocess.run(["git", *argv], cwd=repo, check=True, capture_output=True)
+
+    subprocess.run(["git", "init", "-q", str(repo)], check=True, capture_output=True)
+    commit(code, "a = 1\n")
+    monkeypatch.setattr(forward, "REPO", repo)
+    code.write_text("a = 9\n", encoding="utf-8")
+    assert forward.start(tmp_path / "unsaved", market, date(2017, 1, 3), dry_run=True)["unsaved"] == ["src/vnq/engine.py"]
+    code.write_text("a = 1\n", encoding="utf-8")
+    assert _paper(market, state, "start", "--on", "2017-01-03", "--dry-run") == 0
+    commit(repo / "notes.txt", "a page was published")
+    assert _paper(market, state, "step", "--on", "2017-01-06") == 0
+    commit(code, "a = 2\n")
+    assert _paper(market, state, "step", "--on", "2017-01-13") == 0
+    (quiet, changed) = [r["changes"] for r in forward.weekly_rows(state)]
+    assert quiet == [] and len(changed) == 1 and "src/vnq/engine.py" in changed[0]
+
+
+def test_a_run_started_before_rates_were_recorded_still_steps(market, tmp_path) -> None:
+    assert _paper(market, tmp_path, "start", "--on", "2017-01-03", "--dry-run") == 0
+    path = tmp_path / "run.json"
+    old = {k: v for k, v in json.loads(path.read_text("utf-8")).items() if k not in ("rates", "commit", "unsaved")}
+    path.write_text(json.dumps(old), encoding="utf-8")
+    assert _paper(market, tmp_path, "step", "--on", "2017-02-03") == 0
+    assert forward.weekly_rows(tmp_path)[-1]["changes"] == []
 
 
 def test_drawdown_is_the_worst_since_the_start_not_just_today(market, tmp_path) -> None:

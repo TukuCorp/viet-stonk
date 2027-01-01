@@ -114,3 +114,32 @@ def test_upcom_filings_are_read_after_their_own_delay(tmp_path) -> None:
     ready, day = _at(10, 0), ON
     assert known_filings(store.as_of(ready - timedelta(seconds=1)), ["S05"], day, day).empty
     assert list(known_filings(store.as_of(ready), ["S05"], day, day)["exchange"]) == ["UPCOM"]
+
+
+def _reads(tmp_path, *copies: tuple[int, str, str]):
+    """Store copies of one filing as (days after printing, ticker, title); returns a reader by day."""
+    store, printed = Store(tmp_path), _at(9, 0, day=1)
+    for days, ticker, title in copies:
+        row = {**_row(ticker, printed, title, url="u/1"), "fetched_at": printed + timedelta(days=days)}
+        store.ingest("filings", pd.DataFrame([row]))
+
+    def read(days: int) -> list[tuple]:
+        on = printed + timedelta(days=days)
+        seen = known_filings(store.as_of(on), ["S00", "S01"], date(2017, 1, 1), on.date())
+        return list(zip(seen["ticker"], seen["title"], seen["date"], strict=True))
+
+    return read
+
+
+def test_a_title_edited_and_restored_reads_as_it_stood_on_each_day(tmp_path) -> None:
+    read = _reads(tmp_path, (1, "S00", "first"), (5, "S00", "edited"), (6, "S00", "edited"), (9, "S00", "first"), (12, "S00", "first"))
+    assert read(4) == [("S00", "first", date(2017, 3, 1))]
+    assert read(8) == [("S00", "edited", date(2017, 3, 6))]
+    assert read(11) == read(20) == [("S00", "first", date(2017, 3, 10))]
+
+
+def test_a_ticker_changed_later_does_not_hide_the_filing_under_the_first(tmp_path) -> None:
+    read = _reads(tmp_path, (1, "S00", "notice"), (5, "S01", "notice"), (9, "S00", "notice"))
+    first = ("S00", "notice", date(2017, 3, 1))
+    assert read(4) == [first]
+    assert read(8) == read(20) == [first, ("S01", "notice", date(2017, 3, 6))]
