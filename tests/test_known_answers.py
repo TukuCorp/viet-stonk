@@ -20,6 +20,10 @@ def _flat(days, ticker="AAA", close=10_000.0) -> list[dict]:
     return [_bar(d, ticker, close) for d in days]
 
 
+def _held(trades: pd.DataFrame) -> int:
+    return int((trades["shares"] * trades["side"].map({"buy": 1, "sell": -1})).sum())
+
+
 def test_a_round_trip_costs_what_the_fee_table_says(tmp_path, monkeypatch) -> None:
     days = _weekdays(date(2019, 1, 2), 30)
     res = _run(tmp_path, monkeypatch, _store(tmp_path, _flat(days)), {1: {"AAA": 0.5}}, days[0], days[-1])
@@ -67,6 +71,25 @@ def test_a_split_during_a_trading_halt_changes_nothing(tmp_path, monkeypatch) ->
     bars = _flat(days, "BBB") + [_bar(d, "AAA", 10_000.0 if i < 8 else 5_000.0) for i, d in enumerate(days) if not 8 <= i < 12]
     res = _run(tmp_path, monkeypatch, _store(tmp_path, bars, [_event(days[10], "AAA", 0.5)]), {1: {"AAA": 0.5}}, days[0], days[-1])
     assert set(res.nav.iloc[2:].round(2)) == {CASH - 1e6}
+
+
+def test_a_week_with_one_session_does_not_buy_twice(tmp_path, monkeypatch) -> None:
+    """As on Friday 27 January 2023: Monday's signal came before Friday's orders were filled."""
+    days = _weekdays(date(2019, 1, 4), 6)  # a Friday
+    store = _store(tmp_path, _flat(days))
+    weekly = SimpleNamespace(rebalance="W", target_weights=lambda market, on, params: pd.Series({"AAA": 0.4}))
+    monkeypatch.setitem(STRATEGIES, "weekly", weekly)
+    res = trials.run(trials.TrialConfig("weekly", {}, days[0], days[-1]), store, trials_path=tmp_path / "t.tsv")
+    assert _held(res.trades) == 40_000
+
+
+def test_a_buy_after_a_share_dividend_is_still_in_whole_lots(tmp_path, monkeypatch) -> None:
+    days = _weekdays(date(2019, 1, 2), 30)
+    bars = [_bar(d, "AAA", 10_000.0 if i < 8 else 8_000.0) for i, d in enumerate(days)]
+    store = _store(tmp_path, bars, [_event(days[8], "AAA", 0.867)])
+    res = _run(tmp_path, monkeypatch, store, {1: {"AAA": 0.5}, 2: {"AAA": 0.9}}, days[0], days[-1])
+    assert 50_000 / 0.867 % 100 != 0 and res.trades["side"].tolist() == ["buy", "buy"]
+    assert [n % 100 for n in res.trades["shares"]] == [0, 0], "HOSE took no odd lots before 12 September 2022"
 
 
 def test_an_index_cannot_be_bought(tmp_path, monkeypatch) -> None:

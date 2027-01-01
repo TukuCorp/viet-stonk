@@ -540,7 +540,13 @@ def simulate(
             if fill_day is None or fill_day > end:
                 continue
             orders: list[dict[str, Any]] = []
-            for ticker in sorted({*positions, *weights}):
+            # Orders still waiting to fill count as done. In a week with one session, such as 27 January 2023,
+            # the next signal comes first and would buy the same shares again.
+            expected = dict(positions)
+            for waiting in (o for day_orders in pending.values() for o in day_orders):
+                signed = waiting["shares"] if waiting["side"] == "buy" else -waiting["shares"]
+                expected[waiting["ticker"]] = expected.get(waiting["ticker"], 0) + signed
+            for ticker in sorted({*expected, *weights}):
                 target = weights.get(ticker, 0.0)
                 price = None
                 if ticker in signal_bars and signal_bars[ticker].get("close") is not None:
@@ -550,7 +556,7 @@ def simulate(
                 if target > 0 and (price is None or price <= 0):
                     continue
                 desired = round_lot(nav_values[-1] * target / price) if price else 0
-                delta = desired - positions.get(ticker, 0)
+                delta = desired - expected.get(ticker, 0)
                 if delta == 0:
                     continue
                 orders.append(

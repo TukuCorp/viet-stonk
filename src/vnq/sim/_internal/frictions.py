@@ -125,7 +125,7 @@ def cap_participation(
     if not 0.0 < cap <= 1.0:
         raise ValueError(f"cap must be in (0, 1], got {cap}")
     allowed = round_lot(adtv_shares * cap, lot_size)
-    signed = shares if shares >= 0 else -round_lot(abs(shares), lot_size)
+    signed = round_lot(shares, lot_size)
     if signed >= 0:
         return min(signed, allowed)
     return max(signed, -allowed)
