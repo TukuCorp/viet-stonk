@@ -64,7 +64,9 @@ def test_a_rehearsal_is_not_shown_as_a_result() -> None:
     lambda run, rows: rows[-1]["exposure"]["points"].update(VNM=1.0),
     lambda run, rows: run.update(champion="FUEVFVND"),
     lambda run, rows: run["params"].update(names=["S99"]),
-], ids=["holdings", "note", "split", "fund-code", "settings"])
+    lambda run, rows: rows[0].update(VNM_weight=0.1),
+    lambda run, rows: rows[0].update(note="2017-01-06T00:00:00+00:00/VNM"),
+], ids=["holdings", "note", "split", "fund-code", "settings", "joined", "after-a-time"])
 def test_a_stock_code_anywhere_in_the_records_stops_the_page(tmp_path, capsys, spoil) -> None:
     run, rows = json.loads(json.dumps([RUN, ROWS]))
     spoil(run, rows)

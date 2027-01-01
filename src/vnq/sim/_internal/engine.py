@@ -314,6 +314,9 @@ def simulate(
     rebalance_days = _rebalance_dates(calendar, str(getattr(strategy, "rebalance", "")))
     params = dict(params or {})
 
+    if cost_model.cash_interest:
+        demand_rate(calendar[0]), demand_rate(calendar[-1])  # refuse years without a sourced rate
+
     cash = float(initial_cash)
     positions: dict[str, int] = {}
     last_bar_date: dict[str, date] = {}
@@ -326,8 +329,8 @@ def simulate(
     for idx, day in enumerate(calendar):
         if cost_model.cash_interest and idx:
             # Assumption: sale money still settling earns too; at these rates that is negligible.
-            nights = (day - calendar[idx - 1]).days
-            cash *= 1.0 + demand_rate(calendar[idx - 1]) * nights / 365
+            nights = [calendar[idx - 1] + timedelta(days=n) for n in range((day - calendar[idx - 1]).days)]
+            cash *= 1.0 + sum(demand_rate(night) for night in nights) / 365
         market_today = market_factory(store.as_of(_ict_close(day)))
         orders_today = pending.pop(day, [])
         pending_tickers = {o["ticker"] for orders in pending.values() for o in orders}

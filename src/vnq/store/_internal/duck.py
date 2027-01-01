@@ -3,6 +3,8 @@
 This is the only module in the codebase allowed to import duckdb.
 """
 
+import os
+from collections.abc import Callable
 from datetime import date, datetime
 from pathlib import Path
 
@@ -24,9 +26,16 @@ _DATE_COLUMNS = set(_DATE_FILTER_CANDIDATES)
 _AUDIT_COLUMNS = {"known_at", "fetched_at", "src_sha256", "src_source"}
 
 
-def write_parquet(df: pd.DataFrame, path: Path) -> None:
+def write_whole(path: Path, write: Callable[[Path], object]) -> None:
+    """Write beside `path` and rename, so a crash never leaves half a file under its final name."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    df.to_parquet(path, index=False)
+    part = path.with_name(f".{path.name}.{os.getpid()}.tmp")  # the leading dot keeps it out of reads and backups
+    write(part)
+    os.replace(part, path)
+
+
+def write_parquet(df: pd.DataFrame, path: Path) -> None:
+    write_whole(path, lambda part: df.to_parquet(part, index=False))
 
 
 def _glob(table_dir: Path) -> str:

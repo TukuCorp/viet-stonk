@@ -18,11 +18,14 @@ import pandas as pd
 from vnq import climb, trials
 from vnq.climb import exposure
 from vnq.costs import COSTS
-from vnq.market import panel_market_factory
-from vnq.store import Store
+from vnq.market import FILING_EXCHANGES, panel_market_factory
+from vnq.store import Store, write_whole
 
 COST = "ssi"
 MAX_LAG_DAYS = 14  # Tet closes the market for up to nine days
+# A session with fewer stocks than this share of the usual number was only half fetched. From 2016 to 2024
+# no session fell below 98%, except two days in 2018 when HOSE was shut. One failed batch leaves about 96.7%.
+WHOLE = 0.97
 LAST_IN_SAMPLE = trials.OOS_START - timedelta(days=1)
 
 
@@ -51,18 +54,34 @@ def paper_months(state_dir: Path) -> int:
     return len({row["as_of"][:7] for row in weekly_rows(state_dir)})
 
 
-def _last_session(store: Store, on: date) -> date:
-    """Newest day on or before `on` for which stocks, the VN-Index and the ETF all have a bar."""
+def _last_session(store: Store, on: date, since: date | None = None) -> date:
+    """Newest session on or before `on`; Refused when it is old, or when prices are missing in it or in a session from `since`."""
     at_close = datetime.combine(on, time(15), tzinfo=climb.ICT)
-    bars = store.as_of(at_close).read("bars_daily", start=on - timedelta(days=60), end=on)
-    days = [set(pd.to_datetime(bars.loc[pick, "date"]).dt.date) for pick in (
-        ~bars["ticker"].isin(["VNINDEX", "E1VFVN30"]), bars["ticker"] == "VNINDEX", bars["ticker"] == "E1VFVN30",
-    )] if len(bars) else [set()]
-    common = set.intersection(*days)
-    last = max(common, default=None)
-    if last is None or (on - last).days > MAX_LAG_DAYS:
-        raise Refused(f"prices are stale: last complete session is {last}, wanted {on}. Refresh the store first")
+    bars = store.as_of(at_close).read("bars_daily", start=min(since or on, on) - timedelta(days=60), end=on)
+    if bars.empty:
+        raise Refused(f"prices are stale: the store has none in the 60 days to {on}. Refresh the store first")
+    bars = bars.assign(date=pd.to_datetime(bars["date"]).dt.date)
+    last = max(bars["date"])
+    if (on - last).days > MAX_LAG_DAYS:
+        raise Refused(f"prices are stale: last session is {last}, wanted {on}. Refresh the store first")
+    marks = {name: set(bars.loc[bars["ticker"] == name, "date"]) for name in ("VNINDEX", "E1VFVN30")}
+    shares = bars[~bars["ticker"].isin(list(marks))]
+    stocks, hose = shares.groupby("date")["ticker"].nunique(), set(shares.loc[shares["exchange"] == "HOSE", "date"])
+    for day in sorted(d for d in set(bars["date"]) if d >= min(since or last, last)):
+        if day != last and day not in hose and not any(day in days for days in marks.values()):
+            continue  # HOSE was shut that day, as on 23 January 2018; no refresh can fill it
+        found, usual = int(stocks.get(day, 0)), float(stocks[stocks.index < day].tail(20).median())
+        # The source itself has no VNINDEX for 17 May 2024: an old hole like that must not block the run for good.
+        missing = [name for name, days in marks.items() if day not in days and (day == last or name == "E1VFVN30")]
+        if found == 0 or found < WHOLE * usual:
+            missing.append(f"only {found} stocks, usually {usual:.0f}")
+        if missing:
+            raise Refused(f"prices for {day} are incomplete ({', '.join(missing)}). Refresh the store first")
     return last
+
+
+def _monday(day: date) -> date:
+    return day - timedelta(days=day.weekday())
 
 
 def start(state_dir: Path, store: Store, on: date, *, dry_run: bool = False) -> dict[str, Any]:
@@ -83,8 +102,7 @@ def start(state_dir: Path, store: Store, on: date, *, dry_run: bool = False) -> 
         "end": ((pd.Timestamp(on) + pd.DateOffset(years=1)).date() - timedelta(days=1)).isoformat(),
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(run, indent=1), encoding="utf-8")
+    write_whole(path, lambda part: part.write_text(json.dumps(run, indent=1), encoding="utf-8"))
     return run
 
 
@@ -101,7 +119,7 @@ def step(state_dir: Path, store: Store, on: date) -> dict[str, Any] | None:
     rows = weekly_rows(state_dir)
     if on < begin:
         return None
-    last = _last_session(store, min(on, end))
+    last = _last_session(store, min(on, end), since=date.fromisoformat(rows[-1]["as_of"]) + timedelta(days=1) if rows else begin)
     if last < begin or (rows and last <= date.fromisoformat(rows[-1]["as_of"])):
         return None
 
@@ -113,15 +131,21 @@ def step(state_dir: Path, store: Store, on: date) -> dict[str, Any] | None:
     market = factory(store.as_of(datetime.combine(last, time(15), tzinfo=climb.ICT)))
     etf = market.series("E1VFVN30", begin, last)
     etf = 100 * (1 - COSTS[run["cost"]].buy_comm) * etf / etf.iloc[0]
-    moved = [abs(float(nav[date.fromisoformat(r["as_of"])]) - r["strategy"]) for r in rows]
+    moved = [abs(float(line[date.fromisoformat(r["as_of"])]) - r[name])
+             for r in rows for name, line in (("strategy", nav), ("etf", etf))]
+    since = _monday(date.fromisoformat(rows[-1]["as_of"])) + timedelta(days=7) if rows else _monday(begin)
+    skipped = {_monday(day) for day in nav.index if since <= day < _monday(last)}
     row = {
         "as_of": last.isoformat(), "recorded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "strategy": round(float(nav.iloc[-1]), 4), "etf": round(float(etf.iloc[-1]), 4),
         "drawdown": round(float((nav / nav.cummax() - 1).min()), 4), "restated": round(max(moved, default=0.0), 4),
+        "missed_weeks": len(skipped),
         "exposure": exposure.split(nav, market, int(run["params"]["top_n"])),
     }
-    with (state_dir / "weekly.jsonl").open("a", encoding="utf-8") as log:
-        log.write(json.dumps(row) + "\n")
+    if weekly_rows(state_dir) != rows:
+        return None  # a second job recorded this session while this one was replaying
+    lines = "".join(json.dumps(r) + "\n" for r in [*rows, row])
+    write_whole(state_dir / "weekly.jsonl", lambda part: part.write_text(lines, encoding="utf-8"))
     return row
 
 
@@ -142,15 +166,17 @@ def health(state_dir: Path, worst_drawdown: float) -> list[str] | None:
 
 
 def filing_alert(store: Store) -> str | None:
-    """Alert text when the store has no filings or its newest filing is over MAX_LAG_DAYS old."""
+    """Alert text when an exchange has no filings or its newest is over MAX_LAG_DAYS old."""
     now = datetime.now(climb.ICT)
     filings = store.as_of(now).read("filings")
     if filings.empty:
         return "no filings in store: check the weekly archive job"
-    newest = pd.to_datetime(filings["known_at"], utc=True).max().to_pydatetime()
-    if now.astimezone(timezone.utc) - newest > timedelta(days=MAX_LAG_DAYS):
-        return (
-            f"filings are stale: newest is from {newest.astimezone(climb.ICT):%Y-%m-%d} "
-            f"(over {MAX_LAG_DAYS} days old)"
-        )
-    return None
+    newest = pd.to_datetime(filings["known_at"], utc=True).groupby(filings["exchange"]).max()
+    alerts = []
+    for exchange in FILING_EXCHANGES:  # each on its own: one that still files would hide one that stopped
+        if exchange not in newest:
+            alerts.append(f"no {exchange} filings in store: check the weekly archive job")
+        elif now - newest[exchange] > timedelta(days=MAX_LAG_DAYS):
+            alerts.append(f"{exchange} filings are stale: newest is from {newest[exchange].tz_convert(climb.ICT):%Y-%m-%d} "
+                          f"(over {MAX_LAG_DAYS} days old)")
+    return "; ".join(alerts) or None

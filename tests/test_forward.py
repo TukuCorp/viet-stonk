@@ -144,7 +144,7 @@ def test_health_reads_the_weekly_record(tmp_path, capsys) -> None:
     assert cli.main(health) == 1 and "no step recorded since" in capsys.readouterr().out
 
 
-def _seed_filing(root: Path, known_at: datetime) -> Store:
+def _seed_filing(root: Path, known_at: datetime, *exchanges: str) -> Store:
     import pandas as pd
 
     store = Store(root)
@@ -152,17 +152,30 @@ def _seed_filing(root: Path, known_at: datetime) -> Store:
         [
             {
                 "ticker": "VNM",
-                "exchange": "HOSE",
+                "exchange": exchange,
                 "published_at": known_at,
                 "title": "Notice",
-                "url": "https://example.test/1",
+                "url": f"https://example.test/{exchange}/{known_at}",
                 "known_at": known_at,
                 "fetched_at": known_at,
             }
+            for exchange in exchanges or ("HOSE", "HNX")
         ]
     )
-    assert store.ingest("filings", row) == 1
+    assert store.ingest("filings", row) == len(row)
     return store
+
+
+@pytest.mark.parametrize("stopped", ["HOSE", "HNX"])
+def test_one_exchange_that_stops_filing_is_noticed(tmp_path, stopped) -> None:
+    now = datetime.now(ICT)
+    others = {"HOSE", "HNX", "UPCOM"} - {stopped}
+    store = _seed_filing(tmp_path, now - timedelta(days=2), *others)
+    assert f"no {stopped} filings" in forward.filing_alert(store)
+    _seed_filing(tmp_path, now - timedelta(days=15), stopped)
+    assert f"{stopped} filings are stale" in forward.filing_alert(store)
+    _seed_filing(tmp_path, now - timedelta(days=3), stopped)
+    assert forward.filing_alert(store) is None
 
 
 def test_health_checks_filing_staleness(tmp_path, capsys) -> None:

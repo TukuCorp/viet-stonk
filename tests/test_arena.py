@@ -182,7 +182,7 @@ def test_nobody_is_asked_on_half_refreshed_prices(contest, full) -> None:
     shutil.rmtree(contest.store_root)
     Store(contest.store_root).ingest("bars_daily", rows[~late])
     assert contest.run("2031-01-06 18:00", "step", refreshed=False) == 1
-    assert "refresh" in contest.capsys.readouterr().out and not contest.asked
+    assert "incomplete" in contest.capsys.readouterr().out and not contest.asked
     assert contest.run("2031-01-07 18:00", "step") == 0  # the next evening's refresh got the rest
     assert {on for _, on in contest.asked} == {START}
 
