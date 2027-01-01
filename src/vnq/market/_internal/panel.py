@@ -431,7 +431,7 @@ class PanelMarket:
         return {str(t).upper() for t in self._data.del_ticker[mask]}
 
     def filings(self, tickers, start: date, end: date) -> pd.DataFrame:
-        """HOSE and HNX filings by the day they became known (an hour after their printed time)."""
+        """HOSE, HNX and UPCOM filings by the day they became known (an hour after their printed time)."""
         return _filings.known_filings(self.view, tickers, start, end)
 
     def series(self, name: str, start: date, end: date) -> pd.Series:

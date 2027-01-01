@@ -2,12 +2,13 @@
 
 2027-01-01. Question: `vnq` stamps each company filing with the publish time VNDirect gives. If that time were earlier than the exchange's own, a backtest could read a filing before the market could.
 
-**Answer: they match to the minute.** All 150 sampled filings from 2024 carry the same date and minute on VNDirect and on the exchange's site. VNDirect was never early.
+**Answer: they match to the minute.** All 225 sampled filings from 2024 carry the same date and minute on VNDirect and on the exchange's site. VNDirect was never early.
 
 | Check | Filings | Same minute | Largest gap |
 |---|---:|---:|---:|
 | HOSE sample | 75 | 75 | 0 min |
 | HNX sample | 75 | 75 | 0 min |
+| UPCOM sample | 75 | 75 | 0 min |
 | Every HOSE share notice on the 15 days, matched by title | 1,219 | 1,219 | 0 min |
 
 In the last row, 16 more HOSE notices were left out: 5 had no title match and 11 had a title that appears more than once.
@@ -23,20 +24,20 @@ Sixty minutes is three times the longest same-day wait. The three overnight case
 
 ## How it was checked
 
-- 15 trading days covering all 12 months of 2024, with 5 HOSE and 5 HNX share filings drawn at random from each day (fixed seed).
+- 15 trading days covering all 12 months of 2024, with 5 HOSE, 5 HNX and 5 UPCOM share filings drawn at random from each day (fixed seed).
 - VNDirect: its news feed, the source `vnq archive` uses. Each row links the public page for the same item; the feed itself answers at `api-finfo.vndirect.com.vn/v4/news?q=newsId:<id>`.
 - HOSE: the site's news service, `api.hsx.vn`. The old HOSE article id inside VNDirect's link is the same id HOSE stores for the item, so rows match by id, not by guesswork.
-- HNX: the notice page on `hnx.vn` that VNDirect links to. The page prints its own date and time.
+- HNX and UPCOM: the notice page on `hnx.vn` that VNDirect links to. The page prints its own date and time.
 - The 2026 notices were read for their two timestamps only. No price or strategy result was looked at.
 
 ## Not covered
 
 - When VNDirect's own page went live. Only the time it prints is on record, so a slow day at VNDirect would not show here.
 - Later edits. A few HOSE items in the sample were changed after posting, one the next morning. The feed keeps the first time and the last text.
-- UPCOM as a separate market, and years before 2024.
-- Whether HNX approves notices later than the time it prints. Its pages show one time only.
+- Years before 2024.
+- Whether HNX, which also runs UPCOM, approves notices later than the time it prints. Its pages show one time only.
 
-## The 150 filings
+## The 225 filings
 
 Times are Vietnam time. Each time links to its source.
 
@@ -199,3 +200,83 @@ Times are Vietnam time. Each time links to its source.
 | HKT | [2024-12-18 16:47](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10596582) | [2024-12-18 16:47](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-540242-1.html) | 0 min |
 | HLD | [2024-12-18 17:07](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10596569) | [2024-12-18 17:07](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-540252-1.html) | 0 min |
 | IDV | [2024-12-18 17:11](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10596721) | [2024-12-18 17:11](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-540265-0.html) | 0 min |
+
+### UPCOM, 75 filings
+
+| Ticker | VNDirect | Exchange | Gap |
+|---|---|---|---:|
+| PBC | [2024-01-16 10:06](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10448428) | [2024-01-16 10:06](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-497716-1.html) | 0 min |
+| NAU | [2024-01-16 16:01](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10448476) | [2024-01-16 16:01](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-497744-1.html) | 0 min |
+| VCP | [2024-01-16 16:15](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10448493) | [2024-01-16 16:15](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-497761-1.html) | 0 min |
+| ABI | [2024-01-16 16:52](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10448515) | [2024-01-16 16:52](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-497777-1.html) | 0 min |
+| VQC | [2024-01-16 17:48](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10448516) | [2024-01-16 17:48](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-497784-1.html) | 0 min |
+| HU4 | [2024-01-30 16:10](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10453272) | [2024-01-30 16:10](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-500075-1.html) | 0 min |
+| SDT | [2024-01-30 16:27](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10452837) | [2024-01-30 16:27](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-60018202-1.html) | 0 min |
+| EPC | [2024-01-30 17:14](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10453319) | [2024-01-30 17:14](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-500160-1.html) | 0 min |
+| BTB | [2024-01-30 17:45](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10453345) | [2024-01-30 17:45](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-500184-1.html) | 0 min |
+| ABB | [2024-01-30 18:30](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10453360) | [2024-01-30 18:30](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-500199-1.html) | 0 min |
+| SNC | [2024-02-20 11:16](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10458030) | [2024-02-20 11:16](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-502207-1.html) | 0 min |
+| IDP | [2024-02-20 14:46](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10458049) | [2024-02-20 14:46](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-502217-1.html) | 0 min |
+| MCH | [2024-02-20 14:52](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10458051) | [2024-02-20 14:52](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-502219-1.html) | 0 min |
+| MML | [2024-02-20 16:41](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10458101) | [2024-02-20 16:41](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-502242-1.html) | 0 min |
+| VHD | [2024-02-20 17:47](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10458175) | [2024-02-20 17:47](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-502281-1.html) | 0 min |
+| MDF | [2024-03-29 14:23](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10474204) | [2024-03-29 14:23](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-507916-1.html) | 0 min |
+| CDR | [2024-03-29 17:43](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10474432) | [2024-03-29 17:43](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-508073-1.html) | 0 min |
+| KHD | [2024-03-29 17:44](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10474436) | [2024-03-29 17:44](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-508077-1.html) | 0 min |
+| HGW | [2024-03-29 17:48](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10474454) | [2024-03-29 17:48](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-508081-1.html) | 0 min |
+| LLM | [2024-03-29 17:55](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10474458) | [2024-03-29 17:55](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-508085-1.html) | 0 min |
+| VIW | [2024-04-19 12:02](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10480219) | [2024-04-19 12:02](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-512532-1.html) | 0 min |
+| HNB | [2024-04-19 13:35](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10480296) | [2024-04-19 13:35](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-512546-1.html) | 0 min |
+| BDG | [2024-04-19 13:46](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10480301) | [2024-04-19 13:46](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-512551-1.html) | 0 min |
+| PIS | [2024-04-19 14:19](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10480603) | [2024-04-19 14:19](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-512606-1.html) | 0 min |
+| CSI | [2024-04-19 14:56](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10481628) | [2024-04-19 14:56](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-512647-1.html) | 0 min |
+| AGP | [2024-05-15 09:10](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10493990) | [2024-05-15 09:10](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-517310-1.html) | 0 min |
+| VLC | [2024-05-15 14:44](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10494060) | [2024-05-15 14:44](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-517350-1.html) | 0 min |
+| PSL | [2024-05-15 17:02](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10494259) | [2024-05-15 17:02](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-517394-1.html) | 0 min |
+| HNX | [2024-05-15 17:07](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10494216) | [2024-05-15 17:07](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-60018782-1.html) | 0 min |
+| CMM | [2024-05-15 21:02](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10494427) | [2024-05-15 21:02](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-517408-1.html) | 0 min |
+| HDM | [2024-06-12 09:53](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10506811) | [2024-06-12 09:53](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-520158-1.html) | 0 min |
+| HSA | [2024-06-12 14:55](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10506987) | [2024-06-12 14:55](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-520211-1.html) | 0 min |
+| VST | [2024-06-12 15:01](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10506998) | [2024-06-12 15:01](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-520215-1.html) | 0 min |
+| YTC | [2024-06-12 15:10](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10507012) | [2024-06-12 15:10](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-520216-1.html) | 0 min |
+| BMF | [2024-06-12 16:36](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10507124) | [2024-06-12 16:36](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-520259-1.html) | 0 min |
+| GSM | [2024-07-18 09:40](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10524409) | [2024-07-18 09:40](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-524282-1.html) | 0 min |
+| HOT | [2024-07-18 11:41](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10524160) | [2024-07-18 11:41](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-524311-1.html) | 0 min |
+| UPH | [2024-07-18 12:06](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10524390) | [2024-07-18 12:06](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-524321-1.html) | 0 min |
+| PSN | [2024-07-18 12:07](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10524171) | [2024-07-18 12:07](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-524322-1.html) | 0 min |
+| TDS | [2024-07-18 18:02](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10524316) | [2024-07-18 18:02](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-524450-1.html) | 0 min |
+| TV1 | [2024-07-30 10:09](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10529984) | [2024-07-30 10:09](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-526376-1.html) | 0 min |
+| KLB | [2024-07-30 10:47](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10529957) | [2024-07-30 10:47](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-526421-1.html) | 0 min |
+| HNF | [2024-07-30 14:06](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10529924) | [2024-07-30 14:06](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-526468-1.html) | 0 min |
+| G36 | [2024-07-30 16:15](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10530231) | [2024-07-30 16:15](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-526596-1.html) | 0 min |
+| VSF | [2024-07-30 16:29](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10530218) | [2024-07-30 16:29](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-526621-1.html) | 0 min |
+| VET | [2024-08-29 15:15](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10545726) | [2024-08-29 15:15](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-530774-1.html) | 0 min |
+| VGI | [2024-08-29 15:22](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10545722) | [2024-08-29 15:22](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-530783-1.html) | 0 min |
+| GPC | [2024-08-29 15:49](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10545837) | [2024-08-29 15:49](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-530802-1.html) | 0 min |
+| SD6 | [2024-08-29 16:40](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10545861) | [2024-08-29 16:40](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-60019427-1.html) | 0 min |
+| TOS | [2024-08-29 23:31](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10546046) | [2024-08-29 23:31](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-530862-1.html) | 0 min |
+| PDV | [2024-09-17 10:12](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10553057) | [2024-09-17 10:12](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-532345-1.html) | 0 min |
+| VNH | [2024-09-17 13:52](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10553146) | [2024-09-17 13:52](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-532368-0.html) | 0 min |
+| CHS | [2024-09-17 14:52](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10553172) | [2024-09-17 14:52](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-532379-0.html) | 0 min |
+| QNT | [2024-09-17 16:27](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10553219) | [2024-09-17 16:27](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-532391-1.html) | 0 min |
+| SGB | [2024-09-17 16:34](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10553218) | [2024-09-17 16:34](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-532392-1.html) | 0 min |
+| PVL | [2024-10-18 16:15](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10568740) | [2024-10-18 16:15](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-534830-1.html) | 0 min |
+| FOC | [2024-10-18 16:55](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10568718) | [2024-10-18 16:55](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-534872-1.html) | 0 min |
+| VCX | [2024-10-18 17:09](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10568703) | [2024-10-18 17:09](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-534894-1.html) | 0 min |
+| PQN | [2024-10-18 18:10](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10568674) | [2024-10-18 18:10](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-534923-1.html) | 0 min |
+| CC1 | [2024-10-18 19:08](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10568652) | [2024-10-18 19:08](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-534945-1.html) | 0 min |
+| VDN | [2024-10-30 11:04](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10574262) | [2024-10-30 11:04](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-536207-1.html) | 0 min |
+| ICN | [2024-10-30 13:52](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10574396) | [2024-10-30 13:52](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-536220-1.html) | 0 min |
+| PBC | [2024-10-30 14:41](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10574494) | [2024-10-30 14:41](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-536234-1.html) | 0 min |
+| DVN | [2024-10-30 17:23](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10574625) | [2024-10-30 17:23](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-536345-1.html) | 0 min |
+| ABB | [2024-10-30 17:24](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10574624) | [2024-10-30 17:24](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-536346-1.html) | 0 min |
+| VBB | [2024-11-13 09:12](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10580880) | [2024-11-13 09:12](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-537601-1.html) | 0 min |
+| SHG | [2024-11-13 11:07](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10580970) | [2024-11-13 11:07](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-537616-0.html) | 0 min |
+| SBD | [2024-11-13 13:48](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10581019) | [2024-11-13 13:48](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-537620-1.html) | 0 min |
+| VCE | [2024-11-13 14:28](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10581027) | [2024-11-13 14:28](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-537637-1.html) | 0 min |
+| PSP | [2024-11-13 15:26](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10581092) | [2024-11-13 15:26](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-537654-1.html) | 0 min |
+| TRT | [2024-12-18 11:57](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10596404) | [2024-12-18 11:57](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-540202-0.html) | 0 min |
+| ODE | [2024-12-18 13:46](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10596410) | [2024-12-18 13:46](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-540214-1.html) | 0 min |
+| VDG | [2024-12-18 15:12](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10596453) | [2024-12-18 15:12](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-540221-1.html) | 0 min |
+| PWS | [2024-12-18 16:55](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10596662) | [2024-12-18 16:55](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-540249-1.html) | 0 min |
+| TTG | [2024-12-18 17:58](https://dstock.vndirect.com.vn/tin-tuc/tin-tu-so/10596658) | [2024-12-18 17:58](https://hnx.vn/vi-vn/m-tin-tuc-hnx/tintuc-540278-1.html) | 0 min |

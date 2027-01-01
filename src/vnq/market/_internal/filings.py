@@ -9,8 +9,8 @@ from vnq.store import View
 ICT = timezone(timedelta(hours=7), "ICT")
 # HOSE sometimes approves a notice up to 20 minutes after the time it prints, and printed times
 # drop the seconds (research/2027-01-01_filing-times.md).
-DELAY = timedelta(minutes=60)
-CHECKED = ("HOSE", "HNX")  # the exchanges whose printed times were compared with VNDirect's
+# Only exchanges whose printed times were compared with VNDirect's are listed, so no other is read.
+DELAYS = {"HOSE": timedelta(minutes=60), "HNX": timedelta(minutes=60), "UPCOM": timedelta(minutes=60)}
 COLUMNS = ["date", "ticker", "exchange", "kind", "title"]
 
 
@@ -26,10 +26,10 @@ def known_filings(view: View, tickers, start: date, end: date) -> pd.DataFrame:
     # time when it edits a filing, so an edited copy is known from the day it was fetched, not from that time.
     rows = rows.sort_values("fetched_at", kind="stable").drop_duplicates(["url", "known_at", "ticker", "title"])
     edited = rows.duplicated(["url", "known_at"])
-    rows = rows.assign(known=(rows["known_at"] + DELAY).where(~edited, rows["fetched_at"]))
+    rows = rows.assign(known=(rows["known_at"] + rows["exchange"].map(DELAYS)).where(~edited, rows["fetched_at"]))
     rows = rows[rows["known"] <= pd.Timestamp(view.t)].sort_values(["known", "fetched_at", "url"], kind="stable")
     rows = rows.drop_duplicates("url", keep="last")
     rows = rows.assign(date=rows["known"].dt.tz_convert(ICT).dt.date, kind=rows["excerpt"])
     start, end = pd.Timestamp(start).date(), pd.Timestamp(end).date()
-    wanted = rows["ticker"].isin([str(t).upper() for t in tickers]) & rows["exchange"].isin(CHECKED)
+    wanted = rows["ticker"].isin([str(t).upper() for t in tickers]) & rows["exchange"].isin(list(DELAYS))
     return rows.loc[wanted & (rows["date"] >= start) & (rows["date"] <= end), COLUMNS].reset_index(drop=True)

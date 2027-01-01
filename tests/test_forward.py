@@ -170,14 +170,14 @@ def _seed_filing(root: Path, known_at: datetime, *exchanges: str) -> Store:
                 "known_at": known_at,
                 "fetched_at": known_at,
             }
-            for exchange in exchanges or ("HOSE", "HNX")
+            for exchange in exchanges or ("HOSE", "HNX", "UPCOM")
         ]
     )
     assert store.ingest("filings", row) == len(row)
     return store
 
 
-@pytest.mark.parametrize("stopped", ["HOSE", "HNX"])
+@pytest.mark.parametrize("stopped", ["HOSE", "HNX", "UPCOM"])
 def test_one_exchange_that_stops_filing_is_noticed(tmp_path, stopped) -> None:
     now = datetime.now(ICT)
     others = {"HOSE", "HNX", "UPCOM"} - {stopped}
