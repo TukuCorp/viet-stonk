@@ -76,6 +76,7 @@ def test_help_and_exit_codes_are_as_recorded(tmp_path, monkeypatch, capsys) -> N
             code = stop.code
         said = capsys.readouterr()
         text = (said.out + said.err).replace("\\", "/").replace(tmp_path.as_posix(), "<here>")
+        text = text.replace("'", "")  # 3.14.2 and 3.14.11 quote the list of choices differently
         seen[call] = {"exit": code, "says": text}
     if os.environ.get("VNQ_GOLDEN") == "write":
         GOLDEN.parent.mkdir(parents=True, exist_ok=True)

@@ -820,11 +820,11 @@
  },
  "no-such-command": {
   "exit": 2,
-  "says": "usage: vnq [-h]\n           {filings,filing-types,archive,restore,trial,g0,report,agents,paper,arena,approve,live} ...\nvnq: error: argument command: invalid choice: 'no-such-command' (choose from filings, filing-types, archive, restore, trial, g0, report, agents, paper, arena, approve, live)\n"
+  "says": "usage: vnq [-h]\n           {filings,filing-types,archive,restore,trial,g0,report,agents,paper,arena,approve,live} ...\nvnq: error: argument command: invalid choice: no-such-command (choose from filings, filing-types, archive, restore, trial, g0, report, agents, paper, arena, approve, live)\n"
  },
  "archive --dry-run --sources no-such-source": {
   "exit": 2,
-  "says": "error: \"unknown source 'no-such-source': expected one of ['fmarket', 'vinacapital', 'vnexpress_rss', 'vndirect_filings', 'dragon', 'vietstock', 'cafef', 'cafef_delisted', 'vndirect', 'ssc_filings']\"\n"
+  "says": "error: \"unknown source no-such-source: expected one of [fmarket, vinacapital, vnexpress_rss, vndirect_filings, dragon, vietstock, cafef, cafef_delisted, vndirect, ssc_filings]\"\n"
  },
  "filings --since 2024-02-01 --until 2024-01-01": {
   "exit": 2,
@@ -840,7 +840,7 @@
  },
  "trial --strategy no_such --start 2017-01-01 --end 2017-12-31": {
   "exit": 2,
-  "says": "error: unknown strategy 'no_such': expected one of ['c1_etf_trend', 'c2_mom_lowvol', 'c3_quality_value']\n"
+  "says": "error: unknown strategy no_such: expected one of [c1_etf_trend, c2_mom_lowvol, c3_quality_value]\n"
  },
  "trial --strategy no_such --start 2017-01-01 --end 2017-12-31 --params [1]": {
   "exit": 2,
@@ -848,15 +848,15 @@
  },
  "trial --strategy no_such --start 01/01/2017 --end 2017-12-31": {
   "exit": 2,
-  "says": "usage: vnq trial [-h] --strategy STRATEGY --start START --end END [--cost COST] [--params PARAMS]\n                 [--root ROOT] [--trials-path TRIALS_PATH]\nvnq trial: error: argument --start: expected YYYY-MM-DD, got '01/01/2017'\n"
+  "says": "usage: vnq trial [-h] --strategy STRATEGY --start START --end END [--cost COST] [--params PARAMS]\n                 [--root ROOT] [--trials-path TRIALS_PATH]\nvnq trial: error: argument --start: expected YYYY-MM-DD, got 01/01/2017\n"
  },
  "g0 --strategy no_such --is-start 2017-01-01 --is-end 2017-12-31 --oos-start 2018-01-01 --oos-end 2018-06-30 --cost vps": {
   "exit": 2,
-  "says": "warning: G0 requires SSI costs (DEC-013); got --cost 'vps' and continuing with 'vps'\nerror: unknown strategy 'no_such': expected one of ['c1_etf_trend', 'c2_mom_lowvol', 'c3_quality_value']\n"
+  "says": "warning: G0 requires SSI costs (DEC-013); got --cost vps and continuing with vps\nerror: unknown strategy no_such: expected one of [c1_etf_trend, c2_mom_lowvol, c3_quality_value]\n"
  },
  "report --from-json missing.json": {
   "exit": 2,
-  "says": "error: cannot read --from-json missing.json: [Errno 2] No such file or directory: 'missing.json'\n"
+  "says": "error: cannot read --from-json missing.json: [Errno 2] No such file or directory: missing.json\n"
  },
  "agents macro --date 2019-02-28": {
   "exit": 0,
@@ -912,11 +912,11 @@
  },
  "approve serve --date 2019-02-28 --port x": {
   "exit": 2,
-  "says": "usage: vnq approve serve [-h] [--state-dir STATE_DIR] --date DATE [--host HOST] [--port PORT]\nvnq approve serve: error: argument --port: invalid int value: 'x'\n"
+  "says": "usage: vnq approve serve [-h] [--state-dir STATE_DIR] --date DATE [--host HOST] [--port PORT]\nvnq approve serve: error: argument --port: invalid int value: x\n"
  },
  "live readiness": {
   "exit": 1,
-  "says": "G2 readiness (tcbs): BLOCKED\n  live_trading_armed: FAIL (LIVE_TRADING_ARMED is not '1')\n  broker_credentials: FAIL (missing credentials: TCBS_API_KEY|TCBS_KEY|TCBS_APIKEY)\n  otp_configured: PASS (OTP not required for broker 'tcbs')\n  lawyer_signoff: FAIL (no lawyer_signoff_path supplied)\n  g1_paper_soak: FAIL (g1_paper_months=0 < 6 required months)\n  kill_switch_not_engaged: PASS (kill switch not engaged)\n"
+  "says": "G2 readiness (tcbs): BLOCKED\n  live_trading_armed: FAIL (LIVE_TRADING_ARMED is not 1)\n  broker_credentials: FAIL (missing credentials: TCBS_API_KEY|TCBS_KEY|TCBS_APIKEY)\n  otp_configured: PASS (OTP not required for broker tcbs)\n  lawyer_signoff: FAIL (no lawyer_signoff_path supplied)\n  g1_paper_soak: FAIL (g1_paper_months=0 < 6 required months)\n  kill_switch_not_engaged: PASS (kill switch not engaged)\n"
  },
  "live submit --date 2019-02-28": {
   "exit": 0,
