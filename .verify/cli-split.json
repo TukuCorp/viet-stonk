@@ -1,0 +1,32 @@
+{
+  "task": "split the command line by responsibility without changing behaviour",
+  "claims": [
+    {
+      "id": "same-behaviour",
+      "claim": "help text and exit codes of every command match the file recorded before the split",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_cli_golden.py"
+    },
+    {
+      "id": "same-on-old-code",
+      "claim": "the code before the split gives that same file",
+      "run": "rm -rf .verify/old && mkdir -p .verify/old/src .verify/old/tests && git archive c72043e src | tar -x -C .verify/old && cp src/vnq/filing_types.py .verify/old/src/vnq/ && git show 3fae1ff:src/vnq/cli.py > .verify/old/src/vnq/cli.py && cp -r tests/golden tests/test_cli_golden.py .verify/old/tests/ && (cd .verify/old && PYTHONPATH=src python -m pytest -q -p no:cacheprovider -c /dev/null --rootdir . tests/test_cli_golden.py); code=$?; rm -rf .verify/old; exit $code"
+    },
+    {
+      "id": "suite",
+      "claim": "the full test suite passes",
+      "run": "PYTHONPATH=src python -m pytest -q",
+      "timeout": 1800
+    },
+    {
+      "id": "lint",
+      "claim": "ruff and the import contracts pass",
+      "run": "ruff check src tests && lint-imports",
+      "expect_output": "8 kept, 0 broken"
+    },
+    {
+      "id": "frozen",
+      "claim": "agent #37 and trials.tsv are unchanged",
+      "run": "git diff --exit-code 1354703 -- climb/agent/champion.py trials.tsv"
+    }
+  ]
+}

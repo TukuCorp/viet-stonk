@@ -1,0 +1,929 @@
+{
+ "commands": {
+  "vnq": {
+   "help": "usage: vnq [-h]\n           {filings,filing-types,archive,restore,trial,g0,report,agents,paper,arena,approve,live} ...\n\nvnq point-in-time VN quant system\n\npositional arguments:\n  {filings,filing-types,archive,restore,trial,g0,report,agents,paper,arena,approve,live}\n    filings             load past company filings; safe to repeat\n    filing-types        count the filings in the store by type, from their titles alone\n    archive             fetch fund NAVs, news and filings into the store (weekly job)\n    restore             rebuild a store from the weekly backup zips\n    trial               run one backtest trial and log it (I3)\n    g0                  run IS + OOS trials and evaluate the G0 gate\n    report              backtest strategies vs market/funds and write an HTML report\n    agents              P5 agent layer (macro brief, IS multi-seed research)\n    paper               P6 paper ledger & proposal generator\n    arena               weekly paper contest between language models, agent #37 and the ETF\n    approve             P6 Circular 121 human approve-list\n    live                P7 G2 broker readiness, dry-run/live submit & kill switch\n\noptions:\n  -h, --help            show this help message and exit\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "command": [
+     "None",
+     "",
+     true
+    ]
+   },
+   "runs": ""
+  },
+  "filings": {
+   "help": "usage: vnq filings [-h] --since SINCE --until UNTIL [--root ROOT]\n\noptions:\n  -h, --help     show this help message and exit\n  --since SINCE  first day, YYYY-MM-DD; the feed starts in January 2024\n  --until UNTIL  last day, YYYY-MM-DD\n  --root ROOT    store to load into\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "since": [
+     "None",
+     "_date_arg",
+     true
+    ],
+    "until": [
+     "None",
+     "_date_arg",
+     true
+    ],
+    "root": [
+     "data/honest",
+     "",
+     false
+    ]
+   },
+   "runs": "_cmd_filings_load"
+  },
+  "filing-types": {
+   "help": "usage: vnq filing-types [-h] --since SINCE --until UNTIL [--root ROOT]\n\noptions:\n  -h, --help     show this help message and exit\n  --since SINCE  first day, YYYY-MM-DD\n  --until UNTIL  last day, YYYY-MM-DD\n  --root ROOT    store to read\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "since": [
+     "None",
+     "_date_arg",
+     true
+    ],
+    "until": [
+     "None",
+     "_date_arg",
+     true
+    ],
+    "root": [
+     "data/honest",
+     "",
+     false
+    ]
+   },
+   "runs": "_cmd_filing_types"
+  },
+  "archive": {
+   "help": "usage: vnq archive [-h] [--root ROOT] [--sources SOURCES] [--dry-run]\n                   [--backup-drive BACKUP_DRIVE]\n\noptions:\n  -h, --help            show this help message and exit\n  --root ROOT           store root directory (default: data/honest)\n  --sources SOURCES     comma-separated source names\n  --dry-run             print planned requests only\n  --backup-drive BACKUP_DRIVE\n                        optional folder for the weekly backup zip\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "root": [
+     "data/honest",
+     "",
+     false
+    ],
+    "sources": [
+     "None",
+     "",
+     false
+    ],
+    "dry_run": [
+     "False",
+     "",
+     false
+    ],
+    "backup_drive": [
+     "None",
+     "",
+     false
+    ]
+   },
+   "runs": "_cmd_archive"
+  },
+  "restore": {
+   "help": "usage: vnq restore [-h] --from SOURCE --to TO\n\noptions:\n  -h, --help     show this help message and exit\n  --from SOURCE  folder holding every vnq-raw-*.zip\n  --to TO        new folder for the restored store\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "source": [
+     "None",
+     "Path",
+     true
+    ],
+    "to": [
+     "None",
+     "Path",
+     true
+    ]
+   },
+   "runs": "_cmd_restore"
+  },
+  "trial": {
+   "help": "usage: vnq trial [-h] --strategy STRATEGY --start START --end END [--cost COST] [--params PARAMS]\n                 [--root ROOT] [--trials-path TRIALS_PATH]\n\noptions:\n  -h, --help            show this help message and exit\n  --strategy STRATEGY   registered strategy name\n  --start START         window start YYYY-MM-DD\n  --end END             window end YYYY-MM-DD\n  --cost COST           cost preset (default: ssi)\n  --params PARAMS       strategy params JSON\n  --root ROOT           store root directory (default: data/honest)\n  --trials-path TRIALS_PATH\n                        append-only trial log\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "strategy": [
+     "None",
+     "",
+     true
+    ],
+    "start": [
+     "None",
+     "_date_arg",
+     true
+    ],
+    "end": [
+     "None",
+     "_date_arg",
+     true
+    ],
+    "cost": [
+     "ssi",
+     "",
+     false
+    ],
+    "params": [
+     "{}",
+     "_params_arg",
+     false
+    ],
+    "root": [
+     "data/honest",
+     "",
+     false
+    ],
+    "trials_path": [
+     "trials.tsv",
+     "",
+     false
+    ]
+   },
+   "runs": "_cmd_trial"
+  },
+  "g0": {
+   "help": "usage: vnq g0 [-h] --strategy STRATEGY --is-start IS_START --is-end IS_END --oos-start OOS_START\n              --oos-end OOS_END [--cost COST] [--params PARAMS] [--root ROOT]\n              [--trials-path TRIALS_PATH] [--report REPORT] [--random-n RANDOM_N] [--seed SEED]\n\noptions:\n  -h, --help            show this help message and exit\n  --strategy STRATEGY   registered strategy name\n  --is-start IS_START\n  --is-end IS_END\n  --oos-start OOS_START\n  --oos-end OOS_END\n  --cost COST\n  --params PARAMS\n  --root ROOT\n  --trials-path TRIALS_PATH\n  --report REPORT\n  --random-n RANDOM_N\n  --seed SEED\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "strategy": [
+     "None",
+     "",
+     true
+    ],
+    "is_start": [
+     "None",
+     "_date_arg",
+     true
+    ],
+    "is_end": [
+     "None",
+     "_date_arg",
+     true
+    ],
+    "oos_start": [
+     "None",
+     "_date_arg",
+     true
+    ],
+    "oos_end": [
+     "None",
+     "_date_arg",
+     true
+    ],
+    "cost": [
+     "ssi",
+     "",
+     false
+    ],
+    "params": [
+     "{}",
+     "_params_arg",
+     false
+    ],
+    "root": [
+     "data/honest",
+     "",
+     false
+    ],
+    "trials_path": [
+     "trials.tsv",
+     "",
+     false
+    ],
+    "report": [
+     "None",
+     "",
+     false
+    ],
+    "random_n": [
+     "1000",
+     "int",
+     false
+    ],
+    "seed": [
+     "0",
+     "int",
+     false
+    ]
+   },
+   "runs": "_cmd_g0"
+  },
+  "report": {
+   "help": "usage: vnq report [-h] [--out OUT] [--json JSON] [--from-json FROM_JSON] [--root ROOT]\n                  [--trials-path TRIALS_PATH] [--reports-dir REPORTS_DIR] [--start START]\n                  [--end END] [--cost COST]\n\noptions:\n  -h, --help            show this help message and exit\n  --out OUT             HTML output path\n  --json JSON           JSON output path\n  --from-json FROM_JSON\n                        re-render from a saved report JSON instead of running trials\n  --root ROOT           store root directory (default: data/honest)\n  --trials-path TRIALS_PATH\n                        append-only trial log\n  --reports-dir REPORTS_DIR\n                        directory holding g0-*.md\n  --start START\n  --end END\n  --cost COST\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "out": [
+     "reports/backtest.html",
+     "",
+     false
+    ],
+    "json": [
+     "reports/backtest.json",
+     "",
+     false
+    ],
+    "from_json": [
+     "None",
+     "",
+     false
+    ],
+    "root": [
+     "data/honest",
+     "",
+     false
+    ],
+    "trials_path": [
+     "trials.tsv",
+     "",
+     false
+    ],
+    "reports_dir": [
+     "reports",
+     "",
+     false
+    ],
+    "start": [
+     "2016-01-01",
+     "_date_arg",
+     false
+    ],
+    "end": [
+     "2024-12-31",
+     "_date_arg",
+     false
+    ],
+    "cost": [
+     "ssi",
+     "",
+     false
+    ]
+   },
+   "runs": "_cmd_report"
+  },
+  "agents": {
+   "help": "usage: vnq agents [-h] {macro,research} ...\n\npositional arguments:\n  {macro,research}\n    macro           build PIT macro brief for a date\n    research        run IS-only multi-seed research (DEC-007 enforced)\n\noptions:\n  -h, --help        show this help message and exit\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "agents_cmd": [
+     "None",
+     "",
+     true
+    ]
+   },
+   "runs": ""
+  },
+  "agents macro": {
+   "help": "usage: vnq agents macro [-h] [--root ROOT] --date DATE [--lookback LOOKBACK]\n\noptions:\n  -h, --help           show this help message and exit\n  --root ROOT\n  --date DATE\n  --lookback LOOKBACK\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "root": [
+     "data/honest",
+     "",
+     false
+    ],
+    "date": [
+     "None",
+     "_date_arg",
+     true
+    ],
+    "lookback": [
+     "30",
+     "int",
+     false
+    ]
+   },
+   "runs": "_cmd_agents_macro"
+  },
+  "agents research": {
+   "help": "usage: vnq agents research [-h] --strategy STRATEGY --start START --end END --grid GRID\n                           [--cost COST] [--root ROOT] [--trials-path TRIALS_PATH]\n\noptions:\n  -h, --help            show this help message and exit\n  --strategy STRATEGY\n  --start START\n  --end END\n  --grid GRID\n  --cost COST\n  --root ROOT\n  --trials-path TRIALS_PATH\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "strategy": [
+     "None",
+     "",
+     true
+    ],
+    "start": [
+     "None",
+     "_date_arg",
+     true
+    ],
+    "end": [
+     "None",
+     "_date_arg",
+     true
+    ],
+    "grid": [
+     "None",
+     "_grid_arg",
+     true
+    ],
+    "cost": [
+     "ssi",
+     "",
+     false
+    ],
+    "root": [
+     "data/honest",
+     "",
+     false
+    ],
+    "trials_path": [
+     "trials.tsv",
+     "",
+     false
+    ]
+   },
+   "runs": "_cmd_agents_research"
+  },
+  "paper": {
+   "help": "usage: vnq paper [-h] {propose,start,step,accept,page,health} ...\n\npositional arguments:\n  {propose,start,step,accept,page,health}\n    propose             board-lot proposals from a recorded paper book, for human approval\n    start               freeze the champion for a 12-month paper run against the ETF\n    step                record the paper run up to the newest session (weekly job)\n    accept              let the paper run pass one day whose prices the source never filled\n    page                write the public results page: index numbers only, never holdings\n    health              check G1 paper kill/demote health rules\n\noptions:\n  -h, --help            show this help message and exit\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "paper_cmd": [
+     "None",
+     "",
+     true
+    ]
+   },
+   "runs": ""
+  },
+  "paper propose": {
+   "help": "usage: vnq paper propose [-h] [--root ROOT] [--state-dir STATE_DIR] [--strategy STRATEGY]\n                         [--cost COST] [--params PARAMS] --date DATE\n\noptions:\n  -h, --help            show this help message and exit\n  --root ROOT\n  --state-dir STATE_DIR\n  --strategy STRATEGY\n  --cost COST\n  --params PARAMS\n  --date DATE\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "root": [
+     "data/honest",
+     "",
+     false
+    ],
+    "state_dir": [
+     "data/honest/paper",
+     "",
+     false
+    ],
+    "strategy": [
+     "c1_etf_trend",
+     "",
+     false
+    ],
+    "cost": [
+     "ssi",
+     "",
+     false
+    ],
+    "params": [
+     "{}",
+     "_params_arg",
+     false
+    ],
+    "date": [
+     "None",
+     "_date_arg",
+     true
+    ]
+   },
+   "runs": "_cmd_paper_propose"
+  },
+  "paper start": {
+   "help": "usage: vnq paper start [-h] --on ON [--dry-run | --check] [--root ROOT] [--state-dir STATE_DIR]\n\noptions:\n  -h, --help            show this help message and exit\n  --on ON               first day, YYYY-MM-DD, today or later\n  --dry-run             rehearse on dates up to 2024-12-31\n  --check               say what would be frozen; write nothing\n  --root ROOT\n  --state-dir STATE_DIR\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "on": [
+     "None",
+     "_date_arg",
+     true
+    ],
+    "dry_run": [
+     "False",
+     "",
+     false
+    ],
+    "check": [
+     "False",
+     "",
+     false
+    ],
+    "root": [
+     "data/honest",
+     "",
+     false
+    ],
+    "state_dir": [
+     "data/honest/paper",
+     "",
+     false
+    ]
+   },
+   "runs": "_cmd_paper_start"
+  },
+  "paper step": {
+   "help": "usage: vnq paper step [-h] [--on ON] [--root ROOT] [--state-dir STATE_DIR]\n\noptions:\n  -h, --help            show this help message and exit\n  --on ON               as-of date (default: today)\n  --root ROOT\n  --state-dir STATE_DIR\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "on": [
+     "None",
+     "_date_arg",
+     false
+    ],
+    "root": [
+     "data/honest",
+     "",
+     false
+    ],
+    "state_dir": [
+     "data/honest/paper",
+     "",
+     false
+    ]
+   },
+   "runs": "_cmd_paper_step"
+  },
+  "paper accept": {
+   "help": "usage: vnq paper accept [-h] --day DAY --reason REASON [--root ROOT] [--state-dir STATE_DIR]\n\noptions:\n  -h, --help            show this help message and exit\n  --day DAY             the day the weekly step refuses, YYYY-MM-DD\n  --reason REASON       why; kept in the weekly record\n  --root ROOT\n  --state-dir STATE_DIR\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "day": [
+     "None",
+     "_date_arg",
+     true
+    ],
+    "reason": [
+     "None",
+     "",
+     true
+    ],
+    "root": [
+     "data/honest",
+     "",
+     false
+    ],
+    "state_dir": [
+     "data/honest/paper",
+     "",
+     false
+    ]
+   },
+   "runs": "_cmd_paper_accept"
+  },
+  "paper page": {
+   "help": "usage: vnq paper page [-h] [--state-dir STATE_DIR] [--out OUT]\n\noptions:\n  -h, --help            show this help message and exit\n  --state-dir STATE_DIR\n  --out OUT\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "state_dir": [
+     "data/honest/paper",
+     "",
+     false
+    ],
+    "out": [
+     "reports\\paper.html",
+     "Path",
+     false
+    ]
+   },
+   "runs": "_cmd_paper_page"
+  },
+  "paper health": {
+   "help": "usage: vnq paper health [-h] [--root ROOT] [--state-dir STATE_DIR]\n                        [--backtest-worst-mdd BACKTEST_WORST_MDD]\n\noptions:\n  -h, --help            show this help message and exit\n  --root ROOT\n  --state-dir STATE_DIR\n  --backtest-worst-mdd BACKTEST_WORST_MDD\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "root": [
+     "data/honest",
+     "",
+     false
+    ],
+    "state_dir": [
+     "data/honest/paper",
+     "",
+     false
+    ],
+    "backtest_worst_mdd": [
+     "-0.25",
+     "float",
+     false
+    ]
+   },
+   "runs": "_cmd_paper_health"
+  },
+  "arena": {
+   "help": "usage: vnq arena [-h] {start,step} ...\n\npositional arguments:\n  {start,step}\n    start       freeze the entrants and the rules\n    step        ask for this week's weights if due, then score everyone\n\noptions:\n  -h, --help    show this help message and exit\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "arena_cmd": [
+     "None",
+     "",
+     true
+    ]
+   },
+   "runs": ""
+  },
+  "arena start": {
+   "help": "usage: vnq arena start [-h] --on ON [--root ROOT] [--state-dir STATE_DIR]\n\noptions:\n  -h, --help            show this help message and exit\n  --on ON               first Monday, YYYY-MM-DD, today or later\n  --root ROOT\n  --state-dir STATE_DIR\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "on": [
+     "None",
+     "_date_arg",
+     true
+    ],
+    "root": [
+     "data/honest",
+     "",
+     false
+    ],
+    "state_dir": [
+     "data/honest/arena",
+     "",
+     false
+    ]
+   },
+   "runs": "_cmd_arena_start"
+  },
+  "arena step": {
+   "help": "usage: vnq arena step [-h] [--root ROOT] [--state-dir STATE_DIR]\n\noptions:\n  -h, --help            show this help message and exit\n  --root ROOT\n  --state-dir STATE_DIR\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "root": [
+     "data/honest",
+     "",
+     false
+    ],
+    "state_dir": [
+     "data/honest/arena",
+     "",
+     false
+    ]
+   },
+   "runs": "_cmd_arena_step"
+  },
+  "approve": {
+   "help": "usage: vnq approve [-h] {list,serve} ...\n\npositional arguments:\n  {list,serve}\n    list        list proposed orders and approval statuses\n    serve       serve local 127.0.0.1 approve-list HTML UI\n\noptions:\n  -h, --help    show this help message and exit\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "approve_cmd": [
+     "None",
+     "",
+     true
+    ]
+   },
+   "runs": ""
+  },
+  "approve list": {
+   "help": "usage: vnq approve list [-h] [--state-dir STATE_DIR] --date DATE\n\noptions:\n  -h, --help            show this help message and exit\n  --state-dir STATE_DIR\n  --date DATE\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "state_dir": [
+     "data/honest/paper",
+     "",
+     false
+    ],
+    "date": [
+     "None",
+     "_date_arg",
+     true
+    ]
+   },
+   "runs": "_cmd_approve_list"
+  },
+  "approve serve": {
+   "help": "usage: vnq approve serve [-h] [--state-dir STATE_DIR] --date DATE [--host HOST] [--port PORT]\n\noptions:\n  -h, --help            show this help message and exit\n  --state-dir STATE_DIR\n  --date DATE\n  --host HOST\n  --port PORT\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "state_dir": [
+     "data/honest/paper",
+     "",
+     false
+    ],
+    "date": [
+     "None",
+     "_date_arg",
+     true
+    ],
+    "host": [
+     "127.0.0.1",
+     "",
+     false
+    ],
+    "port": [
+     "8765",
+     "int",
+     false
+    ]
+   },
+   "runs": "_cmd_approve_serve"
+  },
+  "live": {
+   "help": "usage: vnq live [-h] {readiness,submit,halt} ...\n\npositional arguments:\n  {readiness,submit,halt}\n    readiness           evaluate G2 pre-live readiness gate\n    submit              submit Circular-121 approved batch (dry-run default)\n    halt                engage file-backed kill switch immediately\n\noptions:\n  -h, --help            show this help message and exit\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "live_cmd": [
+     "None",
+     "",
+     true
+    ]
+   },
+   "runs": ""
+  },
+  "live readiness": {
+   "help": "usage: vnq live readiness [-h] [--broker BROKER] [--state-dir STATE_DIR]\n                          [--lawyer-signoff LAWYER_SIGNOFF]\n\noptions:\n  -h, --help            show this help message and exit\n  --broker BROKER\n  --state-dir STATE_DIR\n  --lawyer-signoff LAWYER_SIGNOFF\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "broker": [
+     "tcbs",
+     "",
+     false
+    ],
+    "state_dir": [
+     "data/honest/paper",
+     "",
+     false
+    ],
+    "lawyer_signoff": [
+     "None",
+     "",
+     false
+    ]
+   },
+   "runs": "_cmd_live_readiness"
+  },
+  "live submit": {
+   "help": "usage: vnq live submit [-h] [--broker BROKER] [--state-dir STATE_DIR] [--audit-dir AUDIT_DIR]\n                       --date DATE [--lawyer-signoff LAWYER_SIGNOFF] [--live]\n\noptions:\n  -h, --help            show this help message and exit\n  --broker BROKER\n  --state-dir STATE_DIR\n  --audit-dir AUDIT_DIR\n  --date DATE\n  --lawyer-signoff LAWYER_SIGNOFF\n  --live                disable dry-run (needs every readiness check)\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "broker": [
+     "mock",
+     "",
+     false
+    ],
+    "state_dir": [
+     "data/honest/paper",
+     "",
+     false
+    ],
+    "audit_dir": [
+     "data/honest/live",
+     "",
+     false
+    ],
+    "date": [
+     "None",
+     "_date_arg",
+     true
+    ],
+    "lawyer_signoff": [
+     "None",
+     "",
+     false
+    ],
+    "live": [
+     "False",
+     "",
+     false
+    ]
+   },
+   "runs": "_cmd_live_submit"
+  },
+  "live halt": {
+   "help": "usage: vnq live halt [-h] [--state-dir STATE_DIR] --reason REASON\n\noptions:\n  -h, --help            show this help message and exit\n  --state-dir STATE_DIR\n  --reason REASON\n",
+   "settings": {
+    "help": [
+     "==SUPPRESS==",
+     "",
+     false
+    ],
+    "state_dir": [
+     "data/honest/paper",
+     "",
+     false
+    ],
+    "reason": [
+     "None",
+     "",
+     true
+    ]
+   },
+   "runs": "_cmd_live_halt"
+  }
+ },
+ "": {
+  "exit": 2,
+  "says": "usage: vnq [-h]\n           {filings,filing-types,archive,restore,trial,g0,report,agents,paper,arena,approve,live} ...\nvnq: error: the following arguments are required: command\n"
+ },
+ "no-such-command": {
+  "exit": 2,
+  "says": "usage: vnq [-h]\n           {filings,filing-types,archive,restore,trial,g0,report,agents,paper,arena,approve,live} ...\nvnq: error: argument command: invalid choice: 'no-such-command' (choose from filings, filing-types, archive, restore, trial, g0, report, agents, paper, arena, approve, live)\n"
+ },
+ "archive --dry-run --sources no-such-source": {
+  "exit": 2,
+  "says": "error: \"unknown source 'no-such-source': expected one of ['fmarket', 'vinacapital', 'vnexpress_rss', 'vndirect_filings', 'dragon', 'vietstock', 'cafef', 'cafef_delisted', 'vndirect', 'ssc_filings']\"\n"
+ },
+ "filings --since 2024-02-01 --until 2024-01-01": {
+  "exit": 2,
+  "says": "error: --until must be a past day, on or after 2024-02-01\n"
+ },
+ "filing-types --since 2024-01-01 --until 2024-12-31": {
+  "exit": 2,
+  "says": "error: no filings from 2024-01-01 to 2024-12-31 in data/honest\n"
+ },
+ "restore --from missing --to restored": {
+  "exit": 1,
+  "says": "error: no vnq-raw-*.zip in missing\n"
+ },
+ "trial --strategy no_such --start 2017-01-01 --end 2017-12-31": {
+  "exit": 2,
+  "says": "error: unknown strategy 'no_such': expected one of ['c1_etf_trend', 'c2_mom_lowvol', 'c3_quality_value']\n"
+ },
+ "trial --strategy no_such --start 2017-01-01 --end 2017-12-31 --params [1]": {
+  "exit": 2,
+  "says": "usage: vnq trial [-h] --strategy STRATEGY --start START --end END [--cost COST] [--params PARAMS]\n                 [--root ROOT] [--trials-path TRIALS_PATH]\nvnq trial: error: argument --params: --params must be a JSON object\n"
+ },
+ "trial --strategy no_such --start 01/01/2017 --end 2017-12-31": {
+  "exit": 2,
+  "says": "usage: vnq trial [-h] --strategy STRATEGY --start START --end END [--cost COST] [--params PARAMS]\n                 [--root ROOT] [--trials-path TRIALS_PATH]\nvnq trial: error: argument --start: expected YYYY-MM-DD, got '01/01/2017'\n"
+ },
+ "g0 --strategy no_such --is-start 2017-01-01 --is-end 2017-12-31 --oos-start 2018-01-01 --oos-end 2018-06-30 --cost vps": {
+  "exit": 2,
+  "says": "warning: G0 requires SSI costs (DEC-013); got --cost 'vps' and continuing with 'vps'\nerror: unknown strategy 'no_such': expected one of ['c1_etf_trend', 'c2_mom_lowvol', 'c3_quality_value']\n"
+ },
+ "report --from-json missing.json": {
+  "exit": 2,
+  "says": "error: cannot read --from-json missing.json: [Errno 2] No such file or directory: 'missing.json'\n"
+ },
+ "agents macro --date 2019-02-28": {
+  "exit": 0,
+  "says": "as_of: 2019-02-28T15:00:00+07:00\nregime: neutral\ntrailing_return: 0.000000\nrealized_vol: 0.000000\nnews_count: 0 filings_count: 0\n"
+ },
+ "agents research --strategy no_such --start 2017-01-01 --end 2017-12-31 --grid 5": {
+  "exit": 2,
+  "says": "usage: vnq agents research [-h] --strategy STRATEGY --start START --end END --grid GRID\n                           [--cost COST] [--root ROOT] [--trials-path TRIALS_PATH]\nvnq agents research: error: argument --grid: --grid must be a JSON list or object\n"
+ },
+ "agents research --strategy no_such --start 2017-01-01 --end 2025-06-30 --grid [{}]": {
+  "exit": 2,
+  "says": "error: end 2025-06-30 >= 2025-01-01 touches the locked out-of-sample window (DEC-007): agent-layer backtests are in-sample only\n"
+ },
+ "paper propose --date 2019-02-28": {
+  "exit": 2,
+  "says": "error: no recorded paper book in data/honest/paper, so there are no holdings to propose orders from. No vnq command records fills yet, and the 12-month paper run keeps index numbers only.\n"
+ },
+ "paper start --on 2017-01-03 --dry-run --check": {
+  "exit": 2,
+  "says": "usage: vnq paper start [-h] --on ON [--dry-run | --check] [--root ROOT] [--state-dir STATE_DIR]\nvnq paper start: error: argument --check: not allowed with argument --dry-run\n"
+ },
+ "paper start --on 2017-01-03": {
+  "exit": 1,
+  "says": "error: 2017-01-03 is in the past: a paper run cannot be back-dated\n"
+ },
+ "paper step --on 2017-01-09": {
+  "exit": 1,
+  "says": "error: no paper run in data/honest/paper: use `vnq paper start` first\n"
+ },
+ "paper accept --day 2017-01-09 --reason x": {
+  "exit": 1,
+  "says": "error: no paper run in data/honest/paper: use `vnq paper start` first\n"
+ },
+ "paper page": {
+  "exit": 0,
+  "says": "paper page: <here>/reports/paper.html\n"
+ },
+ "paper health": {
+  "exit": 1,
+  "says": "error: nothing to check in data/honest/paper: no paper run and no ledger\n  ALERT: no filings in store: check the weekly archive job\n"
+ },
+ "arena start --on 2017-01-02": {
+  "exit": 1,
+  "says": "error: 2017-01-02 is in the past: no agent may be scored on days it could know about\n"
+ },
+ "arena step": {
+  "exit": 1,
+  "says": "error: no arena in data/honest/arena: use `vnq arena start` first\n"
+ },
+ "approve list --date 2019-02-28": {
+  "exit": 0,
+  "says": "total: 0 order(s)\n"
+ },
+ "approve serve --date 2019-02-28 --port x": {
+  "exit": 2,
+  "says": "usage: vnq approve serve [-h] [--state-dir STATE_DIR] --date DATE [--host HOST] [--port PORT]\nvnq approve serve: error: argument --port: invalid int value: 'x'\n"
+ },
+ "live readiness": {
+  "exit": 1,
+  "says": "G2 readiness (tcbs): BLOCKED\n  live_trading_armed: FAIL (LIVE_TRADING_ARMED is not '1')\n  broker_credentials: FAIL (missing credentials: TCBS_API_KEY|TCBS_KEY|TCBS_APIKEY)\n  otp_configured: PASS (OTP not required for broker 'tcbs')\n  lawyer_signoff: FAIL (no lawyer_signoff_path supplied)\n  g1_paper_soak: FAIL (g1_paper_months=0 < 6 required months)\n  kill_switch_not_engaged: PASS (kill switch not engaged)\n"
+ },
+ "live submit --date 2019-02-28": {
+  "exit": 0,
+  "says": "submitted: 0 rejected: 0 dry_run=True\n"
+ },
+ "live halt --reason drill": {
+  "exit": 0,
+  "says": "KILL SWITCH ENGAGED: data/honest/paper/kill_switch.flag (drill)\n"
+ }
+}
