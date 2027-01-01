@@ -116,6 +116,38 @@ def test_older_backups_of_another_series_do_not_stop_a_restore(drill, tmp_path) 
     assert len(_everything(Store(tmp_path / "back"), "filings")) == len(_everything(drill[0], "filings"))
 
 
+@pytest.mark.parametrize("spoil", [_flip_a_byte, Path.unlink], ids=["damaged", "missing"])
+def test_a_series_that_cannot_be_restored_is_not_built_on(drill, tmp_path, spoil) -> None:
+    store, zips = drill
+    spoil(sorted(zips.glob("*.zip"))[1])
+    assert backup(store.root, zips, WEEKS[-1] + timedelta(days=7))
+    assert _restore(zips, tmp_path / "back") == 0
+    assert len(_everything(Store(tmp_path / "back"), "filings")) == len(_everything(store, "filings"))
+
+
+def test_a_file_that_arrives_with_an_old_time_is_still_backed_up(drill, tmp_path) -> None:
+    store, zips = drill
+    late = store.root / "raw" / "src" / "copied.bin"
+    late.parent.mkdir(parents=True)
+    late.write_bytes(b"x")
+    os.utime(late, (0, 10**9))  # copied from elsewhere with its old time
+    assert backup(store.root, zips, WEEKS[-1] + timedelta(days=7))
+    assert backup(store.root, zips, WEEKS[-1] + timedelta(days=14)) is None, "nothing new"
+    assert _restore(zips, tmp_path / "back") == 0
+    assert (tmp_path / "back" / "raw" / "src" / "copied.bin").is_file()
+
+
+@pytest.mark.parametrize("now", [WEEKS[-1], WEEKS[-1] - timedelta(days=1)], ids=["same-second", "clock-set-back"])
+def test_a_backup_never_replaces_or_hides_behind_an_earlier_one(drill, now) -> None:
+    store, zips = drill
+    before = {p.name: p.read_bytes() for p in zips.iterdir()}
+    (store.root / "raw" / "cafef").mkdir(parents=True)
+    (store.root / "raw" / "cafef" / "new.bin").write_bytes(b"new")
+    with pytest.raises(ValueError, match="clock"):
+        backup(store.root, zips, now)
+    assert {p.name: p.read_bytes() for p in zips.iterdir()} == before
+
+
 def test_a_damaged_zip_is_refused(drill, tmp_path, capsys) -> None:
     last = sorted(drill[1].glob("*.zip"))[-1]
     _flip_a_byte(last)

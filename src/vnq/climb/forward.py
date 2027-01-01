@@ -18,7 +18,7 @@ import pandas as pd
 from vnq import climb, trials
 from vnq.climb import exposure
 from vnq.costs import COSTS
-from vnq.market import panel_market_factory
+from vnq.market import FILING_EXCHANGES, panel_market_factory
 from vnq.store import Store
 
 COST = "ssi"
@@ -142,15 +142,17 @@ def health(state_dir: Path, worst_drawdown: float) -> list[str] | None:
 
 
 def filing_alert(store: Store) -> str | None:
-    """Alert text when the store has no filings or its newest filing is over MAX_LAG_DAYS old."""
+    """Alert text when an exchange has no filings or its newest is over MAX_LAG_DAYS old."""
     now = datetime.now(climb.ICT)
     filings = store.as_of(now).read("filings")
     if filings.empty:
         return "no filings in store: check the weekly archive job"
-    newest = pd.to_datetime(filings["known_at"], utc=True).max().to_pydatetime()
-    if now.astimezone(timezone.utc) - newest > timedelta(days=MAX_LAG_DAYS):
-        return (
-            f"filings are stale: newest is from {newest.astimezone(climb.ICT):%Y-%m-%d} "
-            f"(over {MAX_LAG_DAYS} days old)"
-        )
-    return None
+    newest = pd.to_datetime(filings["known_at"], utc=True).groupby(filings["exchange"]).max()
+    alerts = []
+    for exchange in FILING_EXCHANGES:  # each on its own: one that still files would hide one that stopped
+        if exchange not in newest:
+            alerts.append(f"no {exchange} filings in store: check the weekly archive job")
+        elif now - newest[exchange] > timedelta(days=MAX_LAG_DAYS):
+            alerts.append(f"{exchange} filings are stale: newest is from {newest[exchange].tz_convert(climb.ICT):%Y-%m-%d} "
+                          f"(over {MAX_LAG_DAYS} days old)")
+    return "; ".join(alerts) or None

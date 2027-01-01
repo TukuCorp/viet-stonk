@@ -129,7 +129,7 @@ class Store:
                 self._write_sidecar(sidecar, raw, ref)
             return ref
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(content)
+        duck.write_whole(dest, lambda part: part.write_bytes(content))
         self._write_sidecar(sidecar, raw, ref)
         return ref
 
@@ -145,7 +145,8 @@ class Store:
             "fetched_at": fetched.isoformat() if hasattr(fetched, "isoformat") else str(fetched),
             "meta": {str(k): str(v) for k, v in dict(getattr(raw, "meta", {}) or {}).items()},
         }
-        sidecar.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+        text = json.dumps(meta, ensure_ascii=False, indent=1)
+        duck.write_whole(sidecar, lambda part: part.write_text(text, encoding="utf-8"))
 
     # -- normalized tables ---------------------------------------------------
 

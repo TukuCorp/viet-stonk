@@ -25,6 +25,7 @@ BARS_COLUMNS: list[str] = [
 ]
 INDEX_TICKER = "VNINDEX"
 ETF_TICKER = "E1VFVN30"
+FILING_EXCHANGES = _filings.CHECKED  # the exchanges whose filings `Market.filings` answers
 
 
 def _empty_bars() -> pd.DataFrame:

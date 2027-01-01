@@ -56,6 +56,27 @@ def test_put_raw_idempotent(tmp_path: Path) -> None:
     assert ref3.source == "fmarket"
 
 
+def test_a_crash_while_writing_leaves_no_half_file_behind(tmp_path: Path, monkeypatch) -> None:
+    store, rows = Store(tmp_path), nav_rows(10.0, at(2026, 1, 6), at(2026, 1, 6))
+
+    def half(path, *args, **kwargs):
+        with open(path, "wb") as out:
+            out.write(b"ha")
+        raise OSError("power cut")
+
+    with monkeypatch.context() as broken:
+        broken.setattr(Path, "write_bytes", half)
+        broken.setattr(pd.DataFrame, "to_parquet", lambda df, path, **kwargs: half(path))
+        with pytest.raises(OSError):
+            store.put_raw(make_raw(b"whole page"))
+        with pytest.raises(OSError):
+            store.ingest("fund_nav", rows)
+    ref = store.put_raw(make_raw(b"whole page"))
+    assert (tmp_path / ref.rel_path).read_bytes() == b"whole page", "half a page was taken for a stored one"
+    assert store.ingest("fund_nav", rows) == 1
+    assert len(store.as_of(at(2026, 1, 7)).read("fund_nav")) == 1
+
+
 def test_ingest_and_read_roundtrip(tmp_path: Path) -> None:
     store = Store(tmp_path / "data")
     ref = store.put_raw(make_raw())

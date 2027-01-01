@@ -23,8 +23,9 @@ _MEMBER = re.compile(r"(raw|tables)/\w[\w-]*/\w[\w.-]*")
 
 
 def backup(root: Path, dest: Path, now: datetime) -> Path | None:
-    """Zip the store files added since the newest backup in `dest`; None when there are none.
+    """Zip the store files that the backups in `dest` do not hold yet; None when there are none.
 
+    It builds on those backups only if they can all be restored, and is a full backup otherwise.
     A backup is named after the moment its scan began, so a file written while it was being
     zipped falls into the next one. The zip gets its final name only once it is complete.
     """
@@ -32,18 +33,24 @@ def backup(root: Path, dest: Path, now: datetime) -> Path | None:
         raise FileNotFoundError(f"nothing to back up: {root / 'raw'} does not exist")
     dest.mkdir(parents=True, exist_ok=True)
     newest = max(dest.glob(PATTERN), default=None)
-    before = newest.name if newest and _restorable(newest) else ""
+    path = dest / f"{now.astimezone(timezone.utc):{STAMP}}"
+    if newest and path.name <= newest.name:
+        raise ValueError(f"{newest.name} is not older than this backup ({path.name}): check the clock")
+    held = _held(dest)
+    before = newest.name if newest and held else ""
     since = datetime.strptime(before, STAMP).replace(tzinfo=timezone.utc).timestamp() if before else 0.0
-    files = [p for part in ("raw", "tables") for p in sorted((root / part).rglob("*"))
-             if p.is_file() and p.stat().st_mtime >= since]
+    files = {p.relative_to(root).as_posix(): p for part in ("raw", "tables") for p in sorted((root / part).rglob("*"))
+             if p.is_file()}
+    # By name as well as by time: a copied file keeps its old time.
+    files = {name: p for name, p in files.items()
+             if _MEMBER.fullmatch(name) and (name not in held or p.stat().st_mtime >= since)}
     if not files:
         return None
-    path = dest / f"{now.astimezone(timezone.utc):{STAMP}}"
     part = path.with_suffix(".zip.tmp")
     with zipfile.ZipFile(part, "w", zipfile.ZIP_DEFLATED) as archive_zip:
         archive_zip.comment = before.encode("ascii")
-        for file in files:
-            archive_zip.write(file, file.relative_to(root).as_posix())
+        for name, file in files.items():
+            archive_zip.write(file, name)
     os.replace(part, path)
     return path
 
@@ -70,6 +77,21 @@ def restore(source: Path, root: Path) -> dict[str, int]:
         shutil.rmtree(staging, ignore_errors=True)
         raise
     return rows
+
+
+def _held(dest: Path) -> set[str]:
+    """Names of the files a restore from `dest` would bring back; empty when a restore would fail."""
+    try:
+        series = _series(dest)
+    except ValueError:
+        return set()
+    names: set[str] = set()
+    for path in series:
+        if not _restorable(path):
+            return set()
+        with zipfile.ZipFile(path) as archive_zip:
+            names.update(archive_zip.namelist())
+    return names
 
 
 def _restorable(path: Path) -> bool:
