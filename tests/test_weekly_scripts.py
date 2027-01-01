@@ -4,6 +4,7 @@ No Drive upload, no network and no scheduled task: Register-ScheduledTask is ali
 """
 
 import os
+import re
 import subprocess
 import sys
 import zipfile
@@ -135,6 +136,9 @@ def test_one_command_starts_the_run_and_a_dry_run_schedules_nothing(jobs) -> Non
     assert done.returncode == 0, done.stdout + done.stderr
     assert "paper start --on 2031-01-06" in jobs.calls("vnq")[0]
     assert len([c for c in jobs.calls("register") if "-TaskName" in c]) == 2
+    assert not [c for c in jobs.calls("register") if "-PublishPage" in c]
+    jobs.run("start_paper_run.ps1", "-On", "2031-01-06", "-PublishPage", *root)
+    assert len([c for c in jobs.calls("register") if "-PublishPage" in c]) == 1
 
     done = jobs.run("start_paper_run.ps1", "-DryRun", *root)
     assert done.returncode == 0, done.stdout + done.stderr
@@ -144,6 +148,39 @@ def test_one_command_starts_the_run_and_a_dry_run_schedules_nothing(jobs) -> Non
     jobs.stub("vnq", 1)  # a refused start must not schedule anything
     assert jobs.run("start_paper_run.ps1", "-On", "2031-01-06", *root).returncode == 1
     assert jobs.calls("register") == []
+
+
+@windows_only
+def test_a_check_says_what_a_start_would_do_and_changes_nothing(jobs) -> None:
+    store = jobs.root / "store"
+    (store / "tables" / "bars_daily").mkdir(parents=True)
+    args = ("-Check", "-Root", f"'{store}'", "-GwsExe", f"'{jobs.bin / 'drive.cmd'}'")
+    before = sorted(jobs.root.rglob("*"))
+    done = jobs.run("start_paper_run.ps1", "-On", "2031-01-06", "-PublishPage", *args)
+    assert done.returncode == 0, done.stdout + done.stderr
+    for text in ("would refresh first", "'vnq-weekly-archive'", "'vnq-weekly-paper'", "-PublishPage", "Ready. Nothing was changed"):
+        assert text in done.stdout
+    assert jobs.calls("vnq") == [f"vnq paper start --on 2031-01-06 --check --root {store.as_posix()} --state-dir {store.as_posix()}/paper"]
+    assert jobs.calls("register") == jobs.calls("python") == jobs.calls("drive") == []
+    assert sorted(jobs.root.rglob("*")) == sorted({*before, jobs.log})
+
+    jobs.stub("vnq", 1)
+    done = jobs.run("start_paper_run.ps1", "-On", "2031-01-06", *args)
+    assert done.returncode == 1 and "NOT READY" in done.stdout and "Ready." not in done.stdout
+    assert jobs.calls("register") == []
+
+
+@windows_only
+def test_the_weekly_job_writes_the_page_only_when_asked(jobs) -> None:
+    store, page = jobs.root / "store", jobs.root / "docs" / "paper.html"
+    args = ("-Root", f"'{store}'", "-LogFile", f"'{jobs.root / 'p6.log'}'", "-PageFile", f"'{page}'")
+    assert jobs.run("run_p6_weekly.ps1", *args).returncode == 0
+    assert not [c for c in jobs.calls("vnq") if "page" in c]
+    assert jobs.run("run_p6_weekly.ps1", "-PublishPage", *args).returncode == 0
+    assert jobs.calls("vnq")[-1] == f"vnq paper page --state-dir {store}/paper --out {page}"
+    jobs.stub("vnq", 1, only="page")  # as when a stock code is found
+    assert jobs.run("run_p6_weekly.ps1", "-PublishPage", *args).returncode == 1
+    assert not re.search(r"\bgit\b", (SCRIPTS / "run_p6_weekly.ps1").read_text("utf-8")), "the job may not commit or push"
 
 
 @windows_only

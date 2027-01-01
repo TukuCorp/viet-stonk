@@ -84,6 +84,19 @@ def _cmd_archive(args: argparse.Namespace) -> int:
     return 1 if report.failures else 0
 
 
+def _cmd_filings_load(args: argparse.Namespace) -> int:
+    now, store = datetime.now(timezone.utc), Store(Path(args.root))
+    if args.until < args.since or args.until >= now.astimezone(ICT).date():
+        print(f"error: --until must be a past day, on or after {args.since}")
+        return 2
+    added, failures = archive.load_filings(store, get_source("vndirect_filings"), args.since, args.until, now)
+    print("\n".join(archive.describe_filings(store, args.since, args.until, now)))
+    for failure in failures:
+        print(f"FAILED {failure}")
+    print(f"added {added} filing(s), {len(failures)} day(s) failed{': run the same command again' if failures else ''}")
+    return 1 if failures else 0
+
+
 def _date_arg(value: str) -> date:
     try:
         return datetime.strptime(value, "%Y-%m-%d").date()
@@ -322,6 +335,12 @@ def _cmd_paper_propose(args: argparse.Namespace) -> int:
 
 def _cmd_paper_start(args: argparse.Namespace) -> int:
     try:
+        if args.check:
+            run, prices = forward.preview(Path(args.state_dir), Store(Path(args.root)), args.on)
+            print(f"would freeze: {run['champion']} (sha256 {run['sha256'][:12]}), {run['start']} to {run['end']}, costs {run['cost']}")
+            print(f"settings: {json.dumps(run['params'])}")
+            print(f"prices now: {prices}")
+            return 0
         run = forward.start(Path(args.state_dir), Store(Path(args.root)), args.on, dry_run=args.dry_run)
     except ValueError as exc:  # climb.Rejected and forward.Refused
         print(f"error: {exc}")
@@ -345,6 +364,8 @@ def _cmd_paper_step(args: argparse.Namespace) -> int:
           f"worst drawdown={row['drawdown']:.2%} (both start at 100)")
     if row["missed_weeks"]:
         print(f"note: {row['missed_weeks']} earlier week(s) have no row of their own; this row covers them")
+    if row["no_prices"]:
+        print(f"note: no prices on {', '.join(row['no_prices'])}: fine for a holiday, otherwise the source missed a day")
     if row["restated"] >= 0.01:
         print(f"note: restated prices moved an earlier recorded week by up to {row['restated']:.2f} points")
     if row["exposure"] is None:
@@ -633,7 +654,9 @@ def _register_p57_parsers(sub) -> None:
 
     p_ps = sub_p.add_parser("start", help="freeze the champion for a 12-month paper run against the ETF")
     p_ps.add_argument("--on", required=True, type=_date_arg, help="first day, YYYY-MM-DD, today or later")
-    p_ps.add_argument("--dry-run", action="store_true", help="rehearse on dates up to 2024-12-31")
+    how = p_ps.add_mutually_exclusive_group()
+    how.add_argument("--dry-run", action="store_true", help="rehearse on dates up to 2024-12-31")
+    how.add_argument("--check", action="store_true", help="say what would be frozen; write nothing")
     p_ps.set_defaults(func=_cmd_paper_start)
 
     p_pt = sub_p.add_parser("step", help="record the paper run up to the newest session (weekly job)")
@@ -705,6 +728,12 @@ def _register_p57_parsers(sub) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="vnq", description="vnq point-in-time VN quant system")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    p_filings = sub.add_parser("filings", help="load past company filings; safe to repeat")
+    p_filings.add_argument("--since", required=True, type=_date_arg, help="first day, YYYY-MM-DD; the feed starts in January 2024")
+    p_filings.add_argument("--until", required=True, type=_date_arg, help="last day, YYYY-MM-DD")
+    p_filings.add_argument("--root", default=DEFAULT_ROOT, help="store to load into")
+    p_filings.set_defaults(func=_cmd_filings_load)
 
     p_archive = sub.add_parser("archive", help="fetch fund NAVs, news and filings into the store (weekly job)")
     p_archive.add_argument("--root", default=DEFAULT_ROOT, help=f"store root directory (default: {DEFAULT_ROOT})")

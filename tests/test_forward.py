@@ -107,6 +107,17 @@ def test_start_refuses_back_dated_and_out_of_sample_dates(market, tmp_path, caps
     assert not (tmp_path / "s" / "run.json").exists()
 
 
+def test_check_says_what_would_be_frozen_and_writes_nothing(market, tmp_path, capsys) -> None:
+    before = {p: p.stat().st_mtime_ns for p in market.root.rglob("*")}
+    state = tmp_path / "paper"
+    assert _paper(market, state, "start", "--on", "2031-01-06", "--check") == 0
+    out = capsys.readouterr().out
+    assert climb.CHAMPION_SHA256[:12] in out and "2031-01-06 to 2032-01-05" in out
+    assert "prices are stale" in out, "the refresh comes before the start, so old prices are a note"
+    assert _paper(market, state, "start", "--on", "2017-01-03", "--check") == 1 and "past" in capsys.readouterr().out
+    assert not state.exists() and {p: p.stat().st_mtime_ns for p in market.root.rglob("*")} == before
+
+
 def test_run_cannot_be_restarted_swapped_or_fed_stale_data(market, tmp_path, capsys, monkeypatch) -> None:
     assert _paper(market, tmp_path, "step") == 1  # nothing started yet
     assert _paper(market, tmp_path, "start", "--on", "2017-05-02", "--dry-run") == 0

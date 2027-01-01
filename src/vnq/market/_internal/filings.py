@@ -22,7 +22,11 @@ def known_filings(view: View, tickers, start: date, end: date) -> pd.DataFrame:
     rows = view.read_all("filings")  # not read(): a correction inside the delay would hide the version before it
     if rows.empty:
         return pd.DataFrame(columns=COLUMNS)
-    rows = rows.assign(known=rows["known_at"] + DELAY)
+    # The weekly job stores the same filing again and again; only its first copy counts. VNDirect keeps the first
+    # time when it edits a filing, so an edited copy is known from the day it was fetched, not from that time.
+    rows = rows.sort_values("fetched_at", kind="stable").drop_duplicates(["url", "known_at", "ticker", "title"])
+    edited = rows.duplicated(["url", "known_at"])
+    rows = rows.assign(known=(rows["known_at"] + DELAY).where(~edited, rows["fetched_at"]))
     rows = rows[rows["known"] <= pd.Timestamp(view.t)].sort_values(["known", "fetched_at", "url"], kind="stable")
     rows = rows.drop_duplicates("url", keep="last")
     rows = rows.assign(date=rows["known"].dt.tz_convert(ICT).dt.date, kind=rows["excerpt"])

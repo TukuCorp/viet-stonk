@@ -57,7 +57,9 @@ Paper run: agent #37 against the VN30 ETF for 12 months, pinned by file hash and
 
 ```powershell
 powershell -File scripts/start_paper_run.ps1 -DryRun          # rehearsal on 2021 dates, schedules nothing
+powershell -File scripts/start_paper_run.ps1 -On YYYY-MM-DD -Check   # says what the start would do, changes nothing
 powershell -File scripts/start_paper_run.ps1 -On YYYY-MM-DD   # the real start, today or later
+                                                              # add -PublishPage to let the weekly job write docs/paper.html
 vnq paper health
 vnq paper page                                                # writes reports/paper.html, index numbers only
 ```

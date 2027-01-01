@@ -84,24 +84,38 @@ def _monday(day: date) -> date:
     return day - timedelta(days=day.weekday())
 
 
-def start(state_dir: Path, store: Store, on: date, *, dry_run: bool = False) -> dict[str, Any]:
-    """Freeze the champion and its settings for 12 months from `on`."""
-    path = Path(state_dir) / "run.json"
+def _to_freeze(state_dir: Path, on: date, dry_run: bool) -> dict[str, Any]:
+    """What a start on `on` would write to run.json; Refused when it may not start."""
     today = datetime.now(climb.ICT).date()
-    if path.is_file():
+    if recorded_run(state_dir) is not None:
         raise Refused(f"a paper run already exists in {state_dir}")
     if dry_run and on > LAST_IN_SAMPLE:
         raise Refused(f"a dry run must start on or before {LAST_IN_SAMPLE}")
     if not dry_run and on < today:
         raise Refused(f"{on} is in the past: a paper run cannot be back-dated")
     champion = climb.load_pinned(climb.CHAMPION_PATH, climb.CHAMPION_SHA256)
-    _last_session(store, on if dry_run else today)
-    run = {
+    return {
         "label": "unproven", "dry_run": dry_run, "champion": champion.name, "sha256": climb.CHAMPION_SHA256,
         "params": champion.DEFAULTS, "cost": COST, "start": on.isoformat(),
         "end": ((pd.Timestamp(on) + pd.DateOffset(years=1)).date() - timedelta(days=1)).isoformat(),
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
+
+
+def preview(state_dir: Path, store: Store, on: date) -> tuple[dict[str, Any], str]:
+    """What `start` would freeze, and how fresh prices are now. Writes nothing."""
+    run = _to_freeze(state_dir, on, dry_run=False)
+    try:
+        return run, f"complete to {_last_session(store, datetime.now(climb.ICT).date())}"
+    except Refused as exc:
+        return run, str(exc)
+
+
+def start(state_dir: Path, store: Store, on: date, *, dry_run: bool = False) -> dict[str, Any]:
+    """Freeze the champion and its settings for 12 months from `on`."""
+    run = _to_freeze(state_dir, on, dry_run)
+    _last_session(store, on if dry_run else datetime.now(climb.ICT).date())
+    path = Path(state_dir) / "run.json"
     write_whole(path, lambda part: part.write_text(json.dumps(run, indent=1), encoding="utf-8"))
     return run
 
@@ -129,17 +143,19 @@ def step(state_dir: Path, store: Store, on: date) -> dict[str, Any] | None:
         result = trials.run(config, store, trials_path=state_dir / "paper_trials.tsv", market_factory=factory)
     nav = 100 * result.nav / result.nav.iloc[0]
     market = factory(store.as_of(datetime.combine(last, time(15), tzinfo=climb.ICT)))
-    etf = market.series("E1VFVN30", begin, last)
-    etf = 100 * (1 - COSTS[run["cost"]].buy_comm) * etf / etf.iloc[0]
+    prices = market.series("E1VFVN30", begin, last)
+    etf = 100 * (1 - COSTS[run["cost"]].buy_comm) * prices / prices.iloc[0]
     moved = [abs(float(line[date.fromisoformat(r["as_of"])]) - r[name])
              for r in rows for name, line in (("strategy", nav), ("etf", etf))]
     since = _monday(date.fromisoformat(rows[-1]["as_of"])) + timedelta(days=7) if rows else _monday(begin)
+    fresh = date.fromisoformat(rows[-1]["as_of"]) + timedelta(days=1) if rows else begin
+    quiet = [d.date().isoformat() for d in pd.bdate_range(fresh, last) if d.date() not in prices.index]
     skipped = {_monday(day) for day in nav.index if since <= day < _monday(last)}
     row = {
         "as_of": last.isoformat(), "recorded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "strategy": round(float(nav.iloc[-1]), 4), "etf": round(float(etf.iloc[-1]), 4),
         "drawdown": round(float((nav / nav.cummax() - 1).min()), 4), "restated": round(max(moved, default=0.0), 4),
-        "missed_weeks": len(skipped),
+        "missed_weeks": len(skipped), "no_prices": quiet,
         "exposure": exposure.split(nav, market, int(run["params"]["top_n"])),
     }
     if weekly_rows(state_dir) != rows:
