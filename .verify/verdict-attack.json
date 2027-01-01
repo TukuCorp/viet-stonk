@@ -1,0 +1,57 @@
+{
+  "task": "paper run record, accepted holes, filing edits and the attacked verdict",
+  "claims": [
+    {
+      "id": "paper-record",
+      "claim": "the weekly note names a rate or code change made after the start; a run started before rates were recorded still steps",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_forward.py -k 'mid_run or before_rates'",
+      "fails_on_base": true,
+      "base_fail_pattern": "FAILED tests.test_forward.py::test_a_rate_changed_mid_run"
+    },
+    {
+      "id": "accepted-hole",
+      "claim": "only a hole the owner names by date, with a reason, is passed, and the week it falls in says so",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_paper_year.py -k accept",
+      "fails_on_base": true,
+      "base_fail_pattern": "FAILED tests.test_paper_year.py::test_a_hole_the_owner_accepts"
+    },
+    {
+      "id": "filing-edits",
+      "claim": "a title edited then restored, and a ticker changed later, read as they stood on each day",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_filings_read.py -k 'restored or changed_later'",
+      "fails_on_base": true,
+      "base_fail_pattern": "FAILED tests.test_filings_read.py::test_a_ti"
+    },
+    {
+      "id": "benchmark-coverage",
+      "claim": "G0 fails closed when a benchmark covers only part of a window or has a long hole",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_known_answers.py -k covers_part",
+      "fails_on_base": true,
+      "base_fail_pattern": "FAILED tests.test_known_answers.py::test_a_benchmark_that_covers_part"
+    },
+    {
+      "id": "index-not-bought",
+      "claim": "the simulator refuses a weight on an index",
+      "run": "PYTHONPATH=src python -m pytest -q tests/test_known_answers.py -k index_cannot",
+      "fails_on_base": true,
+      "base_fail_pattern": "DID NOT RAISE"
+    },
+    {
+      "id": "suite",
+      "claim": "the full test suite passes",
+      "run": "PYTHONPATH=src python -m pytest -q",
+      "timeout": 1800
+    },
+    {
+      "id": "lint",
+      "claim": "ruff and the import contracts pass",
+      "run": "ruff check src tests && lint-imports",
+      "expect_output": "8 kept, 0 broken"
+    },
+    {
+      "id": "frozen",
+      "claim": "agent #37 and trials.tsv are unchanged",
+      "run": "git diff --exit-code 1354703 -- climb/agent/champion.py trials.tsv"
+    }
+  ]
+}

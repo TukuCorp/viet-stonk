@@ -32,7 +32,7 @@ and pandas): never vnq.store._internal, duckdb, httpx or vnq.sim.
 
 import math
 from collections.abc import Mapping
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from typing import TYPE_CHECKING
 
 import numpy as np
@@ -48,6 +48,7 @@ ETF_TICKER = "E1VFVN30"
 _VESAF_FROM = date(2017, 5, 1)
 _VMEEF_FROM = date(2023, 5, 1)
 _REBALANCE_EVERY = 20
+MAX_SILENCE = timedelta(days=21)  # the longest gap between two prices of a fund since 2015 is 20 days
 
 
 def _as_date(value) -> date:
@@ -105,6 +106,28 @@ def _active_funds(day: date, include_dcde: bool) -> list[str]:
     if include_dcde:
         funds.append("DCDE")
     return funds
+
+
+def covers(series: pd.Series, start: date, end: date) -> bool:
+    """Whether a benchmark has prices from the start to the end of a window, without a long hole."""
+    days = list(_clean_series(series).index)
+    return len(days) > 1 and all(b - a <= MAX_SILENCE for a, b in zip([start, *days], [*days, end], strict=True))
+
+
+def part_covered(market: "Market", start: date, end: date, *, include_dcde: bool) -> list[str]:
+    """Funds of the blend whose prices miss a part of the window in which they existed.
+
+    Such a fund adds 0% a day to ``blend``, which makes the blend easier to beat.
+    """
+    launched = {"VESAF": _VESAF_FROM, "VMEEF": _VMEEF_FROM}
+    missing = []
+    for name in _active_funds(end, include_dcde):
+        begin = max(start, launched.get(name, start))
+        if begin > start and end - begin <= MAX_SILENCE:
+            continue  # launched in the last days of the window
+        if not covers(market.series(name, begin, end), begin, end):
+            missing.append(name)
+    return missing
 
 
 def blend(market: "Market", start: date, end: date, *, include_dcde: bool) -> pd.Series:
