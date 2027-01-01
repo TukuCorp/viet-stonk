@@ -29,7 +29,7 @@ _AUDIT_COLUMNS = {"known_at", "fetched_at", "src_sha256", "src_source"}
 def write_whole(path: Path, write: Callable[[Path], object]) -> None:
     """Write beside `path` and rename, so a crash never leaves half a file under its final name."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    part = path.with_name(f".{path.name}.tmp")  # the leading dot keeps it out of reads and backups
+    part = path.with_name(f".{path.name}.{os.getpid()}.tmp")  # the leading dot keeps it out of reads and backups
     write(part)
     os.replace(part, path)
 

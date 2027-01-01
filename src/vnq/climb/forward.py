@@ -54,23 +54,29 @@ def paper_months(state_dir: Path) -> int:
     return len({row["as_of"][:7] for row in weekly_rows(state_dir)})
 
 
-def _last_session(store: Store, on: date) -> date:
-    """Newest session on or before `on`; Refused when it is old, or when part of its prices is missing."""
+def _last_session(store: Store, on: date, since: date | None = None) -> date:
+    """Newest session on or before `on`; Refused when it is old, or when prices are missing in it or in a session from `since`."""
     at_close = datetime.combine(on, time(15), tzinfo=climb.ICT)
-    bars = store.as_of(at_close).read("bars_daily", start=on - timedelta(days=60), end=on)
+    bars = store.as_of(at_close).read("bars_daily", start=min(since or on, on) - timedelta(days=60), end=on)
     if bars.empty:
         raise Refused(f"prices are stale: the store has none in the 60 days to {on}. Refresh the store first")
     bars = bars.assign(date=pd.to_datetime(bars["date"]).dt.date)
     last = max(bars["date"])
     if (on - last).days > MAX_LAG_DAYS:
         raise Refused(f"prices are stale: last session is {last}, wanted {on}. Refresh the store first")
-    for name in ("VNINDEX", "E1VFVN30"):
-        if not ((bars["ticker"] == name) & (bars["date"] == last)).any():
-            raise Refused(f"prices for {last} are incomplete: {name} is missing. Refresh the store first")
-    stocks = bars[~bars["ticker"].isin(["VNINDEX", "E1VFVN30"])].groupby("date")["ticker"].nunique()
-    found, usual = int(stocks.get(last, 0)), float(stocks[stocks.index < last].tail(20).median())
-    if found == 0 or found < WHOLE * usual:
-        raise Refused(f"prices for {last} are incomplete: {found} stocks, usually {usual:.0f}. Refresh the store first")
+    marks = {name: set(bars.loc[bars["ticker"] == name, "date"]) for name in ("VNINDEX", "E1VFVN30")}
+    shares = bars[~bars["ticker"].isin(list(marks))]
+    stocks, hose = shares.groupby("date")["ticker"].nunique(), set(shares.loc[shares["exchange"] == "HOSE", "date"])
+    for day in sorted(d for d in set(bars["date"]) if d >= min(since or last, last)):
+        if day != last and day not in hose and not any(day in days for days in marks.values()):
+            continue  # HOSE was shut that day, as on 23 January 2018; no refresh can fill it
+        found, usual = int(stocks.get(day, 0)), float(stocks[stocks.index < day].tail(20).median())
+        # The source itself has no VNINDEX for 17 May 2024: an old hole like that must not block the run for good.
+        missing = [name for name, days in marks.items() if day not in days and (day == last or name == "E1VFVN30")]
+        if found == 0 or found < WHOLE * usual:
+            missing.append(f"only {found} stocks, usually {usual:.0f}")
+        if missing:
+            raise Refused(f"prices for {day} are incomplete ({', '.join(missing)}). Refresh the store first")
     return last
 
 
@@ -127,7 +133,7 @@ def step(state_dir: Path, store: Store, on: date) -> dict[str, Any] | None:
     rows = weekly_rows(state_dir)
     if on < begin:
         return None
-    last = _last_session(store, min(on, end))
+    last = _last_session(store, min(on, end), since=date.fromisoformat(rows[-1]["as_of"]) + timedelta(days=1) if rows else begin)
     if last < begin or (rows and last <= date.fromisoformat(rows[-1]["as_of"])):
         return None
 

@@ -160,6 +160,33 @@ def test_a_whole_year_of_mondays_with_faults_equals_one_clean_replay(paper, pric
     assert paper.monday(MONDAYS[-1] + timedelta(days=7)) == 0 and len(paper.rows) == 45, "the year is over"
 
 
+@pytest.mark.parametrize("lost", [
+    lambda new: _a_third(new) & (new["date"] == date(2017, 1, 11)),
+    lambda new: (new["ticker"] == "E1VFVN30") & (new["date"] == START),
+], ids=["a-third-on-wednesday", "etf-on-the-first-day"])
+def test_a_hole_before_the_newest_session_is_refused_until_it_is_filled(paper, prices, tmp_path, monkeypatch, capsys, lost) -> None:
+    assert paper.monday(MONDAYS[1], lost) == 1
+    assert "incomplete" in capsys.readouterr().out and not paper.rows
+    assert paper.monday(MONDAYS[1]) == 0
+    clean = Paper(tmp_path / "clean", prices, monkeypatch)
+    assert clean.monday(MONDAYS[1]) == 0
+    assert [r["strategy"] for r in paper.rows] == [r["strategy"] for r in clean.rows]
+
+
+def test_an_index_hole_that_no_refresh_can_fill_does_not_block_the_run(paper) -> None:
+    assert paper.monday(MONDAYS[1], lambda new: (new["ticker"] == "VNINDEX") & (new["date"] == date(2017, 1, 11))) == 0
+    assert paper.rows[-1]["as_of"] == _friday(MONDAYS[1])
+
+
+def test_a_day_when_hose_is_shut_does_not_block_the_run(paper, prices) -> None:
+    """As on 23 and 24 January 2018: HNX traded, HOSE did not."""
+    hnx = prices["ticker"].isin([f"S{k:02d}" for k in range(10)])
+    shut = prices["date"] == date(2017, 1, 11)
+    paper.prices = prices.assign(exchange=prices["exchange"].mask(hnx, "HNX"))[~shut | hnx]
+    assert paper.monday(MONDAYS[1]) == 0
+    assert paper.rows[-1]["as_of"] == _friday(MONDAYS[1])
+
+
 def test_prices_that_stop_are_refused_within_two_weeks(paper, capsys) -> None:
     assert paper.monday(MONDAYS[9]) == 0
     frozen = len(paper.rows)
