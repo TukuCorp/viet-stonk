@@ -364,6 +364,8 @@ def _cmd_paper_step(args: argparse.Namespace) -> int:
           f"worst drawdown={row['drawdown']:.2%} (both start at 100)")
     if row["missed_weeks"]:
         print(f"note: {row['missed_weeks']} earlier week(s) have no row of their own; this row covers them")
+    if row["no_prices"]:
+        print(f"note: no prices on {', '.join(row['no_prices'])}: fine for a holiday, otherwise the source missed a day")
     if row["restated"] >= 0.01:
         print(f"note: restated prices moved an earlier recorded week by up to {row['restated']:.2f} points")
     if row["exposure"] is None:

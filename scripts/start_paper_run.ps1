@@ -35,6 +35,8 @@ if ($DryRun) {
     exit 0
 }
 
+if ($Check -and $DryRun) { Write-Error "use -Check or -DryRun, not both: a dry run writes a scratch folder"; exit 2 }
+$Root = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Root) -replace "\\", "/"
 $archiveJob = @{ Root = $Root; BackupDrive = "$Root/backups"; LogFile = "$Root/logs/p0-archive.log" }
 $paperJob = @{ Root = $Root; LogFile = "$Root/logs/p6-weekly.log"; PublishPage = $PublishPage }
 

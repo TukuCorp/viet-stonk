@@ -160,7 +160,7 @@ def test_a_check_says_what_a_start_would_do_and_changes_nothing(jobs) -> None:
     assert done.returncode == 0, done.stdout + done.stderr
     for text in ("would refresh first", "'vnq-weekly-archive'", "'vnq-weekly-paper'", "-PublishPage", "Ready. Nothing was changed"):
         assert text in done.stdout
-    assert jobs.calls("vnq") == [f"vnq paper start --on 2031-01-06 --check --root {store} --state-dir {store}/paper"]
+    assert jobs.calls("vnq") == [f"vnq paper start --on 2031-01-06 --check --root {store.as_posix()} --state-dir {store.as_posix()}/paper"]
     assert jobs.calls("register") == jobs.calls("python") == jobs.calls("drive") == []
     assert sorted(jobs.root.rglob("*")) == sorted({*before, jobs.log})
 

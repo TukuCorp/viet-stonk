@@ -112,8 +112,8 @@ def load_filings(store: "Store", source: "Source", since: date, until: date, now
             try:
                 raw = dataclasses.replace(fetch(req), fetched_at=now)
                 rows = source.parse(raw)["filings"]
-                store.put_raw(raw)
-                days.append(rows)
+                ref = store.put_raw(raw)
+                days.append(rows.assign(src_sha256=ref.sha256, src_source=ref.source))
             except Exception as exc:  # one bad day must not lose the others
                 failures.append(f"{req.fixture[:10]}: {type(exc).__name__}: {exc}")
         rows = pd.concat([d for d in days if len(d)], ignore_index=True) if any(len(d) for d in days) else pd.DataFrame()

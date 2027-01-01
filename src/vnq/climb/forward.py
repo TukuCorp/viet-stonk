@@ -143,17 +143,19 @@ def step(state_dir: Path, store: Store, on: date) -> dict[str, Any] | None:
         result = trials.run(config, store, trials_path=state_dir / "paper_trials.tsv", market_factory=factory)
     nav = 100 * result.nav / result.nav.iloc[0]
     market = factory(store.as_of(datetime.combine(last, time(15), tzinfo=climb.ICT)))
-    etf = market.series("E1VFVN30", begin, last)
-    etf = 100 * (1 - COSTS[run["cost"]].buy_comm) * etf / etf.iloc[0]
+    prices = market.series("E1VFVN30", begin, last)
+    etf = 100 * (1 - COSTS[run["cost"]].buy_comm) * prices / prices.iloc[0]
     moved = [abs(float(line[date.fromisoformat(r["as_of"])]) - r[name])
              for r in rows for name, line in (("strategy", nav), ("etf", etf))]
     since = _monday(date.fromisoformat(rows[-1]["as_of"])) + timedelta(days=7) if rows else _monday(begin)
+    fresh = date.fromisoformat(rows[-1]["as_of"]) + timedelta(days=1) if rows else begin
+    quiet = [d.date().isoformat() for d in pd.bdate_range(fresh, last) if d.date() not in prices.index]
     skipped = {_monday(day) for day in nav.index if since <= day < _monday(last)}
     row = {
         "as_of": last.isoformat(), "recorded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "strategy": round(float(nav.iloc[-1]), 4), "etf": round(float(etf.iloc[-1]), 4),
         "drawdown": round(float((nav / nav.cummax() - 1).min()), 4), "restated": round(max(moved, default=0.0), 4),
-        "missed_weeks": len(skipped),
+        "missed_weeks": len(skipped), "no_prices": quiet,
         "exposure": exposure.split(nav, market, int(run["params"]["top_n"])),
     }
     if weekly_rows(state_dir) != rows:

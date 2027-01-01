@@ -173,6 +173,12 @@ def test_a_hole_before_the_newest_session_is_refused_until_it_is_filled(paper, p
     assert [r["strategy"] for r in paper.rows] == [r["strategy"] for r in clean.rows]
 
 
+def test_a_weekday_with_no_prices_at_all_is_named_in_the_row(paper, capsys) -> None:
+    assert paper.monday(MONDAYS[1], lambda new: new["date"] == date(2017, 1, 11)) == 0
+    assert paper.rows[-1]["no_prices"] == ["2017-01-11"]
+    assert "no prices on 2017-01-11" in capsys.readouterr().out
+
+
 def test_an_index_hole_that_no_refresh_can_fill_does_not_block_the_run(paper) -> None:
     assert paper.monday(MONDAYS[1], lambda new: (new["ticker"] == "VNINDEX") & (new["date"] == date(2017, 1, 11))) == 0
     assert paper.rows[-1]["as_of"] == _friday(MONDAYS[1])

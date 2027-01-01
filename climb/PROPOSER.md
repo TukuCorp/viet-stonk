@@ -16,7 +16,7 @@ You improve one Python trading strategy for Vietnamese stocks. Write exactly one
 - `market.returns(tickers, start, end)` -> daily total returns, dates x tickers, NaN when not traded.
 - `market.bars(tickers, start, end)` -> long frame: date, ticker, open, high, low, close (raw), volume, value_vnd, adj_factor (multiply raw prices by it), exchange, band_limit.
 - `market.delisted(on)` -> set of tickers whose delisting was known and in force by `on`.
-- `market.filings(tickers, start, end)` -> long frame: date, ticker, exchange, kind, title (in Vietnamese). HOSE and HNX company notices, oldest first, each dated by the day it became known, one hour after its printed time. Nothing before January 2024: an empty frame means "no data", not "no news".
+- `market.filings(tickers, start, end)` -> long frame: date, ticker, exchange, kind, title (in Vietnamese). HOSE and HNX company notices, oldest first, each dated by the day it became known, one hour after its printed time. Nothing before January 2024: an empty frame means "no data", not "no news". Until the owner has decided how one year of filings is judged, don't build a candidate on this read.
 - `market.series("VNINDEX" or "E1VFVN30", start, end)` -> daily level.
 - Start and end are `datetime.date`; use `on - timedelta(days=...)`. Asking for data after `on` returns nothing extra.
 - State may be kept on `self`; a new instance is made for every run.

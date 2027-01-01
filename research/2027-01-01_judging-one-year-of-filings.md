@@ -12,7 +12,7 @@
 | 5 | 16 points |
 | 20 | 18 points |
 
-The 5% is an example. The needed gain is 2.5, 3.2 and 3.6 times the noise, whatever the noise is. Few real edges are that large, so a one-year backtest will mostly say "can't tell".
+The test is one-sided: it asks only whether the rule is better, and the 5% is divided equally between the tries. The 5% noise is an example. The needed gain is 2.5, 3.2 and 3.6 times the noise, whatever the noise is. Few real edges are that large, so a one-year backtest will mostly say "can't tell".
 
 ## Option A: let the climb use filings on 2024
 
@@ -28,7 +28,7 @@ Name the filing types first (for example share issues, insider deals, late accou
 
 - Can show: whether prices still move after a type of filing. A type with hundreds of filings gives far more evidence than one yearly return.
 - Cannot show: a profit after costs, or that the pattern outlives 2024. Filings cluster on the same days, so the test has to count days, not filings.
-- Tries: up to five types, one horizon, all written down before the first look. The 5% false-alarm rate is split between them, so each has to pass at 1%.
+- Tries: up to five types, one horizon, all written down before the first look. The 5% false-alarm rate is split between them, so each has to pass at 1%, in the direction written down for it.
 
 ## Option C: judge only on days that have not happened yet
 
