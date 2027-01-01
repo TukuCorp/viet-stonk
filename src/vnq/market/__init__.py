@@ -25,7 +25,7 @@ BARS_COLUMNS: list[str] = [
 ]
 INDEX_TICKER = "VNINDEX"
 ETF_TICKER = "E1VFVN30"
-FILING_EXCHANGES = _filings.CHECKED  # the exchanges whose filings `Market.filings` answers
+FILING_EXCHANGES = tuple(_filings.DELAYS)  # the exchanges whose filings `Market.filings` answers
 
 
 def _empty_bars() -> pd.DataFrame:
@@ -180,7 +180,7 @@ class Market:
         }
 
     def filings(self, tickers, start: date, end: date) -> pd.DataFrame:
-        """HOSE and HNX filings by the day they became known (an hour after their printed time)."""
+        """HOSE, HNX and UPCOM filings by the day they became known (an hour after their printed time)."""
         return _filings.known_filings(self.view, tickers, start, end)
 
     def series(self, name: str, start: date, end: date) -> pd.Series:

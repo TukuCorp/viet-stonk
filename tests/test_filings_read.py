@@ -9,6 +9,7 @@ from test_locked import SHELL, _source
 
 from vnq import climb
 from vnq.market import Market, panel_market_factory
+from vnq.market._internal.filings import DELAYS, known_filings
 from vnq.store import Store
 
 ICT = timezone(timedelta(hours=7), "ICT")
@@ -38,7 +39,7 @@ def store(tmp_path_factory) -> Store:
         _row("S02", _at(9, 0, day=30), "first version", url="u/fixed"),
         _row("S02", _at(14, 30), "corrected version", url="u/fixed"),
         _row("S03", _at(23, 30, day=29), "late at night", exchange="HNX"),
-        _row("S04", _at(9, 0, day=30), "not HOSE or HNX", exchange="UPCOM"),
+        _row("S04", _at(9, 0, day=30), "not an exchange we checked", exchange="VSD"),
     ]))
     made.ingest("bars_daily", pd.DataFrame([{
         "date": ON, "ticker": f"S0{k}", "open": 1e4, "high": 1e4, "low": 1e4, "close": 1e4, "volume": 1e6,
@@ -105,3 +106,11 @@ def test_reading_filings_opens_no_other_door(store, line) -> None:
     candidate = climb.LockedCandidate(_source("market.filings(names, on, on)", line), "probe")
     with pytest.raises(ValueError, match="not allowed|KeyError"):
         candidate.target_weights(_markets(store, CLOSE)[0], ON, candidate.DEFAULTS)
+
+
+def test_upcom_filings_are_read_after_their_own_delay(tmp_path) -> None:
+    store = Store(tmp_path)
+    store.ingest("filings", pd.DataFrame([_row("S05", _at(9, 0), "upcom notice", exchange="UPCOM")]))
+    ready, day = _at(9, 0) + DELAYS["UPCOM"], ON
+    assert known_filings(store.as_of(ready - timedelta(seconds=1)), ["S05"], day, day).empty
+    assert list(known_filings(store.as_of(ready), ["S05"], day, day)["exchange"]) == ["UPCOM"]
