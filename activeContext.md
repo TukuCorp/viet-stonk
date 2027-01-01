@@ -533,3 +533,17 @@ Goal: the weekly paper job reports its own health, its results can be published 
 - Idle cash: the State Bank's maximum rate for no-term deposits, eleven decisions, 29 October 2014 to 31 December 2024. Off unless a run names `ssi_cash`. No strategy was run with it.
 - `trials.tsv` is byte-identical to the start of the run.
 - Left: the paper run has not started, so the weekly archive still fills the old store. Filings before January 2024 do not exist in the feed.
+
+## 2027-01-01 (second run) The paper run survives a bad year on paper, and 2024 filings are ready to load
+
+Goal: the 12-month paper run is rehearsed against what is likely to go wrong, the owner can preview the start command, and the 2024 filings load with one checked command. Unattended run; no strategy on real prices, no trial, G0, climb or full `vnq report` run.
+
+- [x] Try to break the last run's work: restore and backup, filings read, idle cash, paper page, weekly health
+- [x] Rehearse the paper year on made-up prices with a stand-in strategy
+- [ ] `start_paper_run.ps1 -Check` previews the start and changes nothing
+- [ ] The proposer rules list the filings read, and a test keeps the list true
+- [ ] One repeatable command loads the 2024 filings; run against a scratch store
+- [ ] Note: how one year of filings may be judged
+- [ ] The weekly job can write the paper page into `docs/`, off by default
+- [ ] UPCOM filing times compared with HNX
+- [ ] Masterplan page updated (not committed)
