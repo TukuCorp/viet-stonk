@@ -540,10 +540,12 @@ Goal: the 12-month paper run is rehearsed against what is likely to go wrong, th
 
 - [x] Try to break the last run's work: restore and backup, filings read, idle cash, paper page, weekly health
 - [x] Rehearse the paper year on made-up prices with a stand-in strategy
-- [ ] `start_paper_run.ps1 -Check` previews the start and changes nothing
-- [ ] The proposer rules list the filings read, and a test keeps the list true
-- [ ] One repeatable command loads the 2024 filings; run against a scratch store
-- [ ] Note: how one year of filings may be judged
-- [ ] The weekly job can write the paper page into `docs/`, off by default
+- [x] `start_paper_run.ps1 -Check` previews the start and changes nothing
+- [x] The proposer rules list the filings read, and a test keeps the list true
+- [x] One repeatable command loads the 2024 filings; run against a scratch store
+- [x] Note: how one year of filings may be judged
+- [x] The weekly job can write the paper page into `docs/`, off by default
 - [ ] UPCOM filing times compared with HNX
 - [ ] Masterplan page updated (not committed)
+
+Results so far: the 2024 filings load cleanly into a scratch store (54,687 rows, no failed days, a second run adds none). `trials.tsv` is unchanged. UPCOM times match in 75 of 75 samples; that change waits on branch `coop/upcom-filings` for its full test run. The masterplan page is still to do.
